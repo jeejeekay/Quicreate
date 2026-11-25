@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "alexscaves:forlorn_hollows",
+  "features": "quicreate:guanostone_ostrum_ore",
+  "step": "underground_ores"
+}

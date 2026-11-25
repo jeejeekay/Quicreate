@@ -1,0 +1,10 @@
+{
+  "fish": "alexscaves:trilocaris_bucket",
+  "bucket": "alexscaves:trilocaris_bucket",
+  "product": {
+    "item": "alexscaves:trilocaris_tail",
+    "count": 1
+  },
+  "product_chance": 0.45,
+  "breed_chance": 0.05
+}

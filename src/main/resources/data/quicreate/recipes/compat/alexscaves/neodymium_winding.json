@@ -1,0 +1,31 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "alexscaves"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create_new_age"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create_new_age:copper_wire"
+    },
+    {
+      "item": "create_new_age:copper_wire"
+    },
+    {
+      "item": "alexscaves:raw_scarlet_neodymium"
+    },
+    {
+      "item": "alexscaves:raw_azure_neodymium"
+    }
+  ],
+  "result": {
+    "item": "quicreate:neodymium_winding",
+    "count": 2
+  }
+}

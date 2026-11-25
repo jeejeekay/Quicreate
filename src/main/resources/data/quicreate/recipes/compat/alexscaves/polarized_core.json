@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "alexscaves"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create_new_age"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    " S ",
+    "OHO",
+    " A "
+  ],
+  "key": {
+    "S": {
+      "item": "alexscaves:block_of_scarlet_neodymium"
+    },
+    "A": {
+      "item": "alexscaves:block_of_azure_neodymium"
+    },
+    "O": {
+      "item": "create_new_age:overcharged_iron_sheet"
+    },
+    "H": {
+      "item": "alexscaves:heart_of_iron"
+    }
+  },
+  "result": {
+    "item": "quicreate:polarized_core",
+    "count": 1
+  }
+}

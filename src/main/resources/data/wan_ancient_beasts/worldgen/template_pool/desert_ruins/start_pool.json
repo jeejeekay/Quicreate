@@ -1,0 +1,15 @@
+{
+  "name": "wan_ancient_beasts:desert_ruins/start_pool",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "location": "wan_ancient_beasts:desert_ruins_1",
+        "processors": "wan_ancient_beasts:remove_water",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

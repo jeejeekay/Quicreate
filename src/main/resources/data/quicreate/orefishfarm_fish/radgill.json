@@ -1,0 +1,11 @@
+{
+  "fish": "alexscaves:radgill_bucket",
+  "bucket": "alexscaves:radgill_bucket",
+  "product": {
+    "item": "alexscaves:uranium_shard",
+    "count": 1
+  },
+  "product_chance": 0.1,
+  "breed_chance": 0.05,
+  "habitat": "quicreate:acid"
+}

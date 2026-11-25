@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "quicreate:mars_sandstone_slab"
+    }
+  },
+  "result": {
+    "item": "quicreate:chiseled_mars_sandstone",
+    "count": 1
+  }
+}

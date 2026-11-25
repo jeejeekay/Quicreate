@@ -1,0 +1,20 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create_new_age"
+    }
+  ],
+  "type": "create_new_age:energising",
+  "energy_needed": 4000,
+  "ingredients": [
+    {
+      "item": "minecraft:echo_shard"
+    }
+  ],
+  "results": [
+    {
+      "item": "quicreate:resonant_echo"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "quicreate:block/mars_sandstone_top"
+  }
+}

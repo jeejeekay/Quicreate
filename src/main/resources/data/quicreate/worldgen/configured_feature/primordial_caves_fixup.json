@@ -1,0 +1,20 @@
+{
+  "type": "quicreate:cave_fixup",
+  "config": {
+    "replace": [
+      {
+        "from": "minecraft:grass_block",
+        "to": {
+          "Name": "minecraft:mud"
+        }
+      },
+      {
+        "from": "minecraft:dirt",
+        "to": {
+          "Name": "minecraft:mud"
+        }
+      }
+    ],
+    "max_y": 64
+  }
+}

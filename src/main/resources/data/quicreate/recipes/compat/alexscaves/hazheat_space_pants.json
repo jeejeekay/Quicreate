@@ -1,0 +1,31 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "alexscaves"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#N#",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "alexscaves:polymer_plate"
+    },
+    "N": {
+      "item": "ad_astra:space_pants"
+    }
+  },
+  "result": {
+    "item": "quicreate:hazheat_space_pants"
+  },
+  "show_notification": true
+}

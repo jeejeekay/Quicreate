@@ -1,0 +1,34 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "alexscaves:primordial_caves",
+  "spawners": [
+    {
+      "type": "wan_ancient_beasts:walker",
+      "weight": 6,
+      "minCount": 1,
+      "maxCount": 2,
+      "category": "creature"
+    },
+    {
+      "type": "wan_ancient_beasts:eater",
+      "weight": 4,
+      "minCount": 1,
+      "maxCount": 2,
+      "category": "creature"
+    },
+    {
+      "type": "wan_ancient_beasts:snatcher",
+      "weight": 4,
+      "minCount": 1,
+      "maxCount": 3,
+      "category": "creature"
+    },
+    {
+      "type": "wan_ancient_beasts:crusher",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 1,
+      "category": "creature"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "quicreate:sinkhole",
+  "config": {
+    "target": "alexscaves:toxic_caves",
+    "min_radius": 3,
+    "max_radius": 6,
+    "stretch": 1.8,
+    "extra_depth": 48,
+    "funnel_depth": 16,
+    "funnel_width": 6,
+    "slope": 5.0,
+    "tilt": 12.0,
+    "roughness": 2.0
+  }
+}

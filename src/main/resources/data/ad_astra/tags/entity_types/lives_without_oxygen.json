@@ -189,6 +189,7 @@
     "ad_astra:mogler",
     "ad_astra:zombified_mogler",
     "ad_astra:sulfur_creeper",
-    "ad_astra:lunarian_wandering_trader"
+    "ad_astra:lunarian_wandering_trader",
+    "#quicreate:planet_natives"
   ]
 }

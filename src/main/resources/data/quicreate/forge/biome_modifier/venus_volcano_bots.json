@@ -1,0 +1,23 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "ad_astra:venus_wastelands",
+    "ad_astra:infernal_venus_barrens",
+    "quicreate:venus_fungal_forest",
+    "quicreate:venus_sandstone_dunes"
+  ],
+  "spawners": [
+    {
+      "type": "cataclysm:the_watcher",
+      "weight": 10,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "cataclysm:the_prowler",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

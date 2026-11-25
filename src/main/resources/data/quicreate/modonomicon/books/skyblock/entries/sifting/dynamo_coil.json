@@ -1,0 +1,51 @@
+{
+  "category": "quicreate:sifting",
+  "name": "book.quicreate.skyblock.custom.sifting.dynamo_coil.name",
+  "description": "book.quicreate.skyblock.custom.sifting.dynamo_coil.desc",
+  "icon": "orefishfarm:dynamo_coil",
+  "x": 7,
+  "y": 2,
+  "background_u_index": 1,
+  "background_v_index": 2,
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "item": {
+        "item": "orefishfarm:dynamo_coil"
+      },
+      "title": "book.quicreate.skyblock.custom.sifting.dynamo_coil.p0.title",
+      "text": "book.quicreate.skyblock.custom.sifting.dynamo_coil.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.dynamo_coil.how.title",
+      "text": "book.quicreate.skyblock.custom.sifting.dynamo_coil.how.p0"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.dynamo_coil.done.title",
+      "text": "book.quicreate.skyblock.custom.sifting.dynamo_coil.done.text",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_dynamo_coil",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.dynamo_coil.donetip"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "quicreate:sifting/puffloater"
+    },
+    {
+      "entry": "quicreate:sifting/intro",
+      "line_enabled": false,
+      "draw_arrow": false
+    }
+  ],
+  "condition": {
+    "type": "modonomicon:advancement",
+    "advancement_id": "quicreate:skyblock/custom_sifting_puffloater",
+    "tooltip": "book.quicreate.skyblock.custom.sifting.dynamo_coil.locked"
+  },
+  "show_when_any_parent_unlocked": true
+}

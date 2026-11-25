@@ -14,7 +14,10 @@
             "continentalness": 0,
             "erosion": 0,
             "weirdness": 0,
-            "depth": 0,
+            "depth": [
+              -2.0,
+              0.75
+            ],
             "offset": 0
           }
         },
@@ -26,7 +29,40 @@
             "continentalness": 0,
             "erosion": 0,
             "weirdness": 0,
-            "depth": 0,
+            "depth": [
+              -2.0,
+              0.75
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "alexscaves:magnetic_caves",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": [
+              0.75,
+              2.0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "alexscaves:magnetic_caves",
+          "parameters": {
+            "temperature": 0.2,
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": [
+              0.75,
+              2.0
+            ],
             "offset": 0
           }
         }

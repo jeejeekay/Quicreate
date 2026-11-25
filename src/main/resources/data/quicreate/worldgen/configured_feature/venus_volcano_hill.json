@@ -1,0 +1,13 @@
+{
+  "type": "quicreate:volcano_hill",
+  "config": {
+    "radius_min": 12,
+    "radius_max": 20,
+    "height_min": 10,
+    "height_max": 22,
+    "crater": 0.28,
+    "crater_depth": 5,
+    "lava": 2,
+    "lining": 2
+  }
+}

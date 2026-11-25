@@ -1,0 +1,51 @@
+{
+  "category": "quicreate:sifting",
+  "name": "book.quicreate.skyblock.custom.sifting.fish_tank.name",
+  "description": "book.quicreate.skyblock.custom.sifting.fish_tank.desc",
+  "icon": "orefishfarm:fish_tank",
+  "x": 8,
+  "y": -4,
+  "background_u_index": 1,
+  "background_v_index": 0,
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "item": {
+        "item": "orefishfarm:fish_tank"
+      },
+      "title": "book.quicreate.skyblock.custom.sifting.fish_tank.p0.title",
+      "text": "book.quicreate.skyblock.custom.sifting.fish_tank.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.fish_tank.how.title",
+      "text": "book.quicreate.skyblock.custom.sifting.fish_tank.how.p0"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.fish_tank.done.title",
+      "text": "book.quicreate.skyblock.custom.sifting.fish_tank.done.text",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_fish_tank",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.fish_tank.donetip"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "quicreate:sifting/fishing_rod"
+    },
+    {
+      "entry": "quicreate:sifting/intro",
+      "line_enabled": false,
+      "draw_arrow": false
+    }
+  ],
+  "condition": {
+    "type": "modonomicon:advancement",
+    "advancement_id": "quicreate:skyblock/custom_sifting_fishing_rod",
+    "tooltip": "book.quicreate.skyblock.custom.sifting.fish_tank.locked"
+  },
+  "show_when_any_parent_unlocked": true
+}

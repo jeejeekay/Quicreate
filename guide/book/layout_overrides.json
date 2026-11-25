@@ -9079,6 +9079,1646 @@
         "tooltip": "book.quicreate.skyblock.tooltip.venus_landing"
       },
       "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/not_sifting": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.not_sifting.name",
+      "description": "book.quicreate.skyblock.custom.sifting.not_sifting.desc",
+      "icon": "minecraft:fishing_rod",
+      "x": 8,
+      "y": -8,
+      "background_u_index": 0,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.not_sifting.read.title",
+          "text": "book.quicreate.skyblock.custom.sifting.not_sifting.read.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "text": "book.quicreate.skyblock.custom.sifting.not_sifting.read.p1"
+        },
+        {
+          "type": "modonomicon:text",
+          "text": "book.quicreate.skyblock.custom.sifting.not_sifting.read.p2"
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/string",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.not_sifting.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/ironpaima": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.ironpaima.name",
+      "description": "book.quicreate.skyblock.custom.sifting.ironpaima.desc",
+      "icon": "orefishfarm:ferrofin",
+      "x": 9,
+      "y": -2,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:ferrofin"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.ironpaima.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.ironpaima.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.ironpaima.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.ironpaima.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.ironpaima.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.ironpaima.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_ironpaima",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.ironpaima.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/squid_spinner"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_squid_spinner",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.ironpaima.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/iron_scales": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.iron_scales.name",
+      "description": "book.quicreate.skyblock.custom.sifting.iron_scales.desc",
+      "icon": "orefishfarm:iron_scale",
+      "x": 10,
+      "y": -2,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:iron_scale"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.iron_scales.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.iron_scales.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.iron_scales.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.iron_scales.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.iron_scales.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.iron_scales.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_iron_scales",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.iron_scales.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/ironpaima"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_ironpaima",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.iron_scales.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/dive_fishing": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.dive_fishing.name",
+      "description": "book.quicreate.skyblock.custom.sifting.dive_fishing.desc",
+      "icon": "minecraft:kelp",
+      "x": 6,
+      "y": -8,
+      "background_u_index": 0,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.dive_fishing.read.title",
+          "text": "book.quicreate.skyblock.custom.sifting.dive_fishing.read.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "text": "book.quicreate.skyblock.custom.sifting.dive_fishing.read.p1"
+        },
+        {
+          "type": "modonomicon:text",
+          "text": "book.quicreate.skyblock.custom.sifting.dive_fishing.read.p2"
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/not_sifting"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/string",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.dive_fishing.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/breeding": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.breeding.name",
+      "description": "book.quicreate.skyblock.custom.sifting.breeding.desc",
+      "icon": "orefishfarm:fish_tank",
+      "x": 10,
+      "y": -8,
+      "background_u_index": 0,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.breeding.read.title",
+          "text": "book.quicreate.skyblock.custom.sifting.breeding.read.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "text": "book.quicreate.skyblock.custom.sifting.breeding.read.p1"
+        },
+        {
+          "type": "modonomicon:text",
+          "text": "book.quicreate.skyblock.custom.sifting.breeding.read.p2"
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/not_sifting"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/string",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.breeding.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/fishing_rod": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.fishing_rod.name",
+      "description": "book.quicreate.skyblock.custom.sifting.fishing_rod.desc",
+      "icon": "minecraft:fishing_rod",
+      "x": 8,
+      "y": -6,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "minecraft:fishing_rod"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.fishing_rod.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.fishing_rod.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.fishing_rod.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.fishing_rod.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.fishing_rod.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.fishing_rod.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_fishing_rod",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.fishing_rod.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/not_sifting"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/string",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.fishing_rod.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/kelpy_balls": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.kelpy_balls.name",
+      "description": "book.quicreate.skyblock.custom.sifting.kelpy_balls.desc",
+      "icon": "quicreate:light_kelpy_ball",
+      "x": 6,
+      "y": -6,
+      "background_u_index": 1,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "quicreate:light_kelpy_ball"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.kelpy_balls.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.kelpy_balls.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.kelpy_balls.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.kelpy_balls.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.kelpy_balls.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.kelpy_balls.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_kelpy_balls",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.kelpy_balls.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/dive_fishing"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/string",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.kelpy_balls.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/furry_trout": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.furry_trout.name",
+      "description": "book.quicreate.skyblock.custom.sifting.furry_trout.desc",
+      "icon": "orefishfarm:furry_trout",
+      "x": 7,
+      "y": -6,
+      "background_u_index": 1,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:furry_trout"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.furry_trout.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.furry_trout.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.furry_trout.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.furry_trout.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.furry_trout.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.furry_trout.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_furry_trout",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.furry_trout.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/fishing_rod"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_fishing_rod",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.furry_trout.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/glass_eel": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.glass_eel.name",
+      "description": "book.quicreate.skyblock.custom.sifting.glass_eel.desc",
+      "icon": "orefishfarm:glass_eel",
+      "x": 9,
+      "y": -6,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:glass_eel"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.glass_eel.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.glass_eel.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.glass_eel.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.glass_eel.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.glass_eel.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.glass_eel.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_glass_eel",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.glass_eel.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/fishing_rod"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_fishing_rod",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.glass_eel.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/mudskipper": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.mudskipper.name",
+      "description": "book.quicreate.skyblock.custom.sifting.mudskipper.desc",
+      "icon": "orefishfarm:mudskipper",
+      "x": 10,
+      "y": -6,
+      "background_u_index": 1,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:mudskipper"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.mudskipper.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.mudskipper.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.mudskipper.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.mudskipper.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.mudskipper.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.mudskipper.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_mudskipper",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.mudskipper.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/glass_eel"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_glass_eel",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.mudskipper.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/fish_tank": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.fish_tank.name",
+      "description": "book.quicreate.skyblock.custom.sifting.fish_tank.desc",
+      "icon": "orefishfarm:fish_tank",
+      "x": 8,
+      "y": -4,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:fish_tank"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.fish_tank.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.fish_tank.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.fish_tank.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.fish_tank.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.fish_tank.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.fish_tank.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_fish_tank",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.fish_tank.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/fishing_rod"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_fishing_rod",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.fish_tank.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/fish_food": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.fish_food.name",
+      "description": "book.quicreate.skyblock.custom.sifting.fish_food.desc",
+      "icon": "orefishfarm:fish_food",
+      "x": 7,
+      "y": -4,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:fish_food"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.fish_food.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.fish_food.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.fish_food.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.fish_food.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.fish_food.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.fish_food.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_fish_food",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.fish_food.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/fish_tank"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_fish_tank",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.fish_food.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/live_catch": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.live_catch.name",
+      "description": "book.quicreate.skyblock.custom.sifting.live_catch.desc",
+      "icon": "orefishfarm:fish_bucket",
+      "x": 6,
+      "y": -4,
+      "background_u_index": 0,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.live_catch.read.title",
+          "text": "book.quicreate.skyblock.custom.sifting.live_catch.read.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "text": "book.quicreate.skyblock.custom.sifting.live_catch.read.p1"
+        },
+        {
+          "type": "modonomicon:text",
+          "text": "book.quicreate.skyblock.custom.sifting.live_catch.read.p2"
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/fish_food"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_fish_food",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.live_catch.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/glass_tooth": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.glass_tooth.name",
+      "description": "book.quicreate.skyblock.custom.sifting.glass_tooth.desc",
+      "icon": "orefishfarm:glass_tooth",
+      "x": 9,
+      "y": -4,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:glass_tooth"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.glass_tooth.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.glass_tooth.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.glass_tooth.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.glass_tooth.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.glass_tooth.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.glass_tooth.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_glass_tooth",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.glass_tooth.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/glass_eel"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_glass_eel",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.glass_tooth.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/mud_blob": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.mud_blob.name",
+      "description": "book.quicreate.skyblock.custom.sifting.mud_blob.desc",
+      "icon": "orefishfarm:mud_blob",
+      "x": 10,
+      "y": -4,
+      "background_u_index": 1,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:mud_blob"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.mud_blob.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.mud_blob.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.mud_blob.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.mud_blob.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.mud_blob.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.mud_blob.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_mud_blob",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.mud_blob.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/mudskipper"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_mudskipper",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.mud_blob.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/squid_spinner": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.squid_spinner.name",
+      "description": "book.quicreate.skyblock.custom.sifting.squid_spinner.desc",
+      "icon": "orefishfarm:squid_spinner",
+      "x": 8,
+      "y": -2,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:squid_spinner"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.squid_spinner.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.squid_spinner.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.squid_spinner.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.squid_spinner.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.squid_spinner.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.squid_spinner.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_squid_spinner",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.squid_spinner.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/fish_tank"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_fish_tank",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.squid_spinner.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/obsidian_fish": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.obsidian_fish.name",
+      "description": "book.quicreate.skyblock.custom.sifting.obsidian_fish.desc",
+      "icon": "orefishfarm:obsidian_fish",
+      "x": 7,
+      "y": -2,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:obsidian_fish"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.obsidian_fish.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.obsidian_fish.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.obsidian_fish.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.obsidian_fish.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.obsidian_fish.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.obsidian_fish.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_obsidian_fish",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.obsidian_fish.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/squid_spinner"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_squid_spinner",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.obsidian_fish.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/obsidian_scale": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.obsidian_scale.name",
+      "description": "book.quicreate.skyblock.custom.sifting.obsidian_scale.desc",
+      "icon": "orefishfarm:obsidian_scale",
+      "x": 6,
+      "y": -2,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:obsidian_scale"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.obsidian_scale.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.obsidian_scale.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.obsidian_scale.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.obsidian_scale.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.obsidian_scale.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.obsidian_scale.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_obsidian_scale",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.obsidian_scale.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/obsidian_fish"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_obsidian_fish",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.obsidian_scale.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/lava_rod": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.lava_rod.name",
+      "description": "book.quicreate.skyblock.custom.sifting.lava_rod.desc",
+      "icon": "orefishfarm:lava_rod",
+      "x": 5,
+      "y": -2,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:lava_rod"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.lava_rod.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.lava_rod.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.lava_rod.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.lava_rod.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.lava_rod.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.lava_rod.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_lava_rod",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.lava_rod.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/obsidian_scale"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_obsidian_scale",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.lava_rod.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/shell_sinker": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.shell_sinker.name",
+      "description": "book.quicreate.skyblock.custom.sifting.shell_sinker.desc",
+      "icon": "orefishfarm:shell_sinker",
+      "x": 8,
+      "y": 0,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:shell_sinker"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.shell_sinker.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.shell_sinker.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.shell_sinker.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.shell_sinker.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.shell_sinker.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.shell_sinker.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_shell_sinker",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.shell_sinker.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/squid_spinner"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_squid_spinner",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.shell_sinker.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/stonefish": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.stonefish.name",
+      "description": "book.quicreate.skyblock.custom.sifting.stonefish.desc",
+      "icon": "orefishfarm:stone_fish",
+      "x": 7,
+      "y": 0,
+      "background_u_index": 1,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:stone_fish"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.stonefish.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.stonefish.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.stonefish.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.stonefish.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.stonefish.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.stonefish.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_stonefish",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.stonefish.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/shell_sinker"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_shell_sinker",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.stonefish.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/pebbled_scale": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.pebbled_scale.name",
+      "description": "book.quicreate.skyblock.custom.sifting.pebbled_scale.desc",
+      "icon": "orefishfarm:pebbled_scale",
+      "x": 6,
+      "y": 0,
+      "background_u_index": 1,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:pebbled_scale"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.pebbled_scale.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.pebbled_scale.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.pebbled_scale.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.pebbled_scale.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.pebbled_scale.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.pebbled_scale.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_pebbled_scale",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.pebbled_scale.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/stonefish"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_stonefish",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.pebbled_scale.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/sandshark": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.sandshark.name",
+      "description": "book.quicreate.skyblock.custom.sifting.sandshark.desc",
+      "icon": "orefishfarm:sandshark",
+      "x": 7,
+      "y": 1,
+      "background_u_index": 1,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:sandshark"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.sandshark.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.sandshark.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.sandshark.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.sandshark.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.sandshark.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.sandshark.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_sandshark",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.sandshark.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/shell_sinker"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_shell_sinker",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.sandshark.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/sandy_teeth": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.sandy_teeth.name",
+      "description": "book.quicreate.skyblock.custom.sifting.sandy_teeth.desc",
+      "icon": "orefishfarm:sandy_teeth",
+      "x": 6,
+      "y": 1,
+      "background_u_index": 1,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:sandy_teeth"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.sandy_teeth.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.sandy_teeth.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.sandy_teeth.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.sandy_teeth.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.sandy_teeth.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.sandy_teeth.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_sandy_teeth",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.sandy_teeth.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/sandshark"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_sandshark",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.sandy_teeth.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/sturginc": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.sturginc.name",
+      "description": "book.quicreate.skyblock.custom.sifting.sturginc.desc",
+      "icon": "orefishfarm:zincray",
+      "x": 9,
+      "y": 0,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:zincray"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.sturginc.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.sturginc.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.sturginc.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.sturginc.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.sturginc.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.sturginc.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_sturginc",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.sturginc.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/shell_sinker"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_shell_sinker",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.sturginc.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/zinc_scale": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.zinc_scale.name",
+      "description": "book.quicreate.skyblock.custom.sifting.zinc_scale.desc",
+      "icon": "orefishfarm:zinc_scale",
+      "x": 10,
+      "y": 0,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:zinc_scale"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.zinc_scale.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.zinc_scale.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.zinc_scale.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.zinc_scale.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.zinc_scale.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.zinc_scale.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_zinc_scale",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.zinc_scale.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/sturginc"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_sturginc",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.zinc_scale.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/puffloater": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.puffloater.name",
+      "description": "book.quicreate.skyblock.custom.sifting.puffloater.desc",
+      "icon": "orefishfarm:puffloater",
+      "x": 8,
+      "y": 2,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:puffloater"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.puffloater.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.puffloater.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.puffloater.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.puffloater.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.puffloater.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.puffloater.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_puffloater",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.puffloater.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/shell_sinker"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_shell_sinker",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.puffloater.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/dynamo_coil": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.dynamo_coil.name",
+      "description": "book.quicreate.skyblock.custom.sifting.dynamo_coil.desc",
+      "icon": "orefishfarm:dynamo_coil",
+      "x": 7,
+      "y": 2,
+      "background_u_index": 1,
+      "background_v_index": 2,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:dynamo_coil"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.dynamo_coil.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.dynamo_coil.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.dynamo_coil.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.dynamo_coil.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.dynamo_coil.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.dynamo_coil.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_dynamo_coil",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.dynamo_coil.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/puffloater"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_puffloater",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.dynamo_coil.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/cuprum_eel": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.cuprum_eel.name",
+      "description": "book.quicreate.skyblock.custom.sifting.cuprum_eel.desc",
+      "icon": "orefishfarm:cuprum_eel",
+      "x": 9,
+      "y": 2,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:cuprum_eel"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.cuprum_eel.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.cuprum_eel.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.cuprum_eel.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.cuprum_eel.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.cuprum_eel.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.cuprum_eel.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_cuprum_eel",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.cuprum_eel.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/puffloater"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_puffloater",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.cuprum_eel.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/copper_tooth": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.copper_tooth.name",
+      "description": "book.quicreate.skyblock.custom.sifting.copper_tooth.desc",
+      "icon": "orefishfarm:copper_tooth",
+      "x": 10,
+      "y": 2,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:copper_tooth"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.copper_tooth.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.copper_tooth.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.copper_tooth.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.copper_tooth.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.copper_tooth.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.copper_tooth.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_copper_tooth",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.copper_tooth.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/cuprum_eel"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_cuprum_eel",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.copper_tooth.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/skim_pickle": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.skim_pickle.name",
+      "description": "book.quicreate.skyblock.custom.sifting.skim_pickle.desc",
+      "icon": "orefishfarm:skim_pickle",
+      "x": 8,
+      "y": 4,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:skim_pickle"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.skim_pickle.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.skim_pickle.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.skim_pickle.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.skim_pickle.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.skim_pickle.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.skim_pickle.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_skim_pickle",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.skim_pickle.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/puffloater"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_puffloater",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.skim_pickle.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/dorada": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.dorada.name",
+      "description": "book.quicreate.skyblock.custom.sifting.dorada.desc",
+      "icon": "orefishfarm:gilded_carp",
+      "x": 9,
+      "y": 4,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:gilded_carp"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.dorada.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.dorada.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.dorada.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.dorada.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.dorada.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.dorada.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_dorada",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.dorada.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/skim_pickle"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_skim_pickle",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.dorada.locked"
+      },
+      "show_when_any_parent_unlocked": true
+    },
+    "quicreate:sifting/gold_scale": {
+      "category": "quicreate:sifting",
+      "name": "book.quicreate.skyblock.custom.sifting.gold_scale.name",
+      "description": "book.quicreate.skyblock.custom.sifting.gold_scale.desc",
+      "icon": "orefishfarm:gold_scale",
+      "x": 10,
+      "y": 4,
+      "background_u_index": 1,
+      "background_v_index": 0,
+      "pages": [
+        {
+          "type": "modonomicon:spotlight",
+          "item": {
+            "item": "orefishfarm:gold_scale"
+          },
+          "title": "book.quicreate.skyblock.custom.sifting.gold_scale.p0.title",
+          "text": "book.quicreate.skyblock.custom.sifting.gold_scale.p0.text"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.gold_scale.how.title",
+          "text": "book.quicreate.skyblock.custom.sifting.gold_scale.how.p0"
+        },
+        {
+          "type": "modonomicon:text",
+          "title": "book.quicreate.skyblock.custom.sifting.gold_scale.done.title",
+          "text": "book.quicreate.skyblock.custom.sifting.gold_scale.done.text",
+          "condition": {
+            "type": "modonomicon:advancement",
+            "advancement_id": "quicreate:skyblock/custom_sifting_gold_scale",
+            "tooltip": "book.quicreate.skyblock.custom.sifting.gold_scale.donetip"
+          }
+        }
+      ],
+      "parents": [
+        {
+          "entry": "quicreate:sifting/dorada"
+        },
+        {
+          "entry": "quicreate:sifting/intro",
+          "line_enabled": false,
+          "draw_arrow": false
+        }
+      ],
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_dorada",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.gold_scale.locked"
+      },
+      "show_when_any_parent_unlocked": true
     }
   },
   "advancements": {
@@ -9368,10 +11008,1288 @@
           "task0"
         ]
       ]
+    },
+    "quicreate:skyblock/custom_sifting_not_sifting": {
+      "parent": "quicreate:skyblock/root",
+      "display": {
+        "icon": {
+          "item": "minecraft:book"
+        },
+        "title": {
+          "text": "Not Sifting?"
+        },
+        "description": {
+          "text": ""
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "minecraft:book",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_ironpaima": {
+      "parent": "quicreate:skyblock/custom_sifting_squid_spinner",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:ferrofin"
+        },
+        "title": {
+          "text": "Ironpaima"
+        },
+        "description": {
+          "text": "6% in overworld lava, Squid Spinner"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:ferrofin",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_iron_scales": {
+      "parent": "quicreate:skyblock/custom_sifting_ironpaima",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:iron_scale"
+        },
+        "title": {
+          "text": "Iron Scale"
+        },
+        "description": {
+          "text": "Shed by ironpaima"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:iron_scale",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_fishing_rod": {
+      "parent": "quicreate:skyblock/string",
+      "display": {
+        "icon": {
+          "item": "minecraft:fishing_rod"
+        },
+        "title": {
+          "text": "Fishing Rod"
+        },
+        "description": {
+          "text": "Plain water first"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "minecraft:fishing_rod",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_kelpy_balls": {
+      "parent": "quicreate:skyblock/string",
+      "display": {
+        "icon": {
+          "item": "quicreate:light_kelpy_ball"
+        },
+        "title": {
+          "text": "Kelpy Balls"
+        },
+        "description": {
+          "text": "Fishing's loot boxes"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "quicreate:light_kelpy_ball",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_furry_trout": {
+      "parent": "quicreate:skyblock/custom_sifting_fishing_rod",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:furry_trout"
+        },
+        "title": {
+          "text": "Fur-Bearing Trout"
+        },
+        "description": {
+          "text": "3% in water"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:furry_trout",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_glass_eel": {
+      "parent": "quicreate:skyblock/custom_sifting_fishing_rod",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:glass_eel"
+        },
+        "title": {
+          "text": "Glass Eel"
+        },
+        "description": {
+          "text": "3% in water"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:glass_eel",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_mudskipper": {
+      "parent": "quicreate:skyblock/custom_sifting_glass_eel",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:mudskipper"
+        },
+        "title": {
+          "text": "Mudskipper"
+        },
+        "description": {
+          "text": "3% in water"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:mudskipper",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_fish_tank": {
+      "parent": "quicreate:skyblock/custom_sifting_fishing_rod",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:fish_tank"
+        },
+        "title": {
+          "text": "Fish Tank"
+        },
+        "description": {
+          "text": "Fish shed resources here"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:fish_tank",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_fish_food": {
+      "parent": "quicreate:skyblock/custom_sifting_fish_tank",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:fish_food"
+        },
+        "title": {
+          "text": "Fish Food"
+        },
+        "description": {
+          "text": "3 dried kelp, or 9 fish"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:fish_food",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_glass_tooth": {
+      "parent": "quicreate:skyblock/custom_sifting_glass_eel",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:glass_tooth"
+        },
+        "title": {
+          "text": "Glass Tooth"
+        },
+        "description": {
+          "text": "Shed by glass eels"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:glass_tooth",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_mud_blob": {
+      "parent": "quicreate:skyblock/custom_sifting_mudskipper",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:mud_blob"
+        },
+        "title": {
+          "text": "Mud Blob"
+        },
+        "description": {
+          "text": "Shed by mudskippers"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:mud_blob",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_squid_spinner": {
+      "parent": "quicreate:skyblock/custom_sifting_fish_tank",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:squid_spinner"
+        },
+        "title": {
+          "text": "Squid Spinner"
+        },
+        "description": {
+          "text": "Tackle 1"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:squid_spinner",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_obsidian_fish": {
+      "parent": "quicreate:skyblock/custom_sifting_squid_spinner",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:obsidian_fish"
+        },
+        "title": {
+          "text": "Obsidmarlin"
+        },
+        "description": {
+          "text": "6% in water, Squid Spinner"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:obsidian_fish",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_obsidian_scale": {
+      "parent": "quicreate:skyblock/custom_sifting_obsidian_fish",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:obsidian_scale"
+        },
+        "title": {
+          "text": "Obsidian Scale"
+        },
+        "description": {
+          "text": "Shed by obsidmarlin"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:obsidian_scale",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_lava_rod": {
+      "parent": "quicreate:skyblock/custom_sifting_obsidian_scale",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:lava_rod"
+        },
+        "title": {
+          "text": "Lava Rod"
+        },
+        "description": {
+          "text": "Fish the overworld lava"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:lava_rod",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_shell_sinker": {
+      "parent": "quicreate:skyblock/custom_sifting_squid_spinner",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:shell_sinker"
+        },
+        "title": {
+          "text": "Shell Sinker"
+        },
+        "description": {
+          "text": "Tackle 2"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:shell_sinker",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_stonefish": {
+      "parent": "quicreate:skyblock/custom_sifting_shell_sinker",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:stone_fish"
+        },
+        "title": {
+          "text": "Stonefish"
+        },
+        "description": {
+          "text": "6% in water, Shell Sinker"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:stone_fish",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_pebbled_scale": {
+      "parent": "quicreate:skyblock/custom_sifting_stonefish",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:pebbled_scale"
+        },
+        "title": {
+          "text": "Pebbled Scale"
+        },
+        "description": {
+          "text": "Shed by stonefish"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:pebbled_scale",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_sandshark": {
+      "parent": "quicreate:skyblock/custom_sifting_shell_sinker",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:sandshark"
+        },
+        "title": {
+          "text": "Sandshark"
+        },
+        "description": {
+          "text": "3% in water, Shell Sinker"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:sandshark",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_sandy_teeth": {
+      "parent": "quicreate:skyblock/custom_sifting_sandshark",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:sandy_teeth"
+        },
+        "title": {
+          "text": "Sandy Teeth"
+        },
+        "description": {
+          "text": "Shed by sandsharks"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:sandy_teeth",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_sturginc": {
+      "parent": "quicreate:skyblock/custom_sifting_shell_sinker",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:zincray"
+        },
+        "title": {
+          "text": "Sturginc"
+        },
+        "description": {
+          "text": "6% in overworld lava, Shell Sinker"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:zincray",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_zinc_scale": {
+      "parent": "quicreate:skyblock/custom_sifting_sturginc",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:zinc_scale"
+        },
+        "title": {
+          "text": "Zinc Scale"
+        },
+        "description": {
+          "text": "Shed by sturginc"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:zinc_scale",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_puffloater": {
+      "parent": "quicreate:skyblock/custom_sifting_shell_sinker",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:puffloater"
+        },
+        "title": {
+          "text": "Puffloater"
+        },
+        "description": {
+          "text": "Tackle 3"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:puffloater",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_dynamo_coil": {
+      "parent": "quicreate:skyblock/custom_sifting_puffloater",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:dynamo_coil"
+        },
+        "title": {
+          "text": "Dynamo Coil"
+        },
+        "description": {
+          "text": "Fish power"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:dynamo_coil",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_cuprum_eel": {
+      "parent": "quicreate:skyblock/custom_sifting_puffloater",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:cuprum_eel"
+        },
+        "title": {
+          "text": "Cuprum Eel"
+        },
+        "description": {
+          "text": "6% in overworld lava, Puffloater"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:cuprum_eel",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_copper_tooth": {
+      "parent": "quicreate:skyblock/custom_sifting_cuprum_eel",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:copper_tooth"
+        },
+        "title": {
+          "text": "Copper Tooth"
+        },
+        "description": {
+          "text": "Shed by cuprum eels"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:copper_tooth",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_skim_pickle": {
+      "parent": "quicreate:skyblock/custom_sifting_puffloater",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:skim_pickle"
+        },
+        "title": {
+          "text": "Skim Pickle"
+        },
+        "description": {
+          "text": "Tackle 4"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:skim_pickle",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_dorada": {
+      "parent": "quicreate:skyblock/custom_sifting_skim_pickle",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:gilded_carp"
+        },
+        "title": {
+          "text": "Dorado"
+        },
+        "description": {
+          "text": "6% in overworld lava, Skim Pickle"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:gilded_carp",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
+    },
+    "quicreate:skyblock/custom_sifting_gold_scale": {
+      "parent": "quicreate:skyblock/custom_sifting_dorada",
+      "display": {
+        "icon": {
+          "item": "orefishfarm:gold_scale"
+        },
+        "title": {
+          "text": "Gold Scale"
+        },
+        "description": {
+          "text": "Shed by dorada"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": true
+      },
+      "criteria": {
+        "task0": {
+          "trigger": "quicreate:has_items",
+          "conditions": {
+            "item": "orefishfarm:gold_scale",
+            "count": 1
+          }
+        }
+      },
+      "requirements": [
+        [
+          "task0"
+        ]
+      ]
     }
   },
   "lang": {
-    "book.quicreate.skyblock.custom.tip.quicreate_venus_mercury_burning_ashes": "Finish: Burning Ashes"
+    "book.quicreate.skyblock.custom.tip.quicreate_venus_mercury_burning_ashes": "Finish: Burning Ashes",
+    "book.quicreate.skyblock.custom.sifting.not_sifting.read.title": "Not Sifting?",
+    "book.quicreate.skyblock.custom.sifting.not_sifting.read.p0": "*Fishing is the other half of the island*",
+    "book.quicreate.skyblock.custom.sifting.not_sifting.read.p1": "Sifting isn't the only way to resources. Fish you catch can live in a [Fish Tank](item://orefishfarm:fish_tank) and shed what they're made of: scales are nuggets, teeth and blobs craft into blocks.",
+    "book.quicreate.skyblock.custom.sifting.not_sifting.read.p2": "Read this column top to bottom. Tackle runs down the middle. Water catches sit to the left of it, lava catches to the right, each next to what it sheds.",
+    "book.quicreate.skyblock.custom.sifting.not_sifting.name": "Not Sifting?",
+    "book.quicreate.skyblock.custom.sifting.not_sifting.desc": "Fishing is the other half of the island",
+    "book.quicreate.skyblock.custom.sifting.not_sifting.locked": "Finish: String",
+    "book.quicreate.skyblock.custom.sifting.dive_fishing.read.title": "Salvage Dive",
+    "book.quicreate.skyblock.custom.sifting.dive_fishing.read.p0": "*Casting starts a dive*",
+    "book.quicreate.skyblock.custom.sifting.dive_fishing.read.p1": "Casting into water starts a dive: steer the hook with A/D or the mouse, W slows it, and touch a catch to take it.",
+    "book.quicreate.skyblock.custom.sifting.dive_fishing.read.p2": "Fish swim in open water, loot sits on the ledges, and a treasure waits on the floor.",
+    "book.quicreate.skyblock.custom.sifting.dive_fishing.name": "Salvage Dive",
+    "book.quicreate.skyblock.custom.sifting.dive_fishing.desc": "Casting starts a dive",
+    "book.quicreate.skyblock.custom.sifting.dive_fishing.locked": "Finish: String",
+    "book.quicreate.skyblock.custom.sifting.breeding.read.title": "Breeding",
+    "book.quicreate.skyblock.custom.sifting.breeding.read.p0": "*Two fish, two tank blocks*",
+    "book.quicreate.skyblock.custom.sifting.breeding.read.p1": "An aquarium of two or more tank blocks breeds its fish while the heart button is on. Babies get their parents' stats and roll a little either way.",
+    "book.quicreate.skyblock.custom.sifting.breeding.read.p2": "A newborn stays in the tank until you scoop it out with its habitat's bucket.",
+    "book.quicreate.skyblock.custom.sifting.breeding.name": "Breeding",
+    "book.quicreate.skyblock.custom.sifting.breeding.desc": "Two fish, two tank blocks",
+    "book.quicreate.skyblock.custom.sifting.breeding.locked": "Finish: String",
+    "book.quicreate.skyblock.custom.sifting.fishing_rod.p0.title": "Fishing Rod",
+    "book.quicreate.skyblock.custom.sifting.fishing_rod.p0.text": "*Plain water first*\n\n**Goal:** **1** [Fishing Rod](item://minecraft:fishing_rod)",
+    "book.quicreate.skyblock.custom.sifting.fishing_rod.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.fishing_rod.how.p0": "No tackle needed for the fish in this row.",
+    "book.quicreate.skyblock.custom.sifting.fishing_rod.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.fishing_rod.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Fur-Bearing Trout](entry://quicreate:skyblock/sifting/furry_trout)\n- [Glass Eel](entry://quicreate:skyblock/sifting/glass_eel)\n- [Fish Tank](entry://quicreate:skyblock/sifting/fish_tank)",
+    "book.quicreate.skyblock.custom.sifting.fishing_rod.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.fishing_rod.name": "Fishing Rod",
+    "book.quicreate.skyblock.custom.sifting.fishing_rod.desc": "Plain water first",
+    "book.quicreate.skyblock.custom.sifting.fishing_rod.locked": "Finish: String",
+    "book.quicreate.skyblock.custom.sifting.kelpy_balls.p0.title": "Kelpy Balls",
+    "book.quicreate.skyblock.custom.sifting.kelpy_balls.p0.text": "*Fishing's loot boxes*\n\n**Goal:** **1** [Kelpy Balls](item://quicreate:light_kelpy_ball)",
+    "book.quicreate.skyblock.custom.sifting.kelpy_balls.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.kelpy_balls.how.p0": "Light, medium and heavy kelpy balls roll their own loot. Fish them up, or find one on a dive's floor.",
+    "book.quicreate.skyblock.custom.sifting.kelpy_balls.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.kelpy_balls.done.text": "[#](1e6b2a)**Completed!**[#]()",
+    "book.quicreate.skyblock.custom.sifting.kelpy_balls.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.kelpy_balls.name": "Kelpy Balls",
+    "book.quicreate.skyblock.custom.sifting.kelpy_balls.desc": "Fishing's loot boxes",
+    "book.quicreate.skyblock.custom.sifting.kelpy_balls.locked": "Finish: String",
+    "book.quicreate.skyblock.custom.sifting.furry_trout.p0.title": "Fur-Bearing Trout",
+    "book.quicreate.skyblock.custom.sifting.furry_trout.p0.text": "*3% in water*\n\n**Goal:** **1** [Fur-Bearing Trout](item://orefishfarm:furry_trout)",
+    "book.quicreate.skyblock.custom.sifting.furry_trout.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.furry_trout.how.p0": "Sheds string in a tank. Shear the living fish for more; the coat grows back in 10 minutes.",
+    "book.quicreate.skyblock.custom.sifting.furry_trout.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.furry_trout.done.text": "[#](1e6b2a)**Completed!**[#]()",
+    "book.quicreate.skyblock.custom.sifting.furry_trout.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.furry_trout.name": "Fur-Bearing Trout",
+    "book.quicreate.skyblock.custom.sifting.furry_trout.desc": "3% in water",
+    "book.quicreate.skyblock.custom.sifting.furry_trout.locked": "Finish: Fishing Rod",
+    "book.quicreate.skyblock.custom.sifting.glass_eel.p0.title": "Glass Eel",
+    "book.quicreate.skyblock.custom.sifting.glass_eel.p0.text": "*3% in water*\n\n**Goal:** **1** [Glass Eel](item://orefishfarm:glass_eel)",
+    "book.quicreate.skyblock.custom.sifting.glass_eel.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.glass_eel.how.p0": "A see-through bottom feeder. Its teeth make glass, and glass makes your first tank.",
+    "book.quicreate.skyblock.custom.sifting.glass_eel.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.glass_eel.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Mudskipper](entry://quicreate:skyblock/sifting/mudskipper)\n- [Glass Tooth](entry://quicreate:skyblock/sifting/glass_tooth)",
+    "book.quicreate.skyblock.custom.sifting.glass_eel.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.glass_eel.name": "Glass Eel",
+    "book.quicreate.skyblock.custom.sifting.glass_eel.desc": "3% in water",
+    "book.quicreate.skyblock.custom.sifting.glass_eel.locked": "Finish: Fishing Rod",
+    "book.quicreate.skyblock.custom.sifting.mudskipper.p0.title": "Mudskipper",
+    "book.quicreate.skyblock.custom.sifting.mudskipper.p0.text": "*3% in water*\n\n**Goal:** **1** [Mudskipper](item://orefishfarm:mudskipper)",
+    "book.quicreate.skyblock.custom.sifting.mudskipper.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.mudskipper.how.p0": "Walks the mudflats on its fins.",
+    "book.quicreate.skyblock.custom.sifting.mudskipper.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.mudskipper.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Mud Blob](entry://quicreate:skyblock/sifting/mud_blob)",
+    "book.quicreate.skyblock.custom.sifting.mudskipper.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.mudskipper.name": "Mudskipper",
+    "book.quicreate.skyblock.custom.sifting.mudskipper.desc": "3% in water",
+    "book.quicreate.skyblock.custom.sifting.mudskipper.locked": "Finish: Glass Eel",
+    "book.quicreate.skyblock.custom.sifting.fish_tank.p0.title": "Fish Tank",
+    "book.quicreate.skyblock.custom.sifting.fish_tank.p0.text": "*Fish shed resources here*\n\n**Goal:** **1** [Fish Tank](item://orefishfarm:fish_tank)",
+    "book.quicreate.skyblock.custom.sifting.fish_tank.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.fish_tank.how.p0": "Two fish per tank block; join tanks into bigger aquariums. Fed fish shed what they're made of into the output slots.\n\nRight-click a tank with its own habitat's bucket (a water bucket for water) to open it.",
+    "book.quicreate.skyblock.custom.sifting.fish_tank.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.fish_tank.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Fish Food](entry://quicreate:skyblock/sifting/fish_food)\n- [Squid Spinner](entry://quicreate:skyblock/sifting/squid_spinner)",
+    "book.quicreate.skyblock.custom.sifting.fish_tank.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.fish_tank.name": "Fish Tank",
+    "book.quicreate.skyblock.custom.sifting.fish_tank.desc": "Fish shed resources here",
+    "book.quicreate.skyblock.custom.sifting.fish_tank.locked": "Finish: Fishing Rod",
+    "book.quicreate.skyblock.custom.sifting.fish_food.p0.title": "Fish Food",
+    "book.quicreate.skyblock.custom.sifting.fish_food.p0.text": "*3 dried kelp, or 9 fish*\n\n**Goal:** **1** [Fish Food](item://orefishfarm:fish_food)",
+    "book.quicreate.skyblock.custom.sifting.fish_food.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.fish_food.how.p0": "Tanks need food to keep their fish shedding.",
+    "book.quicreate.skyblock.custom.sifting.fish_food.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.fish_food.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Live Catch](entry://quicreate:skyblock/sifting/live_catch)",
+    "book.quicreate.skyblock.custom.sifting.fish_food.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.fish_food.name": "Fish Food",
+    "book.quicreate.skyblock.custom.sifting.fish_food.desc": "3 dried kelp, or 9 fish",
+    "book.quicreate.skyblock.custom.sifting.fish_food.locked": "Finish: Fish Tank",
+    "book.quicreate.skyblock.custom.sifting.live_catch.read.title": "Live Catch",
+    "book.quicreate.skyblock.custom.sifting.live_catch.read.p0": "*Bucket a fish*",
+    "book.quicreate.skyblock.custom.sifting.live_catch.read.p1": "Carry an empty water bucket while fishing and the fish comes up alive in it. Only a live fish goes in a tank.",
+    "book.quicreate.skyblock.custom.sifting.live_catch.read.p2": "Cod, salmon and other fish with a bucket of their own come up in that bucket. Squid can be scooped with a water bucket.",
+    "book.quicreate.skyblock.custom.sifting.live_catch.name": "Live Catch",
+    "book.quicreate.skyblock.custom.sifting.live_catch.desc": "Bucket a fish",
+    "book.quicreate.skyblock.custom.sifting.live_catch.locked": "Finish: Fish Food",
+    "book.quicreate.skyblock.custom.sifting.glass_tooth.p0.title": "Glass Tooth",
+    "book.quicreate.skyblock.custom.sifting.glass_tooth.p0.text": "*Shed by glass eels*\n\n**Goal:** **1** [Glass Tooth](item://orefishfarm:glass_tooth)",
+    "book.quicreate.skyblock.custom.sifting.glass_tooth.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.glass_tooth.how.p0": "Four make glass.",
+    "book.quicreate.skyblock.custom.sifting.glass_tooth.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.glass_tooth.done.text": "[#](1e6b2a)**Completed!**[#]()",
+    "book.quicreate.skyblock.custom.sifting.glass_tooth.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.glass_tooth.name": "Glass Tooth",
+    "book.quicreate.skyblock.custom.sifting.glass_tooth.desc": "Shed by glass eels",
+    "book.quicreate.skyblock.custom.sifting.glass_tooth.locked": "Finish: Glass Eel",
+    "book.quicreate.skyblock.custom.sifting.mud_blob.p0.title": "Mud Blob",
+    "book.quicreate.skyblock.custom.sifting.mud_blob.p0.text": "*Shed by mudskippers*\n\n**Goal:** **1** [Mud Blob](item://orefishfarm:mud_blob)",
+    "book.quicreate.skyblock.custom.sifting.mud_blob.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.mud_blob.how.p0": "Four make mud, and mud smelts into dirt.",
+    "book.quicreate.skyblock.custom.sifting.mud_blob.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.mud_blob.done.text": "[#](1e6b2a)**Completed!**[#]()",
+    "book.quicreate.skyblock.custom.sifting.mud_blob.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.mud_blob.name": "Mud Blob",
+    "book.quicreate.skyblock.custom.sifting.mud_blob.desc": "Shed by mudskippers",
+    "book.quicreate.skyblock.custom.sifting.mud_blob.locked": "Finish: Mudskipper",
+    "book.quicreate.skyblock.custom.sifting.squid_spinner.p0.title": "Squid Spinner",
+    "book.quicreate.skyblock.custom.sifting.squid_spinner.p0.text": "*Tackle 1*\n\n**Goal:** **1** [Squid Spinner](item://orefishfarm:squid_spinner)",
+    "book.quicreate.skyblock.custom.sifting.squid_spinner.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.squid_spinner.how.p0": "Tackle clips onto a rod: carry it near a rod in your inventory, or hold both and right-click. Each cast wears it a little, caught or not.",
+    "book.quicreate.skyblock.custom.sifting.squid_spinner.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.squid_spinner.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Obsidmarlin](entry://quicreate:skyblock/sifting/obsidian_fish)\n- [Ironpaima](entry://quicreate:skyblock/sifting/ironpaima)\n- [Shell Sinker](entry://quicreate:skyblock/sifting/shell_sinker)",
+    "book.quicreate.skyblock.custom.sifting.squid_spinner.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.squid_spinner.name": "Squid Spinner",
+    "book.quicreate.skyblock.custom.sifting.squid_spinner.desc": "Tackle 1",
+    "book.quicreate.skyblock.custom.sifting.squid_spinner.locked": "Finish: Fish Tank",
+    "book.quicreate.skyblock.custom.sifting.obsidian_fish.p0.title": "Obsidmarlin",
+    "book.quicreate.skyblock.custom.sifting.obsidian_fish.p0.text": "*6% in water, Squid Spinner*\n\n**Goal:** **1** [Obsidmarlin](item://orefishfarm:obsidian_fish)",
+    "book.quicreate.skyblock.custom.sifting.obsidian_fish.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.obsidian_fish.how.p0": "Sheds obsidian scales.",
+    "book.quicreate.skyblock.custom.sifting.obsidian_fish.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.obsidian_fish.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Obsidian Scale](entry://quicreate:skyblock/sifting/obsidian_scale)",
+    "book.quicreate.skyblock.custom.sifting.obsidian_fish.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.obsidian_fish.name": "Obsidmarlin",
+    "book.quicreate.skyblock.custom.sifting.obsidian_fish.desc": "6% in water, Squid Spinner",
+    "book.quicreate.skyblock.custom.sifting.obsidian_fish.locked": "Finish: Squid Spinner",
+    "book.quicreate.skyblock.custom.sifting.obsidian_scale.p0.title": "Obsidian Scale",
+    "book.quicreate.skyblock.custom.sifting.obsidian_scale.p0.text": "*Shed by obsidmarlin*\n\n**Goal:** **1** [Obsidian Scale](item://orefishfarm:obsidian_scale)",
+    "book.quicreate.skyblock.custom.sifting.obsidian_scale.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.obsidian_scale.how.p0": "Four make obsidian; eight make a Lava Rod.",
+    "book.quicreate.skyblock.custom.sifting.obsidian_scale.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.obsidian_scale.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Lava Rod](entry://quicreate:skyblock/sifting/lava_rod)",
+    "book.quicreate.skyblock.custom.sifting.obsidian_scale.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.obsidian_scale.name": "Obsidian Scale",
+    "book.quicreate.skyblock.custom.sifting.obsidian_scale.desc": "Shed by obsidmarlin",
+    "book.quicreate.skyblock.custom.sifting.obsidian_scale.locked": "Finish: Obsidmarlin",
+    "book.quicreate.skyblock.custom.sifting.lava_rod.p0.title": "Lava Rod",
+    "book.quicreate.skyblock.custom.sifting.lava_rod.p0.text": "*Fish the overworld lava*\n\n**Goal:** **1** [Lava Rod](item://orefishfarm:lava_rod)",
+    "book.quicreate.skyblock.custom.sifting.lava_rod.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.lava_rod.how.p0": "Obsidian scales around a fishing rod. It casts into lava; every catch on the right side of this column needs it, with the tackle on it.",
+    "book.quicreate.skyblock.custom.sifting.lava_rod.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.lava_rod.done.text": "[#](1e6b2a)**Completed!**[#]()",
+    "book.quicreate.skyblock.custom.sifting.lava_rod.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.lava_rod.name": "Lava Rod",
+    "book.quicreate.skyblock.custom.sifting.lava_rod.desc": "Fish the overworld lava",
+    "book.quicreate.skyblock.custom.sifting.lava_rod.locked": "Finish: Obsidian Scale",
+    "book.quicreate.skyblock.custom.sifting.ironpaima.p0.title": "Ironpaima",
+    "book.quicreate.skyblock.custom.sifting.ironpaima.p0.text": "*6% in overworld lava, Squid Spinner*\n\n**Goal:** **1** [Ironpaima](item://orefishfarm:ferrofin)",
+    "book.quicreate.skyblock.custom.sifting.ironpaima.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.ironpaima.how.p0": "Needs the Lava Rod. Also 1% in plain water.",
+    "book.quicreate.skyblock.custom.sifting.ironpaima.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.ironpaima.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Iron Scale](entry://quicreate:skyblock/sifting/iron_scales)",
+    "book.quicreate.skyblock.custom.sifting.ironpaima.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.ironpaima.name": "Ironpaima",
+    "book.quicreate.skyblock.custom.sifting.ironpaima.desc": "6% in overworld lava, Squid Spinner",
+    "book.quicreate.skyblock.custom.sifting.ironpaima.locked": "Finish: Squid Spinner",
+    "book.quicreate.skyblock.custom.sifting.iron_scales.p0.title": "Iron Scale",
+    "book.quicreate.skyblock.custom.sifting.iron_scales.p0.text": "*Shed by ironpaima*\n\n**Goal:** **1** [Iron Scale](item://orefishfarm:iron_scale)",
+    "book.quicreate.skyblock.custom.sifting.iron_scales.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.iron_scales.how.p0": "An iron nugget: nine make an ingot.",
+    "book.quicreate.skyblock.custom.sifting.iron_scales.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.iron_scales.done.text": "[#](1e6b2a)**Completed!**[#]()",
+    "book.quicreate.skyblock.custom.sifting.iron_scales.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.iron_scales.name": "Iron Scale",
+    "book.quicreate.skyblock.custom.sifting.iron_scales.desc": "Shed by ironpaima",
+    "book.quicreate.skyblock.custom.sifting.iron_scales.locked": "Finish: Ironpaima",
+    "book.quicreate.skyblock.custom.sifting.shell_sinker.p0.title": "Shell Sinker",
+    "book.quicreate.skyblock.custom.sifting.shell_sinker.p0.text": "*Tackle 2*\n\n**Goal:** **1** [Shell Sinker](item://orefishfarm:shell_sinker)",
+    "book.quicreate.skyblock.custom.sifting.shell_sinker.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.shell_sinker.how.p0": "Sinks to the bottom feeders.",
+    "book.quicreate.skyblock.custom.sifting.shell_sinker.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.shell_sinker.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Stonefish](entry://quicreate:skyblock/sifting/stonefish)\n- [Sandshark](entry://quicreate:skyblock/sifting/sandshark)\n- [Sturginc](entry://quicreate:skyblock/sifting/sturginc)\n- [Puffloater](entry://quicreate:skyblock/sifting/puffloater)",
+    "book.quicreate.skyblock.custom.sifting.shell_sinker.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.shell_sinker.name": "Shell Sinker",
+    "book.quicreate.skyblock.custom.sifting.shell_sinker.desc": "Tackle 2",
+    "book.quicreate.skyblock.custom.sifting.shell_sinker.locked": "Finish: Squid Spinner",
+    "book.quicreate.skyblock.custom.sifting.stonefish.p0.title": "Stonefish",
+    "book.quicreate.skyblock.custom.sifting.stonefish.p0.text": "*6% in water, Shell Sinker*\n\n**Goal:** **1** [Stonefish](item://orefishfarm:stone_fish)",
+    "book.quicreate.skyblock.custom.sifting.stonefish.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.stonefish.how.p0": "Looks like a rock.",
+    "book.quicreate.skyblock.custom.sifting.stonefish.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.stonefish.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Pebbled Scale](entry://quicreate:skyblock/sifting/pebbled_scale)",
+    "book.quicreate.skyblock.custom.sifting.stonefish.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.stonefish.name": "Stonefish",
+    "book.quicreate.skyblock.custom.sifting.stonefish.desc": "6% in water, Shell Sinker",
+    "book.quicreate.skyblock.custom.sifting.stonefish.locked": "Finish: Shell Sinker",
+    "book.quicreate.skyblock.custom.sifting.pebbled_scale.p0.title": "Pebbled Scale",
+    "book.quicreate.skyblock.custom.sifting.pebbled_scale.p0.text": "*Shed by stonefish*\n\n**Goal:** **1** [Pebbled Scale](item://orefishfarm:pebbled_scale)",
+    "book.quicreate.skyblock.custom.sifting.pebbled_scale.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.pebbled_scale.how.p0": "Four make cobblestone.",
+    "book.quicreate.skyblock.custom.sifting.pebbled_scale.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.pebbled_scale.done.text": "[#](1e6b2a)**Completed!**[#]()",
+    "book.quicreate.skyblock.custom.sifting.pebbled_scale.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.pebbled_scale.name": "Pebbled Scale",
+    "book.quicreate.skyblock.custom.sifting.pebbled_scale.desc": "Shed by stonefish",
+    "book.quicreate.skyblock.custom.sifting.pebbled_scale.locked": "Finish: Stonefish",
+    "book.quicreate.skyblock.custom.sifting.sandshark.p0.title": "Sandshark",
+    "book.quicreate.skyblock.custom.sifting.sandshark.p0.text": "*3% in water, Shell Sinker*\n\n**Goal:** **1** [Sandshark](item://orefishfarm:sandshark)",
+    "book.quicreate.skyblock.custom.sifting.sandshark.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.sandshark.how.p0": "A sandy nurse shark that rests on the bottom.",
+    "book.quicreate.skyblock.custom.sifting.sandshark.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.sandshark.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Sandy Teeth](entry://quicreate:skyblock/sifting/sandy_teeth)",
+    "book.quicreate.skyblock.custom.sifting.sandshark.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.sandshark.name": "Sandshark",
+    "book.quicreate.skyblock.custom.sifting.sandshark.desc": "3% in water, Shell Sinker",
+    "book.quicreate.skyblock.custom.sifting.sandshark.locked": "Finish: Shell Sinker",
+    "book.quicreate.skyblock.custom.sifting.sandy_teeth.p0.title": "Sandy Teeth",
+    "book.quicreate.skyblock.custom.sifting.sandy_teeth.p0.text": "*Shed by sandsharks*\n\n**Goal:** **1** [Sandy Teeth](item://orefishfarm:sandy_teeth)",
+    "book.quicreate.skyblock.custom.sifting.sandy_teeth.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.sandy_teeth.how.p0": "Four make sand.",
+    "book.quicreate.skyblock.custom.sifting.sandy_teeth.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.sandy_teeth.done.text": "[#](1e6b2a)**Completed!**[#]()",
+    "book.quicreate.skyblock.custom.sifting.sandy_teeth.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.sandy_teeth.name": "Sandy Teeth",
+    "book.quicreate.skyblock.custom.sifting.sandy_teeth.desc": "Shed by sandsharks",
+    "book.quicreate.skyblock.custom.sifting.sandy_teeth.locked": "Finish: Sandshark",
+    "book.quicreate.skyblock.custom.sifting.sturginc.p0.title": "Sturginc",
+    "book.quicreate.skyblock.custom.sifting.sturginc.p0.text": "*6% in overworld lava, Shell Sinker*\n\n**Goal:** **1** [Sturginc](item://orefishfarm:zincray)",
+    "book.quicreate.skyblock.custom.sifting.sturginc.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.sturginc.how.p0": "Needs the Lava Rod.",
+    "book.quicreate.skyblock.custom.sifting.sturginc.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.sturginc.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Zinc Scale](entry://quicreate:skyblock/sifting/zinc_scale)",
+    "book.quicreate.skyblock.custom.sifting.sturginc.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.sturginc.name": "Sturginc",
+    "book.quicreate.skyblock.custom.sifting.sturginc.desc": "6% in overworld lava, Shell Sinker",
+    "book.quicreate.skyblock.custom.sifting.sturginc.locked": "Finish: Shell Sinker",
+    "book.quicreate.skyblock.custom.sifting.zinc_scale.p0.title": "Zinc Scale",
+    "book.quicreate.skyblock.custom.sifting.zinc_scale.p0.text": "*Shed by sturginc*\n\n**Goal:** **1** [Zinc Scale](item://orefishfarm:zinc_scale)",
+    "book.quicreate.skyblock.custom.sifting.zinc_scale.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.zinc_scale.how.p0": "A zinc nugget: nine make an ingot.",
+    "book.quicreate.skyblock.custom.sifting.zinc_scale.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.zinc_scale.done.text": "[#](1e6b2a)**Completed!**[#]()",
+    "book.quicreate.skyblock.custom.sifting.zinc_scale.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.zinc_scale.name": "Zinc Scale",
+    "book.quicreate.skyblock.custom.sifting.zinc_scale.desc": "Shed by sturginc",
+    "book.quicreate.skyblock.custom.sifting.zinc_scale.locked": "Finish: Sturginc",
+    "book.quicreate.skyblock.custom.sifting.puffloater.p0.title": "Puffloater",
+    "book.quicreate.skyblock.custom.sifting.puffloater.p0.text": "*Tackle 3*\n\n**Goal:** **1** [Puffloater](item://orefishfarm:puffloater)",
+    "book.quicreate.skyblock.custom.sifting.puffloater.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.puffloater.how.p0": "A grumpy float eels can't resist.",
+    "book.quicreate.skyblock.custom.sifting.puffloater.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.puffloater.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Dynamo Coil](entry://quicreate:skyblock/sifting/dynamo_coil)\n- [Cuprum Eel](entry://quicreate:skyblock/sifting/cuprum_eel)\n- [Skim Pickle](entry://quicreate:skyblock/sifting/skim_pickle)",
+    "book.quicreate.skyblock.custom.sifting.puffloater.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.puffloater.name": "Puffloater",
+    "book.quicreate.skyblock.custom.sifting.puffloater.desc": "Tackle 3",
+    "book.quicreate.skyblock.custom.sifting.puffloater.locked": "Finish: Shell Sinker",
+    "book.quicreate.skyblock.custom.sifting.dynamo_coil.p0.title": "Dynamo Coil",
+    "book.quicreate.skyblock.custom.sifting.dynamo_coil.p0.text": "*Fish power*\n\n**Goal:** **1** [Dynamo Coil](item://orefishfarm:dynamo_coil)",
+    "book.quicreate.skyblock.custom.sifting.dynamo_coil.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.dynamo_coil.how.p0": "Power fish like the cuprum eel make FE in an aquarium with a Dynamo Coil.",
+    "book.quicreate.skyblock.custom.sifting.dynamo_coil.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.dynamo_coil.done.text": "[#](1e6b2a)**Completed!**[#]()",
+    "book.quicreate.skyblock.custom.sifting.dynamo_coil.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.dynamo_coil.name": "Dynamo Coil",
+    "book.quicreate.skyblock.custom.sifting.dynamo_coil.desc": "Fish power",
+    "book.quicreate.skyblock.custom.sifting.dynamo_coil.locked": "Finish: Puffloater",
+    "book.quicreate.skyblock.custom.sifting.cuprum_eel.p0.title": "Cuprum Eel",
+    "book.quicreate.skyblock.custom.sifting.cuprum_eel.p0.text": "*6% in overworld lava, Puffloater*\n\n**Goal:** **1** [Cuprum Eel](item://orefishfarm:cuprum_eel)",
+    "book.quicreate.skyblock.custom.sifting.cuprum_eel.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.cuprum_eel.how.p0": "Needs the Lava Rod. A power fish. Also 0.8% in plain water.",
+    "book.quicreate.skyblock.custom.sifting.cuprum_eel.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.cuprum_eel.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Copper Tooth](entry://quicreate:skyblock/sifting/copper_tooth)",
+    "book.quicreate.skyblock.custom.sifting.cuprum_eel.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.cuprum_eel.name": "Cuprum Eel",
+    "book.quicreate.skyblock.custom.sifting.cuprum_eel.desc": "6% in overworld lava, Puffloater",
+    "book.quicreate.skyblock.custom.sifting.cuprum_eel.locked": "Finish: Puffloater",
+    "book.quicreate.skyblock.custom.sifting.copper_tooth.p0.title": "Copper Tooth",
+    "book.quicreate.skyblock.custom.sifting.copper_tooth.p0.text": "*Shed by cuprum eels*\n\n**Goal:** **1** [Copper Tooth](item://orefishfarm:copper_tooth)",
+    "book.quicreate.skyblock.custom.sifting.copper_tooth.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.copper_tooth.how.p0": "A copper nugget: nine make an ingot.",
+    "book.quicreate.skyblock.custom.sifting.copper_tooth.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.copper_tooth.done.text": "[#](1e6b2a)**Completed!**[#]()",
+    "book.quicreate.skyblock.custom.sifting.copper_tooth.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.copper_tooth.name": "Copper Tooth",
+    "book.quicreate.skyblock.custom.sifting.copper_tooth.desc": "Shed by cuprum eels",
+    "book.quicreate.skyblock.custom.sifting.copper_tooth.locked": "Finish: Cuprum Eel",
+    "book.quicreate.skyblock.custom.sifting.skim_pickle.p0.title": "Skim Pickle",
+    "book.quicreate.skyblock.custom.sifting.skim_pickle.p0.text": "*Tackle 4*\n\n**Goal:** **1** [Skim Pickle](item://orefishfarm:skim_pickle)",
+    "book.quicreate.skyblock.custom.sifting.skim_pickle.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.skim_pickle.how.p0": "Its glow draws up gilded fish.",
+    "book.quicreate.skyblock.custom.sifting.skim_pickle.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.skim_pickle.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Dorado](entry://quicreate:skyblock/sifting/dorada)",
+    "book.quicreate.skyblock.custom.sifting.skim_pickle.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.skim_pickle.name": "Skim Pickle",
+    "book.quicreate.skyblock.custom.sifting.skim_pickle.desc": "Tackle 4",
+    "book.quicreate.skyblock.custom.sifting.skim_pickle.locked": "Finish: Puffloater",
+    "book.quicreate.skyblock.custom.sifting.dorada.p0.title": "Dorado",
+    "book.quicreate.skyblock.custom.sifting.dorada.p0.text": "*6% in overworld lava, Skim Pickle*\n\n**Goal:** **1** [Dorado](item://orefishfarm:gilded_carp)",
+    "book.quicreate.skyblock.custom.sifting.dorada.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.dorada.how.p0": "Needs the Lava Rod. Also 3% in water with the Squid Spinner.",
+    "book.quicreate.skyblock.custom.sifting.dorada.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.dorada.done.text": "[#](1e6b2a)**Completed!**[#]()\n\nThis opened up:\n\n- [Gold Scale](entry://quicreate:skyblock/sifting/gold_scale)",
+    "book.quicreate.skyblock.custom.sifting.dorada.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.dorada.name": "Dorado",
+    "book.quicreate.skyblock.custom.sifting.dorada.desc": "6% in overworld lava, Skim Pickle",
+    "book.quicreate.skyblock.custom.sifting.dorada.locked": "Finish: Skim Pickle",
+    "book.quicreate.skyblock.custom.sifting.gold_scale.p0.title": "Gold Scale",
+    "book.quicreate.skyblock.custom.sifting.gold_scale.p0.text": "*Shed by dorada*\n\n**Goal:** **1** [Gold Scale](item://orefishfarm:gold_scale)",
+    "book.quicreate.skyblock.custom.sifting.gold_scale.how.title": "How to get it",
+    "book.quicreate.skyblock.custom.sifting.gold_scale.how.p0": "A gold nugget: nine make an ingot.",
+    "book.quicreate.skyblock.custom.sifting.gold_scale.done.title": "Done",
+    "book.quicreate.skyblock.custom.sifting.gold_scale.done.text": "[#](1e6b2a)**Completed!**[#]()",
+    "book.quicreate.skyblock.custom.sifting.gold_scale.donetip": "Done",
+    "book.quicreate.skyblock.custom.sifting.gold_scale.name": "Gold Scale",
+    "book.quicreate.skyblock.custom.sifting.gold_scale.desc": "Shed by dorada",
+    "book.quicreate.skyblock.custom.sifting.gold_scale.locked": "Finish: Dorado"
   },
   "deleted": [
     "quicreate:mars/ostrum_plates",

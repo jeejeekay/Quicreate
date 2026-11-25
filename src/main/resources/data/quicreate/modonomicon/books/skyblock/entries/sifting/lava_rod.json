@@ -1,0 +1,51 @@
+{
+  "category": "quicreate:sifting",
+  "name": "book.quicreate.skyblock.custom.sifting.lava_rod.name",
+  "description": "book.quicreate.skyblock.custom.sifting.lava_rod.desc",
+  "icon": "orefishfarm:lava_rod",
+  "x": 5,
+  "y": -2,
+  "background_u_index": 1,
+  "background_v_index": 0,
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "item": {
+        "item": "orefishfarm:lava_rod"
+      },
+      "title": "book.quicreate.skyblock.custom.sifting.lava_rod.p0.title",
+      "text": "book.quicreate.skyblock.custom.sifting.lava_rod.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.lava_rod.how.title",
+      "text": "book.quicreate.skyblock.custom.sifting.lava_rod.how.p0"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.lava_rod.done.title",
+      "text": "book.quicreate.skyblock.custom.sifting.lava_rod.done.text",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_lava_rod",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.lava_rod.donetip"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "quicreate:sifting/obsidian_scale"
+    },
+    {
+      "entry": "quicreate:sifting/intro",
+      "line_enabled": false,
+      "draw_arrow": false
+    }
+  ],
+  "condition": {
+    "type": "modonomicon:advancement",
+    "advancement_id": "quicreate:skyblock/custom_sifting_obsidian_scale",
+    "tooltip": "book.quicreate.skyblock.custom.sifting.lava_rod.locked"
+  },
+  "show_when_any_parent_unlocked": true
+}

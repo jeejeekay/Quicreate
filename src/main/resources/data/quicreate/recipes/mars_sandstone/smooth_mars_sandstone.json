@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "quicreate:mars_sandstone"
+  },
+  "result": "quicreate:smooth_mars_sandstone",
+  "experience": 0.1,
+  "cookingtime": 200
+}

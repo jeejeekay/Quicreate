@@ -26,7 +26,9 @@
     "water_fog_color": 329011
   },
   "features": [
-    [],
+    [
+      "quicreate:volcano_field"
+    ],
     [],
     [],
     [],
@@ -41,11 +43,16 @@
     [
       "minecraft:spring_lava"
     ],
-    [],
+    [
+      "quicreate:venus_sinkhole"
+    ],
     [
       "quicreate:venus_small_spires",
       "quicreate:venus_sandstone_boulder",
       "quicreate:venus_warped_patch_rare"
+    ],
+    [
+      "quicreate:volcano_cleanup"
     ]
   ],
   "has_precipitation": true,

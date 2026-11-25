@@ -1,0 +1,32 @@
+{
+  "parent": "quicreate:skyblock/custom_sifting_fishing_rod",
+  "display": {
+    "icon": {
+      "item": "orefishfarm:glass_eel"
+    },
+    "title": {
+      "text": "Glass Eel"
+    },
+    "description": {
+      "text": "3% in water"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "task0": {
+      "trigger": "quicreate:has_items",
+      "conditions": {
+        "item": "orefishfarm:glass_eel",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "task0"
+    ]
+  ]
+}

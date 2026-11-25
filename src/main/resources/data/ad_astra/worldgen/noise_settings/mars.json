@@ -343,6 +343,21 @@
         "if_true": {
           "type": "minecraft:biome",
           "biome_is": [
+            "alexscaves:forlorn_hollows"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "alexscaves:guanostone"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
             "ad_astra:martian_wastelands",
             "ad_astra:martian_canyon_creek"
           ]

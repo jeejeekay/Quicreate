@@ -19,14 +19,14 @@
     "task0": {
       "trigger": "quicreate:has_items",
       "conditions": {
-        "count": 8,
+        "count": 1,
         "item": "create:shaft"
       }
     },
     "task1": {
       "trigger": "quicreate:has_items",
       "conditions": {
-        "count": 4,
+        "count": 1,
         "item": "create:cogwheel"
       }
     }

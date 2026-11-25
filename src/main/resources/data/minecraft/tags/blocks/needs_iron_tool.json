@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "quicreate:radrock_diamond_ore",
+    "quicreate:radrock_gold_ore"
+  ]
+}

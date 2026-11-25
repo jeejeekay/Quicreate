@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "quicreate:block/teleporter_node" },
+    "facing=east": { "model": "quicreate:block/teleporter_node", "y": 90 },
+    "facing=south": { "model": "quicreate:block/teleporter_node", "y": 180 },
+    "facing=west": { "model": "quicreate:block/teleporter_node", "y": 270 }
+  }
+}

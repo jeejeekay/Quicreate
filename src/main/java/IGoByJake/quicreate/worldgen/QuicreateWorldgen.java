@@ -57,6 +57,9 @@ public final class QuicreateWorldgen {
     public static final RegistryObject<PlacementModifierType<AvoidStructuresFilter>> AVOID_STRUCTURES = PLACEMENTS.register("avoid_structures",
             () -> (PlacementModifierType<AvoidStructuresFilter>) () -> AvoidStructuresFilter.CODEC);
 
+    public static final RegistryObject<PlacementModifierType<OutsideVolcanoFilter>> OUTSIDE_VOLCANO = PLACEMENTS.register("outside_volcano",
+            () -> (PlacementModifierType<OutsideVolcanoFilter>) () -> OutsideVolcanoFilter.CODEC);
+
     private QuicreateWorldgen() {
     }
 

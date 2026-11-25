@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "quicreate:block/mars_sandstone_top",
+    "top": "quicreate:block/mars_sandstone_top",
+    "side": "quicreate:block/cut_mars_sandstone"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "alexscaves:toxic_caves",
+  "features": "quicreate:radrock_calorite_ore",
+  "step": "underground_ores"
+}

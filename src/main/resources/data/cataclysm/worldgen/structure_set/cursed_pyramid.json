@@ -8,8 +8,8 @@
   "placement": {
     "type": "cataclysm:cataclysm_random_spread",
     "salt": 9167234589,
-    "separation": 5,
-    "spacing": 30,
+    "separation": 32,
+    "spacing": 64,
     "super_exclusion_zone": {
       "chunk_count": 10,
       "other_set": "#cataclysm:cursed_pyramid_avoid"

@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "wan_ancient_beasts:desert_ruins",
+      "weight": 2
+    },
+    {
+      "structure": "wan_ancient_beasts:desert_ruins_small",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 165745296,
+    "spacing": 24,
+    "separation": 12,
+    "type": "cataclysm:cataclysm_random_spread",
+    "super_exclusion_zone": {
+      "chunk_count": 21,
+      "other_set": "#quicreate:mars_major"
+    }
+  }
+}

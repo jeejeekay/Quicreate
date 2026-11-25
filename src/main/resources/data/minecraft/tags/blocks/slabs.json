@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "quicreate:mars_sandstone_slab",
+    "quicreate:smooth_mars_sandstone_slab",
+    "quicreate:cut_mars_sandstone_slab"
+  ]
+}

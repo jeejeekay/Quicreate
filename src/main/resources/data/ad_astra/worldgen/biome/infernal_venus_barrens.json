@@ -26,12 +26,17 @@
     "water_fog_color": 329011
   },
   "features": [
-    [],
-    [],
+    [
+      "quicreate:volcano_field"
+    ],
+    [
+      "quicreate:venus_acid_lake"
+    ],
     [
       "minecraft:basalt_pillar",
       "ad_astra:small_infernal_spire_column",
-      "ad_astra:large_infernal_spire_column"
+      "ad_astra:large_infernal_spire_column",
+      "quicreate:venus_volcano_hill"
     ],
     [],
     [
@@ -49,10 +54,15 @@
       "minecraft:spring_lava",
       "minecraft:basalt_blobs"
     ],
-    [],
+    [
+      "quicreate:venus_sinkhole"
+    ],
     [
       "quicreate:venus_infernal_spires_dense",
       "quicreate:venus_crimson_patch_rare"
+    ],
+    [
+      "quicreate:volcano_cleanup"
     ]
   ],
   "has_precipitation": true,
@@ -73,7 +83,26 @@
   "spawners": {
     "ambient": [],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "wan_ancient_beasts:soarer",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "wan_ancient_beasts:glider",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "wan_ancient_beasts:crusher",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
     "misc": [],
     "monster": [
       {

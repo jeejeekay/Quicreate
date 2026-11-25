@@ -19,7 +19,7 @@
     "task0": {
       "trigger": "quicreate:has_items",
       "conditions": {
-        "count": 21,
+        "count": 1,
         "item": "create:mechanical_crafter"
       }
     }

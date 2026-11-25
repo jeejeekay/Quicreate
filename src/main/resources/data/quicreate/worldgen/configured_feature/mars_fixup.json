@@ -1,0 +1,50 @@
+{
+  "type": "quicreate:cave_fixup",
+  "config": {
+    "to_surface": true,
+    "replace": [
+      {
+        "from": "minecraft:dirt",
+        "to": {
+          "Name": "ad_astra:mars_stone"
+        }
+      },
+      {
+        "from": "minecraft:packed_mud",
+        "to": {
+          "Name": "ad_astra:mars_stone"
+        }
+      },
+      {
+        "from": "minecraft:dark_oak_slab",
+        "to": {
+          "Name": "alexscaves:thornwood_slab"
+        }
+      },
+      {
+        "from": "minecraft:dark_oak_trapdoor",
+        "to": {
+          "Name": "alexscaves:thornwood_trapdoor"
+        }
+      },
+      {
+        "from": "minecraft:dark_oak_stairs",
+        "to": {
+          "Name": "alexscaves:thornwood_stairs"
+        }
+      },
+      {
+        "from": "minecraft:dark_oak_button",
+        "to": {
+          "Name": "alexscaves:thornwood_button"
+        }
+      },
+      {
+        "from": "minecraft:dark_oak_fence",
+        "to": {
+          "Name": "alexscaves:thornwood_fence"
+        }
+      }
+    ]
+  }
+}

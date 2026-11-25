@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "quicreate:hazheat_space_helmet",
+      "required": false
+    },
+    {
+      "id": "quicreate:hazheat_space_suit",
+      "required": false
+    },
+    {
+      "id": "quicreate:hazheat_space_pants",
+      "required": false
+    },
+    {
+      "id": "quicreate:hazheat_space_boots",
+      "required": false
+    }
+  ]
+}

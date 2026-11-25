@@ -14,7 +14,10 @@
             "continentalness": 0,
             "erosion": 0,
             "weirdness": -0.5,
-            "depth": 0,
+            "depth": [
+              -2.0,
+              0.75
+            ],
             "offset": 0
           }
         },
@@ -26,7 +29,10 @@
             "continentalness": 0,
             "erosion": 0,
             "weirdness": -1.2,
-            "depth": 0,
+            "depth": [
+              -2.0,
+              0.75
+            ],
             "offset": 0
           }
         },
@@ -38,7 +44,10 @@
             "continentalness": 0,
             "erosion": 0,
             "weirdness": 0.5,
-            "depth": 0,
+            "depth": [
+              -2.0,
+              0.75
+            ],
             "offset": 0
           }
         },
@@ -50,7 +59,10 @@
             "continentalness": 0,
             "erosion": 0,
             "weirdness": 0.5,
-            "depth": 0,
+            "depth": [
+              -2.0,
+              0.75
+            ],
             "offset": 0
           }
         },
@@ -62,7 +74,40 @@
             "continentalness": 0,
             "erosion": 0,
             "weirdness": 0,
-            "depth": 0,
+            "depth": [
+              -2.0,
+              0.75
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "alexscaves:abyssal_chasm",
+          "parameters": {
+            "temperature": 1,
+            "humidity": -0.6,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": -0.5,
+            "depth": [
+              0.75,
+              2.0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "alexscaves:abyssal_chasm",
+          "parameters": {
+            "temperature": -0.5,
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": -1.2,
+            "depth": [
+              0.75,
+              2.0
+            ],
             "offset": 0
           }
         }

@@ -1,0 +1,20 @@
+{
+  "feature": "quicreate:venus_volcano_hill",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 18
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "quicreate:outside_volcano",
+      "margin": 24
+    }
+  ]
+}

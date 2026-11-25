@@ -1,0 +1,32 @@
+{
+  "parent": "quicreate:skyblock/custom_sifting_skim_pickle",
+  "display": {
+    "icon": {
+      "item": "orefishfarm:gilded_carp"
+    },
+    "title": {
+      "text": "Dorado"
+    },
+    "description": {
+      "text": "6% in overworld lava, Skim Pickle"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "task0": {
+      "trigger": "quicreate:has_items",
+      "conditions": {
+        "item": "orefishfarm:gilded_carp",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "task0"
+    ]
+  ]
+}

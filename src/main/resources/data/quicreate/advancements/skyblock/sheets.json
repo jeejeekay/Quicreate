@@ -19,21 +19,21 @@
     "task0": {
       "trigger": "quicreate:has_items",
       "conditions": {
-        "count": 8,
+        "count": 1,
         "item": "create:iron_sheet"
       }
     },
     "task1": {
       "trigger": "quicreate:has_items",
       "conditions": {
-        "count": 8,
+        "count": 1,
         "item": "create:copper_sheet"
       }
     },
     "task2": {
       "trigger": "quicreate:has_items",
       "conditions": {
-        "count": 4,
+        "count": 1,
         "item": "create:golden_sheet"
       }
     }

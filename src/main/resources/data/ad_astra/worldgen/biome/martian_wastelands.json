@@ -26,7 +26,9 @@
     "water_fog_color": 329011
   },
   "features": [
-    [],
+    [
+      "quicreate:hoodoo_field"
+    ],
     [],
     [],
     [],
@@ -47,8 +49,10 @@
     [
       "quicreate:mars_crater",
       "quicreate:mars_crater_small",
-      "quicreate:mars_dry_riverbed",
-      "quicreate:mars_hoodoos"
+      "quicreate:mars_dry_riverbed"
+    ],
+    [
+      "quicreate:hoodoo_cleanup"
     ]
   ],
   "has_precipitation": false,

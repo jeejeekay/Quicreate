@@ -1,0 +1,11 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "quicreate:block/neodymium_generator_coil",
+    "particle": "quicreate:block/neodymium_generator_coil"
+  },
+  "loader": "forge:obj",
+  "flip_v": true,
+  "model": "quicreate:models/block/neodymium_generator_coil/generator_coil.obj"
+}

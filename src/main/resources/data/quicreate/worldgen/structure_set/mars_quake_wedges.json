@@ -10,13 +10,13 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
+    "type": "cataclysm:cataclysm_random_spread",
     "spacing": 20,
     "separation": 16,
     "salt": 190477353,
-    "exclusion_zone": {
-      "other_set": "cataclysm:cursed_pyramid",
-      "chunk_count": 6
+    "super_exclusion_zone": {
+      "chunk_count": 21,
+      "other_set": "#quicreate:mars_major"
     }
   }
 }

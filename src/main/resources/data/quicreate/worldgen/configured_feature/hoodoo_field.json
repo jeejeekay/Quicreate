@@ -1,0 +1,103 @@
+{
+  "type": "quicreate:hoodoo_field",
+  "config": {
+    "layout": {
+      "radius": 300,
+      "plaza_radius": 80,
+      "slope_width": 8,
+      "mound_width": 0,
+      "bowl_width": 26,
+      "floor_drop": 8,
+      "floor_noise": 3.0,
+      "floor_noise_scale": 24.0
+    },
+    "maze": {
+      "corridor_width": 8,
+      "wall_thickness": 11,
+      "plain_rings": 1,
+      "window_rings": 6,
+      "spire_rings": 1,
+      "cell_length": 62,
+      "gap_width": 14,
+      "extra_openings_inner": 0.6,
+      "extra_openings_outer": 0.2,
+      "plaza_entrances": 8,
+      "outer_exits": 8,
+      "min_wall_piece": 4
+    },
+    "wind": {
+      "ring_wobble": 13,
+      "ring_wobble_scale": 32,
+      "radial_bend": 8,
+      "radial_bend_scale": 50,
+      "swirl": -70,
+      "wobble_growth": 2.4,
+      "top_noise": 3,
+      "top_noise_scale": 16,
+      "side_noise": 2,
+      "shoulder_width": 3,
+      "shoulder_drop": 6,
+      "end_rounding": 15
+    },
+    "walls": {
+      "height_min": 30,
+      "height_max": 40,
+      "height_step": 3,
+      "sandstone_share": 0.6,
+      "band_thickness": 2,
+      "cobblestone_share": 0.15,
+      "thin_band_chance": 0.25,
+      "band_wave": 5.0,
+      "band_wave_scale": 30.0,
+      "conglomerate_share": 0.1
+    },
+    "details": {
+      "window_spacing": 18,
+      "window_chance": 0.5,
+      "window_width": 8,
+      "window_height": 7,
+      "spire_spacing": 12,
+      "spire_radius_min": 4,
+      "spire_radius_max": 5,
+      "spire_height_min": 18,
+      "spire_height_max": 34,
+      "mound_chance": 0.5
+    },
+    "storms": {
+      "count": 2,
+      "radius": 96,
+      "height": 21,
+      "catch_radius": 6.5,
+      "speed": 0.31,
+      "blackout_ticks": 20,
+      "sway": 3,
+      "leash": 48,
+      "respawn_ticks": 6000,
+      "calm_radius": 66.0,
+      "fade_ticks": 100
+    },
+    "mobs": {
+      "koboleton_group": 3,
+      "koboleton_limit": 6,
+      "koboleton_radius": 96
+    },
+    "sinkholes": {
+      "chance": 0.15,
+      "radius": 2.5,
+      "depth": 20,
+      "slope": 1.5,
+      "funnel_depth": 10,
+      "funnel_width": 3,
+      "tilt": 6.0,
+      "roughness": 1.5
+    },
+    "plaza": {
+      "pad_half": 52,
+      "dune_height_min": 2.0,
+      "dune_height_max": 3.0,
+      "dune_radius": 7.0,
+      "dune_spacing": 16,
+      "dune_chance": 0.7
+    }
+  }
+}

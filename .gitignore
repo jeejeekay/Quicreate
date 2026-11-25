@@ -40,3 +40,11 @@ __pycache__/
 # build output and update drops
 build-log.txt
 quicreate-update.zip
+
+# other mods' build logs and update/snapshot zips made by the build scripts
+*-build-log.txt
+*.zip
+quicreate-check.txt
+
+# vanilla reference art, kept outside src on purpose
+_vanilla_ref/

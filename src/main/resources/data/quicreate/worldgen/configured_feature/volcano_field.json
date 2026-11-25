@@ -1,0 +1,71 @@
+{
+  "type": "quicreate:volcano_field",
+  "config": {
+    "layout": {
+      "radius": 130,
+      "rim_radius": 82,
+      "lake_radius": 58,
+      "height": 62,
+      "lava_rise": 18,
+      "lake_depth": 46,
+      "blend": 24,
+      "profile": 1.6,
+      "oval": 0.14,
+      "lobes": 0.1,
+      "wander": 6.0
+    },
+    "surface": {
+      "ridges": 7,
+      "ridge_height": 4.0,
+      "noise": 2.5,
+      "noise_scale": 18.0,
+      "rim_noise": 5.0,
+      "spire_share": 0.2,
+      "spire_scale": 10.0,
+      "lining": 3.0,
+      "magma_scale": 16.0,
+      "magma_width": 0.045,
+      "calorite": 0.012
+    },
+    "tunnels": {
+      "first_level": 3,
+      "level_step": 8,
+      "crater_ring_above_lava": 4,
+      "upper_levels": 2,
+      "underground": 2,
+      "underground_step": 8,
+      "width": 4.0,
+      "height": 5,
+      "arcs": 5,
+      "arc_chance": 0.7,
+      "extra_stairs": 1,
+      "stair_slope": 0.6,
+      "wobble": 3.0,
+      "wobble_scale": 22.0,
+      "min_wall": 12
+    },
+    "openings": {
+      "entrances": 8,
+      "crater_openings": 5,
+      "windows": 2,
+      "ledge_width": 3.0,
+      "ledge_depth": 2.0,
+      "chambers": 2,
+      "chamber_radius": 4.0,
+      "spurs": 2
+    },
+    "factory": {
+      "submerge": 6,
+      "footing": 4,
+      "keep_clear": 6,
+      "tube_width": 5,
+      "tube_height": 5,
+      "window_every": 3
+    },
+    "mobs": {
+      "watcher_limit": 6,
+      "prowler_limit": 3,
+      "radius": 96
+    }
+  }
+}

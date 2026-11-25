@@ -1,0 +1,7 @@
+{
+  "type": "quicreate:capped",
+  "config": {
+    "feature": "alexscaves:guano_pile",
+    "max_y": 40
+  }
+}

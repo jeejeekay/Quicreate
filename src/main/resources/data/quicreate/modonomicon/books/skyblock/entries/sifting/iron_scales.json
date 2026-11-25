@@ -1,0 +1,51 @@
+{
+  "category": "quicreate:sifting",
+  "name": "book.quicreate.skyblock.custom.sifting.iron_scales.name",
+  "description": "book.quicreate.skyblock.custom.sifting.iron_scales.desc",
+  "icon": "orefishfarm:iron_scale",
+  "x": 10,
+  "y": -2,
+  "background_u_index": 1,
+  "background_v_index": 0,
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "item": {
+        "item": "orefishfarm:iron_scale"
+      },
+      "title": "book.quicreate.skyblock.custom.sifting.iron_scales.p0.title",
+      "text": "book.quicreate.skyblock.custom.sifting.iron_scales.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.iron_scales.how.title",
+      "text": "book.quicreate.skyblock.custom.sifting.iron_scales.how.p0"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.iron_scales.done.title",
+      "text": "book.quicreate.skyblock.custom.sifting.iron_scales.done.text",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_iron_scales",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.iron_scales.donetip"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "quicreate:sifting/ironpaima"
+    },
+    {
+      "entry": "quicreate:sifting/intro",
+      "line_enabled": false,
+      "draw_arrow": false
+    }
+  ],
+  "condition": {
+    "type": "modonomicon:advancement",
+    "advancement_id": "quicreate:skyblock/custom_sifting_ironpaima",
+    "tooltip": "book.quicreate.skyblock.custom.sifting.iron_scales.locked"
+  },
+  "show_when_any_parent_unlocked": true
+}

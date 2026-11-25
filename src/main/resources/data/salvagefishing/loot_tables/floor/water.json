@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "quicreate:light_kelpy_ball", "weight": 3 },
+        { "type": "minecraft:item", "name": "quicreate:medium_kelpy_ball", "weight": 2 },
+        { "type": "minecraft:item", "name": "quicreate:heavy_kelpy_ball", "weight": 1 }
+      ]
+    }
+  ]
+}

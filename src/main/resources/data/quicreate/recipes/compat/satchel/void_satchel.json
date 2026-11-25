@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "alexscaves" },
+    { "type": "forge:mod_loaded", "modid": "createutilities" },
+    { "type": "forge:mod_loaded", "modid": "ad_astra" }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "EGE",
+    "VSV",
+    "PCP"
+  ],
+  "key": {
+    "E": { "item": "minecraft:ender_pearl" },
+    "G": { "item": "createutilities:graviton_tube" },
+    "V": { "item": "createutilities:void_steel_sheet" },
+    "S": { "item": "quicreate:hide_satchel" },
+    "P": { "item": "ad_astra:calorite_plate" },
+    "C": { "item": "createutilities:void_casing" }
+  },
+  "result": { "item": "quicreate:void_satchel" },
+  "show_notification": true
+}

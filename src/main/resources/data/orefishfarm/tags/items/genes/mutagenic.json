@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "alexscaves:radgill_bucket", "required": false }
+  ]
+}

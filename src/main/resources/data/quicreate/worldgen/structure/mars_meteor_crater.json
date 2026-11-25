@@ -1,10 +1,20 @@
 {
-  "type": "quicreate:shape",
+  "type": "quicreate:outside_hoodoo",
   "biomes": [
     "ad_astra:martian_wastelands"
   ],
   "step": "surface_structures",
   "spawn_overrides": {},
   "terrain_adaptation": "none",
-  "feature": "quicreate:mars_meteor_crater"
+  "margin": 16,
+  "base": {
+    "type": "quicreate:shape",
+    "biomes": [
+      "ad_astra:martian_wastelands"
+    ],
+    "step": "surface_structures",
+    "spawn_overrides": {},
+    "terrain_adaptation": "none",
+    "feature": "quicreate:mars_meteor_crater"
+  }
 }

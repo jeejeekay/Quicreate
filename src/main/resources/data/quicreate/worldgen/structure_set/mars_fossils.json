@@ -6,9 +6,13 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
+    "type": "cataclysm:cataclysm_random_spread",
     "spacing": 10,
     "separation": 4,
-    "salt": 558120947
+    "salt": 558120947,
+    "super_exclusion_zone": {
+      "chunk_count": 21,
+      "other_set": "#quicreate:mars_major"
+    }
   }
 }

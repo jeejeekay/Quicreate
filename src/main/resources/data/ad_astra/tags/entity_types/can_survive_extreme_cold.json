@@ -182,6 +182,7 @@
     {
       "id": "mowziesmobs:elokosa_howler",
       "required": false
-    }
+    },
+    "#quicreate:planet_natives"
   ]
 }

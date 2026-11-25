@@ -1,10 +1,20 @@
 {
   "replace": true,
-  "type": "mowziesmobs:umvuthana_grove",
+  "type": "quicreate:outside_volcano",
   "biomes": [
     "quicreate:venus_fungal_forest"
   ],
-  "spawn_overrides": {},
   "step": "surface_structures",
-  "terrain_adaptation": "none"
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "margin": 16,
+  "base": {
+    "type": "mowziesmobs:umvuthana_grove",
+    "biomes": [
+      "quicreate:venus_fungal_forest"
+    ],
+    "spawn_overrides": {},
+    "step": "surface_structures",
+    "terrain_adaptation": "none"
+  }
 }

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "quicreate:mars_sandstone"
+  },
+  "result": "quicreate:mars_sandstone_stairs",
+  "count": 1
+}

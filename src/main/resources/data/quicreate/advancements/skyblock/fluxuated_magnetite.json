@@ -19,7 +19,7 @@
     "task0": {
       "trigger": "quicreate:has_items",
       "conditions": {
-        "count": 2,
+        "count": 1,
         "item": "create_new_age:fluxuated_magnetite"
       }
     }

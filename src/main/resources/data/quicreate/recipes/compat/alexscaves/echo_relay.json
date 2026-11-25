@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create_new_age"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "WBW",
+    " C "
+  ],
+  "key": {
+    "R": {
+      "item": "quicreate:resonant_echo"
+    },
+    "W": {
+      "item": "create_new_age:overcharged_diamond_wire"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "C": {
+      "item": "create_new_age:electrical_connector"
+    }
+  },
+  "result": {
+    "item": "quicreate:echo_relay",
+    "count": 2
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "category": "quicreate:sifting",
+  "name": "book.quicreate.skyblock.custom.sifting.cuprum_eel.name",
+  "description": "book.quicreate.skyblock.custom.sifting.cuprum_eel.desc",
+  "icon": "orefishfarm:cuprum_eel",
+  "x": 9,
+  "y": 2,
+  "background_u_index": 1,
+  "background_v_index": 0,
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "item": {
+        "item": "orefishfarm:cuprum_eel"
+      },
+      "title": "book.quicreate.skyblock.custom.sifting.cuprum_eel.p0.title",
+      "text": "book.quicreate.skyblock.custom.sifting.cuprum_eel.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.cuprum_eel.how.title",
+      "text": "book.quicreate.skyblock.custom.sifting.cuprum_eel.how.p0"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.cuprum_eel.done.title",
+      "text": "book.quicreate.skyblock.custom.sifting.cuprum_eel.done.text",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_cuprum_eel",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.cuprum_eel.donetip"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "quicreate:sifting/puffloater"
+    },
+    {
+      "entry": "quicreate:sifting/intro",
+      "line_enabled": false,
+      "draw_arrow": false
+    }
+  ],
+  "condition": {
+    "type": "modonomicon:advancement",
+    "advancement_id": "quicreate:skyblock/custom_sifting_puffloater",
+    "tooltip": "book.quicreate.skyblock.custom.sifting.cuprum_eel.locked"
+  },
+  "show_when_any_parent_unlocked": true
+}

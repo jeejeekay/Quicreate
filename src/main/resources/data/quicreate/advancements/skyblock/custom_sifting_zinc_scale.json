@@ -1,0 +1,32 @@
+{
+  "parent": "quicreate:skyblock/custom_sifting_sturginc",
+  "display": {
+    "icon": {
+      "item": "orefishfarm:zinc_scale"
+    },
+    "title": {
+      "text": "Zinc Scale"
+    },
+    "description": {
+      "text": "Shed by sturginc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "task0": {
+      "trigger": "quicreate:has_items",
+      "conditions": {
+        "item": "orefishfarm:zinc_scale",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "task0"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "alexscaves:uranium_rod",
+      "required": false
+    }
+  ]
+}

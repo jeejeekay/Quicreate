@@ -103,9 +103,6 @@ public class ModRegistry {
   public static final RegistryObject<Item> OSTRUM_FISHING_ROD =
           ITEMS.register("ostrum_fishing_rod", () -> new TieredFishingRodItem(3, new Item.Properties().durability(512)));
 
-  /** Lava fishing rod: a fishing rod wrapped in obsidian scales from Jake's Ore Fish Farm. Fireproof. */
-  public static final RegistryObject<Item> OBSIDIAN_FISHING_ROD =
-          ITEMS.register("obsidian_fishing_rod", () -> new IGoByJake.quicreate.item.ObsidianFishingRodItem(new Item.Properties().durability(128).fireResistant()));
 
   public static final RegistryObject<Item> PELICAN_SPAWN_EGG =
           ITEMS.register("pelican_spawn_egg", () -> new net.minecraftforge.common.ForgeSpawnEggItem(QuicreateContent.PELICAN, 0xF3F1EC, 0xF0B44C, new Item.Properties()));

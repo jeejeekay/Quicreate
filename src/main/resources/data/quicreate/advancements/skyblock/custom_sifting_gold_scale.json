@@ -1,0 +1,32 @@
+{
+  "parent": "quicreate:skyblock/custom_sifting_dorada",
+  "display": {
+    "icon": {
+      "item": "orefishfarm:gold_scale"
+    },
+    "title": {
+      "text": "Gold Scale"
+    },
+    "description": {
+      "text": "Shed by dorada"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "task0": {
+      "trigger": "quicreate:has_items",
+      "conditions": {
+        "item": "orefishfarm:gold_scale",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "task0"
+    ]
+  ]
+}

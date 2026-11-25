@@ -80,6 +80,10 @@ public abstract class ShapedFeature<C extends FeatureConfiguration> extends Feat
         RandomSource random = context.random();
         BlockPos origin = context.origin();
         long seed = random.nextLong();
+        // Hoodoo fields shape their own ground: craters, fissures, arches and the like stay out of them.
+        if (IGoByJake.quicreate.caves.HoodooField.inField(level, origin, 24)) {
+            return false;
+        }
 
         Shape shape = make(config, seed, level, origin);
         if (shape.isEmpty()) {

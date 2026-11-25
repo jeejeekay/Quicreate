@@ -5,6 +5,21 @@
     {
       "id": "quicreate:andesite_extruder",
       "required": false
-    }
+    },
+    "quicreate:mars_sandstone",
+    "quicreate:mars_sandstone_stairs",
+    "quicreate:mars_sandstone_slab",
+    "quicreate:mars_sandstone_wall",
+    "quicreate:smooth_mars_sandstone",
+    "quicreate:smooth_mars_sandstone_stairs",
+    "quicreate:smooth_mars_sandstone_slab",
+    "quicreate:cut_mars_sandstone",
+    "quicreate:cut_mars_sandstone_slab",
+    "quicreate:chiseled_mars_sandstone",
+    "quicreate:radrock_calorite_ore",
+    "quicreate:guanostone_ostrum_ore",
+    "quicreate:radrock_coal_ore",
+    "quicreate:radrock_diamond_ore",
+    "quicreate:radrock_gold_ore"
   ]
 }

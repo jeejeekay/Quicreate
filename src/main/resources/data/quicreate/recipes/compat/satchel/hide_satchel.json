@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "alexscaves" },
+    { "type": "forge:mod_loaded", "modid": "create" }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "HCH",
+    "HBH"
+  ],
+  "key": {
+    "S": { "item": "minecraft:string" },
+    "H": { "item": "alexscaves:tough_hide" },
+    "C": { "tag": "forge:chests/wooden" },
+    "B": { "item": "create:brass_sheet" }
+  },
+  "result": { "item": "quicreate:hide_satchel" },
+  "show_notification": true
+}

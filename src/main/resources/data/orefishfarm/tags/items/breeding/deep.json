@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "alexscaves:lanternfish_bucket",
+      "required": false
+    },
+    {
+      "id": "alexscaves:tripodfish_bucket",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gossamer_worm_bucket",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sea_pig_bucket",
+      "required": false
+    },
+    {
+      "id": "alexscaves:trilocaris_bucket",
+      "required": false
+    }
+  ]
+}

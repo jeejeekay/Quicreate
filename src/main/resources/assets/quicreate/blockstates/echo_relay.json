@@ -1,0 +1,60 @@
+{
+  "variants": {
+    "facing=down,sending=true": {
+      "model": "quicreate:block/echo_relay/sending",
+      "x": 180,
+      "y": 180
+    },
+    "facing=down,sending=false": {
+      "model": "quicreate:block/echo_relay/receiving",
+      "x": 180,
+      "y": 180
+    },
+    "facing=east,sending=true": {
+      "model": "quicreate:block/echo_relay/sending_vertical",
+      "x": 270,
+      "y": 270
+    },
+    "facing=east,sending=false": {
+      "model": "quicreate:block/echo_relay/receiving_vertical",
+      "x": 270,
+      "y": 270
+    },
+    "facing=north,sending=true": {
+      "model": "quicreate:block/echo_relay/sending_vertical",
+      "x": 270,
+      "y": 180
+    },
+    "facing=north,sending=false": {
+      "model": "quicreate:block/echo_relay/receiving_vertical",
+      "x": 270,
+      "y": 180
+    },
+    "facing=south,sending=true": {
+      "model": "quicreate:block/echo_relay/sending_vertical",
+      "x": 270
+    },
+    "facing=south,sending=false": {
+      "model": "quicreate:block/echo_relay/receiving_vertical",
+      "x": 270
+    },
+    "facing=up,sending=true": {
+      "model": "quicreate:block/echo_relay/sending",
+      "y": 180
+    },
+    "facing=up,sending=false": {
+      "model": "quicreate:block/echo_relay/receiving",
+      "y": 180
+    },
+    "facing=west,sending=true": {
+      "model": "quicreate:block/echo_relay/sending_vertical",
+      "x": 270,
+      "y": 90
+    },
+    "facing=west,sending=false": {
+      "model": "quicreate:block/echo_relay/receiving_vertical",
+      "x": 270,
+      "y": 90
+    }
+  }
+}

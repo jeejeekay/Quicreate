@@ -171,6 +171,7 @@
     {
       "id": "mowziesmobs:sculptor",
       "required": false
-    }
+    },
+    "#quicreate:planet_natives"
   ]
 }

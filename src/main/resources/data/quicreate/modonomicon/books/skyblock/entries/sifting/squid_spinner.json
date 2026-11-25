@@ -1,0 +1,51 @@
+{
+  "category": "quicreate:sifting",
+  "name": "book.quicreate.skyblock.custom.sifting.squid_spinner.name",
+  "description": "book.quicreate.skyblock.custom.sifting.squid_spinner.desc",
+  "icon": "orefishfarm:squid_spinner",
+  "x": 8,
+  "y": -2,
+  "background_u_index": 1,
+  "background_v_index": 0,
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "item": {
+        "item": "orefishfarm:squid_spinner"
+      },
+      "title": "book.quicreate.skyblock.custom.sifting.squid_spinner.p0.title",
+      "text": "book.quicreate.skyblock.custom.sifting.squid_spinner.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.squid_spinner.how.title",
+      "text": "book.quicreate.skyblock.custom.sifting.squid_spinner.how.p0"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.squid_spinner.done.title",
+      "text": "book.quicreate.skyblock.custom.sifting.squid_spinner.done.text",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_squid_spinner",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.squid_spinner.donetip"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "quicreate:sifting/fish_tank"
+    },
+    {
+      "entry": "quicreate:sifting/intro",
+      "line_enabled": false,
+      "draw_arrow": false
+    }
+  ],
+  "condition": {
+    "type": "modonomicon:advancement",
+    "advancement_id": "quicreate:skyblock/custom_sifting_fish_tank",
+    "tooltip": "book.quicreate.skyblock.custom.sifting.squid_spinner.locked"
+  },
+  "show_when_any_parent_unlocked": true
+}

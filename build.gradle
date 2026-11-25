@@ -118,6 +118,8 @@ repositories {
     // JEI (kelpy ball contents page)
     maven { url = "https://maven.blamejared.com/" }
     maven { url = "https://modmaven.dev" }
+    // Curios API (worn trinkets: the sandstorm ward, the enchanted necklace)
+    maven { url = "https://maven.theillusivec4.top/" }
 
     // Mod jars copied from the pack (Create, its bundled Flywheel/Ponder/Registrate, Create: Mechanical Extruder).
     // The Andesite Extruder compiles against them. See libs/README.md.
@@ -152,6 +154,16 @@ dependencies {
     compileOnly fg.deobf("blank:Ponder-Forge-${minecraft_version}:${ponder_version}")
     compileOnly fg.deobf("blank:Registrate:${registrate_version}")
     compileOnly fg.deobf("blank:create_mecanical_extruder-${minecraft_version}:${extruder_version}")
+
+    // Alex's Caves planet tech: Neodymium Generator Coil (Create: New Age) and the Hazheat Space Suit (Ad Astra
+    // with its libraries Botarium and Resourceful Lib). Same jars as the pack; see libs/README.md.
+    compileOnly fg.deobf("blank:create-new-age:${new_age_version}")
+    compileOnly fg.deobf("blank:ad_astra-forge-${minecraft_version}:${ad_astra_version}")
+    compileOnly fg.deobf("blank:botarium-forge-${minecraft_version}:${botarium_version}")
+    compileOnly fg.deobf("blank:resourcefullib-forge-${minecraft_version}:${resourcefullib_version}")
+    compileOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.14.1+1.20.1:api")
+    // Void Satchel: opens Create Utilities Void Chest networks (libs/createutilities-0.3.2+1.20.1.jar, from the pack).
+    compileOnly fg.deobf("blank:createutilities:0.3.2+1.20.1")
 
     // Example mod dependency with JEI - using fg.deobf() ensures the dependency is remapped to your development mappings
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

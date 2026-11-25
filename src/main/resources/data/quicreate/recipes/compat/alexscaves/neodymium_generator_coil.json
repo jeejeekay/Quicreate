@@ -1,0 +1,46 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "alexscaves"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create_new_age"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    " SXZ ",
+    "SXPXZ",
+    "XPCPX",
+    "SXPXZ",
+    " SXZ "
+  ],
+  "key": {
+    "S": {
+      "item": "alexscaves:scarlet_neodymium_ingot"
+    },
+    "Z": {
+      "item": "alexscaves:azure_neodymium_ingot"
+    },
+    "X": {
+      "item": "quicreate:polarized_winding"
+    },
+    "P": {
+      "item": "create_new_age:overcharged_iron"
+    },
+    "C": {
+      "item": "quicreate:polarized_core"
+    }
+  },
+  "result": {
+    "item": "quicreate:neodymium_generator_coil",
+    "count": 1
+  }
+}

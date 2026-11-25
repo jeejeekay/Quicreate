@@ -28,8 +28,18 @@ public class Quicreate {
   public Quicreate() {
     IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
     ModRegistry.register(modEventBus);
+    // The Quicreate creative tab (every Quicreate item, Ancient Gilded Sword icon)
+    QuicreateTab.register(modEventBus);
+    IGoByJake.quicreate.pelican.PelicanSounds.register(modEventBus);
     QuicreateWorldgen.register(modEventBus);
     QuicreateContent.register(modEventBus);
+    // Alex's Caves on the planets: Echo Relay, Acid Flakes, Venus sinkholes, Thornwood swaps, cave heat
+    IGoByJake.quicreate.caves.CaveContent.register(modEventBus);
+    IGoByJake.quicreate.satchel.SatchelContent.register(modEventBus);
+    // Teleporter Node: Create Utilities void-link network, FE-powered, any dimension (only with Create Utilities)
+    IGoByJake.quicreate.teleport.TeleportContent.register(modEventBus);
+    net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+            () -> () -> IGoByJake.quicreate.client.CaveClient.init(modEventBus));
     // Quicreate omelettes (amethyst crab, blessed crab, moon cheese)
     IGoByJake.quicreate.food.QuicreateFoods.register(modEventBus);
     // guide book progress: the "quicreate:has_items" advancement trigger
@@ -41,6 +51,8 @@ public class Quicreate {
       IGoByJake.quicreate.extruder.AndesiteExtruder.register(modEventBus);
     }
     MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> ShapeCommand.register(event.getDispatcher()));
+    // The obsidian rod and its bobber moved to Ore Fish Farm (Lava Rod): old rods in worlds become Lava Rods.
+    MinecraftForge.EVENT_BUS.addListener(Quicreate::remapMoved);
     new ConfigManager();
     modEventBus.addListener(this::addCreative);
     FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
@@ -88,7 +100,6 @@ public class Quicreate {
       event.accept(ModRegistry.BRASS_FISHING_ROD);
       event.accept(ModRegistry.DESH_FISHING_ROD);
       event.accept(ModRegistry.OSTRUM_FISHING_ROD);
-      event.accept(ModRegistry.OBSIDIAN_FISHING_ROD);
       event.accept(ModRegistry.LIGHT_KELPY_BALL);
       event.accept(ModRegistry.MEDIUM_KELPY_BALL);
       event.accept(ModRegistry.HEAVY_KELPY_BALL);
@@ -101,5 +112,18 @@ public class Quicreate {
 
   private void setupClient(final FMLClientSetupEvent event) {
     //for client side only setup
+  }
+
+  private static void remapMoved(net.minecraftforge.registries.MissingMappingsEvent event) {
+    for (var m : event.getMappings(net.minecraftforge.registries.ForgeRegistries.Keys.ITEMS, MODID)) {
+      if (m.getKey().getPath().equals("obsidian_fishing_rod")) {
+        net.minecraft.world.item.Item lava = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("orefishfarm", "lava_rod"));
+        if (lava != null && lava != net.minecraft.world.item.Items.AIR) m.remap(lava);
+        else m.ignore();
+      }
+    }
+    for (var m : event.getMappings(net.minecraftforge.registries.ForgeRegistries.Keys.ENTITY_TYPES, MODID)) {
+      if (m.getKey().getPath().equals("lava_fishing_hook")) m.ignore();
+    }
   }
 }

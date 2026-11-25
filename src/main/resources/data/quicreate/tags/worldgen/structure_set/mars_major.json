@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cataclysm:cursed_pyramid",
+    "mowziesmobs:monasteries",
+    "ad_astra:mars_temple",
+    "cataclysm:desert_structures"
+  ]
+}

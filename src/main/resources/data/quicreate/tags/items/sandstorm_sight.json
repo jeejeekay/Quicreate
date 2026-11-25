@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:vitality_ankh",
+      "required": false
+    },
+    "quicreate:enchanted_necklace_of_the_desert"
+  ]
+}

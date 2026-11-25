@@ -1,0 +1,51 @@
+{
+  "category": "quicreate:sifting",
+  "name": "book.quicreate.skyblock.custom.sifting.zinc_scale.name",
+  "description": "book.quicreate.skyblock.custom.sifting.zinc_scale.desc",
+  "icon": "orefishfarm:zinc_scale",
+  "x": 10,
+  "y": 0,
+  "background_u_index": 1,
+  "background_v_index": 0,
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "item": {
+        "item": "orefishfarm:zinc_scale"
+      },
+      "title": "book.quicreate.skyblock.custom.sifting.zinc_scale.p0.title",
+      "text": "book.quicreate.skyblock.custom.sifting.zinc_scale.p0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.zinc_scale.how.title",
+      "text": "book.quicreate.skyblock.custom.sifting.zinc_scale.how.p0"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.quicreate.skyblock.custom.sifting.zinc_scale.done.title",
+      "text": "book.quicreate.skyblock.custom.sifting.zinc_scale.done.text",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "quicreate:skyblock/custom_sifting_zinc_scale",
+        "tooltip": "book.quicreate.skyblock.custom.sifting.zinc_scale.donetip"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "entry": "quicreate:sifting/sturginc"
+    },
+    {
+      "entry": "quicreate:sifting/intro",
+      "line_enabled": false,
+      "draw_arrow": false
+    }
+  ],
+  "condition": {
+    "type": "modonomicon:advancement",
+    "advancement_id": "quicreate:skyblock/custom_sifting_sturginc",
+    "tooltip": "book.quicreate.skyblock.custom.sifting.zinc_scale.locked"
+  },
+  "show_when_any_parent_unlocked": true
+}

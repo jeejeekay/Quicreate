@@ -199,7 +199,7 @@
       ],
       "replace_with": {
         "default": {
-          "Name": "minecraft:dark_oak_trapdoor"
+          "Name": "alexscaves:thornwood_trapdoor"
         }
       }
     },

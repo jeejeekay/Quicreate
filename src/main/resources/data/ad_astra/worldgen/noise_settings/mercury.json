@@ -343,6 +343,21 @@
         "if_true": {
           "type": "minecraft:biome",
           "biome_is": [
+            "alexscaves:magnetic_caves"
+          ]
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "alexscaves:galena"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:biome",
+          "biome_is": [
             "quicreate:mercury_shattered_rift"
           ]
         },

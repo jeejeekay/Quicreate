@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "quicreate:block/neodymium_generator_coil/block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "quicreate:block/neodymium_generator_coil/block"
+    },
+    "axis=z": {
+      "model": "quicreate:block/neodymium_generator_coil/block",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

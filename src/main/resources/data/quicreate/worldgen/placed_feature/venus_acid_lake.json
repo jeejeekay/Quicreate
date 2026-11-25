@@ -1,0 +1,23 @@
+{
+  "feature": "quicreate:venus_acid_lake",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 16
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "quicreate:outside_volcano",
+      "margin": 8
+    }
+  ]
+}

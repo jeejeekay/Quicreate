@@ -1,0 +1,32 @@
+{
+  "parent": "quicreate:skyblock/custom_sifting_squid_spinner",
+  "display": {
+    "icon": {
+      "item": "orefishfarm:ferrofin"
+    },
+    "title": {
+      "text": "Ironpaima"
+    },
+    "description": {
+      "text": "6% in overworld lava, Squid Spinner"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "task0": {
+      "trigger": "quicreate:has_items",
+      "conditions": {
+        "item": "orefishfarm:ferrofin",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "task0"
+    ]
+  ]
+}

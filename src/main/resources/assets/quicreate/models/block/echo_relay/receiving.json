@@ -1,0 +1,275 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "quicreate:block/echo_relay",
+    "redstone_bridge": "quicreate:block/echo_relay",
+    "echo": "minecraft:block/sculk_catalyst_top"
+  },
+  "elements": [
+    {
+      "name": "Controller",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            7,
+            7.5,
+            13
+          ],
+          "rotation": 90,
+          "texture": "#redstone_bridge"
+        },
+        "east": {
+          "uv": [
+            0,
+            13,
+            6,
+            14.5
+          ],
+          "texture": "#redstone_bridge"
+        },
+        "south": {
+          "uv": [
+            6,
+            7,
+            7.5,
+            13
+          ],
+          "rotation": 90,
+          "texture": "#redstone_bridge"
+        },
+        "west": {
+          "uv": [
+            0,
+            13,
+            6,
+            14.5
+          ],
+          "texture": "#redstone_bridge"
+        },
+        "up": {
+          "uv": [
+            0,
+            7,
+            6,
+            13
+          ],
+          "rotation": 270,
+          "texture": "#redstone_bridge"
+        },
+        "down": {
+          "uv": [
+            5,
+            0,
+            11,
+            6
+          ],
+          "rotation": 90,
+          "texture": "#redstone_bridge"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        2.5,
+        3.5
+      ],
+      "to": [
+        10,
+        3.5,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ],
+          "texture": "#redstone_bridge"
+        },
+        "east": {
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ],
+          "texture": "#redstone_bridge"
+        },
+        "south": {
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ],
+          "texture": "#redstone_bridge"
+        },
+        "west": {
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ],
+          "texture": "#redstone_bridge"
+        },
+        "up": {
+          "uv": [
+            11,
+            0,
+            13,
+            2
+          ],
+          "texture": "#redstone_bridge"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        2.5,
+        8.5
+      ],
+      "to": [
+        10,
+        3.5,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ],
+          "texture": "#redstone_bridge"
+        },
+        "east": {
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ],
+          "texture": "#redstone_bridge"
+        },
+        "south": {
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ],
+          "texture": "#redstone_bridge"
+        },
+        "west": {
+          "uv": [
+            11,
+            2,
+            13,
+            2.5
+          ],
+          "texture": "#redstone_bridge"
+        },
+        "up": {
+          "uv": [
+            13,
+            0,
+            15,
+            2
+          ],
+          "texture": "#redstone_bridge"
+        }
+      }
+    },
+    {
+      "name": "EchoNode",
+      "from": [
+        3,
+        3,
+        6
+      ],
+      "to": [
+        5.5,
+        5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            8,
+            6
+          ],
+          "texture": "#echo"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            8,
+            6
+          ],
+          "texture": "#echo"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            8,
+            6
+          ],
+          "texture": "#echo"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            8,
+            6
+          ],
+          "texture": "#echo"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            6.5,
+            8
+          ],
+          "texture": "#echo"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        45,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

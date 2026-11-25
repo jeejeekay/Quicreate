@@ -18,6 +18,10 @@
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "quicreate:outside_volcano",
+      "margin": 8
     }
   ]
 }

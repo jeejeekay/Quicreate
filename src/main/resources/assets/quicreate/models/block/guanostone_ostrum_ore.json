@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "quicreate:block/guanostone_ostrum_ore"
+  }
+}

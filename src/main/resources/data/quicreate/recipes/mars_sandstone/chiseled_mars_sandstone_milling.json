@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "quicreate:chiseled_mars_sandstone"
+    }
+  ],
+  "processingTime": 150,
+  "results": [
+    {
+      "item": "ad_astra:mars_sand"
+    }
+  ]
+}

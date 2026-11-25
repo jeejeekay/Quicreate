@@ -19,7 +19,7 @@
     "task0": {
       "trigger": "quicreate:has_items",
       "conditions": {
-        "count": 16,
+        "count": 1,
         "item": "ad_astra:desh_ingot"
       }
     }

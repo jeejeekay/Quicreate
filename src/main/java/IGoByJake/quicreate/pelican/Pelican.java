@@ -42,8 +42,9 @@ import java.util.UUID;
  * A pelican that keeps a player company. It almost never lands: it circles above the nearest player, and only
  * perches on a wide flat patch well away from everyone. Punching it just scares it off (arrows still hit).
  * Every so often it drops a gift near the player (loot table quicreate:gameplay/pelican/gift), or dives on a
- * fish in nearby water and drops the fish by you. PelicanSpawner keeps about one around each player and makes it
- * bring its first gift (9 string by default) within the first few minutes.
+ * fish in nearby water and drops the fish by you. There is one per world (PelicanSpawner brings it to whoever
+ * is around, and never replaces it once it dies), and it brings each player's first gift (9 string by default)
+ * within their first few minutes.
  *
  * <p>No pathfinding: it steers straight toward a target point each tick, which is cheap.
  */
@@ -69,7 +70,7 @@ public class Pelican extends Mob {
     private Task task = Task.CIRCLE;
     private int taskTicks;
     private double circleAngle;
-    private double circleRadius = 10;
+    private double circleRadius = 20;
     private Vec3 target = Vec3.ZERO;
     @Nullable private UUID friend;
     @Nullable private Entity diveFish;
@@ -169,6 +170,8 @@ public class Pelican extends Mob {
         if (this.giftCooldown > 0) this.giftCooldown--;
         if (this.diveCooldown > 0) this.diveCooldown--;
         if (this.perchCooldown > 0) this.perchCooldown--;
+        // Only a perched pelican has gravity (fixes one brought back from a save taken while it was perched).
+        if (this.task != Task.PERCHED && !this.isNoGravity()) this.setNoGravity(true);
         Player p = friendPlayer();
         if (p == null && this.task != Task.PERCHED && this.task != Task.LEAVE) setTask(Task.LEAVE);
 
@@ -218,8 +221,8 @@ public class Pelican extends Mob {
         if (p == null) return;
         if (!this.parcel.isEmpty()) { setTask(Task.DELIVER); return; }
         this.circleAngle += 0.025;
-        if (this.random.nextInt(400) == 0) this.circleRadius = 8 + this.random.nextDouble() * 7;
-        double h = 11 + Math.sin(this.tickCount * 0.01) * 3;
+        if (this.random.nextInt(400) == 0) this.circleRadius = 16 + this.random.nextDouble() * 10;
+        double h = 18 + Math.sin(this.tickCount * 0.01) * 4;
         Vec3 c = p.position().add(Math.cos(this.circleAngle) * this.circleRadius, h, Math.sin(this.circleAngle) * this.circleRadius);
         steer(c, 0.4);
         if (this.level() instanceof ServerLevel sl) {
@@ -242,11 +245,25 @@ public class Pelican extends Mob {
             return;
         }
         if (this.taskTicks == 1) this.target = dropPoint(p);
-        Vec3 over = new Vec3(this.target.x, Math.max(this.target.y, p.getY()) + 5, this.target.z);
-        steer(over, 0.6);
-        if (this.dropDelay < 0 && (this.position().distanceTo(over) < 1.5 || this.taskTicks > 900)) {
-            this.dropDelay = 10; // hover, open the bill, then let go
+        // Fly in high, then swoop down toward the drop point (down to its minimum altitude) and let go on the
+        // way past, without stopping; it climbs back out to circling afterwards.
+        double flat = horizontalDistance(this.target);
+        boolean swoop = flat < SWOOP_START;
+        double ground = Math.max(this.target.y, p.getY());
+        Vec3 aim;
+        if (swoop) {
+            // aim past the drop point along the way it's flying, so it sweeps through instead of braking over it
+            Vec3 v = this.getDeltaMovement().multiply(1, 0, 1);
+            Vec3 dir = v.lengthSqr() > 1.0E-3 ? v.normalize() : this.target.subtract(this.position()).multiply(1, 0, 1).normalize();
+            aim = new Vec3(this.target.x + dir.x * 8, ground + 4, this.target.z + dir.z * 8);
+        } else {
+            aim = new Vec3(this.target.x, ground + 16, this.target.z);
+        }
+        steer(aim, swoop ? 0.85 : 0.6);
+        if (this.dropDelay < 0 && ((swoop && flat < 2.5) || this.taskTicks > 900)) {
+            this.dropDelay = 1;
             openMouth(30);
+            this.playSound(PelicanSounds.CALL.get(), 1.6F, 0.9F + this.random.nextFloat() * 0.2F);
         }
         if (this.dropDelay > 0 && --this.dropDelay == 0) {
             this.dropDelay = -1;
@@ -255,7 +272,8 @@ public class Pelican extends Mob {
             double mx = this.getX() - Mth.sin(yaw) * 0.7, mz = this.getZ() + Mth.cos(yaw) * 0.7;
             for (ItemStack s : this.parcel) {
                 ItemEntity e = new ItemEntity(this.level(), mx, this.getY() + 0.1, mz, s.copy());
-                e.setDeltaMovement(0, -0.1, 0);
+                Vec3 v = this.getDeltaMovement();
+                e.setDeltaMovement(v.x * 0.25, -0.1, v.z * 0.25);
                 this.level().addFreshEntity(e);
             }
             this.parcel.clear();
@@ -356,7 +374,24 @@ public class Pelican extends Mob {
         }
     }
 
+    /** Horizontal distance from the drop point at which a delivering pelican starts its swoop. */
+    private static final double SWOOP_START = 10;
+
+    /** Blocks above the ground or water surface the pelican keeps to, except while diving or landing. */
+    private static final double MIN_ALTITUDE = 7;
+
+    /** Top of the ground or water (MOTION_BLOCKING counts water) under x/z, plus the minimum altitude. */
+    private double floorAt(double x, double z) {
+        return this.level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z)) + MIN_ALTITUDE;
+    }
+
     private void steer(Vec3 to, double speed) {
+        // Stay well above ground and water (so it never "flies" underwater after a diving player), except when
+        // plunging for a fish or coming in to perch.
+        if (this.task != Task.DIVE_DOWN && this.task != Task.PERCH_FLY && this.task != Task.PERCHED) {
+            double floor = Math.max(floorAt(to.x, to.z), floorAt(this.getX(), this.getZ()));
+            if (to.y < floor) to = new Vec3(to.x, floor, to.z);
+        }
         Vec3 d = to.subtract(this.position());
         double len = d.length();
         Vec3 want = len < 1.0E-3 ? Vec3.ZERO : d.scale(Math.min(speed, len * 0.25) / len);
@@ -424,6 +459,12 @@ public class Pelican extends Mob {
         return this.parcel.isEmpty();
     }
 
+    /** Never saved with a chunk: the world keeps its one pelican in saved data (see PelicanSpawner). */
+    @Override
+    public boolean shouldBeSaved() {
+        return false;
+    }
+
     /** Pelicans are quiet: no idle calls, just a low grunt when hurt. */
     @Nullable
     @Override
@@ -470,6 +511,9 @@ public class Pelican extends Mob {
         net.minecraft.nbt.ListTag list = tag.getList("Parcel", 10);
         for (int i = 0; i < list.size(); i++) this.parcel.add(ItemStack.of(list.getCompound(i)));
         this.firstGift = tag.getBoolean("FirstGift");
+        // Its task isn't saved, so it always comes back flying (CIRCLE or DELIVER): it must not keep the gravity it
+        // had while perched, or it sinks to the sea and flaps along the surface.
+        this.setNoGravity(true);
         if (!this.parcel.isEmpty()) {
             this.entityData.set(CARRY, this.parcel.get(0).copyWithCount(1));
             setTask(Task.DELIVER);

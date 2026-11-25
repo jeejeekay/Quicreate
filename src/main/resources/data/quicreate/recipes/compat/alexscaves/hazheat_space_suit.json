@@ -1,0 +1,37 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "alexscaves"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "# #",
+    "TNT",
+    "G#G"
+  ],
+  "key": {
+    "#": {
+      "item": "alexscaves:polymer_plate"
+    },
+    "T": {
+      "item": "quicreate:ancient_metal_circuit"
+    },
+    "N": {
+      "item": "ad_astra:space_suit"
+    },
+    "G": {
+      "item": "ad_astra:ostrum_tank"
+    }
+  },
+  "result": {
+    "item": "quicreate:hazheat_space_suit"
+  },
+  "show_notification": true
+}

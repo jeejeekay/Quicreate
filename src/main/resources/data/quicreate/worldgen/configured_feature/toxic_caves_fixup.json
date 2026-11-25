@@ -1,0 +1,10 @@
+{
+  "type": "quicreate:cave_fixup",
+  "config": {
+    "seal_fluid": "alexscaves:acid",
+    "seal_with": {
+      "Name": "alexscaves:radrock"
+    },
+    "max_y": 64
+  }
+}

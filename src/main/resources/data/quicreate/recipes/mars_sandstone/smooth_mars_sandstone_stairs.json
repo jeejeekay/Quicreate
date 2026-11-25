@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "quicreate:smooth_mars_sandstone"
+    }
+  },
+  "result": {
+    "item": "quicreate:smooth_mars_sandstone_stairs",
+    "count": 4
+  }
+}

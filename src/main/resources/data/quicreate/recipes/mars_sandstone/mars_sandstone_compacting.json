@@ -1,0 +1,22 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "ad_astra:mars_sand"
+    },
+    {
+      "item": "ad_astra:mars_sand"
+    },
+    {
+      "item": "ad_astra:mars_sand"
+    },
+    {
+      "item": "ad_astra:mars_sand"
+    }
+  ],
+  "results": [
+    {
+      "item": "quicreate:mars_sandstone"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "cards:plastic"
+    },
+    {
+      "item": "alexscaves:sulfur_dust"
+    },
+    {
+      "tag": "forge:ingots/iron"
+    }
+  ],
+  "result": {
+    "item": "alexscaves:polymer_plate",
+    "count": 1
+  }
+}

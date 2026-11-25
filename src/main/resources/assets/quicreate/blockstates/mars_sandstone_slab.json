@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "quicreate:block/mars_sandstone_slab"
+    },
+    "type=top": {
+      "model": "quicreate:block/mars_sandstone_slab_top"
+    },
+    "type=double": {
+      "model": "quicreate:block/mars_sandstone"
+    }
+  }
+}
