@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/heat_pipes": true,
+                  "quicreate:skyblock/heater": true,
+                  "quicreate:skyblock/solar_heating_plate": true,
+                  "quicreate:skyblock/steel": true,
+                  "quicreate:skyblock/stirling_engine": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

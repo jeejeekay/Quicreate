@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "forge:nuggets/witherite"
+    }
+  },
+  "result": {
+    "item": "cataclysm:witherite_ingot"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/andesite_casing",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create:hand_crank"
@@ -8,9 +8,9 @@
       "text": "Hand Crank"
     },
     "description": {
-      "text": "Your first rotation"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

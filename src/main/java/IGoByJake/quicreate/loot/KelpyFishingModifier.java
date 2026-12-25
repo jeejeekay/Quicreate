@@ -1,6 +1,5 @@
 package IGoByJake.quicreate.loot;
 
-import IGoByJake.quicreate.item.TieredFishingRodItem;
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -10,7 +9,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraftforge.common.loot.IGlobalLootModifier;
 import net.minecraftforge.common.loot.LootModifier;
@@ -19,9 +17,11 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * Replaces a fishing catch with a kelpy ball (or a rare extra) depending on the rod's tier. The
- * chances live in {@code data/quicreate/loot_modifiers/fishing_kelpy_balls.json}, one entry per
- * tier: 0 = vanilla/other rods, 1 = brass, 2 = desh, 3 = ostrum. Heaviest rolls first.
+ * Replaces a fishing catch with a kelpy ball (or a rare extra). The chances live in
+ * {@code data/quicreate/loot_modifiers/fishing_kelpy_balls.json}, one entry per tier. Heaviest rolls first.
+ * Quicreate's tiered rods (1 = brass, 2 = desh, 3 = ostrum) were removed on 2026-12-20, so every catch uses
+ * tier 0; tiers 1-3 stay in the data for when Ore Fish Farm's tackle picks a tier. Medium and heavy balls
+ * still come from Salvage Fishing's floor loot ({@code data/salvagefishing/loot_tables/floor/water.json}).
  */
 public class KelpyFishingModifier extends LootModifier {
 
@@ -59,8 +59,7 @@ public class KelpyFishingModifier extends LootModifier {
         if (this.tiers.isEmpty()) {
             return generatedLoot;
         }
-        ItemStack rod = context.getParamOrNull(LootContextParams.TOOL);
-        int index = rod != null && rod.getItem() instanceof TieredFishingRodItem tiered ? tiered.tier() : 0;
+        int index = 0;
         Tier tier = this.tiers.get(Math.min(index, this.tiers.size() - 1));
         RandomSource random = context.getRandom();
 

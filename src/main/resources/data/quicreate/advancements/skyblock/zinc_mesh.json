@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/zinc",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "createsifter:zinc_mesh"
@@ -8,9 +8,9 @@
       "text": "Zinc Mesh"
     },
     "description": {
-      "text": "1 Zinc Mesh"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

@@ -1,0 +1,89 @@
+{
+  "name": "1 - Getting Started",
+  "icon": "minecraft:oak_sapling",
+  "category": "quicreate:sky",
+  "sortnum": 0,
+  "turnin": "quicreate:book_done/sky/getting_started",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Getting Started",
+      "text": "$(li)Vein mining can be used with the ~ key, great for trees!$(li)Sneak next to a sapling to grow it faster.$(li)Keep inventory is on, fire spread is off by default.$(li)You can hover an item in this book and press R for its recipe or U for its uses."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:sky/getting_started#logs)Logs$(/l)$(li)$(l:sky/getting_started#leaf_weaver_spider)Leaf Weaver Spider$(/l)$(li)$(l:sky/getting_started#cobblestone)Cobblestone$(/l)$(li)$(l:sky/getting_started#furnace)Furnace$(/l)$(li)$(l:sky/getting_started#andesite_alloy)Andesite Alloy$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "logs",
+      "title": "Logs",
+      "item": "minecraft:oak_log",
+      "text": "You should really only have 1 tree, but lets not risk it. $(br2)Here are 3 extra saplings just in case.",
+      "trigger": "quicreate:skyblock/logs"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "leaf_weaver_spider",
+      "title": "Leaf Weaver Spider",
+      "item": "quicreate:leaf_weaver_spider",
+      "text": "Trees sometimes drop a Leaf Weaver Spider. Use it on leaves and it spins them into cobweb!",
+      "trigger": "quicreate:skyblock/leaf_weaver_spider"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "cobblestone",
+      "title": "Cobblestone",
+      "item": "minecraft:cobblestone",
+      "text": "You will need an Infinite cobble gen, in classic skyblock fashion.$(br2)Cobble generators can be scaled up to save time with vein mining if you're clever!",
+      "trigger": "quicreate:skyblock/cobblestone"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Cobblestone generator",
+      "multiblock": {
+        "pattern": [
+          [
+            "WW",
+            "WW",
+            "C0",
+            "LL"
+          ],
+          [
+            "SS",
+            "WW",
+            "SS",
+            "SS"
+          ]
+        ],
+        "mapping": {
+          "0": "minecraft:cobblestone",
+          "C": "minecraft:cobblestone",
+          "W": "minecraft:water",
+          "L": "minecraft:lava",
+          "S": "minecraft:sand"
+        }
+      },
+      "enable_visualize": true,
+      "text": "You need lots of cobblestone, it crafts into andesite!"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "furnace",
+      "title": "Furnace",
+      "item": "minecraft:furnace",
+      "text": "A furnace, you need it for charcoal!$(br2)wait charcoal? why charcoal?",
+      "trigger": "quicreate:skyblock/furnace"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "andesite_alloy",
+      "title": "Andesite Alloy",
+      "item": "create:andesite_alloy",
+      "text": "Made from Andesite and Charcoal!$(br2)That's why we need charcoal.$(br2)4 Cobblestone can also be crafted into 2 Andesite.",
+      "trigger": "quicreate:skyblock/andesite_alloy"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "BBB",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:ingots/iron"
+    },
+    "B": {
+      "item": "create:copper_sheet"
+    }
+  },
+  "result": {
+    "item": "create_new_age:heat_pipe",
+    "count": 4
+  }
+}

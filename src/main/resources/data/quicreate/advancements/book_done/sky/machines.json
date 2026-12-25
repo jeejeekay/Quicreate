@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/basin": true,
+                  "quicreate:skyblock/mechanical_drill": true,
+                  "quicreate:skyblock/mechanical_mixer": true,
+                  "quicreate:skyblock/mechanical_press": true,
+                  "quicreate:skyblock/mechanical_saw": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

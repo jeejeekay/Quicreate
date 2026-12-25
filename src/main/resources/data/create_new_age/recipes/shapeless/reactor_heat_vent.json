@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "ACA",
+    "DDD"
+  ],
+  "key": {
+    "A": {
+      "item": "create_new_age:reactor_casing"
+    },
+    "B": {
+      "item": "create_new_age:heat_pump"
+    },
+    "C": {
+      "item": "create_new_age:copper_circuit"
+    },
+    "D": {
+      "item": "ad_astra:steel_plate"
+    }
+  },
+  "result": {
+    "item": "create_new_age:reactor_heat_vent"
+  }
+}

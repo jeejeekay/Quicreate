@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cards"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cards:polar_bear_card"
+    }
+  ],
+  "result": {
+    "item": "minecraft:polar_bear_spawn_egg"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "A A",
+    "BCB",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:copper_sheet"
+    },
+    "B": {
+      "item": "create:zinc_ingot"
+    },
+    "C": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create_new_age:stirling_engine"
+  }
+}

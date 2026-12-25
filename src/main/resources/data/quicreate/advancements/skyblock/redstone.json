@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/andesite_mesh",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "minecraft:redstone"
@@ -8,9 +8,9 @@
       "text": "Redstone"
     },
     "description": {
-      "text": "Sift dust with an andesite mesh"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

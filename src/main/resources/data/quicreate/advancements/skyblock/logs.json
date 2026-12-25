@@ -1,0 +1,35 @@
+{
+  "parent": "quicreate:skyblock/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:oak_log"
+    },
+    "title": {
+      "text": "Logs"
+    },
+    "description": {
+      "text": ""
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "task0": {
+      "trigger": "quicreate:has_items",
+      "conditions": {
+        "count": 1,
+        "tag": "minecraft:logs"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "task0"
+    ]
+  ],
+  "rewards": {
+    "function": "quicreate:rewards/logs"
+  }
+}

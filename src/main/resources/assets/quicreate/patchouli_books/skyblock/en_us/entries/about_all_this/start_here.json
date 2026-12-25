@@ -1,0 +1,31 @@
+{
+  "name": "Skyblock Changes (Boring)",
+  "icon": "minecraft:grass_block",
+  "category": "quicreate:about_all_this",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:salmon",
+      "name": "Food Here",
+      "text": "So I like got rid of the skyblock part, why'd I do that.",
+      "title": "Start here"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "",
+      "text": "I wanted something different, there you go.$(br2)So we went and made a fish ore generation mod for the ocean, $(br2)and we filled the late game with cool stuff to see, $(br2)And we didn't want it to be grindy. We wanted to be able to replay it quickly, quicker every time. like a speedrun."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "",
+      "text": "Hopefully you have fun playing it once, $(br2)and if you like it enough to go again it's fun to feel yourself getting better!"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:zombie",
+      "name": "",
+      "text": "get a backpack, asap. rotten flesh -> leather -> backpack."
+    }
+  ]
+}

@@ -17,7 +17,7 @@
           "item": "quicreate:incomplete_amethyst_circuit"
         },
         {
-          "item": "create_new_age:overcharged_diamond_wire"
+          "item": "create_new_age:copper_circuit"
         }
       ],
       "results": [
@@ -33,7 +33,7 @@
           "item": "quicreate:incomplete_amethyst_circuit"
         },
         {
-          "item": "quicreate:emerald_circuit"
+          "item": "create_new_age:overcharged_diamond_wire"
         }
       ],
       "results": [
@@ -41,6 +41,20 @@
           "item": "quicreate:incomplete_amethyst_circuit"
         }
       ]
+    },
+    {
+      "type": "create_new_age:energising",
+      "ingredients": [
+        {
+          "item": "quicreate:incomplete_amethyst_circuit"
+        }
+      ],
+      "results": [
+        {
+          "item": "quicreate:incomplete_amethyst_circuit"
+        }
+      ],
+      "energy_needed": 1500
     }
   ],
   "transitionalItem": {

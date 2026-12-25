@@ -1,0 +1,16 @@
+{
+  "feature": "minecraft:basalt_pillar",
+  "placement": [
+    {
+      "type": "minecraft:count_on_every_layer",
+      "count": 10
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "quicreate:outside_sinkhole",
+      "margin": 3
+    }
+  ]
+}

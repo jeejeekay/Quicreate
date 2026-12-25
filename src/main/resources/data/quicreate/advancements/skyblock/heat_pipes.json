@@ -1,16 +1,16 @@
 {
-  "parent": "quicreate:skyblock/heater",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create_new_age:heat_pipe"
     },
     "title": {
-      "text": "Heat Pipes"
+      "text": "Heat Pipes & Pumps"
     },
     "description": {
-      "text": "Evenly move your heat"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

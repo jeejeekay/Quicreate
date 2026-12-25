@@ -2,20 +2,20 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "quicreate:emerald_circuit"
-    },
-    "T": {
+    "A": {
       "item": "create:transmitter"
     },
-    "I": {
+    "B": {
+      "item": "create_new_age:copper_circuit"
+    },
+    "C": {
       "tag": "minecraft:wooden_slabs"
     }
   },
   "pattern": [
-    "T",
-    "C",
-    "I"
+    "A",
+    "B",
+    "C"
   ],
   "result": {
     "item": "toms_storage:ts.wireless_terminal"

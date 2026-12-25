@@ -1,1 +1,1 @@
-give @s modonomicon:modonomicon{"modonomicon:book_id":"quicreate:skyblock"}
+give @s patchouli:guide_book{"patchouli:book":"quicreate:skyblock"}

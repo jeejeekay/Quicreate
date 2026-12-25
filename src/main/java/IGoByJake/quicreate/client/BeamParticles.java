@@ -7,27 +7,44 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
-/** Client-only: the master sword beam's trail, with lifetimes cut short so it doesn't hang in the air. */
+/**
+ * Client-only: a few sparks thrown off the master sword's crescent, and the burst when it strikes. Kept sparse and
+ * short-lived so the crescent itself (SwordBeamRenderer) is what you see.
+ */
 public final class BeamParticles {
-
-    private static final int PER_TICK = 6;      // spread along the distance flown this tick
-    private static final int LIFE = 4;          // ticks; plus 0-1 random
 
     private BeamParticles() {
     }
 
+    /** Two sparks a tick, dropped behind the blade's edge. */
     public static void trail(double x, double y, double z, Vec3 motion) {
         Minecraft mc = Minecraft.getInstance();
-        RandomSource random = mc.level == null ? RandomSource.create() : mc.level.random;
-        for (int i = 0; i < PER_TICK; i++) {
-            double f = i / (double) PER_TICK;
-            spawn(mc, ParticleTypes.END_ROD, x - motion.x * f, y - motion.y * f, z - motion.z * f, LIFE + random.nextInt(2));
+        if (mc.level == null) return;
+        RandomSource random = mc.level.random;
+        for (int i = 0; i < 2; i++) {
+            double back = random.nextDouble();
+            spawn(mc, ParticleTypes.END_ROD,
+                    x - motion.x * back + (random.nextDouble() - 0.5) * 1.6,
+                    y - motion.y * back + (random.nextDouble() - 0.5) * 0.8,
+                    z - motion.z * back + (random.nextDouble() - 0.5) * 1.6,
+                    0, 0, 0, 4 + random.nextInt(3));
         }
-        spawn(mc, ParticleTypes.ELECTRIC_SPARK, x, y, z, 2);
     }
 
-    private static void spawn(Minecraft mc, ParticleOptions type, double x, double y, double z, int life) {
-        Particle p = mc.particleEngine.createParticle(type, x, y, z, 0, 0, 0);
+    /** The crescent shattering against a mob or wall. */
+    public static void burst(double x, double y, double z) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
+        RandomSource random = mc.level.random;
+        for (int i = 0; i < 12; i++) {
+            spawn(mc, i % 3 == 0 ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.END_ROD, x, y, z,
+                    (random.nextDouble() - 0.5) * 0.5, (random.nextDouble() - 0.5) * 0.4, (random.nextDouble() - 0.5) * 0.5,
+                    6 + random.nextInt(5));
+        }
+    }
+
+    private static void spawn(Minecraft mc, ParticleOptions type, double x, double y, double z, double vx, double vy, double vz, int life) {
+        Particle p = mc.particleEngine.createParticle(type, x, y, z, vx, vy, vz);
         if (p != null) {
             p.setLifetime(life);
         }

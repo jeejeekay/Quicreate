@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cards"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cards:zombified_piglin_card"
+    }
+  ],
+  "result": {
+    "item": "minecraft:zombified_piglin_spawn_egg"
+  }
+}

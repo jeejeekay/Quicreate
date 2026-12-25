@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "BCB",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:steel_plate"
+    },
+    "B": {
+      "item": "ad_astra:etrium_rod"
+    },
+    "C": {
+      "item": "quicreate:amethyst_circuit"
+    }
+  },
+  "result": {
+    "item": "ad_astra:etrionic_capacitor"
+  }
+}

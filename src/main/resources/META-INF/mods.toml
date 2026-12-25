@@ -178,9 +178,9 @@ side="BOTH"
 #openGLVersion="[3.2,)"
 
 [[dependencies.${mod_id}]]
-modId="modonomicon"
+modId="patchouli"
 mandatory=false
-versionRange="[1.79,)"
+versionRange="[0,)"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.${mod_id}]]

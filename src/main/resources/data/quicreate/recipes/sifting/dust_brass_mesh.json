@@ -11,28 +11,16 @@
   "processingTime": 500,
   "results": [
     {
-      "chance": 0.4,
-      "item": "minecraft:glowstone_dust"
+      "item": "minecraft:glowstone_dust",
+      "chance": 0.4
     },
     {
-      "chance": 0.2,
-      "item": "minecraft:redstone"
+      "item": "minecraft:redstone",
+      "chance": 0.2
     },
     {
-      "chance": 0.2,
-      "item": "create:powdered_obsidian"
-    },
-    {
-      "chance": 0.005,
-      "item": "cards:rare_card_pack"
-    },
-    {
-      "chance": 0.01,
-      "item": "cards:uncommon_card_pack"
-    },
-    {
-      "chance": 0.025,
-      "item": "cards:common_card_pack"
+      "item": "create:powdered_obsidian",
+      "chance": 0.1
     }
   ]
 }

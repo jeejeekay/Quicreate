@@ -2,23 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "ABA",
-    "BCB",
-    "ABA"
+    "AB",
+    "BA"
   ],
   "key": {
     "A": {
       "item": "create:andesite_alloy"
     },
     "B": {
-      "item": "create:iron_sheet"
-    },
-    "C": {
-      "item": "minecraft:redstone"
+      "item": "minecraft:iron_ingot"
     }
   },
   "result": {
-    "item": "create_new_age:magnetite_block",
-    "count": 1
+    "item": "create_new_age:magnetite_block"
   }
 }

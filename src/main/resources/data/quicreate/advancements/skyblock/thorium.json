@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/brass_mesh",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create_new_age:thorium"
@@ -8,9 +8,9 @@
       "text": "Thorium"
     },
     "description": {
-      "text": "Sift gravel with a brass mesh (2.5%)"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

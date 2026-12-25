@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/heater",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create_new_age:stirling_engine"
@@ -8,9 +8,9 @@
       "text": "Stirling Engine"
     },
     "description": {
-      "text": "Convert Heat, into rotation!"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

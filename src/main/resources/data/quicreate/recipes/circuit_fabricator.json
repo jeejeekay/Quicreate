@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "AEA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:plates/brass"
+    },
+    "B": {
+      "item": "create:deployer"
+    },
+    "C": {
+      "item": "quicreate:amethyst_circuit"
+    },
+    "D": {
+      "item": "create:railway_casing"
+    },
+    "E": {
+      "item": "create:depot"
+    }
+  },
+  "result": {
+    "item": "quicreate:circuit_fabricator"
+  }
+}

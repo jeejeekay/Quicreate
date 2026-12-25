@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/andesite_mesh",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create:zinc_nugget"
@@ -8,9 +8,9 @@
       "text": "Zinc"
     },
     "description": {
-      "text": "Sift sand with an andesite mesh"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true
@@ -20,7 +20,7 @@
       "trigger": "quicreate:has_items",
       "conditions": {
         "count": 1,
-        "item": "create:zinc_nugget"
+        "tag": "forge:nuggets/zinc"
       }
     }
   },

@@ -1,0 +1,46 @@
+{
+  "components": [
+    {
+      "type": "patchouli:header",
+      "text": "#title",
+      "x": -1,
+      "y": -1
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#item",
+      "x": 50,
+      "y": 15,
+      "framed": true,
+      "link_recipe": true
+    },
+    {
+      "type": "patchouli:text",
+      "text": "#text",
+      "x": 0,
+      "y": 40
+    },
+    {
+      "type": "patchouli:separator",
+      "x": -1,
+      "y": 131
+    },
+    {
+      "type": "patchouli:header",
+      "text": "Complete!",
+      "color": "008b1a",
+      "x": -1,
+      "y": 139,
+      "advancement": "#trigger"
+    },
+    {
+      "type": "patchouli:header",
+      "text": "Incomplete",
+      "color": "8b1a1a",
+      "x": -1,
+      "y": 139,
+      "advancement": "#trigger",
+      "negate_advancement": true
+    }
+  ]
+}

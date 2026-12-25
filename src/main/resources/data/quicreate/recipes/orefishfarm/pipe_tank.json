@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:glass"
+    },
+    "B": {
+      "item": "create_new_age:copper_circuit"
+    },
+    "C": {
+      "item": "create:brass_funnel"
+    },
+    "D": {
+      "item": "orefishfarm:fish_tank"
+    }
+  },
+  "result": {
+    "item": "orefishfarm:pipe_tank",
+    "count": 4
+  }
+}

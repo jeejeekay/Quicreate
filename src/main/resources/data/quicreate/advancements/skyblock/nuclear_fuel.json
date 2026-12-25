@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/radioactive_thorium",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create_new_age:nuclear_fuel"
@@ -8,9 +8,9 @@
       "text": "Nuclear Fuel"
     },
     "description": {
-      "text": "Heat! at night 😎."
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

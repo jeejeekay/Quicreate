@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:buried_treasure",
+  "biomes": "#quicreate:has_structure/no_mineshaft",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

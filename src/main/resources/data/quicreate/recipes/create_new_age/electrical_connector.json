@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AA",
+    "BB",
+    "AA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:zinc_ingot"
+    },
+    "B": {
+      "item": "create:copper_sheet"
+    }
+  },
+  "result": {
+    "item": "create_new_age:electrical_connector",
+    "count": 2
+  }
+}

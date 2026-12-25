@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cards"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cards:ghast_card"
+    }
+  ],
+  "result": {
+    "item": "minecraft:ghast_spawn_egg"
+  }
+}

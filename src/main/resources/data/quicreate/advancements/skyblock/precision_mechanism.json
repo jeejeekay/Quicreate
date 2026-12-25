@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/deployer",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create:precision_mechanism"
@@ -8,9 +8,9 @@
       "text": "Precision Mechanism"
     },
     "description": {
-      "text": "Sequenced assembly on a golden sheet"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/reactor_case",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create_new_age:reactor_rod"
@@ -8,9 +8,9 @@
       "text": "Reactor Rod"
     },
     "description": {
-      "text": "Make sure this is covered on all sides with reactor parts!"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

@@ -1,16 +1,16 @@
 {
-  "parent": "quicreate:skyblock/steel_plates",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
-      "item": "ad_astra:space_helmet"
+      "item": "ad_astra:space_suit"
     },
     "title": {
-      "text": "Space Helmet"
+      "text": "Space Suit"
     },
     "description": {
-      "text": "You cannot breath on the moon typically"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true
@@ -20,7 +20,7 @@
       "trigger": "quicreate:has_items",
       "conditions": {
         "count": 1,
-        "item": "ad_astra:space_helmet"
+        "item": "ad_astra:space_suit"
       }
     }
   },

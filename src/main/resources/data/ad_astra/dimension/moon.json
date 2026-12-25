@@ -50,6 +50,21 @@
             ],
             "offset": 0
           }
+        },
+        {
+          "biome": "minecraft:deep_dark",
+          "parameters": {
+            "temperature": 0,
+            "humidity": -0.2,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": [
+              0.8,
+              2.0
+            ],
+            "offset": 0
+          }
         }
       ]
     }

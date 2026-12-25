@@ -17,21 +17,10 @@
       "height_rand_b": 0
     },
     "foliage_provider": {
-      "type": "minecraft:weighted_state_provider",
-      "entries": [
-        {
-          "data": {
-            "Name": "ad_astra:glacian_leaves"
-          },
-          "weight": 8
-        },
-        {
-          "data": {
-            "Name": "minecraft:packed_ice"
-          },
-          "weight": 1
-        }
-      ]
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "ad_astra:glacian_leaves"
+      }
     },
     "foliage_placer": {
       "type": "minecraft:bush_foliage_placer",

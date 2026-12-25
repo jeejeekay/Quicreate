@@ -34,20 +34,17 @@ public final class QuicreateTab {
             List.of("hazheat_space_helmet", "hazheat_space_suit", "hazheat_space_pants", "hazheat_space_boots", "enchanted_necklace_of_the_desert",
                     "hide_satchel", "void_satchel"),
             // machines and blocks
-            List.of("andesite_extruder", "echo_relay", "neodymium_generator_coil", "teleporter_node", "creative_casing",
+            List.of("andesite_extruder", "echo_relay", "neodymium_generator_coil", "teleporter_node", "circuit_fabricator", "creative_casing",
                     "mars_sandstone", "mars_sandstone_stairs", "mars_sandstone_slab", "mars_sandstone_wall", "smooth_mars_sandstone",
                     "smooth_mars_sandstone_stairs", "smooth_mars_sandstone_slab", "cut_mars_sandstone", "cut_mars_sandstone_slab", "chiseled_mars_sandstone"),
             // fishing
-            List.of("brass_fishing_rod", "desh_fishing_rod", "ostrum_fishing_rod",
-                    "light_kelpy_ball", "medium_kelpy_ball", "heavy_kelpy_ball", "acid_flakes"),
+            List.of("leaf_weaver_spider", "light_kelpy_ball", "medium_kelpy_ball", "heavy_kelpy_ball", "acid_flakes"),
             // materials
-            List.of("enderite_ingot", "creative_alloy", "creative_sheet", "resonant_echo", "polarized_winding", "polarized_core"),
+            List.of("enderite_ingot", "witherite_nugget", "luminous_quartz", "polished_luminous_quartz", "zinc_sheet", "overcharged_zinc", "overcharged_zinc_sheet", "creative_alloy", "creative_sheet", "resonant_echo", "polarized_winding", "polarized_core"),
             // circuits
             List.of("emerald_wafer", "amethyst_wafer", "ancient_metal_wafer", "emerald_circuit", "amethyst_circuit", "ancient_metal_circuit"),
             // food
-            List.of("crab_omelette", "blessed_crab_omelette", "moon_cheese_omelette"),
-            // spawn eggs
-            List.of("pelican_spawn_egg"));
+            List.of("crab_omelette", "blessed_crab_omelette", "moon_cheese_omelette"));
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("quicreate", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.quicreate"))

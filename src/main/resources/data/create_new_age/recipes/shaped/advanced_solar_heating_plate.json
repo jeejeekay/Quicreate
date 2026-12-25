@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "BCB",
+    "DED"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:quartz"
+    },
+    "B": {
+      "item": "create_new_age:copper_circuit"
+    },
+    "C": {
+      "item": "create_new_age:overcharged_golden_sheet"
+    },
+    "D": {
+      "item": "create:zinc_ingot"
+    },
+    "E": {
+      "item": "create_new_age:basic_solar_heating_plate"
+    }
+  },
+  "result": {
+    "item": "create_new_age:advanced_solar_heating_plate"
+  }
+}

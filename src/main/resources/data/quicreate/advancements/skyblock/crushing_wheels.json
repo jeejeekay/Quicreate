@@ -1,16 +1,16 @@
 {
-  "parent": "quicreate:skyblock/mechnanical_extruder",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create:crushing_wheel"
     },
     "title": {
-      "text": "Crushing is The New Sifting"
+      "text": "Crushing Wheels"
     },
     "description": {
-      "text": "2 Crushing Wheel"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

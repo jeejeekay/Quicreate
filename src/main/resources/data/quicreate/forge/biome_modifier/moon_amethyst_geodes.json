@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "ad_astra:lunar_wastelands",
+    "quicreate:lunar_cratered_maria"
+  ],
+  "features": "quicreate:moon_amethyst_geode",
+  "step": "local_modifications"
+}

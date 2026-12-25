@@ -1,16 +1,16 @@
 {
-  "parent": "quicreate:skyblock/cobblestone",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "minecraft:furnace"
     },
     "title": {
-      "text": "furnace"
+      "text": "Furnace"
     },
     "description": {
-      "text": "1 Furnace"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

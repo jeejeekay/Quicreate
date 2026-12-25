@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "ACA",
+    "DED"
+  ],
+  "key": {
+    "A": {
+      "item": "create_new_age:overcharged_diamond"
+    },
+    "B": {
+      "item": "quicreate:amethyst_circuit"
+    },
+    "C": {
+      "item": "create_new_age:advanced_energiser"
+    },
+    "D": {
+      "item": "create:copper_sheet"
+    },
+    "E": {
+      "item": "minecraft:lightning_rod"
+    }
+  },
+  "result": {
+    "item": "create_new_age:reinforced_energiser"
+  }
+}

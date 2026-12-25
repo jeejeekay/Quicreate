@@ -15,6 +15,10 @@
     {
       "type": "quicreate:outside_volcano",
       "margin": 24
+    },
+    {
+      "type": "quicreate:outside_sinkhole",
+      "margin": 6
     }
   ]
 }

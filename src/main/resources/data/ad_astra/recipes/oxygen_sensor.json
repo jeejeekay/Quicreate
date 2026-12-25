@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "AEA"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:ostrum_plate"
+    },
+    "B": {
+      "item": "ad_astra:fan"
+    },
+    "C": {
+      "item": "minecraft:redstone"
+    },
+    "D": {
+      "item": "quicreate:ancient_metal_circuit"
+    },
+    "E": {
+      "item": "create_new_age:magnetite_block"
+    }
+  },
+  "result": {
+    "item": "ad_astra:oxygen_sensor"
+  }
+}

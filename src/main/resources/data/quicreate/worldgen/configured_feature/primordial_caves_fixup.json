@@ -13,8 +13,14 @@
         "to": {
           "Name": "minecraft:mud"
         }
+      },
+      {
+        "from": "minecraft:stone",
+        "to": {
+          "Name": "ad_astra:glacio_stone"
+        }
       }
     ],
-    "max_y": 64
+    "max_y": 30
   }
 }

@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/hand_crank",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create:water_wheel"
@@ -8,9 +8,9 @@
       "text": "Water Wheel"
     },
     "description": {
-      "text": "Free rotation from flowing water"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

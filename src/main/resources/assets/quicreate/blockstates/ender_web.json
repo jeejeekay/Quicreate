@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "quicreate:block/ender_web"
+    },
+    "axis=z": {
+      "model": "quicreate:block/ender_web",
+      "y": 90
+    }
+  }
+}

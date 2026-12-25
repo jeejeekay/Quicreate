@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "minecraft:block/cobweb",
+    "particle": "minecraft:block/cobweb"
+  },
+  "render_type_fast": "minecraft:cutout"
+}

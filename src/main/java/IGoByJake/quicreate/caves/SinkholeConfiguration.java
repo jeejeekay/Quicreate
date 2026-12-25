@@ -14,10 +14,12 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
  * slope: how much wider (blocks of radius) the shaft is at the top than at the bottom, so the walls lean out;
  * funnel_depth / funnel_width: the top funnel_depth blocks flare out by up to funnel_width more at the rim;
  * tilt: how far (blocks) the shaft's middle drifts sideways from top to bottom, so it leans;
- * roughness: how far (blocks) the walls bulge in and out on the way down.
+ * roughness: how far (blocks) the walls bulge in and out on the way down;
+ * chance: one chunk in this many gets a sinkhole (worked out from the world seed, see {@link SinkholeField}).
  */
 public record SinkholeConfiguration(ResourceKey<Biome> target, int minRadius, int maxRadius, float stretch, int extraDepth,
-                                    float slope, int funnelDepth, int funnelWidth, float tilt, float roughness)
+                                    float slope, int funnelDepth, int funnelWidth, float tilt, float roughness,
+                                    int chance)
         implements FeatureConfiguration {
 
     public static final Codec<SinkholeConfiguration> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -30,6 +32,7 @@ public record SinkholeConfiguration(ResourceKey<Biome> target, int minRadius, in
             Codec.intRange(0, 48).optionalFieldOf("funnel_depth", 8).forGetter(SinkholeConfiguration::funnelDepth),
             Codec.intRange(0, 12).optionalFieldOf("funnel_width", 4).forGetter(SinkholeConfiguration::funnelWidth),
             Codec.floatRange(0, 24).optionalFieldOf("tilt", 12F).forGetter(SinkholeConfiguration::tilt),
-            Codec.floatRange(0, 6).optionalFieldOf("roughness", 2F).forGetter(SinkholeConfiguration::roughness)
+            Codec.floatRange(0, 6).optionalFieldOf("roughness", 2F).forGetter(SinkholeConfiguration::roughness),
+            Codec.intRange(1, 1000).optionalFieldOf("chance", 6).forGetter(SinkholeConfiguration::chance)
     ).apply(i, SinkholeConfiguration::new));
 }

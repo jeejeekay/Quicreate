@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:brass_sheet"
+    },
+    "B": {
+      "item": "create:golden_sheet"
+    },
+    "C": {
+      "item": "createsifter:zinc_mesh"
+    }
+  },
+  "result": {
+    "item": "createsifter:brass_mesh"
+  }
+}

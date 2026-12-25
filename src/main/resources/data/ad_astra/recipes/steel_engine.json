@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "ACA",
+    "ADA"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:steel_plate"
+    },
+    "B": {
+      "item": "create_new_age:copper_circuit"
+    },
+    "C": {
+      "item": "ad_astra:engine_frame"
+    },
+    "D": {
+      "item": "ad_astra:fan"
+    }
+  },
+  "result": {
+    "item": "ad_astra:steel_engine"
+  }
+}

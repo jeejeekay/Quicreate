@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "EFE"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:desh_plate"
+    },
+    "B": {
+      "item": "ad_astra:oxygen_loader"
+    },
+    "C": {
+      "item": "ad_astra:fan"
+    },
+    "D": {
+      "item": "quicreate:amethyst_circuit"
+    },
+    "E": {
+      "item": "ad_astra:steel_plate"
+    },
+    "F": {
+      "item": "ad_astra:etrionic_core"
+    }
+  },
+  "result": {
+    "item": "ad_astra:oxygen_distributor"
+  }
+}

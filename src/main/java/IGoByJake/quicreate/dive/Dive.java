@@ -29,7 +29,7 @@ import java.util.UUID;
 /**
  * Netherite space suit dive.
  * <ul>
- *   <li>Trigger (client, {@link DiveClient}): press sprint while moving in any direction except straight forward,
+ *   <li>Trigger (client, {@link DiveClient}): press sprint while moving sideways or backward (not forward or a forward diagonal),
  *       on the ground, wearing all four Netherite space suit pieces, not slowed.</li>
  *   <li>Dive: a burst of speed that way plus a small hop, in the crawling pose for {@link #POSE_TICKS}.</li>
  *   <li>Invincible to mob and projectile hits for {@link #INVULNERABLE_TICKS}; the diver sees a grey haze.</li>

@@ -106,17 +106,22 @@ public class KelpyBallJeiPlugin implements IModPlugin {
             JsonObject pool = root.getAsJsonArray("pools").get(0).getAsJsonObject();
             int[] rolls = range(pool.get("rolls"));
             JsonArray entries = pool.getAsJsonArray("entries");
+            // An expanded tag ("expand": true) is one entry per item in the game, each with the entry's weight.
             int totalWeight = 0;
             for (JsonElement e : entries) {
-                totalWeight += weight(e.getAsJsonObject());
+                JsonObject entry = e.getAsJsonObject();
+                totalWeight += weight(entry) * (expanded(entry) ? Math.max(1, stacks(entry).size()) : 1);
             }
             List<Drop> drops = new ArrayList<>();
             for (JsonElement e : entries) {
                 JsonObject entry = e.getAsJsonObject();
-                List<ItemStack> stacks = stacks(entry);
-                if (stacks.isEmpty()) {
+                List<ItemStack> all = stacks(entry);
+                if (all.isEmpty()) {
                     continue;
                 }
+                // an expanded tag stays one (cycling) slot, with the chance of getting any of its items
+                int share = weight(entry) * (expanded(entry) ? all.size() : 1);
+                List<ItemStack> stacks = all;
                 int[] count = {1, 1};
                 if (entry.has("functions")) {
                     for (JsonElement f : entry.getAsJsonArray("functions")) {
@@ -126,7 +131,7 @@ public class KelpyBallJeiPlugin implements IModPlugin {
                         }
                     }
                 }
-                drops.add(new Drop(stacks, totalWeight == 0 ? 0 : (float) weight(entry) / totalWeight, count[0], count[1]));
+                drops.add(new Drop(stacks, totalWeight == 0 ? 0 : (float) share / totalWeight, count[0], count[1]));
             }
             drops.sort((a, b) -> Float.compare(b.chance(), a.chance()));
             return new Contents(ball, rolls[0], rolls[1], drops);
@@ -152,9 +157,44 @@ public class KelpyBallJeiPlugin implements IModPlugin {
         return new int[]{(int) o.get("min").getAsFloat(), (int) o.get("max").getAsFloat()};
     }
 
+    private static boolean expanded(JsonObject entry) {
+        return "minecraft:tag".equals(entry.get("type").getAsString()) && entry.has("expand") && entry.get("expand").getAsBoolean();
+    }
+
+    /** Everything a nested loot table (a "minecraft:loot_table" entry) can give, from its first pool; shown as one slot. */
+    private static List<ItemStack> nested(String table) {
+        List<ItemStack> stacks = new ArrayList<>();
+        ResourceLocation id = ResourceLocation.tryParse(table);
+        if (id == null) {
+            return stacks;
+        }
+        String path = "/data/" + id.getNamespace() + "/loot_tables/" + id.getPath() + ".json";
+        try (InputStream in = KelpyBallJeiPlugin.class.getResourceAsStream(path)) {
+            if (in == null) {
+                return stacks;
+            }
+            JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+            for (JsonElement e : root.getAsJsonArray("pools").get(0).getAsJsonObject().getAsJsonArray("entries")) {
+                JsonObject entry = e.getAsJsonObject();
+                if (!"minecraft:loot_table".equals(entry.get("type").getAsString())) {
+                    stacks.addAll(stacks(entry));
+                }
+            }
+        } catch (Exception ex) {
+            Quicreate.LOGGER.error("JEI: couldn't read nested loot table {}", path, ex);
+        }
+        return stacks;
+    }
+
     private static List<ItemStack> stacks(JsonObject entry) {
         String type = entry.get("type").getAsString();
+        if (!entry.has("name")) {
+            return new ArrayList<>();
+        }
         String name = entry.get("name").getAsString();
+        if ("minecraft:loot_table".equals(type)) {
+            return nested(name);
+        }
         List<ItemStack> stacks = new ArrayList<>();
         if ("minecraft:tag".equals(type)) {
             TagKey<Item> tag = TagKey.create(Registries.ITEM, new ResourceLocation(name));

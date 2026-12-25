@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/connector",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create_new_age:basic_energiser"
@@ -8,9 +8,9 @@
       "text": "Energizer"
     },
     "description": {
-      "text": "1 Basic Energiser"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

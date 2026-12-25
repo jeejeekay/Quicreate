@@ -26,18 +26,11 @@ public final class QuicreateContent {
 
     public static final RegistryObject<EntityType<SwordBeamEntity>> SWORD_BEAM = ENTITIES.register("sword_beam",
             () -> EntityType.Builder.<SwordBeamEntity>of(SwordBeamEntity::new, MobCategory.MISC)
-                    .sized(0.5F, 0.5F)
+                    .sized(1.4F, 0.4F)
                     .clientTrackingRange(4)
-                    .updateInterval(2)
+                    .updateInterval(20)   // flies dead straight, so no corrections: they would make the crescent stutter
                     .build("sword_beam"));
 
-
-    /** The island's pelican: circles the player, brings the first string and the odd gift in its pouch (see pelican.Pelican). */
-    public static final RegistryObject<EntityType<IGoByJake.quicreate.pelican.Pelican>> PELICAN = ENTITIES.register("pelican",
-            () -> EntityType.Builder.<IGoByJake.quicreate.pelican.Pelican>of(IGoByJake.quicreate.pelican.Pelican::new, MobCategory.AMBIENT)
-                    .sized(0.9F, 0.9F)
-                    .clientTrackingRange(10)
-                    .build("pelican"));
 
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Quicreate.MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Quicreate.MODID);
@@ -52,6 +45,9 @@ public final class QuicreateContent {
             () -> BlockEntityType.Builder.of(PreviewItemBlock.PreviewItemBlockEntity::new, PREVIEW_GENERATOR_COIL.get()).build(null));
 
     public static final RegistryObject<Codec<KelpyFishingModifier>> KELPY_FISHING = LOOT_MODIFIERS.register("fishing_kelpy_balls", KelpyFishingModifier.CODEC);
+    /** Adds an item to every block in a tag (the Leaf Weaver Spider's 1% from leaves). */
+    public static final RegistryObject<Codec<IGoByJake.quicreate.loot.BlockTagDropModifier>> BLOCK_TAG_DROP =
+            LOOT_MODIFIERS.register("block_tag_drop", IGoByJake.quicreate.loot.BlockTagDropModifier.CODEC);
 
     private QuicreateContent() {
     }

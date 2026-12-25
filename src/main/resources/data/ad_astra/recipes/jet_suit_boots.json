@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "B B",
+    "B B"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:netherite_space_boots"
+    },
+    "B": {
+      "item": "ad_astra:calorite_plate"
+    }
+  },
+  "result": {
+    "item": "ad_astra:jet_suit_boots"
+  }
+}

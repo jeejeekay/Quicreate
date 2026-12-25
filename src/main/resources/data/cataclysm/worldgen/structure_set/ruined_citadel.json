@@ -1,18 +1,14 @@
 {
   "structures": [
     {
-      "structure": "cataclysm:ruined_citadel",
+      "structure": "quicreate:never",
       "weight": 1
     }
   ],
   "placement": {
-    "salt": 367895146,
-    "separation": 5,
-    "spacing": 30,
-    "type": "minecraft:random_spread"
-  },
-  "exclusion_zone": {
-    "chunk_count": 10,
-    "other_set": "minecraft:end_city"
+    "type": "minecraft:random_spread",
+    "salt": 1234567,
+    "spacing": 64,
+    "separation": 32
   }
 }

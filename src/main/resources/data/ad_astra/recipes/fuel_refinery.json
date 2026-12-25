@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "create_new_age:reactor_casing"
+    },
+    "B": {
+      "item": "create_new_age:copper_circuit"
+    },
+    "C": {
+      "item": "create:fluid_tank"
+    },
+    "D": {
+      "item": "create_new_age:nuclear_fuel"
+    }
+  },
+  "result": {
+    "item": "ad_astra:fuel_refinery"
+  }
+}

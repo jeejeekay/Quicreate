@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:calorite_plate"
+    },
+    "B": {
+      "item": "ad_astra:gas_tank"
+    },
+    "C": {
+      "item": "ad_astra:ostrum_tank"
+    }
+  },
+  "result": {
+    "item": "ad_astra:calorite_tank"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "quicreate:block/woven_web"
+    }
+  }
+}

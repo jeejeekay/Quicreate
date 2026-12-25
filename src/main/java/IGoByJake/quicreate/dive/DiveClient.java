@@ -39,8 +39,8 @@ public final class DiveClient {
         }
         int forward = (options.keyUp.isDown() ? 1 : 0) - (options.keyDown.isDown() ? 1 : 0);
         int left = (options.keyLeft.isDown() ? 1 : 0) - (options.keyRight.isDown() ? 1 : 0);
-        if ((forward == 0 && left == 0) || (forward == 1 && left == 0)) {
-            return; // standing still or straight forward: ordinary sprint
+        if (forward == 1 || (forward == 0 && left == 0)) {
+            return; // standing still, forward or a forward diagonal: ordinary sprint
         }
         long now = player.level().getGameTime();
         if (now - lastDive < Dive.COOLDOWN_TICKS || !player.onGround() || !Dive.canDive(player)) {

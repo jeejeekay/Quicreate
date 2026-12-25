@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/blank_circuit",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create_new_age:copper_circuit"
@@ -8,11 +8,11 @@
       "text": "Copper Circuit"
     },
     "description": {
-      "text": "Overcharged iron wire and quartz, three times"
+      "text": ""
     },
     "frame": "goal",
     "show_toast": true,
-    "announce_to_chat": true,
+    "announce_to_chat": false,
     "hidden": true
   },
   "criteria": {

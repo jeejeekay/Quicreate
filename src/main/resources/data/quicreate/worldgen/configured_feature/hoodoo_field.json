@@ -43,13 +43,8 @@
       "height_min": 30,
       "height_max": 40,
       "height_step": 3,
-      "sandstone_share": 0.6,
-      "band_thickness": 2,
-      "cobblestone_share": 0.15,
-      "thin_band_chance": 0.25,
-      "band_wave": 5.0,
-      "band_wave_scale": 30.0,
-      "conglomerate_share": 0.1
+      "sandstone_share": 0.7,
+      "band_thickness": 2
     },
     "details": {
       "window_spacing": 18,
@@ -72,9 +67,7 @@
       "blackout_ticks": 20,
       "sway": 3,
       "leash": 48,
-      "respawn_ticks": 6000,
-      "calm_radius": 66.0,
-      "fade_ticks": 100
+      "respawn_ticks": 6000
     },
     "mobs": {
       "koboleton_group": 3,
@@ -90,14 +83,6 @@
       "funnel_width": 3,
       "tilt": 6.0,
       "roughness": 1.5
-    },
-    "plaza": {
-      "pad_half": 52,
-      "dune_height_min": 2.0,
-      "dune_height_max": 3.0,
-      "dune_radius": 7.0,
-      "dune_spacing": 16,
-      "dune_chance": 0.7
     }
   }
 }

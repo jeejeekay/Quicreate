@@ -1,0 +1,123 @@
+{
+  "name": "3A - Sifting",
+  "icon": "createsifter:sifter",
+  "category": "quicreate:sky",
+  "sortnum": 2,
+  "advancement": "quicreate:skyblock/andesite_alloy",
+  "turnin": "quicreate:book_done/sky/sifting",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Sifting",
+      "text": "A Millstone grinds cobblestone into gravel, gravel into sand and sand into dust.$(br2)Sift those with a mesh. Every block and mesh gives different drops, and each mesh is made from the one before it.$(br2)A sifter under water has its own drops."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:sky/sifting#millstone)Millstone$(/l)$(li)$(l:sky/sifting#sifter)Sifter$(/l)$(li)$(l:sky/sifting#string_mesh)String Mesh$(/l)$(li2)$(l:sky/sifting#iron)Iron$(/l)$(li2)$(l:sky/sifting#copper)Copper$(/l)$(li)$(l:sky/sifting#andesite_mesh)Andesite Mesh$(/l)$(li2)$(l:sky/sifting#zinc)Zinc$(/l)$(li)$(l:sky/sifting#zinc_mesh)Zinc Mesh$(/l)$(li2)$(l:sky/sifting#gold)Gold$(/l)$(li2)$(l:sky/sifting#redstone)Redstone$(/l)$(li)$(l:sky/sifting#brass_mesh)Brass Mesh$(/l)$(li2)$(l:sky/sifting#thorium)Thorium$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "millstone",
+      "title": "Millstone",
+      "item": "create:millstone",
+      "text": "Toss stuff inside to crush it.$(br2)Cobblestone to gravel, gravel to sand, sand to dust.",
+      "trigger": "quicreate:skyblock/millstone"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "sifter",
+      "title": "Sifter",
+      "item": "createsifter:sifter",
+      "text": "The sifter is the core of resource generation here.$(br2)Add a mesh, and a siftable material such as gravel or sand and it shakes out free stuff!$(br2)When powered.",
+      "trigger": "quicreate:skyblock/sifter"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "string_mesh",
+      "title": "String Mesh",
+      "item": "createsifter:string_mesh",
+      "text": "$(l)Gravel:$() iron and copper nuggets, coal, flint$(br)$(l)Dirt:$() seeds$(br2)You can waterlog the sifter too!$(br)$(l)Wet dirt:$() saplings, bamboo",
+      "trigger": "quicreate:skyblock/string_mesh"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "iron",
+      "role": "sub",
+      "title": "Iron",
+      "item": "minecraft:iron_nugget",
+      "text": "Iron is Iron. $(br2)Can use it for iron related things, yep.",
+      "trigger": "quicreate:skyblock/iron"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "copper",
+      "role": "sub",
+      "title": "Copper",
+      "item": "create:copper_nugget",
+      "text": "Copper opens up heat generation in the tech tree!$(br2)Copper can make machines that replace blaze burners to get heated recipes.",
+      "trigger": "quicreate:skyblock/copper"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "andesite_mesh",
+      "title": "Andesite Mesh",
+      "item": "createsifter:andesite_mesh",
+      "text": "Can sift Sand and waterlog the sifter!$(br2)$(l)Sand:$() zinc nuggets$(br)$(l)Gravel:$() more iron and copper$(br)$(l)Wet gravel:$() clay, slime, rubber.$(br)Rubber works the same as dried kelp for making create items.",
+      "trigger": "quicreate:skyblock/andesite_mesh"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "zinc",
+      "role": "sub",
+      "title": "Zinc",
+      "item": "create:zinc_nugget",
+      "text": "Zinc is the gate for electrical power generation. With zinc you can start making electricity and powered motors!",
+      "trigger": "quicreate:skyblock/zinc"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "zinc_mesh",
+      "title": "Zinc Mesh",
+      "item": "createsifter:zinc_mesh",
+      "text": "Can now sift Dust!$(br2)$(l)Sand:$() gold nuggets, quartz$(br)$(l)Dust:$() redstone, gunpowder$(br)$(l)Gravel:$() crushed copper and iron",
+      "trigger": "quicreate:skyblock/zinc_mesh"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "gold",
+      "role": "sub",
+      "title": "Gold",
+      "item": "minecraft:gold_nugget",
+      "text": "Gold is just a tech gate, it gets used in random things.",
+      "trigger": "quicreate:skyblock/gold"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "redstone",
+      "role": "sub",
+      "title": "Redstone",
+      "item": "minecraft:redstone",
+      "text": "Comes from dust! $(br2)Not every mesh upgrade is actually better for everything, the zinc mesh actually has the best return on redstone.",
+      "trigger": "quicreate:skyblock/redstone"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "brass_mesh",
+      "title": "Brass Mesh",
+      "item": "createsifter:brass_mesh",
+      "text": "$(l)Gravel:$() thorium$(br)$(l)Sand:$() emeralds, crushed gold$(br)$(l)Dust:$() glowstone, powdered obsidian",
+      "trigger": "quicreate:skyblock/brass_mesh"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "thorium",
+      "role": "sub",
+      "title": "Thorium",
+      "item": "create_new_age:thorium",
+      "text": "The precursor for nuclear heat, you can make a lot of heat with this!",
+      "trigger": "quicreate:skyblock/thorium"
+    }
+  ]
+}

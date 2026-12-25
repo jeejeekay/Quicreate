@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quicreate Recipe Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="cog"></span>Quicreate Recipe Studio</div>
+  <nav class="tabs" id="tabs">
+    <a href="#items" data-view="items">Items</a>
+    <a href="#types" data-view="types">Recipe types</a>
+    <a href="#loot" data-view="loot">Loot tables</a>
+    <a href="#book" data-view="book">Book</a>
+    <a href="#ages" data-view="ages">Ages &amp; materials</a>
+    <a href="#changes" data-view="changes">Changes</a>
+    <a href="#problems" data-view="problems">Problems <span id="probCount" class="pill"></span></a>
+  </nav>
+  <div class="status" id="status">Loading…</div>
+  <button class="btn" id="toggleSheet" title="Show or hide the worksheet">Worksheet</button>
+  <button class="btn" id="reindex" title="Re-read jars, Quicreate source and scripts">Reindex</button>
+</header>
+<main class="layout">
+  <aside class="browser">
+    <div class="searchbar">
+      <input id="search" type="search" placeholder="Search · @mod · #tag" autocomplete="off" spellcheck="false">
+      <label class="chk"><input type="checkbox" id="onlyRecipes"> has recipes</label>
+    </div>
+    <div class="techfilters" id="techFilters"></div>
+    <div class="gridopts" id="gridOpts"></div>
+    <div class="gridinfo" id="gridInfo"></div>
+    <div class="itemgrid" id="grid"></div>
+  </aside>
+  <section class="page" id="page"></section>
+  <div class="split" id="split" title="Drag to resize the worksheet"></div>
+  <section class="sheet" id="sheet"></section>
+</main>
+<div class="tooltip" id="tip"></div>
+<script src="/web/models.js"></script>
+<script src="/web/groups.js"></script>
+<script src="/web/app.js"></script>
+<script src="/web/conflicts.js"></script>
+<script src="/web/loot.js"></script>
+<script src="/web/worksheet.js"></script>
+<script src="/web/tech.js"></script>
+<script src="/web/edit.js"></script>
+<script src="/web/book.js"></script>
+</body>
+</html>

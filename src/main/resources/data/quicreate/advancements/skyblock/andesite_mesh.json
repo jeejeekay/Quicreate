@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/mesh",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "createsifter:andesite_mesh"
@@ -8,9 +8,9 @@
       "text": "Andesite Mesh"
     },
     "description": {
-      "text": "Different meshes get more materials!"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

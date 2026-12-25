@@ -1,0 +1,105 @@
+{
+  "name": "Why go to the moon",
+  "icon": "ad_astra:moon_globe",
+  "category": "quicreate:about_all_this",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Ad Astra Changes",
+      "text": "Now we're talking. $(br2)Everyone loves a space mod.$(br2)Especially the barren useless planets you spend so much time getting to, before leaving.$(br2)Surprise, I changed some stuff."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "ad_astra:moon_globe",
+      "link_recipe": true,
+      "text": "So there will be \"Spoilers\" past here,$(br2) but honestly I'm just going to be pitching why this pack is even worth your time, so I recommend reading on if you like reading and then going see this stuff for yourself if it sounds worth it.",
+      "title": "The second page"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "anchor": "the_moooon",
+      "multiblock": {
+        "pattern": [
+          [
+            "0"
+          ]
+        ],
+        "mapping": {
+          "0": "ad_astra:moon_globe"
+        }
+      },
+      "text": "Wait no, not our plan.",
+      "name": "WE STEAL THE MOON"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "",
+      "text": "The moon is not the best place to begin the pitch since it's the learning planet, but it works.$(br2)So the moon is where you'll find the new End Temple, replacing a stronghold. $(br2)End temples have their portals front and center, but are guarded by Ender Golems and infested with Maptera."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Endermaptera",
+      "text": "Now you could run right past these hazards, and go for the portal...",
+      "entity": "cataclysm:endermaptera"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "quicreate:maptera_razor_sword",
+      "link_recipe": true,
+      "text": "But I added CONTENT.$(br2)These end temple guards drop delicious unique loot used as crafting ingredients for busted weapons.$(br2)This Razor sword is made from their bits, swings fast, Works as shears, and..."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "",
+      "multiblock": {
+        "pattern": [
+          [
+            "XXXX"
+          ],
+          [
+            "X0WX"
+          ],
+          [
+            "XWWX"
+          ],
+          [
+            "XWWX"
+          ]
+        ],
+        "mapping": {
+          "0": "quicreate:ender_web[axis=z]",
+          "W": "quicreate:ender_web[axis=z]",
+          "X": "cataclysm:dungeon_block"
+        }
+      },
+      "text": "Is the only way to cut through the Maptera Webbed doorways!"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Yes I added a sword, $(br2)then I added a door that makes you craft that specific sword to open it. Game of the year right here.$(br2)but there's a Cataclysm Boss through the door in the basement!"
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Ender Guardian",
+      "text": "This is the Boss, they're neat. $(br2)Thanks L_Ender!",
+      "entity": "cataclysm:ender_guardian"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "",
+      "text": "The moon (and every other planet) has been given some terrain overhauls as well, new biomes because they needed some variety, and a dedicated (Alex's) cave biome with relevant tech loot. $(br2)The moon has the Deep Dark! The loot in the ancient cities is more relevant now, echo shards do tech stuff."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:warden",
+      "name": "The Warden",
+      "text": "The Warden is on the moon too! $(br)Since the cities are here and all..."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "",
+      "text": "So mobs drop crafting ingredients, the cave loot is for upgraded tech stuff, this is kind of going to be the flow. $(br2)I fluff up the planets put some stuff there and dress it up.$(br2)We start going nuts with Mars."
+    }
+  ]
+}

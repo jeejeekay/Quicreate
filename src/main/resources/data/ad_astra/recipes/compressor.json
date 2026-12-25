@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "AEA"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:calorite_plate"
+    },
+    "B": {
+      "item": "create:mechanical_press"
+    },
+    "C": {
+      "item": "quicreate:ancient_metal_circuit"
+    },
+    "D": {
+      "item": "create:railway_casing"
+    },
+    "E": {
+      "item": "ad_astra:etrionic_core"
+    }
+  },
+  "result": {
+    "item": "ad_astra:compressor"
+  }
+}

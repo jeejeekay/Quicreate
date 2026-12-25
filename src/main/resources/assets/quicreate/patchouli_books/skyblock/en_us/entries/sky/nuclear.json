@@ -1,0 +1,97 @@
+{
+  "name": "9 - Nuclear",
+  "icon": "create_new_age:reactor_rod",
+  "category": "quicreate:sky",
+  "sortnum": 9,
+  "advancement": "quicreate:skyblock/thorium",
+  "turnin": "quicreate:book_done/sky/nuclear",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Nuclear",
+      "text": "Reactor rods make heat day and night.$(br2)Every side of a rod must touch a reactor part, and heat vents must carry the heat away or it builds up."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:sky/nuclear#reactor_casing)Reactor Casing$(/l)$(li)$(l:sky/nuclear#nuclear_fuel)Nuclear Fuel$(/l)$(li)$(l:sky/nuclear#reactor_rod)Reactor Rod$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "reactor_casing",
+      "title": "Reactor Casing",
+      "item": "create_new_age:reactor_casing",
+      "text": "Energised bricks with an iron sheet, pressed. The shell of the reactor.",
+      "trigger": "quicreate:skyblock/reactor_casing"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "nuclear_fuel",
+      "title": "Nuclear Fuel",
+      "item": "create_new_age:nuclear_fuel",
+      "text": "Crush thorium into radioactive thorium, then press it onto an iron sheet.",
+      "trigger": "quicreate:skyblock/nuclear_fuel"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "reactor_rod",
+      "title": "Reactor Rod",
+      "item": "create_new_age:reactor_rod",
+      "text": "Burns nuclear fuel into heat. A Fuel Acceptor loads it and Heat Vents cool it.",
+      "trigger": "quicreate:skyblock/reactor_rod"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "A small reactor",
+      "multiblock": {
+        "pattern": [
+          [
+            "     ",
+            "  HHH",
+            "  JJJ",
+            "  JJJ",
+            "  JJJ",
+            "  HHH",
+            "     "
+          ],
+          [
+            "   A ",
+            "  HIH",
+            "  JLJ",
+            "  JLJ",
+            "  JLJ",
+            "  HKH",
+            "   F "
+          ],
+          [
+            "     ",
+            "  HHH",
+            "0 HHH",
+            "G HHH",
+            "G HHH",
+            "C HHH",
+            "EDDB "
+          ]
+        ],
+        "mapping": {
+          "0": "create_new_age:heater[blaze=none]",
+          "A": "create:andesite_funnel[extracting=true,facing=north,powered=false,waterlogged=false]",
+          "B": "create_new_age:heat_pipe[down=false,east=false,north=false,south=false,up=true,west=true]",
+          "C": "create_new_age:heat_pipe[down=false,east=false,north=true,south=true,up=false,west=false]",
+          "D": "create_new_age:heat_pipe[down=false,east=true,north=false,south=false,up=false,west=true]",
+          "E": "create_new_age:heat_pipe[down=false,east=true,north=true,south=false,up=false,west=false]",
+          "F": "create_new_age:heat_pipe[down=true,east=false,north=true,south=false,up=false,west=false]",
+          "G": "create_new_age:heater[blaze=none]",
+          "H": "create_new_age:reactor_casing",
+          "I": "create_new_age:reactor_fuel_acceptor",
+          "J": "create_new_age:reactor_glass",
+          "K": "create_new_age:reactor_heat_vent[facing=south]",
+          "L": "create_new_age:reactor_rod[axis=z,lit=false]"
+        }
+      },
+      "enable_visualize": true,
+      "text": "Rods in a casing, with a fuel acceptor, a heat vent and heat pipes."
+    }
+  ]
+}

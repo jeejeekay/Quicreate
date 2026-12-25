@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "AEA"
+  ],
+  "key": {
+    "A": {
+      "item": "cataclysm:witherite_ingot"
+    },
+    "B": {
+      "item": "ad_astra:calorite_engine"
+    },
+    "C": {
+      "item": "quicreate:ancient_metal_circuit"
+    },
+    "D": {
+      "item": "minecraft:blast_furnace"
+    },
+    "E": {
+      "item": "ad_astra:etrionic_core"
+    }
+  },
+  "result": {
+    "item": "ad_astra:etrionic_blast_furnace"
+  }
+}

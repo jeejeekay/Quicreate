@@ -1,0 +1,45 @@
+{
+  "name": "8 - Circuits",
+  "icon": "create_new_age:copper_circuit",
+  "category": "quicreate:sky",
+  "sortnum": 8,
+  "advancement": "quicreate:skyblock/precision_mechanism",
+  "turnin": "quicreate:book_done/sky/circuits",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Circuits",
+      "text": "Circuits are built by sequenced assembly: deployers add parts to a base, round after round.$(br2)Each circuit goes into the next one, and into most machines from here on."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:sky/circuits#blank_circuit)Blank Circuit$(/l)$(li)$(l:sky/circuits#copper_circuit)Copper Circuit$(/l)$(li)$(l:sky/circuits#emerald_circuit)Emerald Circuit$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "blank_circuit",
+      "title": "Blank Circuit",
+      "item": "create_new_age:blank_circuit",
+      "text": "Overcharged golden sheet, copper wire and plastic. Plastic is card bits and blaze powder, compacted over heat.",
+      "trigger": "quicreate:skyblock/blank_circuit"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "copper_circuit",
+      "title": "Copper Circuit",
+      "item": "create_new_age:copper_circuit",
+      "text": "A blank circuit, overcharged iron wire and quartz, three rounds.",
+      "trigger": "quicreate:skyblock/copper_circuit"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "emerald_circuit",
+      "title": "Emerald Circuit",
+      "item": "quicreate:emerald_circuit",
+      "text": "An emerald wafer, electron tubes and copper circuits, three rounds.",
+      "trigger": "quicreate:skyblock/emerald_circuit"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/boiler",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create_new_age:heater"
@@ -8,9 +8,9 @@
       "text": "Heater"
     },
     "description": {
-      "text": "Whats a Blaze Burner!"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

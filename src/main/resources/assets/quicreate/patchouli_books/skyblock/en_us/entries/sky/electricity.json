@@ -1,0 +1,122 @@
+{
+  "name": "7 - Electricity",
+  "icon": "create_new_age:generator_coil",
+  "category": "quicreate:sky",
+  "sortnum": 7,
+  "advancement": "quicreate:skyblock/zinc",
+  "turnin": "quicreate:book_done/sky/electricity",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Electricity",
+      "text": "A Generator Coil makes power while it spins next to Magnetite, up to 12 blocks a coil.$(br2)Carbon Brushes on the end of the coil collect the power, and Connectors carry it by wire."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:sky/electricity#generator_coil)Generator Coil$(/l)$(li)$(l:sky/electricity#carbon_brushes)Carbon Brushes$(/l)$(li)$(l:sky/electricity#connector)Connector$(/l)$(li)$(l:sky/electricity#energizer)Energizer$(/l)$(li)$(l:sky/electricity#motor)Motor$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "generator_coil",
+      "title": "Generator Coil",
+      "item": "create_new_age:generator_coil",
+      "text": "A generator coil is used to create electricity.$(br2)place it near magnetic blocks like $(item)Magnetite Block$() and connect $(item)Carbon Brushes$() to output ⚡. faster spinning = more ⚡.",
+      "trigger": "quicreate:skyblock/generator_coil"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Generator",
+      "multiblock": {
+        "pattern": [
+          [
+            "     ",
+            "  M  ",
+            "  M  ",
+            "  M  ",
+            "     "
+          ],
+          [
+            "  M  ",
+            "     ",
+            "     ",
+            "     ",
+            "  M  "
+          ],
+          [
+            "  M  ",
+            "     ",
+            "  0I ",
+            "     ",
+            "  M  "
+          ],
+          [
+            "  M  ",
+            "     ",
+            "     ",
+            "     ",
+            "  M  "
+          ],
+          [
+            "     ",
+            "  M  ",
+            "  M  ",
+            "  M  ",
+            "     "
+          ]
+        ],
+        "mapping": {
+          "0": "quicreate:preview_generator_coil[axis=z]",
+          "A": "create:large_cogwheel[axis=x,waterlogged=false]",
+          "B": "create:metal_girder[axis=x,bottom=true,top=false,waterlogged=false,x=true,z=false]",
+          "C": "create:metal_girder[axis=y,bottom=true,top=true,waterlogged=false,x=false,z=false]",
+          "D": "create:metal_girder[axis=y,bottom=true,top=true,waterlogged=false,x=true,z=false]",
+          "E": "create:metal_girder_encased_shaft[axis=z,bottom=false,top=false,waterlogged=false]",
+          "F": "create:shaft[axis=x,waterlogged=false]",
+          "G": "create:stressometer[axis_along_first=false,facing=east]",
+          "H": "create_new_age:basic_motor[facing=east]",
+          "I": "create_new_age:carbon_brushes[facing=north]",
+          "J": "create_new_age:electrical_connector[facing=down]",
+          "K": "create_new_age:electrical_connector[facing=up]",
+          "L": "quicreate:preview_generator_coil[axis=z]",
+          "M": "create_new_age:magnetite_block"
+        }
+      },
+      "enable_visualize": true,
+      "text": "Coil surrounded by magnetite. Stronger magnets make more power."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "carbon_brushes",
+      "title": "Carbon Brushes",
+      "item": "create_new_age:carbon_brushes",
+      "text": "The power comes out these brushes rather than the coil, $(br)so attach your machines to this or use connectors.",
+      "trigger": "quicreate:skyblock/carbon_brushes"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "connector",
+      "title": "Connector",
+      "item": "create_new_age:electrical_connector",
+      "text": "Wires will carry ⚡ between connectors to your machines.",
+      "trigger": "quicreate:skyblock/connector"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "energizer",
+      "title": "Energizer",
+      "item": "create_new_age:basic_energiser",
+      "text": "Used to charge items in recipes with power and rpm. you can stick it straight onto a charged carbon brush with a depot under.$(br2)THIS IS THE THING YOU NEED TO BUILD FOR RECIPES.",
+      "trigger": "quicreate:skyblock/energizer"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "motor",
+      "title": "Motor",
+      "item": "create_new_age:basic_motor",
+      "text": "Power in through connectors, rotation out, anywhere.",
+      "trigger": "quicreate:skyblock/motor"
+    }
+  ]
+}

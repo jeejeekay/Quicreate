@@ -1,0 +1,46 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "quicreate:luminous_quartz"
+  },
+  "transitionalItem": {
+    "item": "quicreate:luminous_quartz"
+  },
+  "sequence": [
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "quicreate:luminous_quartz"
+        }
+      ],
+      "results": [
+        {
+          "item": "quicreate:luminous_quartz"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "quicreate:luminous_quartz"
+        },
+        {
+          "tag": "create:sandpaper"
+        }
+      ],
+      "results": [
+        {
+          "item": "quicreate:luminous_quartz"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "quicreate:polished_luminous_quartz"
+    }
+  ],
+  "loops": 1
+}

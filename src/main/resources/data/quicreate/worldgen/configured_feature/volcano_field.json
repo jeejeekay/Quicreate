@@ -34,25 +34,29 @@
       "upper_levels": 2,
       "underground": 2,
       "underground_step": 8,
-      "width": 4.0,
+      "width": 6.0,
       "height": 5,
-      "arcs": 5,
-      "arc_chance": 0.7,
-      "extra_stairs": 1,
+      "lane_pitch": 10,
+      "cell_length": 12.0,
+      "stairs_per_level": 2,
       "stair_slope": 0.6,
-      "wobble": 3.0,
-      "wobble_scale": 22.0,
-      "min_wall": 12
+      "min_wall": 12,
+      "tube_depth": 2
+    },
+    "halls": {
+      "alternates": 0.6,
+      "dead_ends": 0.07,
+      "dead_end_length": 3,
+      "loops": 0.05
     },
     "openings": {
-      "entrances": 8,
+      "entrances": 12,
       "crater_openings": 5,
       "windows": 2,
       "ledge_width": 3.0,
       "ledge_depth": 2.0,
       "chambers": 2,
-      "chamber_radius": 4.0,
-      "spurs": 2
+      "chamber_radius": 5.0
     },
     "factory": {
       "submerge": 6,
@@ -63,9 +67,9 @@
       "window_every": 3
     },
     "mobs": {
-      "watcher_limit": 6,
-      "prowler_limit": 3,
-      "radius": 96
+      "hunt": 128,
+      "leash": 24,
+      "respawn_ticks": 6000
     }
   }
 }

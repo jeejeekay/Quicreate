@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/rocket_parts",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "ad_astra:tier_1_rocket"
@@ -8,11 +8,11 @@
       "text": "Rocket"
     },
     "description": {
-      "text": "Built in the NASA Workbench"
+      "text": ""
     },
     "frame": "goal",
     "show_toast": true,
-    "announce_to_chat": true,
+    "announce_to_chat": false,
     "hidden": true
   },
   "criteria": {

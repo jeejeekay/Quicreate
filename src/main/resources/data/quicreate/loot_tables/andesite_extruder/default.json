@@ -12,12 +12,12 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:cobblestone",
-          "weight": 20
+          "weight": 30
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:andesite",
-          "weight": 12
+          "weight": 10
         },
         {
           "type": "minecraft:item",
@@ -32,27 +32,27 @@
         {
           "type": "minecraft:item",
           "name": "create:limestone",
-          "weight": 8
+          "weight": 10
         },
         {
           "type": "minecraft:item",
           "name": "create:scoria",
-          "weight": 8
+          "weight": 10
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:tuff",
-          "weight": 6
+          "weight": 10
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:calcite",
-          "weight": 4
+          "weight": 10
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:cobbled_deepslate",
-          "weight": 2
+          "weight": 10
         }
       ]
     }

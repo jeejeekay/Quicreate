@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:desh_plate"
+    },
+    "B": {
+      "item": "ad_astra:steel_plate"
+    },
+    "C": {
+      "item": "createsifter:brass_mesh"
+    }
+  },
+  "result": {
+    "item": "createsifter:advanced_brass_mesh"
+  }
+}

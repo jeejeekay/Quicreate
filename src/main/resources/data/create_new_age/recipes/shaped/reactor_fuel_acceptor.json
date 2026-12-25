@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "create_new_age:reactor_casing"
+    },
+    "B": {
+      "item": "create:andesite_funnel"
+    },
+    "C": {
+      "item": "ad_astra:steel_plate"
+    },
+    "D": {
+      "item": "create_new_age:copper_circuit"
+    }
+  },
+  "result": {
+    "item": "create_new_age:reactor_fuel_acceptor"
+  }
+}

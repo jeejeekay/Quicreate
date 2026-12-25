@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "BBB",
+    "CCC"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:tinted_glass"
+    },
+    "B": {
+      "item": "ad_astra:etrium_nugget"
+    },
+    "C": {
+      "item": "ad_astra:steel_plate"
+    }
+  },
+  "result": {
+    "item": "ad_astra:photovoltaic_etrium_cell"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "AEA"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:calorite_plate"
+    },
+    "B": {
+      "item": "create_new_age:generator_coil"
+    },
+    "C": {
+      "item": "quicreate:ancient_metal_circuit"
+    },
+    "D": {
+      "item": "minecraft:furnace"
+    },
+    "E": {
+      "item": "ad_astra:etrionic_core"
+    }
+  },
+  "result": {
+    "item": "ad_astra:coal_generator"
+  }
+}

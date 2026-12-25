@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "ACA",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "item": "quicreate:overcharged_zinc_sheet"
+    },
+    "B": {
+      "item": "minecraft:string"
+    },
+    "C": {
+      "item": "create_new_age:overcharged_iron_sheet"
+    }
+  },
+  "result": {
+    "item": "orefishfarm:squid_spinner"
+  }
+}

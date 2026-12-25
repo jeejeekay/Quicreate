@@ -1,0 +1,77 @@
+{
+  "name": "Moving to Mars",
+  "icon": "ad_astra:mars_globe",
+  "category": "quicreate:about_all_this",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:multiblock",
+      "anchor": "moving_to_mars",
+      "name": "",
+      "multiblock": {
+        "pattern": [
+          [
+            "0"
+          ]
+        ],
+        "mapping": {
+          "0": "ad_astra:mars_globe"
+        }
+      },
+      "text": "Don't move to Mars, there's a later planet with Oxygen and nature just for that.",
+      "title": "Moving to Mars"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mars is Death",
+      "text": "So mars is a desert parallel. We dropped the Cataclysm Cursed Pyramid here.$(br2)Felt boring so we put it in the center of a maze.$(br2)Even more boring, so we put cursed patrolling sandstorms in there to chase you through the maze into crowds of Kobolotons."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:kobolediator",
+      "text": "Now it's a little nuts, this isn't a koboloton though, this ones for later. Also excuse me, get that outta my face.",
+      "name": "One for later",
+      "scale": 1
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:vitality_ankh",
+      "link_recipe": true,
+      "text": "We've also tried to build on some of what is already in cataclysm.$(br2)Raiding a smaller koboleton camp, you can find the vitality ankh.$(br)It lets you see the sandstorm's cursed core to better avoid it."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:necklace_of_the_desert",
+      "link_recipe": true,
+      "text": "Then, after defeating the ancient remnant, $(br2)The $(item)Necklace of the desert$() changes and give you immunity to the sandstorm, and the ability to bottle it, to make $(item)Sandstorm in a Bottle$()s!$(br2)wow integration, wild."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Moving on",
+      "text": "We can't get stuck on cataclysm, there's too much to say.",
+      "entity": "mowziesmobs:bluff"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "mowziesmobs:sculptor",
+      "name": "TONGBIIII",
+      "text": "Tongbi the sculptor lives in a big monastery, that's just around."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Whats he got",
+      "text": "When you find him, he will give you a mars gravity platforming challenge!$(br2)rewarding you with the crazy busted digging glove, it's so good. Just go get it. It's like spectator mode."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "ad_astra:tier_2_rocket",
+      "name": "Rockets",
+      "text": "Ok oops I forgot earlier, and also it's boring tech stuff but,"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "",
+      "text": "You have to fight the kobolds to get their metals to make the new rocket to move on. $(br2)This planet is the point where you now have to engage with something besides digging.$(br2)Not the boss though, regular kobolotons will drop the resources you need. The boss is for infinite sandpaper $(#1e6b2a)(bottled sandstorm)$()"
+    }
+  ]
+}

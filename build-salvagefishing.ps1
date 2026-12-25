@@ -4,10 +4,19 @@
 # The Gradle output is saved to salvagefishing-build-log.txt here, so Claude can read it if the build fails.
 
 param(
-    [string]$Instance = "C:\Users\Owner\AppData\Roaming\PrismLauncher\instances\Quicreate Skyblock RFA  0.9.0\minecraft"
+    [string]$Instance = "C:\Users\Owner\AppData\Roaming\PrismLauncher\instances\Quicreate SortaSkyblock - Full Release\minecraft"
 )
 
 $ErrorActionPreference = "Stop"
+
+# Keep the window open at the end, so messages and errors can be read.
+function Done([int]$code = 0) { Write-Host ""; Read-Host "Press Enter to close" | Out-Null; exit $code }
+trap {
+    Write-Host ""
+    Write-Host "ERROR: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host $_.InvocationInfo.PositionMessage
+    Done 1
+}
 Set-Location $PSScriptRoot
 $zip = Join-Path $PSScriptRoot 'salvagefishing-project.zip'
 $dest = Join-Path (Split-Path $PSScriptRoot -Parent) 'SalvageFishing'
@@ -56,7 +65,7 @@ if ($code -ne 0) {
     Write-Host "BUILD FAILED. The errors:" -ForegroundColor Red
     Select-String -Path $log -Pattern 'error:|FAILURE|What went wrong' -Context 0,3 | Select-Object -First 15 | ForEach-Object { $_.ToString() }
     Write-Host "The full output is in salvagefishing-build-log.txt. Nothing was installed." -ForegroundColor Red
-    exit 1
+    Done 1
 }
 
 Write-Host "3/4 Finding the jar..." -ForegroundColor Cyan
@@ -71,3 +80,4 @@ Get-ChildItem $mods -Filter "divefishing-*.jar" | Remove-Item  # its old name
 Copy-Item $jar.FullName $mods
 Write-Host "Installed $($jar.Name) into the pack." -ForegroundColor Green
 if (Test-Path $zip) { Remove-Item -Force $zip }
+Done 0

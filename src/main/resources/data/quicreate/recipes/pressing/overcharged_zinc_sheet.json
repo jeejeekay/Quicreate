@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "quicreate:overcharged_zinc"
+    }
+  ],
+  "results": [
+    {
+      "item": "quicreate:overcharged_zinc_sheet"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "prowler_saw_attack": {
+    "replace": true,
+    "subtitle": "prowler_saw_attack.sub",
+    "sounds": [{ "name": "cataclysm:entity/prowler_saw_attack", "volume": 2.5 }]
+  },
+  "prowler_saw_spin_attack": {
+    "replace": true,
+    "subtitle": "prowler_saw_spin_attack.sub",
+    "sounds": [{ "name": "cataclysm:entity/prowler_saw_spin_attack", "volume": 2.5 }]
+  }
+}

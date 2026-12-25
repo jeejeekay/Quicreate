@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "ADA",
+    "AEA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:copper_sheet"
+    },
+    "B": {
+      "item": "minecraft:string"
+    },
+    "D": {
+      "item": "minecraft:nautilus_shell"
+    },
+    "E": {
+      "item": "minecraft:copper_block"
+    }
+  },
+  "result": {
+    "item": "orefishfarm:shell_sinker"
+  }
+}

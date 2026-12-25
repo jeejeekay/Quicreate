@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/steel_plates",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "ad_astra:launch_pad"
@@ -8,9 +8,9 @@
       "text": "Launch Pad"
     },
     "description": {
-      "text": "1 Launch Pad"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

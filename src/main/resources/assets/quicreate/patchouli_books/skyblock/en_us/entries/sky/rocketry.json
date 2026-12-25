@@ -1,0 +1,61 @@
+{
+  "name": "10 - Rocketry",
+  "icon": "ad_astra:tier_1_rocket",
+  "category": "quicreate:sky",
+  "sortnum": 10,
+  "advancement": "quicreate:skyblock/steel",
+  "turnin": "quicreate:book_done/sky/rocketry",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Rocketry",
+      "text": "To leave the island you need:$(li)a full space suit with oxygen$(li)a rocket on a launch pad$(li)fuel, and fuel for the trip home$(br2)An Oxygen Loader fills suits and tanks from water."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:sky/rocketry#nasa_workbench)NASA Workbench$(/l)$(li)$(l:sky/rocketry#space_suit)Space Suit$(/l)$(li)$(l:sky/rocketry#rocket_fuel)Rocket Fuel$(/l)$(li)$(l:sky/rocketry#rocket)Rocket$(/l)$(li)$(l:sky/rocketry#launch_pad)Launch Pad$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "nasa_workbench",
+      "title": "NASA Workbench",
+      "item": "ad_astra:nasa_workbench",
+      "text": "Where the rocket is put together.",
+      "trigger": "quicreate:skyblock/nasa_workbench"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "space_suit",
+      "title": "Space Suit",
+      "item": "ad_astra:space_suit",
+      "text": "Holds the oxygen you breathe. Wear the helmet, pants and boots with it.",
+      "trigger": "quicreate:skyblock/space_suit"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "rocket_fuel",
+      "title": "Rocket Fuel",
+      "item": "ad_astra:fuel_bucket",
+      "text": "$(l)Goal:$() $(l)3$() $(item)Fuel Bucket$()$(br2)Oil is rubber balls in a superheated mixer. A Fuel Refinery turns oil into fuel.",
+      "trigger": "quicreate:skyblock/rocket_fuel"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "rocket",
+      "title": "Rocket",
+      "item": "ad_astra:tier_1_rocket",
+      "text": "Built on the NASA Workbench: nose cone, fins, steel tanks and a steel engine.",
+      "trigger": "quicreate:skyblock/rocket"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "launch_pad",
+      "title": "Launch Pad",
+      "item": "ad_astra:launch_pad",
+      "text": "Stand the rocket on it, fuel it and climb in. Next stop: the Moon.",
+      "trigger": "quicreate:skyblock/launch_pad"
+    }
+  ]
+}

@@ -3,10 +3,9 @@
   "type": "mowziesmobs:frostmaw_spawn",
   "biomes": [
     "ad_astra:glacio_snowy_barrens",
-    "quicreate:glacian_woods",
+    "quicreate:glacio_wild_jungle",
     "ad_astra:glacio_ice_peaks",
-    "quicreate:glacio_helix_spires",
-    "quicreate:glacio_wild_jungle"
+    "quicreate:glacio_helix_spires"
   ],
   "spawn_overrides": {},
   "step": "surface_structures",

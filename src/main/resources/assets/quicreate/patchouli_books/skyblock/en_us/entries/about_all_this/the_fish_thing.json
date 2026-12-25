@@ -1,0 +1,58 @@
+{
+  "name": "The Fish Thing",
+  "icon": "orefishfarm:puffloater",
+  "category": "quicreate:about_all_this",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Fish Thing",
+      "text": "So I would love to read someone's impression of this for the first time, after having naturally found the fish thing, $(br2)because I'm going to break down the fish thing here."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "orefishfarm:obsidmarlin",
+      "name": "A Fish Thing",
+      "text": ""
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "orefishfarm:ironpaima",
+      "name": "Ironpaima",
+      "text": "$(br)This Mod is something that kind of naturally spawned from playing this pack a bunch.",
+      "title": "My ore fish mod"
+    },
+    {
+      "type": "patchouli:text",
+      "title": ":)",
+      "text": "A resource generation method, like many seen before! oooo wow$(br2)I have added a series of fish that shed resource scales, and a whole minigame to catch them in.$(br2)These fish all have stats, and can be bred to optimize their genes."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "",
+      "multiblock": {
+        "pattern": [
+          [
+            "0",
+            "X",
+            "X",
+            "X",
+            "Y"
+          ]
+        ],
+        "mapping": {
+          "0": "orefishfarm:fish_tank",
+          "X": "orefishfarm:pipe_tank",
+          "Y": "minecraft:chest"
+        }
+      },
+      "text": "Keep the fish in tanks to make resources for you, and use pipe tanks to move stuff!",
+      "enable_visualize": false
+    },
+    {
+      "type": "patchouli:text",
+      "title": "",
+      "text": "Try this fish thing out, I have to force myself to build sifting setups because I want to use fish every playtest.$(br2)They work best in tandem with create stuff though. You can't escape create, $(br2)entirely..."
+    }
+  ]
+}

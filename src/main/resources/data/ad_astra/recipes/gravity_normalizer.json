@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "ACA",
+    "ADA"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:steel_plate"
+    },
+    "B": {
+      "item": "create_new_age:fluxuated_magnetite"
+    },
+    "C": {
+      "item": "quicreate:amethyst_circuit"
+    },
+    "D": {
+      "item": "ad_astra:etrionic_core"
+    }
+  },
+  "result": {
+    "item": "ad_astra:gravity_normalizer"
+  }
+}

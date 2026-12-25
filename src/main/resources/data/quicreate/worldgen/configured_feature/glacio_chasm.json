@@ -1,0 +1,12 @@
+{
+  "type": "quicreate:chasm",
+  "config": {
+    "biome": "alexscaves:abyssal_chasm",
+    "scale": 140.0,
+    "width": 0.09,
+    "widen": 2.0,
+    "widen_depth": 36,
+    "water_level": 40,
+    "floor": 6
+  }
+}

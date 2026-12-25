@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "quicreate:block/circuit_fabricator"
+    },
+    "facing=east": {
+      "model": "quicreate:block/circuit_fabricator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "quicreate:block/circuit_fabricator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "quicreate:block/circuit_fabricator",
+      "y": 270
+    }
+  }
+}

@@ -97,13 +97,28 @@
           }
         },
         {
-          "biome": "alexscaves:primordial_caves",
+          "biome": "alexscaves:toxic_caves",
           "parameters": {
             "temperature": 1,
             "humidity": 0.7,
             "continentalness": 0,
             "erosion": 0,
             "weirdness": 0,
+            "depth": [
+              0.62,
+              2.0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "alexscaves:toxic_caves",
+          "parameters": {
+            "temperature": 1,
+            "humidity": -0.5,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0.8,
             "depth": [
               0.62,
               2.0

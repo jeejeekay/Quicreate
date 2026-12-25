@@ -3,16 +3,25 @@
 # The Gradle output is saved to build-log.txt (Claude can read it if the build fails).
 
 param(
-    [string]$Instance = "C:\Users\Owner\AppData\Roaming\PrismLauncher\instances\Quicreate Skyblock RFA  0.9.0\minecraft"
+    [string]$Instance = "C:\Users\Owner\AppData\Roaming\PrismLauncher\instances\Quicreate SortaSkyblock - Full Release\minecraft"
 )
 
 $ErrorActionPreference = "Stop"
+
+# Keep the window open at the end, so messages and errors can be read.
+function Done([int]$code = 0) { Write-Host ""; Read-Host "Press Enter to close" | Out-Null; exit $code }
+trap {
+    Write-Host ""
+    Write-Host "ERROR: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host $_.InvocationInfo.PositionMessage
+    Done 1
+}
 Set-Location $PSScriptRoot
 $zip = Join-Path $PSScriptRoot 'quicreate-update.zip'
-if (-not (Test-Path $zip)) { throw "quicreate-update.zip not found next to this script" }
 $r = Join-Path $PSScriptRoot 'src\main\resources'
 
-# --- 1. Apply the changes --------------------------------------------------------
+# --- 1. Apply the changes (skipped when there is no update zip: builds the current source) ---
+if (Test-Path $zip) {
 Write-Host "1/4 Applying the changes..." -ForegroundColor Cyan
 # Files or folders the update removes are listed in _delete.txt inside the zip (paths from the repo folder).
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -31,6 +40,9 @@ $zf.Dispose()
 Expand-Archive -Path $zip -DestinationPath $PSScriptRoot -Force
 $d = Join-Path $PSScriptRoot '_delete.txt'
 if (Test-Path $d) { Remove-Item -Force $d }
+} else {
+    Write-Host "1/4 No quicreate-update.zip: building the current source." -ForegroundColor Cyan
+}
 
 # --- 2. Java 17 --------------------------------------------------------------------
 if (-not ($env:JAVA_HOME -and (Test-Path "$env:JAVA_HOME\bin\java.exe") -and ((Split-Path $env:JAVA_HOME -Leaf) -match '17'))) {
@@ -53,11 +65,12 @@ if ($code -ne 0) {
     Select-String -Path $log -Pattern 'error:|FAILURE|What went wrong' -Context 0,3 | Select-Object -First 15 | ForEach-Object { $_.ToString() }
     Write-Host ""
     Write-Host "The full output is in build-log.txt. Nothing was installed; the pack still has the old jar." -ForegroundColor Red
-    exit 1
+    Done 1
 }
 
 # --- 4. Check the jar has the new content, then install ------------------------------
 Write-Host "3/4 Checking the jar..." -ForegroundColor Cyan
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 $jar = Get-ChildItem "build\libs\quicreate-*.jar" |
     Where-Object { $_.Name -notmatch 'sources|slim|dev' } |
     Sort-Object LastWriteTime -Descending |
@@ -80,8 +93,9 @@ Copy-Item $jar.FullName $mods
 Write-Host "Installed $($jar.Name) ($([math]::Round($jar.Length / 1MB, 1)) MB) into the pack." -ForegroundColor Green
 
 # The update is in the source folder now; the zip isn't needed any more.
-Remove-Item -Force $zip
+if (Test-Path $zip) { Remove-Item -Force $zip }
 foreach ($f in @('quicreate-all-updates-2026-11-12.zip')) { $p = Join-Path $PSScriptRoot $f; if (Test-Path $p) { Remove-Item -Force $p } }
 Write-Host ""
 Write-Host "Done. New worldgen only shows in chunks that haven't been generated yet: use a new world or fly to unexplored land." -ForegroundColor Green
 Write-Host "To find a wedge on Mars:  /locate structure quicreate:mars_quake_wedges"
+Done 0

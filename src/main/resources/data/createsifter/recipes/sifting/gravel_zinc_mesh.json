@@ -1,38 +1,36 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cards"
+    }
+  ],
   "type": "createsifter:sifting",
   "ingredients": [
     {
-      "item": "createsifter:zinc_mesh"
+      "item": "minecraft:gravel"
     },
     {
-      "item": "minecraft:gravel"
+      "item": "createsifter:zinc_mesh"
     }
   ],
   "processingTime": 500,
   "results": [
     {
-      "chance": 0.35,
-      "item": "create:copper_nugget"
+      "item": "create:crushed_raw_copper",
+      "chance": 0.1
     },
     {
-      "chance": 0.2,
-      "item": "minecraft:coal"
+      "item": "create:crushed_raw_iron",
+      "chance": 0.1
     },
     {
-      "chance": 0.1,
-      "item": "minecraft:flint"
+      "item": "minecraft:flint",
+      "chance": 0.2
     },
     {
-      "chance": 0.0025,
-      "item": "cards:rare_card_pack"
-    },
-    {
-      "chance": 0.005,
-      "item": "cards:uncommon_card_pack"
-    },
-    {
-      "chance": 0.01,
-      "item": "cards:common_card_pack"
+      "item": "cards:rare_card_pack",
+      "chance": 0.01
     }
   ]
 }

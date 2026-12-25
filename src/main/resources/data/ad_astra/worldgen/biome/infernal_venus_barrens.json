@@ -33,9 +33,9 @@
       "quicreate:venus_acid_lake"
     ],
     [
-      "minecraft:basalt_pillar",
-      "ad_astra:small_infernal_spire_column",
-      "ad_astra:large_infernal_spire_column",
+      "quicreate:venus_basalt_pillar",
+      "quicreate:venus_small_infernal_spire_column",
+      "quicreate:venus_large_infernal_spire_column",
       "quicreate:venus_volcano_hill"
     ],
     [],

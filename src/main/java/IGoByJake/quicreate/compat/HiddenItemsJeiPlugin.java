@@ -16,9 +16,15 @@ import java.util.List;
 /**
  * Keeps Quicreate's unfinished items out of JEI's item list: incomplete sequenced-assembly items and the
  * half-eaten omelette stages. Recipes that use them still show them.
+ *
+ * <p>Also hides other mods' items the pack has replaced. Those are taken out of their tags and recipes in data
+ * (see the "remove" lists in data/forge, data/c and data/ad_astra tags), so nothing makes or accepts them.
  */
 @JeiPlugin
 public class HiddenItemsJeiPlugin implements IModPlugin {
+
+    /** Ad Astra's iron plate: Create's iron sheet does its job everywhere in the pack. */
+    private static final List<ResourceLocation> REPLACED = List.of(new ResourceLocation("ad_astra", "iron_plate"));
 
     @Override
     public ResourceLocation getPluginUid() {
@@ -33,6 +39,9 @@ public class HiddenItemsJeiPlugin implements IModPlugin {
             if (id.getNamespace().equals(Quicreate.MODID) && QuicreateTab.unfinished(id.getPath())) {
                 hide.add(new ItemStack(entry.getValue()));
             }
+        }
+        for (ResourceLocation id : REPLACED) {
+            if (ForgeRegistries.ITEMS.containsKey(id)) hide.add(new ItemStack(ForgeRegistries.ITEMS.getValue(id)));
         }
         if (!hide.isEmpty()) runtime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, hide);
     }

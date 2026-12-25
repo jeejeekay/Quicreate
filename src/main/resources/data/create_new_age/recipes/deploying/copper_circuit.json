@@ -17,7 +17,7 @@
           "item": "quicreate:incomplete_copper_circuit"
         },
         {
-          "item": "create_new_age:overcharged_iron_wire"
+          "item": "create:electron_tube"
         }
       ],
       "results": [
@@ -33,7 +33,7 @@
           "item": "quicreate:incomplete_copper_circuit"
         },
         {
-          "item": "minecraft:quartz"
+          "item": "create_new_age:overcharged_golden_wire"
         }
       ],
       "results": [
@@ -41,6 +41,20 @@
           "item": "quicreate:incomplete_copper_circuit"
         }
       ]
+    },
+    {
+      "type": "create_new_age:energising",
+      "ingredients": [
+        {
+          "item": "quicreate:incomplete_copper_circuit"
+        }
+      ],
+      "results": [
+        {
+          "item": "quicreate:incomplete_copper_circuit"
+        }
+      ],
+      "energy_needed": 500
     }
   ],
   "transitionalItem": {

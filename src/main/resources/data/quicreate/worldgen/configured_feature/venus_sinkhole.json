@@ -10,6 +10,7 @@
     "funnel_width": 6,
     "slope": 5.0,
     "tilt": 12.0,
-    "roughness": 2.0
+    "roughness": 2.0,
+    "chance": 24
   }
 }

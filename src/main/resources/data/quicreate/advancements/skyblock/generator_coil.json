@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/mechanical_crafters",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create_new_age:generator_coil"
@@ -8,11 +8,11 @@
       "text": "Generator Coil"
     },
     "description": {
-      "text": "Generates power when it spins near a magnet"
+      "text": ""
     },
     "frame": "goal",
     "show_toast": true,
-    "announce_to_chat": true,
+    "announce_to_chat": false,
     "hidden": true
   },
   "criteria": {

@@ -1,0 +1,63 @@
+{
+  "type": "quicreate:giant_tree",
+  "config": {
+    "height": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 72,
+        "max_inclusive": 88
+      }
+    },
+    "trunk_radius": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 8.0,
+        "max_exclusive": 9.5
+      }
+    },
+    "branches": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 9,
+        "max_inclusive": 11
+      }
+    },
+    "branch_length": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 16.0,
+        "max_exclusive": 24.0
+      }
+    },
+    "cluster_radius": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 9.0,
+        "max_exclusive": 12.0
+      }
+    },
+    "roots": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 10,
+        "max_inclusive": 12
+      }
+    },
+    "trunk": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "ad_astra:glacian_log",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    },
+    "leaves": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "ad_astra:glacian_leaves"
+      }
+    },
+    "glow_berries": 0.12
+  }
+}

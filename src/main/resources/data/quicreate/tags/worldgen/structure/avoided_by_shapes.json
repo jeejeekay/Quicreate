@@ -51,6 +51,10 @@
     {
       "id": "mowziesmobs:monastery",
       "required": false
+    },
+    {
+      "id": "cataclysm:frosted_prison",
+      "required": false
     }
   ]
 }

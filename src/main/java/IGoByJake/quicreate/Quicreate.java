@@ -30,14 +30,17 @@ public class Quicreate {
     ModRegistry.register(modEventBus);
     // The Quicreate creative tab (every Quicreate item, Ancient Gilded Sword icon)
     QuicreateTab.register(modEventBus);
-    IGoByJake.quicreate.pelican.PelicanSounds.register(modEventBus);
     QuicreateWorldgen.register(modEventBus);
     QuicreateContent.register(modEventBus);
     // Alex's Caves on the planets: Echo Relay, Acid Flakes, Venus sinkholes, Thornwood swaps, cave heat
     IGoByJake.quicreate.caves.CaveContent.register(modEventBus);
+    IGoByJake.quicreate.moon.MoonContent.register(modEventBus);
+    IGoByJake.quicreate.moon.MoonStructures.register(modEventBus);
     IGoByJake.quicreate.satchel.SatchelContent.register(modEventBus);
     // Teleporter Node: Create Utilities void-link network, FE-powered, any dimension (only with Create Utilities)
     IGoByJake.quicreate.teleport.TeleportContent.register(modEventBus);
+    // Circuit Fabricator: runs a Create sequenced assembly for anything in #quicreate:circuits, FE-powered
+    IGoByJake.quicreate.fabricator.FabricatorContent.register(modEventBus);
     net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
             () -> () -> IGoByJake.quicreate.client.CaveClient.init(modEventBus));
     // Quicreate omelettes (amethyst crab, blessed crab, moon cheese)
@@ -51,7 +54,8 @@ public class Quicreate {
       IGoByJake.quicreate.extruder.AndesiteExtruder.register(modEventBus);
     }
     MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> ShapeCommand.register(event.getDispatcher()));
-    // The obsidian rod and its bobber moved to Ore Fish Farm (Lava Rod): old rods in worlds become Lava Rods.
+    // The obsidian rod and its bobber moved to Ore Fish Farm, which later dropped its Lava Rod for the Obsidian Sinker
+    // tackle: old rods in worlds just disappear.
     MinecraftForge.EVENT_BUS.addListener(Quicreate::remapMoved);
     new ConfigManager();
     modEventBus.addListener(this::addCreative);
@@ -65,9 +69,6 @@ public class Quicreate {
               IGoByJake.quicreate.food.QuicreateFoods.BLESSED_CRAB_OMELETTE, IGoByJake.quicreate.food.QuicreateFoods.MOON_CHEESE_OMELETTE)) {
         event.accept(list.get(0));
       }
-    }
-    if(event.getTabKey() == CreativeModeTabs.SPAWN_EGGS){
-      event.accept(ModRegistry.PELICAN_SPAWN_EGG);
     }
     if(event.getTabKey() == CreativeModeTabs.INGREDIENTS){
       event.accept(ModRegistry.CREATIVE_ALLOY);
@@ -96,10 +97,12 @@ public class Quicreate {
       event.accept(ModRegistry.ANCIENT_GILDED_SWORD);
       event.accept(ModRegistry.PLATINUM_MASTER_SWORD);
     }
+    if(event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS){
+      event.accept(IGoByJake.quicreate.moon.MoonContent.ENDER_WEB_ITEM);
+      event.accept(IGoByJake.quicreate.moon.MoonContent.PHASE_BLOCK_ITEM);
+      event.accept(IGoByJake.quicreate.moon.MoonContent.LUNAR_NEST_ITEM);
+    }
     if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES){
-      event.accept(ModRegistry.BRASS_FISHING_ROD);
-      event.accept(ModRegistry.DESH_FISHING_ROD);
-      event.accept(ModRegistry.OSTRUM_FISHING_ROD);
       event.accept(ModRegistry.LIGHT_KELPY_BALL);
       event.accept(ModRegistry.MEDIUM_KELPY_BALL);
       event.accept(ModRegistry.HEAVY_KELPY_BALL);
@@ -116,11 +119,9 @@ public class Quicreate {
 
   private static void remapMoved(net.minecraftforge.registries.MissingMappingsEvent event) {
     for (var m : event.getMappings(net.minecraftforge.registries.ForgeRegistries.Keys.ITEMS, MODID)) {
-      if (m.getKey().getPath().equals("obsidian_fishing_rod")) {
-        net.minecraft.world.item.Item lava = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("orefishfarm", "lava_rod"));
-        if (lava != null && lava != net.minecraft.world.item.Items.AIR) m.remap(lava);
-        else m.ignore();
-      }
+      if (m.getKey().getPath().equals("obsidian_fishing_rod")) m.ignore();
+      // Quicreate's own brass/desh/ostrum rods were removed (2026-12-20); Ore Fish Farm's tackle takes their place.
+      if (m.getKey().getPath().endsWith("_fishing_rod")) m.ignore();
     }
     for (var m : event.getMappings(net.minecraftforge.registries.ForgeRegistries.Keys.ENTITY_TYPES, MODID)) {
       if (m.getKey().getPath().equals("lava_fishing_hook")) m.ignore();

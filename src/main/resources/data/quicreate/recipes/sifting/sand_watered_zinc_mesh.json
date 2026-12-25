@@ -1,8 +1,14 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cards"
+    }
+  ],
   "type": "createsifter:sifting",
   "ingredients": [
     {
-      "item": "minecraft:sand"
+      "item": "minecraft:gravel"
     },
     {
       "item": "createsifter:zinc_mesh"
@@ -11,20 +17,20 @@
   "processingTime": 500,
   "results": [
     {
-      "chance": 0.4,
-      "item": "minecraft:slime_ball"
+      "item": "minecraft:slime_ball",
+      "chance": 0.4
     },
     {
-      "chance": 0.2,
-      "item": "minecraft:clay_ball"
+      "item": "minecraft:clay_ball",
+      "chance": 0.2
     },
     {
-      "chance": 0.4,
-      "item": "cards:rubber_ball"
+      "item": "cards:rubber_ball",
+      "chance": 0.4
     },
     {
-      "chance": 0.005,
-      "item": "cards:water_card_pack"
+      "item": "cards:water_card_pack",
+      "chance": 0.005
     }
   ],
   "waterlogged": true

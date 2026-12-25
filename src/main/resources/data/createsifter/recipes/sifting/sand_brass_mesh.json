@@ -11,32 +11,20 @@
   "processingTime": 500,
   "results": [
     {
-      "chance": 0.1,
-      "item": "create:crushed_raw_zinc"
+      "item": "create:crushed_raw_zinc",
+      "chance": 0.15
     },
     {
-      "chance": 0.3,
-      "item": "create:crushed_raw_iron"
+      "item": "create:crushed_raw_gold",
+      "chance": 0.1
     },
     {
-      "chance": 0.5,
-      "item": "minecraft:gold_nugget"
+      "item": "minecraft:quartz",
+      "chance": 0.15
     },
     {
-      "chance": 0.01,
-      "item": "minecraft:emerald"
-    },
-    {
-      "chance": 0.005,
-      "item": "cards:rare_card_pack"
-    },
-    {
-      "chance": 0.01,
-      "item": "cards:uncommon_card_pack"
-    },
-    {
-      "chance": 0.025,
-      "item": "cards:common_card_pack"
+      "item": "minecraft:emerald",
+      "chance": 0.05
     }
   ]
 }

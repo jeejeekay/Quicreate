@@ -2,26 +2,25 @@
   "type": "create:mechanical_crafting",
   "acceptMirrored": true,
   "key": {
-    "S": {
+    "A": {
       "item": "create_new_age:overcharged_iron_sheet"
     },
-    "D": {
+    "B": {
       "item": "create_new_age:overcharged_golden_sheet"
     },
-    "M": {
-      "item": "create_new_age:layered_magnet"
-    },
     "C": {
-      "item": "quicreate:emerald_circuit"
+      "item": "create_new_age:copper_circuit"
+    },
+    "D": {
+      "item": "create_new_age:layered_magnet"
     }
   },
   "pattern": [
-    "SDDS",
-    "CMMC",
-    "SDDS"
+    "ABBA",
+    "CDDC",
+    "ABBA"
   ],
   "result": {
-    "count": 1,
     "item": "create_new_age:advanced_motor_extension"
   }
 }

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:zinc_ingot"
+    },
+    "B": {
+      "item": "create:copper_sheet"
+    },
+    "C": {
+      "tag": "minecraft:coals"
+    },
+    "D": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create_new_age:carbon_brushes"
+  }
+}

@@ -20,6 +20,7 @@
     "quicreate:guanostone_ostrum_ore",
     "quicreate:radrock_coal_ore",
     "quicreate:radrock_diamond_ore",
-    "quicreate:radrock_gold_ore"
+    "quicreate:radrock_gold_ore",
+    "quicreate:circuit_fabricator"
   ]
 }

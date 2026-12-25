@@ -1,0 +1,8 @@
+{
+  "type": "create_new_age:energising",
+  "conditions": [
+    {
+      "type": "forge:false"
+    }
+  ]
+}

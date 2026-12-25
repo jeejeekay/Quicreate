@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "forge:nuggets/zinc"
+    },
+    "B": {
+      "tag": "forge:ingots/zinc"
+    }
+  },
+  "pattern": [
+    "A",
+    "B",
+    "A"
+  ],
+  "result": {
+    "item": "minecraft:chain",
+    "count": 4
+  },
+  "show_notification": true
+}

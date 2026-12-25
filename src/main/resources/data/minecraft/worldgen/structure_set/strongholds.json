@@ -1,15 +1,15 @@
 {
   "placement": {
     "type": "minecraft:concentric_rings",
-    "count": 128,
-    "distance": 16,
+    "count": 3,
+    "distance": 6,
     "preferred_biomes": "#minecraft:stronghold_biased_to",
     "salt": 0,
     "spread": 3
   },
   "structures": [
     {
-      "structure": "minecraft:stronghold",
+      "structure": "cataclysm:ruined_citadel",
       "weight": 1
     }
   ]

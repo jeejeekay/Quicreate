@@ -1,0 +1,42 @@
+{
+  "parent": "quicreate:skyblock/root",
+  "display": {
+    "icon": {
+      "item": "create:shaft"
+    },
+    "title": {
+      "text": "Shafts & Cogwheels"
+    },
+    "description": {
+      "text": ""
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "task0": {
+      "trigger": "quicreate:has_items",
+      "conditions": {
+        "count": 1,
+        "item": "create:shaft"
+      }
+    },
+    "task1": {
+      "trigger": "quicreate:has_items",
+      "conditions": {
+        "count": 1,
+        "item": "create:cogwheel"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "task0"
+    ],
+    [
+      "task1"
+    ]
+  ]
+}

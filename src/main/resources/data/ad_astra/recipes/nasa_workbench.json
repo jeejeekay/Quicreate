@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:steel_plate"
+    },
+    "B": {
+      "item": "create_new_age:copper_circuit"
+    },
+    "C": {
+      "item": "create:mechanical_arm"
+    },
+    "D": {
+      "item": "minecraft:crafting_table"
+    }
+  },
+  "result": {
+    "item": "ad_astra:nasa_workbench"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:sugar_cane",
+    "minecraft:cactus",
+    "minecraft:nether_wart",
+    "minecraft:chorus_flower",
+    "minecraft:vine",
+    "minecraft:budding_amethyst",
+    "minecraft:grass_block",
+    "minecraft:mycelium"
+  ]
+}

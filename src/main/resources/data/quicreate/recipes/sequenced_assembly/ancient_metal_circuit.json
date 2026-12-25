@@ -17,7 +17,7 @@
           "item": "quicreate:incomplete_ancient_metal_circuit"
         },
         {
-          "item": "ad_astra:etrionic_capacitor"
+          "item": "quicreate:amethyst_circuit"
         }
       ],
       "results": [
@@ -33,7 +33,7 @@
           "item": "quicreate:incomplete_ancient_metal_circuit"
         },
         {
-          "item": "quicreate:amethyst_circuit"
+          "item": "ad_astra:etrionic_capacitor"
         }
       ],
       "results": [
@@ -41,6 +41,20 @@
           "item": "quicreate:incomplete_ancient_metal_circuit"
         }
       ]
+    },
+    {
+      "type": "create_new_age:energising",
+      "ingredients": [
+        {
+          "item": "quicreate:incomplete_ancient_metal_circuit"
+        }
+      ],
+      "results": [
+        {
+          "item": "quicreate:incomplete_ancient_metal_circuit"
+        }
+      ],
+      "energy_needed": 4500
     }
   ],
   "transitionalItem": {

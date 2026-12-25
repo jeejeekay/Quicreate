@@ -503,8 +503,7 @@
           "biome_is": [
             "ad_astra:glacio_snowy_barrens",
             "ad_astra:glacio_ice_peaks",
-            "quicreate:glacio_helix_spires",
-            "quicreate:glacian_woods"
+            "quicreate:glacio_helix_spires"
           ]
         },
         "then_run": {

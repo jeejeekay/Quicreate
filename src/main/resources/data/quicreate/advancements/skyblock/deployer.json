@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/brass_casing",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create:deployer"
@@ -8,9 +8,9 @@
       "text": "Deployer"
     },
     "description": {
-      "text": "Needed for circuits and sequenced assembly"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

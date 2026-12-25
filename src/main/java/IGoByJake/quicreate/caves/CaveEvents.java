@@ -105,57 +105,42 @@ public final class CaveEvents {
             net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, new net.minecraft.resources.ResourceLocation("cataclysm", "ancient_factory"));
 
     /**
-     * Venus volcanoes: Watchers spawn naturally only on a volcano's open outer slope (day or night), Prowlers only on
-     * its tunnel floors, each capped (VolcanoSettings mobs); both may also spawn inside the factory itself (its
-     * spawn list). Other mobs don't spawn on tunnel floors.
+     * Venus volcanoes: no mob spawns naturally on one except inside the factory, from its own spawn list (Watchers
+     * and the odd Prowler). The hall guards are spawned by VolcanoGuards, one per level.
      */
     private static boolean volcanoSpawn(MobSpawnEvent.SpawnPlacementCheck event) {
         if (!(event.getLevel() instanceof net.minecraft.server.level.ServerLevel server)) return false;
         if (!server.dimension().location().equals(VolcanoField.VENUS)) return false;
+        if (!event.getEntityType().is(VOLCANO_MOBS)) return false;
         var type = event.getSpawnType();
-        var id = ForgeRegistries.ENTITY_TYPES.getKey(event.getEntityType());
-        boolean bot = event.getEntityType().is(VOLCANO_MOBS);
-        boolean prowler = bot && id != null && id.getPath().contains("prowler");
-        if (bot && type == net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION) {
+        if (type == net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION) {
             event.setResult(Event.Result.DENY);
             return true;
         }
         if (type != net.minecraft.world.entity.MobSpawnType.NATURAL) return false;
-        BlockPos pos = event.getPos();
-        boolean tunnel = server.getBlockState(pos).isAir() && VolcanoField.onTunnelFloor(server, pos);
-        if (!bot) {
-            if (tunnel) {
-                event.setResult(Event.Result.DENY);
-                return true;
-            }
-            return false;
-        }
-        var factory = server.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).get(FACTORY);
-        if (factory != null && server.structureManager().getStructureWithPieceAt(pos, factory).isValid()) return true;   // the factory's own garrison
-        boolean place = prowler ? tunnel : !tunnel && VolcanoField.onOuterSlope(server, pos);
-        if (!place) {
+        if (!inFactory(server, event.getPos())) {
             event.setResult(Event.Result.DENY);
             return true;
         }
-        var mobs = VolcanoField.settings(server.registryAccess()).mobs();
-        int limit = prowler ? mobs.prowlerLimit() : mobs.watcherLimit();
-        var area = new net.minecraft.world.phys.AABB(pos).inflate(mobs.radius(), 64, mobs.radius());
-        boolean ok = server.getEntities(event.getEntityType(), area, e -> true).size() < limit;
-        event.setResult(ok ? Event.Result.ALLOW : Event.Result.DENY);
-        return true;
+        return false;   // the factory's own garrison
     }
 
-    /** Watchers on a volcano's outer slope also spawn in daylight (the monster light rule would stop them). */
+    private static boolean inFactory(net.minecraft.server.level.ServerLevel server, BlockPos pos) {
+        var factory = server.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).get(FACTORY);
+        return factory != null && server.structureManager().getStructureWithPieceAt(pos, factory).isValid();
+    }
+
+    /** On a Venus volcano monsters spawn only inside the factory (its own list); everywhere else on it, none. */
     @SubscribeEvent
-    public static void onSpawnPosition(MobSpawnEvent.PositionCheck event) {
-        if (event.getSpawnType() != net.minecraft.world.entity.MobSpawnType.NATURAL) return;
+    public static void onPotentialSpawns(net.minecraftforge.event.level.LevelEvent.PotentialSpawns event) {
+        if (event.getMobCategory() != net.minecraft.world.entity.MobCategory.MONSTER) return;
         if (!(event.getLevel() instanceof net.minecraft.server.level.ServerLevel server)) return;
         if (!server.dimension().location().equals(VolcanoField.VENUS)) return;
-        var mob = event.getEntity();
-        if (!mob.getType().is(VOLCANO_MOBS)) return;
-        var id = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-        if (id == null || id.getPath().contains("prowler")) return;
-        if (VolcanoField.onOuterSlope(server, mob.blockPosition())) event.setResult(Event.Result.ALLOW);
+        if (!VolcanoField.inField(server, event.getPos(), 0)) return;
+        boolean factory = inFactory(server, event.getPos());
+        for (var d : new java.util.ArrayList<>(event.getSpawnerDataList())) {
+            if (!factory || !d.type.is(VOLCANO_MOBS)) event.removeSpawnerData(d);
+        }
     }
 
     @SubscribeEvent

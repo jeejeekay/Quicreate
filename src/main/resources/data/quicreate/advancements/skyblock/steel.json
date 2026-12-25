@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/lava",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "ad_astra:steel_ingot"
@@ -8,11 +8,11 @@
       "text": "Steel"
     },
     "description": {
-      "text": "Iron + coal in a superheated mixer"
+      "text": ""
     },
     "frame": "goal",
     "show_toast": true,
-    "announce_to_chat": true,
+    "announce_to_chat": false,
     "hidden": true
   },
   "criteria": {

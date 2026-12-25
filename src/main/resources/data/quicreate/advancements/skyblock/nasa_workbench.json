@@ -1,16 +1,16 @@
 {
-  "parent": "quicreate:skyblock/steel_plates",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "ad_astra:nasa_workbench"
     },
     "title": {
-      "text": "Nasa Workbench"
+      "text": "NASA Workbench"
     },
     "description": {
-      "text": "Used to craft the rocket"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/zinc_mesh",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create:copper_nugget"
@@ -8,9 +8,9 @@
       "text": "Copper"
     },
     "description": {
-      "text": "Sift gravel with a zinc mesh"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true
@@ -20,7 +20,7 @@
       "trigger": "quicreate:has_items",
       "conditions": {
         "count": 1,
-        "item": "create:copper_nugget"
+        "tag": "forge:nuggets/copper"
       }
     }
   },

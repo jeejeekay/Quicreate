@@ -1,0 +1,21 @@
+{
+  "type": "quicreate:deep_in_biome",
+  "biomes": [
+    "quicreate:glacio_wild_jungle"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "radius": 64,
+  "samples": 12,
+  "base": {
+    "type": "quicreate:shape",
+    "biomes": [
+      "quicreate:glacio_wild_jungle"
+    ],
+    "step": "surface_structures",
+    "spawn_overrides": {},
+    "terrain_adaptation": "none",
+    "feature": "quicreate:glacian_giant_tree"
+  }
+}

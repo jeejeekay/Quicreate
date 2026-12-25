@@ -1,0 +1,115 @@
+{
+  "name": "5 - Heat",
+  "icon": "create_new_age:heater",
+  "category": "quicreate:sky",
+  "sortnum": 5,
+  "advancement": "quicreate:skyblock/copper",
+  "turnin": "quicreate:book_done/sky/heat",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Heat",
+      "text": "Blaze burners are not the normal path for heat anymore. Early on heat comes from Create: New Age Tech.$(br2)Solar plates collect heat in daylight, and and pump it to a heater.$(br2)Though solar heat stops at night..."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:sky/heat#solar_heating_plate)Solar Heating Plate$(/l)$(li)$(l:sky/heat#heater)Heater$(/l)$(li)$(l:sky/heat#heat_pipes)Heat Pipes & Pumps$(/l)$(li)$(l:sky/heat#stirling_engine)Stirling Engine$(/l)$(li)$(l:sky/heat#steel)Steel$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "solar_heating_plate",
+      "title": "Solar Heating Plate",
+      "item": "create_new_age:basic_solar_heating_plate",
+      "text": "While in the sun, generates heat. $(br2)Pump this heat where you want it used.",
+      "trigger": "quicreate:skyblock/solar_heating_plate"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "heater",
+      "title": "Heater",
+      "item": "create_new_age:heater",
+      "text": "This is usually where you want it used. $(br2)The heater replaces blaze burners. Even better, all you need for super heating is more heat sources.",
+      "trigger": "quicreate:skyblock/heater"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "heat_pipes",
+      "title": "Heat Pipes & Pumps",
+      "item": "create_new_age:heat_pipe",
+      "text": "Pipes carry heat to the heater. Heat Pumps push it along.$(br2)These technically can generate lava if you let them get too hot.",
+      "trigger": "quicreate:skyblock/heat_pipes"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "",
+      "multiblock": {
+        "pattern": [
+          [
+            "  ",
+            "A ",
+            "  "
+          ],
+          [
+            "B ",
+            "0B",
+            "B "
+          ]
+        ],
+        "mapping": {
+          "0": "create_new_age:heater[blaze=fading]",
+          "A": "create:basin",
+          "B": "create_new_age:basic_solar_heating_plate"
+        }
+      },
+      "text": ""
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "stirling_engine",
+      "title": "Stirling Engine",
+      "item": "create_new_age:stirling_engine",
+      "text": "Turns spare heat into rotation.",
+      "trigger": "quicreate:skyblock/stirling_engine"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Heat to rotation",
+      "multiblock": {
+        "pattern": [
+          [
+            "  G",
+            "   ",
+            " 0 "
+          ],
+          [
+            "ADB",
+            " E ",
+            " C "
+          ]
+        ],
+        "mapping": {
+          "0": "create_new_age:stirling_engine[axis=x]",
+          "A": "create_new_age:basic_solar_heating_plate",
+          "B": "create_new_age:heat_pipe[down=false,east=false,north=false,south=false,up=true,west=true]",
+          "C": "create_new_age:heat_pipe[down=false,east=false,north=true,south=false,up=true,west=false]",
+          "D": "create_new_age:heat_pipe[down=false,east=true,north=false,south=true,up=false,west=true]",
+          "E": "create_new_age:heat_pump[down=false,east=false,facing=south,north=true,south=true,up=false,west=false]",
+          "F": "create_new_age:stirling_engine[axis=x]",
+          "G": "create_new_age:stirling_engine[axis=z]"
+        }
+      },
+      "enable_visualize": true,
+      "text": "Solar heat, piped to Stirling engines, becomes rotation."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "steel",
+      "title": "Steel",
+      "item": "ad_astra:steel_ingot",
+      "text": "Iron and charcoal in a superheated mixer. Opens Rocketry.$(br2)You don't need to rush this, there are heating upgrades,",
+      "trigger": "quicreate:skyblock/steel"
+    }
+  ]
+}

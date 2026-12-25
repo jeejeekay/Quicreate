@@ -18,6 +18,8 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
  * digs to the first open cave inside the biome, or {@code extra_depth} blocks in. The opening is an
  * oval that wanders a little on the way down. Its walls lean outward toward the top (slope), and the top
  * flares into a funnel.
+ * <p>Which chunks get one is worked out from the seed ({@link SinkholeField}); surface features use
+ * {@code quicreate:outside_sinkhole} to keep off the openings, so nothing is left with its stem cut away.
  * <p>It starts from the land's own height (the terrain noise), not from the top of a spire or pillar standing
  * there, and clears anything standing over the hole, so nothing is left floating. Any fluid (lava, acid) right
  * next to the shaft is walled off with stone, so nothing pours in and has to flow while the chunk loads. Place it
@@ -33,9 +35,13 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
     public boolean place(FeaturePlaceContext<SinkholeConfiguration> ctx) {
         SinkholeConfiguration cfg = ctx.config();
         WorldGenLevel level = ctx.level();
-        RandomSource rand = ctx.random();
+        // Where sinkholes go comes from the seed (SinkholeField), so other features can keep off them.
+        var chunk = new net.minecraft.world.level.ChunkPos(ctx.origin());
+        SinkholeField.Sink sink = SinkholeField.at(level, chunk.x, chunk.z, cfg);
+        if (sink == null) return false;
+        RandomSource rand = RandomSource.create(sink.seed());
         // centred in its chunk, so the widest shaft still stays inside the chunks being decorated
-        BlockPos o = new BlockPos((ctx.origin().getX() & ~15) + 8, ctx.origin().getY(), (ctx.origin().getZ() & ~15) + 8);
+        BlockPos o = new BlockPos(chunk.getMinBlockX() + 8, ctx.origin().getY(), chunk.getMinBlockZ() + 8);
         var server = level.getLevel().getChunkSource();
         int top = server.getGenerator().getBaseHeight(o.getX(), o.getZ(), Heightmap.Types.WORLD_SURFACE_WG, level, server.randomState());
         BlockState wall = Blocks.STONE.defaultBlockState();
@@ -43,6 +49,9 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
         if (wallBlock != null && wallBlock != Blocks.AIR && level.getLevel().dimension().location().getPath().equals("venus")) wall = wallBlock.defaultBlockState();
         int floor = level.getMinBuildHeight() + 6;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        // a feature may only change its own chunk and the ones round it
+        int minX = chunk.getMinBlockX() - 16, maxX = chunk.getMaxBlockX() + 16;
+        int minZ = chunk.getMinBlockZ() - 16, maxZ = chunk.getMaxBlockZ() + 16;
 
         int biomeTop = Integer.MIN_VALUE;
         for (int y = top - 6; y > floor; y -= 4) {
@@ -51,7 +60,7 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
                 break;
             }
         }
-        if (biomeTop == Integer.MIN_VALUE) return false;
+        if (biomeTop == Integer.MIN_VALUE) biomeTop = top - 24;   // the field saw it in the noise; dig on regardless
 
         // Bottom: the first open cave (6+ air in a row, at least 6 blocks into the biome), else extra_depth blocks in.
         int bottom = Math.max(floor, biomeTop - cfg.extraDepth());
@@ -64,15 +73,13 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
             }
         }
 
-        int radius = Mth.nextInt(rand, cfg.minRadius(), Math.max(cfg.minRadius(), cfg.maxRadius()));
-        float stretch = 1.0F + rand.nextFloat() * (cfg.stretch() - 1.0F);
-        float angle = rand.nextFloat() * Mth.TWO_PI;
-        float cos = Mth.cos(angle), sin = Mth.sin(angle);
-        float phase = rand.nextFloat() * 10.0F;
+        int radius = sink.radius();
+        float stretch = sink.stretch();
+        float cos = sink.cos(), sin = sink.sin();
+        float phase = sink.phase();
         // The whole shaft leans: its middle drifts tilt blocks sideways from top to bottom, so one wall
         // overhangs and the other slopes back; plus a slow wander and bulges so no wall runs straight.
-        float tiltAngle = rand.nextFloat() * Mth.TWO_PI;
-        double tiltX = Mth.cos(tiltAngle) * cfg.tilt(), tiltZ = Mth.sin(tiltAngle) * cfg.tilt();
+        double tiltX = sink.tiltX(), tiltZ = sink.tiltZ();
         double wx = 0, wz = 0;
 
         for (int y = top + 40; y >= bottom; y--) {
@@ -84,6 +91,9 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
             int sy = Math.min(y, top + 2);
             float frac = SinkholeShape.height(sy, top + 2, bottom);   // 1 at the top, 0 at the bottom
             float r = SinkholeShape.radius(radius, cfg.slope(), cfg.funnelDepth(), cfg.funnelWidth(), cfg.roughness(), phase, sy, top + 2, bottom);
+            // The funnel may not grow past what a feature can write (the chunks next to this one): it used to, and its
+            // writes into far chunks could crash the game while Venus generated.
+            r = Math.min(r, 22F / stretch - 2);
             float seal = r + 2;
             int reach = (int) Math.ceil(seal * stretch) + 1;
             // Keep every block within the area a feature may change (23 blocks either side of the chunk middle).
@@ -98,6 +108,7 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
                     double d2 = u * u + v * v;
                     if (d2 > s2) continue;
                     m.set(Mth.floor(cx) + dx, y, Mth.floor(cz) + dz);
+                    if (m.getX() < minX || m.getX() > maxX || m.getZ() < minZ || m.getZ() > maxZ) continue;
                     BlockState s = level.getBlockState(m);
                     if (s.isAir() || s.is(Blocks.BEDROCK) || s.is(BlockTags.FEATURES_CANNOT_REPLACE) || s.hasBlockEntity()) continue;
                     if (d2 > r2) {

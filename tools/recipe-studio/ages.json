@@ -1,0 +1,137 @@
+{
+  "v": 1,
+  "ages": [
+    {
+      "id": "andesite",
+      "name": "Andesite",
+      "color": "#4aff61",
+      "materials": []
+    },
+    {
+      "id": "iron_copper",
+      "name": "Iron + Copper",
+      "color": "#e69144",
+      "materials": [
+        "iron",
+        "copper"
+      ]
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc",
+      "color": "#eaf4f0",
+      "materials": [
+        "zinc"
+      ]
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "color": "#e8c33a",
+      "materials": [
+        "gold"
+      ]
+    },
+    {
+      "id": "moon",
+      "name": "Moon",
+      "planet": "moon",
+      "color": "#8b95e9",
+      "materials": [
+        "desh",
+        "amethyst"
+      ]
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "planet": "mars",
+      "color": "#813116",
+      "materials": [
+        "ostrum",
+        "circuit:ancient_metal_circuit"
+      ]
+    },
+    {
+      "id": "venus",
+      "name": "Venus + mercury",
+      "planet": "venus",
+      "color": "#e8a8a8",
+      "materials": [
+        "calorite",
+        "platinum"
+      ]
+    },
+    {
+      "id": "glacio",
+      "name": "Glacio",
+      "planet": "glacio",
+      "color": "#7fd0e8",
+      "materials": []
+    }
+  ],
+  "pins": {
+    "minecraft:diamond": "moon",
+    "quicreate:ancient_metal_circuit": "mars",
+    "mowziesmobs:ice_crystal": "glacio",
+    "cataclysm:essence_of_the_storm": "glacio",
+    "cataclysm:witherite_ingot": "venus",
+    "cataclysm:ignitium_ingot": "venus",
+    "cataclysm:cursium_ingot": "glacio",
+    "quicreate:enderite_ingot": "glacio",
+    "cataclysm:black_steel_ingot": "glacio",
+    "minecraft:ender_pearl": "andesite",
+    "minecraft:nautilus_shell": "andesite"
+  },
+  "materials": {},
+  "circuits": [
+    {
+      "id": "blank_circuit",
+      "name": "Blank Circuit",
+      "color": "#c98a5a",
+      "items": [
+        "create_new_age:blank_circuit"
+      ]
+    },
+    {
+      "id": "precision_mechanism",
+      "name": "Precision Mechanism",
+      "color": "#e06a8a",
+      "items": [
+        "create:precision_mechanism"
+      ]
+    },
+    {
+      "id": "copper_circuit",
+      "name": "Copper Circuit",
+      "color": "#4fc28a",
+      "items": [
+        "create_new_age:copper_circuit"
+      ]
+    },
+    {
+      "id": "emerald_circuit",
+      "name": "Emerald Circuit",
+      "color": "#a77de0",
+      "items": [
+        "quicreate:emerald_circuit"
+      ]
+    },
+    {
+      "id": "amethyst_circuit",
+      "name": "Amethyst Circuit",
+      "color": "#d6b35a",
+      "items": [
+        "quicreate:amethyst_circuit"
+      ]
+    },
+    {
+      "id": "ancient_metal_circuit",
+      "name": "Ancient Metal Circuit",
+      "color": "#6ab0e0",
+      "items": [
+        "quicreate:ancient_metal_circuit"
+      ]
+    }
+  ]
+}

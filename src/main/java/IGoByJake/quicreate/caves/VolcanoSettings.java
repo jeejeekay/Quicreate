@@ -9,7 +9,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
  * left out uses the default shown here. Changes apply to chunks generated after the world is reloaded. Heights are
  * in blocks above the volcano's base (the ground around it), distances in blocks from its centre.
  */
-public record VolcanoSettings(Layout layout, Surface surface, Tunnels tunnels, Openings openings, Factory factory, Mobs mobs)
+public record VolcanoSettings(Layout layout, Surface surface, Tunnels tunnels, Halls halls, Openings openings, Factory factory, Mobs mobs)
         implements FeatureConfiguration {
 
     /**
@@ -65,20 +65,23 @@ public record VolcanoSettings(Layout layout, Surface surface, Tunnels tunnels, O
     }
 
     /**
-     * The carved tunnels, in levels (rings) through the cone wall joined by spiral stairs. first_level: the lowest
-     * level above the base (the ground-level entrances lead to it); level_step: height between levels;
-     * crater_ring_above_lava: the crater ring, a level just behind the crater wall whose openings look out over the
-     * lava, each onto a tiny ledge;
-     * upper_levels: levels above the crater ring; underground / underground_step: levels below the base (only under the
-     * mountain ring, never under the lake); width / height: of a hallway; arcs / arc_chance: each level ring is cut
-     * into arcs, and each is dug or left as rock (dead ends); extra_stairs: stairs per level beyond the ones that
-     * keep every arc connected; stair_slope: rise per block along a stair; wobble / wobble_scale: how much the rings
-     * wander; min_wall: rock a level needs between the crater and the outer slope, or it is left out.
+     * The hallways: routes on every level that funnel into the factory's one way in. first_level: height of the lowest level above the base; level_step:
+     * height between levels; crater_ring_above_lava: the crater ring, a level just behind the crater wall whose
+     * openings look out over the lava, each onto a tiny ledge; upper_levels: levels above the crater ring;
+     * underground / underground_step: levels below the base (only under the mountain ring, never under the lake);
+     * width / height: of a hallway; lane_pitch: each level is a set of rings (lanes) this far apart, as many as fit
+     * between the crater and the outer slope; cell_length: the lanes are cut into cells about this long, and halls
+     * join neighbouring cells along a lane and across to the next lane; stairs_per_level: stairs from each level up to
+     * the next; stair_slope: rise per block along a stair; min_wall: rock a level needs between
+     * the crater and the outer slope, or it is left out; tube_depth: how many levels below the ground floor (where
+     * the ways in are) the entrance tube opens, so reaching the factory means going down through the maze (clamped to
+     * the lowest level). Halls must fit a Prowler (2.5 wide, 2.75 tall; the pathfinder wants 3 by 3 clear), so keep
+     * width at 6 or more.
      */
     public record Tunnels(int firstLevel, int levelStep, int craterRingAboveLava, int upperLevels, int underground, int undergroundStep,
-                          float width, int height, int arcs, float arcChance, int extraStairs, float stairSlope, float wobble,
-                          float wobbleScale, int minWall) {
-        public static final Tunnels DEFAULT = new Tunnels(3, 8, 4, 2, 2, 8, 4F, 5, 5, 0.7F, 1, 0.6F, 3F, 22F, 12);
+                          float width, int height, int lanePitch, float cellLength, int stairsPerLevel, float stairSlope, int minWall,
+                          int tubeDepth) {
+        public static final Tunnels DEFAULT = new Tunnels(3, 8, 4, 2, 2, 8, 6F, 5, 10, 12F, 2, 0.6F, 12, 2);
         static final Codec<Tunnels> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.intRange(1, 100).optionalFieldOf("first_level", DEFAULT.firstLevel).forGetter(Tunnels::firstLevel),
                 Codec.intRange(6, 40).optionalFieldOf("level_step", DEFAULT.levelStep).forGetter(Tunnels::levelStep),
@@ -88,25 +91,42 @@ public record VolcanoSettings(Layout layout, Surface surface, Tunnels tunnels, O
                 Codec.intRange(6, 40).optionalFieldOf("underground_step", DEFAULT.undergroundStep).forGetter(Tunnels::undergroundStep),
                 Codec.floatRange(2, 16).optionalFieldOf("width", DEFAULT.width).forGetter(Tunnels::width),
                 Codec.intRange(3, 16).optionalFieldOf("height", DEFAULT.height).forGetter(Tunnels::height),
-                Codec.intRange(1, 32).optionalFieldOf("arcs", DEFAULT.arcs).forGetter(Tunnels::arcs),
-                Codec.floatRange(0, 1).optionalFieldOf("arc_chance", DEFAULT.arcChance).forGetter(Tunnels::arcChance),
-                Codec.intRange(0, 16).optionalFieldOf("extra_stairs", DEFAULT.extraStairs).forGetter(Tunnels::extraStairs),
-                Codec.floatRange(0.2F, 1.5F).optionalFieldOf("stair_slope", DEFAULT.stairSlope).forGetter(Tunnels::stairSlope),
-                Codec.floatRange(0, 32).optionalFieldOf("wobble", DEFAULT.wobble).forGetter(Tunnels::wobble),
-                Codec.floatRange(4, 400).optionalFieldOf("wobble_scale", DEFAULT.wobbleScale).forGetter(Tunnels::wobbleScale),
-                Codec.intRange(6, 100).optionalFieldOf("min_wall", DEFAULT.minWall).forGetter(Tunnels::minWall)
+                Codec.intRange(5, 32).optionalFieldOf("lane_pitch", DEFAULT.lanePitch).forGetter(Tunnels::lanePitch),
+                Codec.floatRange(6, 64).optionalFieldOf("cell_length", DEFAULT.cellLength).forGetter(Tunnels::cellLength),
+                Codec.intRange(1, 16).optionalFieldOf("stairs_per_level", DEFAULT.stairsPerLevel).forGetter(Tunnels::stairsPerLevel),
+                Codec.floatRange(0.2F, 1F).optionalFieldOf("stair_slope", DEFAULT.stairSlope).forGetter(Tunnels::stairSlope),
+                Codec.intRange(6, 100).optionalFieldOf("min_wall", DEFAULT.minWall).forGetter(Tunnels::minWall),
+                Codec.intRange(0, 6).optionalFieldOf("tube_depth", DEFAULT.tubeDepth).forGetter(Tunnels::tubeDepth)
         ).apply(i, Tunnels::new));
     }
 
     /**
-     * Openings off the tunnels. entrances: ways in round the foot, all at ground level; crater_openings: openings from
-     * the crater ring into the crater; windows: openings into the crater per upper level; ledge_width / ledge_depth:
-     * the tiny ledge at the end of every crater opening; chambers / chamber_radius: wider halls per level; spurs:
-     * blind side tunnels per level.
+     * How the halls are dug on each level. Every way in, stair, crater opening and chamber gets the cheapest route to
+     * the level's root (the tube's mouth on the lowest level, the stair toward it on the others), so they funnel in.
+     * alternates: share of those that also get a second route, laid to avoid the halls already dug, so there is a
+     * parallel way to take round a Prowler; dead_ends: dead-end spurs per dug cell (somewhere to get cornered),
+     * each up to dead_end_length cells long; loops: chance that two neighbouring dug cells not already joined get a
+     * short cut between them.
+     */
+    public record Halls(float alternates, float deadEnds, int deadEndLength, float loops) {
+        public static final Halls DEFAULT = new Halls(0.6F, 0.07F, 3, 0.05F);
+        static final Codec<Halls> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.floatRange(0, 1).optionalFieldOf("alternates", DEFAULT.alternates).forGetter(Halls::alternates),
+                Codec.floatRange(0, 1).optionalFieldOf("dead_ends", DEFAULT.deadEnds).forGetter(Halls::deadEnds),
+                Codec.intRange(1, 12).optionalFieldOf("dead_end_length", DEFAULT.deadEndLength).forGetter(Halls::deadEndLength),
+                Codec.floatRange(0, 1).optionalFieldOf("loops", DEFAULT.loops).forGetter(Halls::loops)
+        ).apply(i, Halls::new));
+    }
+
+    /**
+     * Openings off the maze. entrances: ways in round the foot, all at ground level, each leading into the outer lane
+     * of the lowest level; crater_openings: openings from the crater ring into the crater; windows: openings into the
+     * crater per upper level; ledge_width / ledge_depth: the tiny ledge at the end of every crater opening; chambers /
+     * chamber_radius: wider halls per level.
      */
     public record Openings(int entrances, int craterOpenings, int windows, float ledgeWidth, float ledgeDepth, int chambers,
-                           float chamberRadius, int spurs) {
-        public static final Openings DEFAULT = new Openings(8, 5, 2, 3F, 2F, 2, 4F, 2);
+                           float chamberRadius) {
+        public static final Openings DEFAULT = new Openings(12, 5, 2, 3F, 2F, 2, 5F);
         static final Codec<Openings> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.intRange(1, 32).optionalFieldOf("entrances", DEFAULT.entrances).forGetter(Openings::entrances),
                 Codec.intRange(0, 32).optionalFieldOf("crater_openings", DEFAULT.craterOpenings).forGetter(Openings::craterOpenings),
@@ -114,8 +134,7 @@ public record VolcanoSettings(Layout layout, Surface surface, Tunnels tunnels, O
                 Codec.floatRange(1, 12).optionalFieldOf("ledge_width", DEFAULT.ledgeWidth).forGetter(Openings::ledgeWidth),
                 Codec.floatRange(0, 12).optionalFieldOf("ledge_depth", DEFAULT.ledgeDepth).forGetter(Openings::ledgeDepth),
                 Codec.intRange(0, 16).optionalFieldOf("chambers", DEFAULT.chambers).forGetter(Openings::chambers),
-                Codec.floatRange(2, 20).optionalFieldOf("chamber_radius", DEFAULT.chamberRadius).forGetter(Openings::chamberRadius),
-                Codec.intRange(0, 16).optionalFieldOf("spurs", DEFAULT.spurs).forGetter(Openings::spurs)
+                Codec.floatRange(2, 20).optionalFieldOf("chamber_radius", DEFAULT.chamberRadius).forGetter(Openings::chamberRadius)
         ).apply(i, Openings::new));
     }
 
@@ -139,26 +158,30 @@ public record VolcanoSettings(Layout layout, Surface surface, Tunnels tunnels, O
     }
 
     /**
-     * The factory's bots round the volcano. Watchers (cataclysm:the_watcher) spawn only on the open outer slope, day
-     * or night; Prowlers (cataclysm:the_prowler) only on tunnel floors. At most watcher_limit Watchers and
-     * prowler_limit Prowlers within radius blocks. The factory's own garrison is separate.
+     * The hall guards: one Prowler (cataclysm:the_prowler) per level, spawned by Quicreate in the level's chambers
+     * (or any of its halls) while a player is on the volcano, and kept (never despawned). A guard patrols its own
+     * level, junction to junction, leaning toward the nearest player within hunt blocks; once a player on its level is
+     * more than leash blocks off it heads toward them along the halls (like the Mars sandstorms), so it never falls
+     * behind or idles. Chased off its level, it walks back. A killed guard returns after respawn_ticks. No bots spawn
+     * naturally on a volcano; Watchers (and the odd Prowler) only inside the factory, from its own spawn list.
      */
-    public record Mobs(int watcherLimit, int prowlerLimit, int radius) {
-        public static final Mobs DEFAULT = new Mobs(6, 3, 96);
+    public record Mobs(int hunt, int leash, int respawnTicks) {
+        public static final Mobs DEFAULT = new Mobs(128, 24, 6000);
         static final Codec<Mobs> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.intRange(0, 64).optionalFieldOf("watcher_limit", DEFAULT.watcherLimit).forGetter(Mobs::watcherLimit),
-                Codec.intRange(0, 64).optionalFieldOf("prowler_limit", DEFAULT.prowlerLimit).forGetter(Mobs::prowlerLimit),
-                Codec.intRange(8, 256).optionalFieldOf("radius", DEFAULT.radius).forGetter(Mobs::radius)
+                Codec.intRange(16, 512).optionalFieldOf("hunt", DEFAULT.hunt).forGetter(Mobs::hunt),
+                Codec.intRange(4, 128).optionalFieldOf("leash", DEFAULT.leash).forGetter(Mobs::leash),
+                Codec.intRange(0, 72000).optionalFieldOf("respawn_ticks", DEFAULT.respawnTicks).forGetter(Mobs::respawnTicks)
         ).apply(i, Mobs::new));
     }
 
-    public static final VolcanoSettings DEFAULT = new VolcanoSettings(Layout.DEFAULT, Surface.DEFAULT, Tunnels.DEFAULT, Openings.DEFAULT,
+    public static final VolcanoSettings DEFAULT = new VolcanoSettings(Layout.DEFAULT, Surface.DEFAULT, Tunnels.DEFAULT, Halls.DEFAULT, Openings.DEFAULT,
             Factory.DEFAULT, Mobs.DEFAULT);
 
     public static final Codec<VolcanoSettings> CODEC = RecordCodecBuilder.create(i -> i.group(
             Layout.CODEC.optionalFieldOf("layout", Layout.DEFAULT).forGetter(VolcanoSettings::layout),
             Surface.CODEC.optionalFieldOf("surface", Surface.DEFAULT).forGetter(VolcanoSettings::surface),
             Tunnels.CODEC.optionalFieldOf("tunnels", Tunnels.DEFAULT).forGetter(VolcanoSettings::tunnels),
+            Halls.CODEC.optionalFieldOf("halls", Halls.DEFAULT).forGetter(VolcanoSettings::halls),
             Openings.CODEC.optionalFieldOf("openings", Openings.DEFAULT).forGetter(VolcanoSettings::openings),
             Factory.CODEC.optionalFieldOf("factory", Factory.DEFAULT).forGetter(VolcanoSettings::factory),
             Mobs.CODEC.optionalFieldOf("mobs", Mobs.DEFAULT).forGetter(VolcanoSettings::mobs)

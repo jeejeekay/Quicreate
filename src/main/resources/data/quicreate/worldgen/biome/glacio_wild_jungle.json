@@ -26,9 +26,7 @@
     [
       "quicreate:glacio_jungle_pond"
     ],
-    [
-      "minecraft:amethyst_geode"
-    ],
+    [],
     [],
     [],
     [],
@@ -41,8 +39,7 @@
       "ad_astra:glacio_deepslate_coal_ore",
       "ad_astra:glacio_deepslate_copper_ore",
       "ad_astra:glacio_deepslate_iron_ore",
-      "ad_astra:glacio_deepslate_lapis_ore",
-      "quicreate:glacio_jungle_ice_sheet"
+      "ad_astra:glacio_deepslate_lapis_ore"
     ],
     [],
     [],

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "BCD",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:iron_sheet"
+    },
+    "B": {
+      "item": "create:andesite_casing"
+    },
+    "C": {
+      "item": "create_new_age:magnetite_block"
+    },
+    "D": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create_new_age:basic_motor"
+  }
+}

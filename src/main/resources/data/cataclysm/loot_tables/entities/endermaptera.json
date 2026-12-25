@@ -1,16 +1,19 @@
 {
+  "type": "minecraft:entity",
   "pools": [
     {
       "name": "endermaptera",
-      "rolls": {
-        "min": 1,
-        "max": 2
-      },
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
           "name": "cataclysm:void_jaw",
-          "weight": 1
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2
+            }
+          ]
         }
       ]
     }

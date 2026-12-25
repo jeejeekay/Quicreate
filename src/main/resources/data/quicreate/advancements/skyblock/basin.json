@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/heater",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create:basin"
@@ -8,9 +8,9 @@
       "text": "Basin"
     },
     "description": {
-      "text": "1 Basin"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

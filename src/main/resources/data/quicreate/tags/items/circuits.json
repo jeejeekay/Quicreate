@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create_new_age:blank_circuit",
+      "required": false
+    },
+    {
+      "id": "create_new_age:copper_circuit",
+      "required": false
+    },
+    "quicreate:emerald_circuit",
+    "quicreate:amethyst_circuit",
+    "quicreate:ancient_metal_circuit",
+    {
+      "id": "create:precision_mechanism",
+      "required": false
+    }
+  ]
+}

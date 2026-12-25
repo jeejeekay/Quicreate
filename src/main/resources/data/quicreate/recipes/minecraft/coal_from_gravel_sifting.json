@@ -1,0 +1,40 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cards"
+    }
+  ],
+  "type": "createsifter:sifting",
+  "ingredients": [
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "item": "createsifter:string_mesh"
+    }
+  ],
+  "results": [
+    {
+      "item": "create:copper_nugget",
+      "chance": 0.4
+    },
+    {
+      "item": "minecraft:iron_nugget",
+      "chance": 0.4
+    },
+    {
+      "item": "minecraft:coal",
+      "chance": 0.4
+    },
+    {
+      "item": "minecraft:flint",
+      "chance": 0.1
+    },
+    {
+      "item": "cards:common_card_pack",
+      "chance": 0.01
+    }
+  ],
+  "processingTime": 500
+}

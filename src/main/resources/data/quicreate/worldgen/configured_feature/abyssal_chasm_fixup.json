@@ -1,0 +1,14 @@
+{
+  "type": "quicreate:cave_fixup",
+  "config": {
+    "replace": [
+      {
+        "from": "minecraft:stone",
+        "to": {
+          "Name": "ad_astra:glacio_stone"
+        }
+      }
+    ],
+    "max_y": 128
+  }
+}

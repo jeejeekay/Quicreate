@@ -29,6 +29,8 @@ public final class QuicreateWorldgen {
     public static final RegistryObject<ArchFeature> ARCH = FEATURES.register("arch", () -> new ArchFeature(ArchConfiguration.CODEC));
     /** {@code quicreate:boulder}: boulder groups. */
     public static final RegistryObject<BoulderFeature> BOULDER = FEATURES.register("boulder", () -> new BoulderFeature(BoulderConfiguration.CODEC));
+    /** {@code quicreate:giant_tree}: a world tree, built as a structure (the Glacian Woods' giant). */
+    public static final RegistryObject<GiantTreeFeature> GIANT_TREE = FEATURES.register("giant_tree", () -> new GiantTreeFeature(GiantTreeConfiguration.CODEC));
     /** {@code quicreate:wedge}: earthquake slabs pushed up at an angle, with overhanging tips (Mars). */
     public static final RegistryObject<WedgeFeature> WEDGE = FEATURES.register("wedge", () -> new WedgeFeature(WedgeConfiguration.CODEC));
 
@@ -44,6 +46,9 @@ public final class QuicreateWorldgen {
     /** {@code quicreate:mounded}: another structure with a mountain built around it (Venus ancient factory). */
     public static final RegistryObject<StructureType<MoundedStructure>> MOUNDED = STRUCTURE_TYPES.register("mounded",
             () -> (StructureType<MoundedStructure>) () -> MoundedStructure.CODEC);
+    /** {@code quicreate:deep_in_biome}: another structure, only where its biome reaches all round the start. */
+    public static final RegistryObject<StructureType<DeepInBiomeStructure>> DEEP_IN_BIOME = STRUCTURE_TYPES.register("deep_in_biome",
+            () -> (StructureType<DeepInBiomeStructure>) () -> DeepInBiomeStructure.CODEC);
     public static final RegistryObject<StructurePieceType> MOUND_PIECE = STRUCTURE_PIECES.register("mound",
             () -> (StructurePieceType) MoundPiece::new);
     public static final RegistryObject<StructurePieceType> SHAPE_PIECE = STRUCTURE_PIECES.register("shape",
@@ -59,6 +64,9 @@ public final class QuicreateWorldgen {
 
     public static final RegistryObject<PlacementModifierType<OutsideVolcanoFilter>> OUTSIDE_VOLCANO = PLACEMENTS.register("outside_volcano",
             () -> (PlacementModifierType<OutsideVolcanoFilter>) () -> OutsideVolcanoFilter.CODEC);
+    /** {@code quicreate:outside_sinkhole}: keep placements off the (seed-placed) sinkhole openings. */
+    public static final RegistryObject<PlacementModifierType<OutsideSinkholeFilter>> OUTSIDE_SINKHOLE = PLACEMENTS.register("outside_sinkhole",
+            () -> (PlacementModifierType<OutsideSinkholeFilter>) () -> OutsideSinkholeFilter.CODEC);
 
     private QuicreateWorldgen() {
     }

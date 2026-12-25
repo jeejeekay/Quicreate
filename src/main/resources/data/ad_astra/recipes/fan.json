@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:steel_rod"
+    },
+    "B": {
+      "item": "ad_astra:steel_plate"
+    },
+    "C": {
+      "item": "create:propeller"
+    }
+  },
+  "result": {
+    "item": "ad_astra:fan"
+  }
+}

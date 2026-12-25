@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "phase=0,solid=true": {
+      "model": "quicreate:block/phase_block_0"
+    },
+    "phase=0,solid=false": {
+      "model": "quicreate:block/phase_block_0_ghost"
+    },
+    "phase=1,solid=true": {
+      "model": "quicreate:block/phase_block_1"
+    },
+    "phase=1,solid=false": {
+      "model": "quicreate:block/phase_block_1_ghost"
+    },
+    "phase=2,solid=true": {
+      "model": "quicreate:block/phase_block_2"
+    },
+    "phase=2,solid=false": {
+      "model": "quicreate:block/phase_block_2_ghost"
+    },
+    "phase=3,solid=true": {
+      "model": "quicreate:block/phase_block_3"
+    },
+    "phase=3,solid=false": {
+      "model": "quicreate:block/phase_block_3_ghost"
+    }
+  }
+}

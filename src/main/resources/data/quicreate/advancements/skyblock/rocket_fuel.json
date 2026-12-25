@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/fuel_loader",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "ad_astra:fuel_bucket"
@@ -8,9 +8,9 @@
       "text": "Rocket Fuel"
     },
     "description": {
-      "text": "Bring enough fuel to get Home too! Or don't"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

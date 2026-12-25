@@ -1,0 +1,166 @@
+{
+  "name": "6 - Brass ",
+  "icon": "create:brass_ingot",
+  "category": "quicreate:sky",
+  "sortnum": 6,
+  "advancement": "quicreate:skyblock/zinc",
+  "turnin": "quicreate:book_done/sky/brass",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Brass",
+      "text": "Brass is copper and zinc mixed over heat, so it needs a Mixer and a Heater first.$(br2)It builds the smarter machines: deployers, mechanical crafters and the extruder."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:sky/brass#brass_ingot)Brass$(/l)$(li)$(l:sky/brass#mechanical_extruder_2)Mechanical Extruder$(/l)$(li)$(l:sky/brass#deployer)Deployer$(/l)$(li)$(l:sky/brass#precision_mechanism)Precision Mechanism$(/l)$(li)$(l:sky/brass#mechanical_crafter)Mechanical Crafters$(/l)$(li)$(l:sky/brass#mechanical_extruder)Mechanical Extruder$(/l)$(li)$(l:sky/brass#crushing_wheels)Crushing Wheels$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "brass_ingot",
+      "title": "Brass",
+      "item": "create:brass_ingot",
+      "text": "Made by heating copper and zinc in a basin with a mixer.",
+      "trigger": "quicreate:skyblock/brass_ingot"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "mechanical_extruder_2",
+      "title": "Mechanical Extruder",
+      "item": "create_mechanical_extruder:mechanical_extruder",
+      "text": "Ok with this thing, you can consolidate sifting.$(br2)It can create exactly the resource you want! $(br2)Sort of. You'll need a new processing system.",
+      "trigger": "quicreate:skyblock/mechanical_extruder_2"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "deployer",
+      "title": "Deployer",
+      "item": "create:deployer",
+      "text": "An automatic hand. Can hold and place things in contraptions, or interact.",
+      "trigger": "quicreate:skyblock/deployer"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "precision_mechanism",
+      "title": "Precision Mechanism",
+      "item": "create:precision_mechanism",
+      "text": "Made with deployers. Used to make more complex machines.",
+      "trigger": "quicreate:skyblock/precision_mechanism"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "mechanical_crafter",
+      "title": "Mechanical Crafters",
+      "item": "create:mechanical_crafter",
+      "text": "Used for larger crafting recipes or automation. $(br2)Pay attention to where it's arrows point.",
+      "trigger": "quicreate:skyblock/mechanical_crafter"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "21 mechanical crafters",
+      "multiblock": {
+        "pattern": [
+          [
+            " ",
+            "D",
+            "D",
+            "D",
+            " "
+          ],
+          [
+            "D",
+            "D",
+            "D",
+            "D",
+            "D"
+          ],
+          [
+            "D",
+            "D",
+            "0",
+            "D",
+            "D"
+          ],
+          [
+            "L",
+            "D",
+            "D",
+            "D",
+            "R"
+          ],
+          [
+            " ",
+            "L",
+            "D",
+            "R",
+            " "
+          ]
+        ],
+        "mapping": {
+          "0": "create:mechanical_crafter[facing=east,pointing=down]",
+          "D": "create:mechanical_crafter[facing=east,pointing=down]",
+          "L": "create:mechanical_crafter[facing=east,pointing=left]",
+          "R": "create:mechanical_crafter[facing=east,pointing=right]"
+        }
+      },
+      "enable_visualize": true,
+      "text": "You'll need something like this soon."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "mechanical_extruder",
+      "title": "Mechanical Extruder",
+      "item": "create_mechanical_extruder:mechanical_extruder",
+      "text": "Ok with this thing, you can consolidate sifting.$(br2)It can create exactly the resource you want! $(br2)Sort of. You'll need a new processing system.",
+      "trigger": "quicreate:skyblock/mechanical_extruder"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Extruder setup",
+      "multiblock": {
+        "pattern": [
+          [
+            "L0W"
+          ],
+          [
+            " C "
+          ]
+        ],
+        "mapping": {
+          "0": "create_mechanical_extruder:mechanical_extruder[facing=east]",
+          "L": "minecraft:lava",
+          "W": "minecraft:water",
+          "C": "minecraft:iron_block"
+        }
+      },
+      "enable_visualize": true,
+      "text": ""
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "crushing_wheels",
+      "title": "Crushing Wheels",
+      "item": "create:crushing_wheel",
+      "text": "Crush more items more quicker.",
+      "trigger": "quicreate:skyblock/crushing_wheels"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "multiblock": {
+        "pattern": [
+          [
+            "0 X"
+          ]
+        ],
+        "mapping": {
+          "0": "create:crushing_wheel",
+          "X": "create:crushing_wheel"
+        }
+      },
+      "text": "",
+      "name": "Don't Fall in"
+    }
+  ]
+}

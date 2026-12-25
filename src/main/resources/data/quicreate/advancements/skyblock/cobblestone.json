@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/get_crafting_table",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "minecraft:cobblestone"
@@ -8,9 +8,9 @@
       "text": "Cobblestone"
     },
     "description": {
-      "text": "Vein mining could also speed up cobble collection"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true

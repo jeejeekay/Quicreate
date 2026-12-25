@@ -2,6 +2,8 @@ package IGoByJake.quicreate.extruder;
 
 import IGoByJake.quicreate.Quicreate;
 import com.oierbravo.createmechanicalextruder.components.extruder.ExtruderBlockEntity;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -34,7 +36,8 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
  * {@code quicreate:andesite_extruder/default}. Adding a catalyst is one loot table JSON, no code.
  *
  * <p>Output goes into a 9-slot buffer (mixed stones would jam the original single slot). Everything else, the
- * pole animation, goggles, right-click to empty and automation pulling, comes from the original extruder.
+ * pole animation, goggles, right-click to empty and automation pulling, comes from the original extruder. The
+ * original's recipe filter slot is removed (it never applied to loot tables).
  */
 public class AndesiteExtruderBlockEntity extends ExtruderBlockEntity {
     public static final int SLOTS = 9;
@@ -49,6 +52,16 @@ public class AndesiteExtruderBlockEntity extends ExtruderBlockEntity {
                 setChanged();
             }
         };
+    }
+
+    /**
+     * The original extruder adds a recipe filter slot. The Andesite Extruder rolls a loot table instead of matching
+     * recipes, so the filter did nothing: drop it (no slot to click, nothing rendered, nothing saved).
+     */
+    @Override
+    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+        super.addBehaviours(behaviours);
+        behaviours.removeIf(b -> b instanceof FilteringBehaviour);
     }
 
     public static ResourceLocation tableFor(Block below) {

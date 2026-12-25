@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "AEA"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:desh_plate"
+    },
+    "B": {
+      "item": "quicreate:amethyst_circuit"
+    },
+    "C": {
+      "item": "ad_astra:desh_fluid_pipe"
+    },
+    "D": {
+      "item": "ad_astra:engine_frame"
+    },
+    "E": {
+      "item": "ad_astra:fan"
+    }
+  },
+  "result": {
+    "item": "ad_astra:desh_engine"
+  }
+}

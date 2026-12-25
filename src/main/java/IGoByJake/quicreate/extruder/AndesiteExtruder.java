@@ -70,7 +70,8 @@ public final class AndesiteExtruder {
         }
     }
 
-    /** Client-only: reuse the Mechanical Extruder's renderer (filter slot) and Flywheel visual (pole and shaft). */
+    /** Client-only: reuse the Mechanical Extruder's renderer and Flywheel visual (pole and shaft). The filter slot it
+     * would draw is gone: the block entity drops the filter behaviour. */
     static final class Client {
         static void clientSetup(FMLClientSetupEvent event) {
             event.enqueueWork(() -> {

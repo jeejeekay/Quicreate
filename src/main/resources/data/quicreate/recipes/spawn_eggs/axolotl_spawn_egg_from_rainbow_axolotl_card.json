@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cards"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cards:rainbow_axolotl_card"
+    }
+  ],
+  "result": {
+    "item": "minecraft:axolotl_spawn_egg"
+  }
+}

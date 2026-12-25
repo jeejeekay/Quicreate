@@ -1,5 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "patchouli"
+    }
+  ],
   "ingredients": [
     {
       "item": "minecraft:book"
@@ -9,8 +15,8 @@
     }
   ],
   "result": {
-    "item": "modonomicon:modonomicon",
+    "item": "patchouli:guide_book",
     "count": 1,
-    "nbt": "{\"modonomicon:book_id\":\"quicreate:skyblock\"}"
+    "nbt": "{\"patchouli:book\":\"quicreate:skyblock\"}"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "quicreate:glacian_giant_tree",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 71830245,
+    "spacing": 16,
+    "separation": 8
+  }
+}

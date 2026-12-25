@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cataclysm:witherite_ingot"
+    }
+  ],
+  "result": {
+    "item": "quicreate:witherite_nugget",
+    "count": 9
+  }
+}

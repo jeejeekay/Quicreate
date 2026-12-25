@@ -1,0 +1,39 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/andesite_mesh": true,
+                  "quicreate:skyblock/brass_mesh": true,
+                  "quicreate:skyblock/copper": true,
+                  "quicreate:skyblock/gold": true,
+                  "quicreate:skyblock/iron": true,
+                  "quicreate:skyblock/millstone": true,
+                  "quicreate:skyblock/redstone": true,
+                  "quicreate:skyblock/sifter": true,
+                  "quicreate:skyblock/string_mesh": true,
+                  "quicreate:skyblock/thorium": true,
+                  "quicreate:skyblock/zinc": true,
+                  "quicreate:skyblock/zinc_mesh": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

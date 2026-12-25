@@ -22,12 +22,10 @@
   "features": [
     [],
     [],
-    [
-      "minecraft:amethyst_geode"
-    ],
+    [],
     [],
     [
-      "minecraft:ice_spike",
+      "quicreate:glacio_ice_spike",
       "minecraft:ice_patch"
     ],
     [],

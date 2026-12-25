@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/mill",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "createsifter:sifter"
@@ -8,11 +8,11 @@
       "text": "Sifter"
     },
     "description": {
-      "text": "Different sifted blocks give different resources!"
+      "text": ""
     },
     "frame": "goal",
     "show_toast": true,
-    "announce_to_chat": true,
+    "announce_to_chat": false,
     "hidden": true
   },
   "criteria": {

@@ -1,5 +1,5 @@
 {
-  "type": "quicreate:repositioned",
+  "type": "quicreate:moon_temple",
   "biomes": [
     "ad_astra:lunar_wastelands",
     "quicreate:lunar_cratered_maria"
@@ -18,31 +18,5 @@
       ]
     }
   },
-  "terrain_adaptation": "none",
-  "structure": {
-    "type": "cataclysm:ruined_citadel",
-    "biomes": [
-      "ad_astra:lunar_wastelands",
-      "quicreate:lunar_cratered_maria"
-    ],
-    "step": "surface_structures",
-    "start_height": {
-      "absolute": 0
-    },
-    "use_expansion_hack": false,
-    "spawn_overrides": {
-      "monster": {
-        "bounding_box": "piece",
-        "spawns": [
-          {
-            "type": "cataclysm:endermaptera",
-            "weight": 3,
-            "minCount": 1,
-            "maxCount": 1
-          }
-        ]
-      }
-    }
-  },
-  "bottom_y": 130
+  "terrain_adaptation": "none"
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "BBB",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:steel_plate"
+    },
+    "B": {
+      "item": "create_new_age:overcharged_iron_wire"
+    }
+  },
+  "result": {
+    "item": "ad_astra:steel_cable",
+    "count": 8
+  }
+}

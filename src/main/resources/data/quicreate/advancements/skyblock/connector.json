@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/carbon_brush",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "create_new_age:electrical_connector"
@@ -8,15 +8,15 @@
       "text": "Connector"
     },
     "description": {
-      "text": "8 Electrical Connector"
+      "text": ""
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": true
   },
   "criteria": {
-    "task0": {
+    "task1": {
       "trigger": "quicreate:has_items",
       "conditions": {
         "count": 1,
@@ -26,7 +26,7 @@
   },
   "requirements": [
     [
-      "task0"
+      "task1"
     ]
   ]
 }

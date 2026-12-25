@@ -2,7 +2,7 @@
   "type": "quicreate:repositioned",
   "biomes": [
     "ad_astra:glacio_snowy_barrens",
-    "quicreate:glacian_woods"
+    "quicreate:glacio_wild_jungle"
   ],
   "step": "surface_structures",
   "spawn_overrides": {
@@ -16,7 +16,7 @@
     "type": "cataclysm:sunken_city",
     "biomes": [
       "ad_astra:glacio_snowy_barrens",
-      "quicreate:glacian_woods"
+      "quicreate:glacio_wild_jungle"
     ],
     "step": "surface_structures",
     "start_height": {

@@ -1,0 +1,69 @@
+{
+  "name": "4 - Production Machines",
+  "icon": "create:mechanical_press",
+  "category": "quicreate:sky",
+  "sortnum": 4,
+  "advancement": "quicreate:skyblock/iron",
+  "turnin": "quicreate:book_done/sky/machines",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Machines",
+      "text": "Machines turn rotation into work.$(br2)These are the basic tools to begin building your factory."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:sky/machines#mechanical_saw)Mechanical Saw$(/l)$(li)$(l:sky/machines#mechanical_drill)Mechanical Drill$(/l)$(li)$(l:sky/machines#mechanical_press)Mechanical Press$(/l)$(li)$(l:sky/machines#mechanical_mixer)Mechanical Mixer$(/l)$(li)$(l:sky/machines#basin)Basin$(/l)$(li)$(l:sky/machines#depot)depot$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "mechanical_saw",
+      "title": "Mechanical Saw",
+      "item": "create:mechanical_saw",
+      "text": "Cuts logs and stone more efficiently, and metal sheets into wires.$(br2)Also will fully mine a whole tree at once.",
+      "trigger": "quicreate:skyblock/mechanical_saw"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "mechanical_drill",
+      "title": "Mechanical Drill",
+      "item": "create:mechanical_drill",
+      "text": "Automatically mines the block in front of it. $(br2)Great for automatically mining cobblestone.",
+      "trigger": "quicreate:skyblock/mechanical_drill"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "mechanical_press",
+      "title": "Mechanical Press",
+      "item": "create:mechanical_press",
+      "text": "Presses items like ingots into sheets on a $(item)Depot$() and does compacting recipes.",
+      "trigger": "quicreate:skyblock/mechanical_press"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "mechanical_mixer",
+      "title": "Mechanical Mixer",
+      "item": "create:mechanical_mixer",
+      "text": "Mixes in a basin. Used to make brass by mixing copper and zinc over a heat source, like a heater.",
+      "trigger": "quicreate:skyblock/mechanical_mixer"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "basin",
+      "title": "Basin",
+      "item": "create:basin",
+      "text": "Holds items and fluids for the press or mixer.",
+      "trigger": "quicreate:skyblock/basin"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "anchor": "depot",
+      "title": "",
+      "item": "create:depot",
+      "text": "Holds items for processing, probably too flat for liquids.",
+      "link_recipe": true
+    }
+  ]
+}

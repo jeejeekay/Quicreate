@@ -1,5 +1,5 @@
 {
-  "parent": "quicreate:skyblock/copper_circuit",
+  "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
       "item": "quicreate:emerald_circuit"
@@ -8,11 +8,11 @@
       "text": "Emerald Circuit"
     },
     "description": {
-      "text": "Electron tubes and copper circuits on a blank circuit"
+      "text": ""
     },
     "frame": "goal",
     "show_toast": true,
-    "announce_to_chat": true,
+    "announce_to_chat": false,
     "hidden": true
   },
   "criteria": {

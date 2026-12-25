@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "DBD"
+  ],
+  "key": {
+    "A": {
+      "item": "create:precision_mechanism"
+    },
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "C": {
+      "item": "createsifter:sifter"
+    },
+    "D": {
+      "item": "ad_astra:desh_plate"
+    }
+  },
+  "result": {
+    "item": "createsifter:brass_sifter"
+  }
+}

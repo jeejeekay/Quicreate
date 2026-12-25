@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/brass_ingot": true,
+                  "quicreate:skyblock/crushing_wheels": true,
+                  "quicreate:skyblock/deployer": true,
+                  "quicreate:skyblock/mechanical_crafter": true,
+                  "quicreate:skyblock/mechanical_extruder": true,
+                  "quicreate:skyblock/mechanical_extruder_2": true,
+                  "quicreate:skyblock/precision_mechanism": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

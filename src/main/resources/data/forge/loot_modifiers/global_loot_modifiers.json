@@ -1,6 +1,9 @@
 {
   "replace": false,
   "entries": [
-    "quicreate:fishing_kelpy_balls"
+    "quicreate:fishing_kelpy_balls",
+    "quicreate:leaf_weaver_spider",
+    "quicreate:space_sealing_in_ancient_city",
+    "quicreate:capacity_upgrade_in_ancient_city"
   ]
 }

@@ -3,32 +3,31 @@
   "type": "create:mechanical_crafting",
   "acceptMirrored": true,
   "key": {
-    "S": {
+    "A": {
       "item": "create_new_age:overcharged_iron_sheet"
     },
-    "D": {
+    "B": {
       "item": "create_new_age:overcharged_golden_sheet"
     },
-    "M": {
-      "item": "create_new_age:layered_magnet"
-    },
-    "B": {
+    "C": {
       "item": "create:brass_casing"
     },
-    "Z": {
-      "item": "create:shaft"
+    "D": {
+      "item": "create:precision_mechanism"
     },
-    "C": {
-      "item": "quicreate:emerald_circuit"
+    "E": {
+      "item": "create_new_age:layered_magnet"
+    },
+    "F": {
+      "item": "create:shaft"
     }
   },
   "pattern": [
-    "SDDS",
-    "BCMZ",
-    "SDDS"
+    "ABBA",
+    "CDEF",
+    "ABBA"
   ],
   "result": {
-    "count": 1,
     "item": "create_new_age:advanced_motor"
   }
 }

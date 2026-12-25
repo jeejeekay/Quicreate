@@ -1,0 +1,10 @@
+{
+  "name": "book.quicreate.front.title",
+  "landing_text": "book.quicreate.front.landing",
+  "model": "patchouli:book_blue",
+  "book_texture": "patchouli:textures/gui/book_blue.png",
+  "show_progress": true,
+  "use_resource_pack": true,
+  "pause_game": false,
+  "text_overflow_mode": "resize"
+}

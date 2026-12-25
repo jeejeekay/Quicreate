@@ -2,6 +2,7 @@ package IGoByJake.quicreate.caves;
 
 import IGoByJake.quicreate.worldgen.MoundedStructure;
 import com.mojang.serialization.Codec;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -47,11 +48,15 @@ import java.util.Random;
  * touching it in dungeon block. The only way in by foot is the entrance tube: from the lowest maze level straight
  * down to the door, deepslate inside, tinted glass windows where it runs through the lava. (The hazheat suit's lava
  * vision lets you dive in and find it faster.)
- * <p>Tunnels: every way in is at ground level round the foot. Rings of hallway at several heights (broken into arcs
- * with rock between) are joined by spiral stairs; every arc has a stair up. The crater ring, just behind the
- * crater wall above the lava, opens into the crater in a few places, each onto a tiny ledge. Two levels go under
- * the ground (never under the lake), a couple of levels sit above. The rock has thin magma veins (they light the
- * tunnels; never on a floor) and clumps of calorite ore.
+ * <p>Tunnels: halls laid out from the volcano's seed on a few levels. Each level is a set of rings (lanes) between the
+ * crater and the outer slope, cut into cells. There is one true way in to the factory, the entrance tube, which opens
+ * onto the inner lane of the lowest level; the halls are the cheapest routes from every way in at the foot (and from
+ * stairs, crater openings and side rooms) to that mouth, so they merge as they go inward and funnel you there,
+ * with a few short cuts between them. On the other levels the routes lead to the stair toward the lowest level. The
+ * hallways round the mouth are lined with the factory's stone. The crater ring, just behind the crater wall above
+ * the lava, opens into the crater in a few places, each onto a tiny ledge. Two levels go under the ground (never
+ * under the lake), a couple sit above. The rock has thin magma veins (they light the tunnels; never on a floor) and
+ * clumps of calorite ore.
  * <p>Every volcano is bent out of round (seeded: oval, lobes, wander), and everything in it follows the same bend.
  * Built in the raw generation step, like the hoodoo field; a cleanup pass at the end ({@link CleanupFeature}) clears
  * what later features put on the slopes or in the tunnels. All numbers: {@link VolcanoSettings}.
@@ -267,30 +272,28 @@ public final class VolcanoField {
         return false;
     }
 
-    /** True when a mob standing at pos would be on a tunnel floor (Prowlers spawn there). */
-    public static boolean onTunnelFloor(ServerLevel server, BlockPos pos) {
-        if (!server.dimension().location().equals(VENUS)) return false;
+    /** The plans of the volcanoes within reach of a position (on or near the mountain). */
+    static List<Plan> plansNear(ServerLevel server, BlockPos pos, int margin) {
+        List<Plan> out = new ArrayList<>();
+        if (!server.dimension().location().equals(VENUS)) return out;
         VolcanoSettings set = settings(server.registryAccess());
-        for (Center c : near(server, server, new ChunkPos(pos), 0)) {
-            Plan plan = plan(c, set);
-            int[] iv = new int[64];
-            int n = plan.intervals(pos.getX() + 0.5, pos.getZ() + 0.5, iv);
-            for (int i = 0; i < n; i += 2) if (iv[i] == pos.getY()) return true;
+        for (Center c : near(server, server, new ChunkPos(pos), margin)) {
+            double[] w = bend(c, set, pos.getX() + 0.5, pos.getZ() + 0.5);
+            if (Math.sqrt(w[0] * w[0] + w[1] * w[1]) <= set.layout().radius() + margin) out.add(plan(c, set));
         }
-        return false;
+        return out;
     }
 
-    /** True on a volcano's open outer slope, away from the crater (Watchers spawn there). */
-    public static boolean onOuterSlope(ServerLevel server, BlockPos pos) {
-        if (!server.dimension().location().equals(VENUS)) return false;
+    /** The halls of the volcano a position is in, or null when it isn't in any volcano's halls. */
+    static Plan hallsAt(ServerLevel server, double x, double y, double z) {
+        if (!server.dimension().location().equals(VENUS)) return null;
         VolcanoSettings set = settings(server.registryAccess());
+        BlockPos pos = BlockPos.containing(x, y, z);
         for (Center c : near(server, server, new ChunkPos(pos), 0)) {
-            double[] w = bend(c, set, pos.getX() + 0.5, pos.getZ() + 0.5);
-            double r = Math.sqrt(w[0] * w[0] + w[1] * w[1]);
-            if (r <= set.layout().rimRadius() + 4 || r > set.layout().radius()) continue;
-            return server.canSeeSky(pos);
+            Plan plan = plan(c, set);
+            if (plan.cellAt(x, y, z) >= 0) return plan;
         }
-        return false;
+        return null;
     }
 
     // ---- noise and the bend --------------------------------------------------------------------------------
@@ -427,56 +430,282 @@ public final class VolcanoField {
     private static final int ARC = 0, RADIAL = 1, CHAMBER = 2;
 
     /**
-     * A piece of tunnel, in round coordinates. ARC (a ring arc, or a spiral stair when y0 != y1 or r0 != r1): from
-     * angle a0 through da radians, radius r0 to r1, floor y0 to y1; wobbly ones wander off their radius. RADIAL:
-     * straight along angle a0 from radius r0 (floor y0) to r1 (floor y1). CHAMBER: a domed hall at radius r0, angle
-     * a0, floor y0.
+     * The factory's own stone (deepslate, blackstone, basalt) lines the hallways round the mouth of the entrance tube:
+     * all of it within CREEP_FULL blocks of the mouth, none past CREEP. Magma veins and calorite are never covered.
      */
-    private record Piece(int type, double a0, double da, double r0, double r1, int y0, int y1, double hw, int h, boolean wobbly) {
+    private static final double CREEP = 26, CREEP_FULL = 6;
+
+    /**
+     * A piece of tunnel besides the maze, in round coordinates. ARC (a spiral stair when y0 != y1 or r0 != r1): from
+     * angle a0 through da radians, radius r0 to r1, floor y0 to y1. RADIAL: straight along angle a0 from radius r0
+     * (floor y0) to r1 (floor y1). CHAMBER: a domed hall at radius r0, angle a0, floor y0.
+     */
+    private record Piece(int type, double a0, double da, double r0, double r1, int y0, int y1, double hw, int h) {
     }
 
     /** A tiny ledge at the end of a crater opening (round coordinates): angle, floor height, crater face radius. */
     private record Ledge(double a, int floor, double face) {
     }
 
-    /** The entrance tube, in world coordinates: from (x0, z0) along (fx, fz) for length blocks, floor y0 to y1. */
-    private record Tube(double x0, double z0, int fx, int fz, double length, int y0, int y1, double hw, int h) {
+    /**
+     * The entrance tube, in world coordinates: from (x0, z0) along (fx, fz) for length blocks. The floor ramps from
+     * y0 at the door to y1 over the first ramp blocks (to the middle of the hall it opens onto), then stays level
+     * through the hall, so it meets the hall floor exactly.
+     */
+    private record Tube(double x0, double z0, int fx, int fz, double length, double ramp, int y0, int y1, double hw, int h) {
         /** {along, perp, floor} of a column, or null if it is outside the tube (with a 1-block shell). */
         double[] at(double x, double z) {
+            return at(x, z, 0.5);
+        }
+
+        /** As at(x, z), reaching back blocks behind the start (into the factory's doorway). */
+        double[] at(double x, double z, double back) {
             double ex = x - x0, ez = z - z0;
             double along = ex * fx + ez * fz, perp = -ex * fz + ez * fx;
-            if (along < -0.5 || along > length + 0.5 || Math.abs(perp) > hw + 1) return null;
-            double t = Mth.clamp(along / Math.max(1, length), 0, 1);
+            if (along < -back || along > length + 0.5 || Math.abs(perp) > hw + 1) return null;
+            double t = Mth.clamp(along / Math.max(1, ramp), 0, 1);
             return new double[]{along, perp, Math.round(Mth.lerp(t, y0, y1))};
         }
     }
 
-    /** All the tunnels of one volcano. */
+    /**
+     * One level of the maze, in round coordinates: rings (lanes) at the radii in lane, each cut into the same number
+     * of cells (sectors, the first starting at angle a0). cell: the cell is dug; around[i][s]: the passage from
+     * sector s to s + 1 along lane i is open; radial[i][s]: the passage from lane i to i + 1 in sector s is open.
+     */
+    static final class Level {
+        final int y, kind;
+        final double[] lane;
+        final int sectors;
+        final double a0;
+        final boolean[][] cell, around, radial;
+
+        Level(int y, int kind, double[] lane, int sectors, double a0) {
+            this.y = y;
+            this.kind = kind;
+            this.lane = lane;
+            this.sectors = sectors;
+            this.a0 = a0;
+            cell = new boolean[lane.length][sectors];
+            around = new boolean[lane.length][sectors];
+            radial = new boolean[lane.length][sectors];
+            for (boolean[] row : cell) Arrays.fill(row, true);
+        }
+
+        double span() {
+            return Math.PI * 2 / sectors;
+        }
+
+        double centre(int s) {
+            return a0 + (s + 0.5) * span();
+        }
+
+        /** Position round the ring in sectors, 0 to sectors. */
+        double pos(double ang) {
+            double s = (ang - a0) / span();
+            return s - Math.floor(s / sectors) * sectors;
+        }
+
+        int sectorOf(double ang) {
+            return Math.min(sectors - 1, (int) Math.floor(pos(ang)));
+        }
+
+        int nearestLane(double r) {
+            int best = 0;
+            for (int i = 1; i < lane.length; i++) if (Math.abs(r - lane[i]) < Math.abs(r - lane[best])) best = i;
+            return best;
+        }
+    }
+
+    /** All the tunnels of one volcano: the maze levels, stairs and openings, the entrance tube and its mouth. */
     static final class Plan {
+        final List<Level> levels;
         final List<Piece> pieces;
         final List<Ledge> ledges;
         final Tube tube;
+        final double mouthX, mouthZ;
         final int salt;
         final VolcanoSettings set;
-        final int lava;
+        final double hw;
+        final int h;
         final Center center;
         final int clearLow, clearHigh;
+        final int[] offset;            // first cell id of each level (ids run lane * sectors + sector within a level)
+        final List<int[]> stairs;      // {cell id at the bottom, cell id at the top}
+        final List<Integer> posts;     // the chambers' cells, where guards start
 
-        Plan(List<Piece> pieces, List<Ledge> ledges, Tube tube, Center center, VolcanoSettings set) {
+        Plan(List<Level> levels, List<Piece> pieces, List<Ledge> ledges, Tube tube, Center center, VolcanoSettings set,
+             int[] offset, List<int[]> stairs, List<Integer> posts) {
+            this.posts = posts;
+            this.levels = levels;
+            this.offset = offset;
+            this.stairs = stairs;
             this.pieces = pieces;
             this.ledges = ledges;
             this.tube = tube;
+            this.mouthX = tube == null ? Double.NaN : tube.x0 + tube.fx * tube.length;
+            this.mouthZ = tube == null ? Double.NaN : tube.z0 + tube.fz * tube.length;
             this.center = center;
             this.salt = center.seedSalt();
             this.set = set;
-            this.lava = center.factory().lava();
+            this.hw = set.tunnels().width() / 2.0;
+            this.h = set.tunnels().height();
             this.clearLow = center.factory().floor() - set.tunnels().height() - set.factory().keepClear();
             this.clearHigh = center.factory().roof() + set.factory().keepClear();
         }
 
-        double wobble(double ang, double rb) {
-            var t = set.tunnels();
-            return t.wobble() * fbm(salt + 101, Math.cos(ang) * rb / t.wobbleScale(), Math.sin(ang) * rb / t.wobbleScale());
+        // ---- the halls as a graph of cells, for the guards (VolcanoGuards) ----
+
+        int levelOf(int id) {
+            for (int k = 0; k < levels.size(); k++) if (id < offset[k + 1]) return k;
+            return -1;
+        }
+
+        boolean dug(int id) {
+            int k = levelOf(id);
+            if (k < 0) return false;
+            Level lv = levels.get(k);
+            int q = id - offset[k];
+            return lv.cell[q / lv.sectors][q % lv.sectors];
+        }
+
+        /** The dug cell a position is in (or the nearest dug cell next to it), or -1 when not in the halls. */
+        int cellAt(double x, double y, double z) {
+            double[] w = bend(center, set, x, z);
+            double r = Math.sqrt(w[0] * w[0] + w[1] * w[1]), ang = Math.atan2(w[1], w[0]);
+            int bestK = -1;
+            for (int k = 0; k < levels.size(); k++) {
+                int dy = (int) Math.floor(y) - levels.get(k).y;
+                if (dy >= -3 && dy <= h + 2 && (bestK < 0 || Math.abs(dy) < Math.abs((int) Math.floor(y) - levels.get(bestK).y))) bestK = k;
+            }
+            if (bestK < 0) return -1;
+            Level lv = levels.get(bestK);
+            int i = lv.nearestLane(r);
+            if (Math.abs(r - lv.lane[i]) > set.tunnels().lanePitch()) return -1;
+            int sct = lv.sectorOf(ang), n = lv.sectors;
+            int best = -1;
+            double bestD = Double.MAX_VALUE;
+            for (int di = -1; di <= 1; di++) {
+                int li = i + di;
+                if (li < 0 || li >= lv.lane.length) continue;
+                for (int ds = -1; ds <= 1; ds++) {
+                    int sc = Math.floorMod(sct + ds, n);
+                    if (!lv.cell[li][sc]) continue;
+                    double ca = lv.centre(sc);
+                    double ex = Math.cos(ca) * lv.lane[li] - w[0], ez = Math.sin(ca) * lv.lane[li] - w[1];
+                    double d = ex * ex + ez * ez;
+                    if (d < bestD) {
+                        bestD = d;
+                        best = offset[bestK] + li * n + sc;
+                    }
+                }
+            }
+            return best;
+        }
+
+        /** The dug cells joined to a cell: along its lane, across lanes, and up or down a stair. */
+        List<Integer> links(int id) {
+            return links(id, true);
+        }
+
+        List<Integer> links(int id, boolean stairsToo) {
+            List<Integer> out = new ArrayList<>(4);
+            int k = levelOf(id);
+            if (k < 0) return out;
+            Level lv = levels.get(k);
+            int n = lv.sectors, q = id - offset[k], i = q / n, sct = q % n;
+            int base = offset[k];
+            if (lv.around[i][sct] && lv.cell[i][(sct + 1) % n]) out.add(base + i * n + (sct + 1) % n);
+            int back = Math.floorMod(sct - 1, n);
+            if (lv.around[i][back] && lv.cell[i][back]) out.add(base + i * n + back);
+            if (i + 1 < lv.lane.length && lv.radial[i][sct] && lv.cell[i + 1][sct]) out.add(id + n);
+            if (i > 0 && lv.radial[i - 1][sct] && lv.cell[i - 1][sct]) out.add(id - n);
+            for (int[] st : stairsToo ? stairs : List.<int[]>of()) {
+                if (st[0] == id) out.add(st[1]);
+                else if (st[1] == id) out.add(st[0]);
+            }
+            return out;
+        }
+
+        /** World position of a cell's middle, on its floor. */
+        BlockPos cellPos(int id) {
+            int k = levelOf(id);
+            Level lv = levels.get(k);
+            int q = id - offset[k];
+            double a = lv.centre(q % lv.sectors), r = lv.lane[q / lv.sectors];
+            double tx = Math.cos(a) * r, tz = Math.sin(a) * r;
+            // undo the bend by a few rounds of correction
+            double x = center.x() + tx, z = center.z() + tz;
+            for (int it = 0; it < 6; it++) {
+                double[] w = bend(center, set, x, z);
+                x += tx - w[0];
+                z += tz - w[1];
+            }
+            return BlockPos.containing(x, lv.y, z);
+        }
+
+        /** Breadth-first route to the nearest dug cell on level k (over stairs), or null. */
+        List<Integer> routeToLevel(int from, int k, int limit) {
+            java.util.Map<Integer, Integer> prev = new java.util.HashMap<>();
+            java.util.ArrayDeque<Integer> queue = new java.util.ArrayDeque<>();
+            prev.put(from, from);
+            queue.add(from);
+            int found = -1;
+            while (!queue.isEmpty() && prev.size() < limit) {
+                int q = queue.poll();
+                if (levelOf(q) == k) {
+                    found = q;
+                    break;
+                }
+                for (int v : links(q)) {
+                    if (prev.containsKey(v)) continue;
+                    prev.put(v, q);
+                    queue.add(v);
+                }
+            }
+            if (found < 0 || found == from) return null;
+            List<Integer> path = new ArrayList<>();
+            for (int q = found; q != from; q = prev.get(q)) path.add(0, q);
+            return path;
+        }
+
+        /** Every dug cell of level k. */
+        List<Integer> cellsOf(int k) {
+            List<Integer> out = new ArrayList<>();
+            Level lv = levels.get(k);
+            for (int q = 0; q < lv.lane.length * lv.sectors; q++) if (lv.cell[q / lv.sectors][q % lv.sectors]) out.add(offset[k] + q);
+            return out;
+        }
+
+        /** Breadth-first route over the hall graph; the cells after from, up to to, or null when not joined. */
+        List<Integer> route(int from, int to, int limit) {
+            return route(from, to, limit, true);
+        }
+
+        List<Integer> route(int from, int to, int limit, boolean stairsToo) {
+            java.util.Map<Integer, Integer> prev = new java.util.HashMap<>();
+            java.util.ArrayDeque<Integer> queue = new java.util.ArrayDeque<>();
+            prev.put(from, from);
+            queue.add(from);
+            while (!queue.isEmpty() && prev.size() < limit) {
+                int q = queue.poll();
+                if (q == to) break;
+                for (int v : links(q, stairsToo)) {
+                    if (prev.containsKey(v)) continue;
+                    prev.put(v, q);
+                    queue.add(v);
+                }
+            }
+            if (!prev.containsKey(to)) return null;
+            List<Integer> path = new ArrayList<>();
+            for (int q = to; q != from; q = prev.get(q)) path.add(0, q);
+            return path;
+        }
+
+        /** Horizontal distance from a point to the mouth of the entrance tube (where it opens into the maze). */
+        double mouthDistance(double x, double z) {
+            if (tube == null) return Double.MAX_VALUE;
+            return Math.sqrt((x - mouthX) * (x - mouthX) + (z - mouthZ) * (z - mouthZ));
         }
 
         /** The carved spans of a column (world x, z): pairs {floor, ceiling}; returns how many ints were written. */
@@ -489,7 +718,6 @@ public final class VolcanoField {
             int n = 0;
             double r = Math.sqrt(rx * rx + rz * rz);
             double ang = Math.atan2(rz, rx);
-            int lakeR = set.layout().lakeRadius();
             boolean nearFactory = center.factory().distance(x, z) <= set.factory().keepClear();
             if (tube != null) {
                 double[] tb = tube.at(x, z);
@@ -498,6 +726,36 @@ public final class VolcanoField {
                     out[n++] = (int) tb[2] + tube.h - 1;
                 }
             }
+            // the maze
+            for (Level lv : levels) {
+                if (n + 2 > out.length) break;
+                double s = lv.pos(ang);
+                int j = Math.min(lv.sectors - 1, (int) Math.floor(s));
+                boolean dug = false;
+                double k = 0;
+                int i = lv.nearestLane(r);
+                double d = Math.abs(r - lv.lane[i]);
+                if (d < hw) {
+                    double off = (s - (j + 0.5)) * lv.span() * lv.lane[i];
+                    if (lv.cell[i][j] && Math.abs(off) < hw) dug = true;
+                    else if (lv.around[i][Math.floorMod((int) Math.floor(s - 0.5), lv.sectors)]) dug = true;
+                    k = d / hw;
+                }
+                for (int q = 0; !dug && q + 1 < lv.lane.length; q++) {
+                    if (r < lv.lane[q] || r > lv.lane[q + 1] || !lv.radial[q][j]) continue;
+                    double perp = Math.abs(r * Math.sin(wrap(ang - lv.centre(j))));
+                    if (perp < hw) {
+                        dug = true;
+                        k = perp / hw;
+                    }
+                }
+                if (!dug) continue;
+                int lo = lv.y, hi = lo + h - 1 - (int) (k * k * 2.2);
+                if (nearFactory && hi >= clearLow && lo <= clearHigh) continue;
+                out[n++] = lo;
+                out[n++] = hi;
+            }
+            // stairs, ways in, crater openings, chambers
             for (Piece p : pieces) {
                 if (n + 2 > out.length) break;
                 int lo, hi;
@@ -505,24 +763,9 @@ public final class VolcanoField {
                     double len = Math.abs(p.da);
                     double u = p.da >= 0 ? ang - p.a0 : p.a0 - ang;
                     u = u - Math.floor(u / (Math.PI * 2)) * Math.PI * 2;
-                    boolean full = len >= Math.PI * 2 - 1e-6;
-                    double t, d;
-                    if (full || u <= len) {
-                        t = full ? 0 : u / len;
-                        double rb = Mth.lerp(t, p.r0, p.r1);
-                        double rc = rb + (p.wobbly ? wobble(ang, rb) : 0);
-                        int floorGuess = (int) Math.floor(Mth.lerp(t, p.y0, p.y1));
-                        if (floorGuess <= lava + 1) rc = Math.max(rc, lakeR + p.hw + 3);
-                        d = Math.abs(r - rc);
-                    } else {
-                        double over = u - len, under = Math.PI * 2 - u;
-                        t = over < under ? 1 : 0;
-                        double ea = t == 1 ? p.a0 + p.da : p.a0;
-                        double rb = t == 1 ? p.r1 : p.r0;
-                        double rc = rb + (p.wobbly ? wobble(ea, rb) : 0);
-                        double ex = Math.cos(ea) * rc - rx, ez = Math.sin(ea) * rc - rz;
-                        d = Math.sqrt(ex * ex + ez * ez);
-                    }
+                    if (u > len) continue;
+                    double t = u / len;
+                    double d = Math.abs(r - Mth.lerp(t, p.r0, p.r1));
                     if (d >= p.hw) continue;
                     lo = (int) Math.floor(Mth.lerp(t, p.y0, p.y1));
                     double k = d / p.hw;
@@ -576,200 +819,337 @@ public final class VolcanoField {
         return p;
     }
 
-    private static boolean inRel(List<double[]> arcs, double a) {
-        for (double[] arc : arcs) {
-            double u = a - arc[0];
-            u = u - Math.floor(u / (Math.PI * 2)) * Math.PI * 2;
-            if (u <= arc[1] - arc[0]) return true;
+    /** Opens the link between two neighbouring cells of a level (cell ids lane * sectors + sector). */
+    private static void open(Level lv, int a, int b) {
+        int n = lv.sectors;
+        int ia = a / n, sa = a % n, ib = b / n, sb = b % n;
+        if (ia == ib) {
+            if ((sa + 1) % n == sb) lv.around[ia][sa] = true;
+            else lv.around[ia][sb] = true;
+        } else {
+            lv.radial[Math.min(ia, ib)][sa] = true;
         }
-        return false;
     }
 
-    private static double inside(double[] arc, Random rnd, double edge) {
-        double span = arc[1] - arc[0];
-        return arc[0] + span * (edge + rnd.nextDouble() * (1 - 2 * edge));
-    }
-
+    /**
+     * Lays out the volcano's tunnels from its seed: the maze levels (lanes and cells), stairs between them, the
+     * entrance tube from the factory door to the inner lane of the lowest level, the ways in round the foot (into its
+     * outer lane), crater openings and windows, chambers, then the halls: on each level the cheapest routes from all of
+     * these to the level's root (the tube's mouth, or the stair toward the lowest level), so they funnel inward.
+     */
     private static Plan buildPlan(Center c, VolcanoSettings set) {
         var l = set.layout();
         var t = set.tunnels();
         var o = set.openings();
+        var hs = set.halls();
         FactoryLayout f = c.factory();
         int base = f.base();
         Random rnd = new Random(c.seedSalt() * 0x5DEECE66DL + 11);
         double hw = t.width() / 2.0;
+        double edge = hw + 3;
         int ringUp = l.lavaRise() + t.craterRingAboveLava();
-        // Levels (heights above the base, radii in round coordinates).
-        List<Integer> ups = new ArrayList<>();
-        List<Double> rs = new ArrayList<>();
-        List<Integer> kinds = new ArrayList<>();   // 0 normal, 1 crater ring, 2 underground
-        double ugR = (l.lakeRadius() + 10 + l.radius() - 24) / 2.0;
+        // Levels: height above the base, the band of rock they fit in (round radii), kind (0 normal, 1 crater ring, 2 underground).
+        List<int[]> spec = new ArrayList<>();       // {up, kind}
+        List<double[]> bands = new ArrayList<>();   // {inner, outer}
         for (int u = t.underground(); u >= 1; u--) {
-            ups.add(-u * t.undergroundStep());
-            rs.add(ugR);
-            kinds.add(2);
+            spec.add(new int[]{-u * t.undergroundStep(), 2});
+            bands.add(new double[]{l.lakeRadius() + 10 - edge, l.radius() - 24});
         }
         for (int up = t.firstLevel(); up < ringUp - t.levelStep() / 2; up += t.levelStep()) {
-            double inner = craterRadius(set, up + t.height()), outer = outerRadius(set, up + t.height());
+            double inner = Math.max(craterRadius(set, up + t.height()), l.lakeRadius()), outer = outerRadius(set, up + t.height());
             if (outer - inner < t.minWall()) continue;
-            ups.add(up);
-            rs.add((Math.max(inner, l.lakeRadius()) + outer) / 2);
-            kinds.add(0);
+            spec.add(new int[]{up, 0});
+            bands.add(new double[]{inner, outer});
         }
-        ups.add(ringUp);
-        rs.add(craterRadius(set, ringUp) + hw + 3);
-        kinds.add(1);
+        spec.add(new int[]{ringUp, 1});
+        bands.add(new double[]{craterRadius(set, ringUp), outerRadius(set, ringUp + t.height())});
         for (int k = 1; k <= t.upperLevels(); k++) {
             int up = ringUp + k * t.levelStep();
             double inner = craterRadius(set, up + t.height()), outer = outerRadius(set, up + t.height());
             if (outer - inner < t.minWall() || up + t.height() > l.height() - 6) break;
-            ups.add(up);
-            rs.add((inner + outer) / 2);
-            kinds.add(0);
+            spec.add(new int[]{up, 0});
+            bands.add(new double[]{inner, outer});
         }
-        int levels = ups.size();
-        List<Piece> pieces = new ArrayList<>();
-        List<Ledge> ledges = new ArrayList<>();
-        List<List<double[]>> arcs = new ArrayList<>();
-        for (int k = 0; k < levels; k++) {
-            List<double[]> list = new ArrayList<>();
-            double r = rs.get(k);
-            double from = rnd.nextDouble() * Math.PI * 2;
-            if (kinds.get(k) == 1) {
-                list.add(new double[]{from, from + Math.PI * 2});
-            } else {
-                int n = t.arcs();
-                double gap = (t.width() + 4) / r;
-                double[] cuts = new double[n + 1];
-                for (int i = 0; i <= n; i++) cuts[i] = from + (i + (i == 0 || i == n ? 0 : (rnd.nextDouble() - 0.5) * 0.5)) * Math.PI * 2 / n;
-                for (int i = 0; i < n; i++) {
-                    if (rnd.nextDouble() >= t.arcChance()) continue;
-                    double a0 = cuts[i] + gap / 2, a1 = cuts[i + 1] - gap / 2;
-                    if (a1 - a0 > 0.05) list.add(new double[]{a0, a1});
-                }
-                if (list.isEmpty()) list.add(new double[]{cuts[0] + gap / 2, cuts[1] - gap / 2});
-            }
-            arcs.add(list);
+        List<Level> levels = new ArrayList<>();
+        for (int k = 0; k < spec.size(); k++) {
+            double inner = bands.get(k)[0] + edge, outer = bands.get(k)[1] - edge;
+            int m = Math.max(1, (int) Math.floor((outer - inner) / t.lanePitch()) + 1);
+            double[] lane = new double[m];
+            double start = m == 1 ? (inner + outer) / 2 : inner;
+            for (int i = 0; i < m; i++) lane[i] = start + i * t.lanePitch();
+            double mid = (lane[0] + lane[m - 1]) / 2;
+            int sectors = Math.max(12, (int) Math.round(Math.PI * 2 * mid / t.cellLength()));
+            levels.add(new Level(base + spec.get(k)[0], spec.get(k)[1], lane, sectors, rnd.nextDouble() * Math.PI * 2));
         }
-        // Stairs: one up from every arc (and extras), landing on the next level up.
-        for (int k = 0; k + 1 < levels; k++) {
-            List<double[]> here = arcs.get(k);
-            int stairs = here.size() + t.extraStairs();
-            for (int s = 0; s < stairs; s++) {
-                double[] arc = s < here.size() ? here.get(s) : here.get(rnd.nextInt(here.size()));
-                double r0 = rs.get(k), r1 = rs.get(k + 1);
-                int rise = ups.get(k + 1) - ups.get(k);
-                double run = rise / t.stairSlope();
-                double a0 = inside(arc, rnd, 0.1);
-                double da = (rnd.nextBoolean() ? 1 : -1) * run / ((r0 + r1) / 2);
-                double a1 = a0 + da;
-                if (kinds.get(k + 1) != 1 && !inRel(arcs.get(k + 1), a1)) {
-                    double half = (t.width() + 6) / r1;
-                    arcs.get(k + 1).add(new double[]{a1 - half, a1 + half});
-                }
-                pieces.add(new Piece(ARC, a0, da, r0, r1, base + ups.get(k), base + ups.get(k + 1), hw, t.height(), kinds.get(k) != 1 && kinds.get(k + 1) != 1));
-            }
-        }
-        // The lowest level above the ground (the entrances and the tube lead to it).
         int first = -1;
-        for (int k = 0; k < levels; k++) {
-            if (kinds.get(k) != 2) {
+        for (int k = 0; k < levels.size(); k++) {
+            if (levels.get(k).kind != 2) {
                 first = k;
                 break;
             }
         }
-        // The entrance tube: straight out from the factory door to the lowest level.
+        // The tube opens onto a level tube_depth below the ground floor (where the ways in are), so the way to the
+        // factory leads down through the levels rather than starting where you came in.
+        int entry = first;
+        int mouth = first < 0 ? -1 : Math.max(0, first - t.tubeDepth());
+        // Cell ids, and the cells the stairs must not take (ways in, the tube's mouth).
+        int[] offset = new int[levels.size() + 1];
+        for (int k = 0; k < levels.size(); k++) offset[k + 1] = offset[k] + levels.get(k).lane.length * levels.get(k).sectors;
+        int cells = offset[levels.size()];
+        boolean[] reserved = new boolean[cells];
+        List<int[]> forced = new ArrayList<>();   // {cell a, cell b, kind 0 around / 1 radial / 2 stair, level, lane, sector}
+        List<Piece> pieces = new ArrayList<>();
+        List<Ledge> ledges = new ArrayList<>();
+        // The entrance tube: straight out from the factory door to the inner lane of the mouth level.
         Tube tube = null;
-        if (first >= 0) {
+        if (mouth >= 0) {
+            Level lv = levels.get(mouth);
             BoundingBox d = f.door();
             int fx = f.facing().getStepX(), fz = f.facing().getStepZ();
             double px = (d.minX() + d.maxX() + 1) / 2.0, pz = (d.minZ() + d.maxZ() + 1) / 2.0;
             double halfAlong = fx != 0 ? (d.maxX() - d.minX() + 1) / 2.0 : (d.maxZ() - d.minZ() + 1) / 2.0;
             px += fx * halfAlong;
             pz += fz * halfAlong;
-            double target = rs.get(first);
-            double len = 0;
-            double endA = 0;
+            double len = 0, endA = 0;
             while (len < 400) {
                 double[] w = bend(c, set, px + fx * len, pz + fz * len);
-                double r = Math.sqrt(w[0] * w[0] + w[1] * w[1]);
-                if (r >= target) {
+                if (Math.sqrt(w[0] * w[0] + w[1] * w[1]) >= lv.lane[0]) {
                     endA = Math.atan2(w[1], w[0]);
                     break;
                 }
                 len++;
             }
-            tube = new Tube(px, pz, fx, fz, len + 2, f.doorY(), base + ups.get(first), set.factory().tubeWidth() / 2.0, set.factory().tubeHeight());
-            if (!inRel(arcs.get(first), endA)) {
-                double half = (t.width() + 8) / target;
-                arcs.get(first).add(new double[]{endA - half, endA + half});
-            }
+            tube = new Tube(px, pz, fx, fz, len + hw + 2, len, f.doorY(), lv.y, set.factory().tubeWidth() / 2.0, set.factory().tubeHeight());
+            // the lane passage the tube opens onto is always dug
+            double s = lv.pos(endA);
+            int pa = Math.floorMod((int) Math.floor(s - 0.5), lv.sectors), pb = (pa + 1) % lv.sectors;
+            reserved[offset[mouth] + pa] = reserved[offset[mouth] + pb] = true;
+            forced.add(new int[]{offset[mouth] + pa, offset[mouth] + pb, 0, mouth, 0, pa});
         }
-        // The level rings.
-        for (int k = 0; k < levels; k++) {
-            double r = rs.get(k);
-            int y = base + ups.get(k);
-            for (double[] arc : arcs.get(k)) pieces.add(new Piece(ARC, arc[0], arc[1] - arc[0], r, r, y, y, hw, t.height(), kinds.get(k) != 1));
-        }
-        // Ground-level ways in round the foot.
-        if (first >= 0) {
-            double r0 = rs.get(first) - t.wobble() - 1;
-            double out = l.radius() - 2;
+        // Ways in round the foot: straight out from the outer lane of the lowest level, down to the ground.
+        if (entry >= 0) {
+            Level lv = levels.get(entry);
+            int outerLane = lv.lane.length - 1;
+            double from = rnd.nextDouble() * Math.PI * 2;
             for (int e = 0; e < o.entrances(); e++) {
-                double a = (e + 0.5 + (rnd.nextDouble() - 0.5) * 0.6) * Math.PI * 2 / o.entrances();
-                if (!inRel(arcs.get(first), a)) {
-                    double half = (t.width() + 6) / rs.get(first);
-                    pieces.add(new Piece(ARC, a - half, 2 * half, rs.get(first), rs.get(first), base + ups.get(first), base + ups.get(first), hw, t.height(), true));
-                }
-                pieces.add(new Piece(RADIAL, a, 0, r0, out, base + ups.get(first), base, hw, t.height(), false));
+                double a = from + (e + (rnd.nextDouble() - 0.5) * 0.5) * Math.PI * 2 / o.entrances();
+                int s = lv.sectorOf(a);
+                reserved[offset[entry] + outerLane * lv.sectors + s] = true;
+                pieces.add(new Piece(RADIAL, lv.centre(s), 0, lv.lane[outerLane] - hw, l.radius() - 2, lv.y, base, hw, t.height()));
             }
         }
-        // Crater openings from the crater ring, each with a ledge.
-        for (int k = 0; k < levels; k++) {
-            if (kinds.get(k) != 1) continue;
-            double r = rs.get(k);
-            int y = base + ups.get(k);
-            double face = craterRadius(set, ups.get(k));
-            for (int w = 0; w < o.craterOpenings(); w++) {
-                double a = (w + rnd.nextDouble() * 0.6) * Math.PI * 2 / Math.max(1, o.craterOpenings());
-                pieces.add(new Piece(RADIAL, a, 0, face - 1.5, r + 1, y, y, 1.6, 4, false));
-                ledges.add(new Ledge(a, y, face - 1));
+        // Stairs: from each level up to the next, along a lane, over the cells it passes (which are left as rock).
+        boolean[] blocked = new boolean[cells];
+        for (int k = 0; k + 1 < levels.size(); k++) {
+            Level a = levels.get(k), b = levels.get(k + 1);
+            int rise = b.y - a.y;
+            int made = 0;
+            for (int attempt = 0; attempt < 80 && made < t.stairsPerLevel(); attempt++) {
+                int i = rnd.nextInt(a.lane.length), j = rnd.nextInt(a.sectors);
+                double r0 = a.lane[i];
+                int i2 = b.nearestLane(r0);
+                double r1 = b.lane[i2];
+                if (Math.abs(r1 - r0) > t.lanePitch() * 0.6) continue;
+                int dir = rnd.nextBoolean() ? 1 : -1;
+                double a0 = a.centre(j);
+                double need = rise / t.stairSlope() / ((r0 + r1) / 2);
+                int j2 = b.sectorOf(a0 + dir * need);
+                double da = wrap(b.centre(j2) - a0);
+                if (da * dir < need * 0.9) {
+                    j2 = Math.floorMod(j2 + dir, b.sectors);
+                    da = wrap(b.centre(j2) - a0);
+                }
+                if (da * dir <= 0 || Math.abs(da) * Math.min(r0, r1) < rise) continue;
+                int startCell = offset[k] + i * a.sectors + j, endCell = offset[k + 1] + i2 * b.sectors + j2;
+                if (blocked[startCell] || blocked[endCell]) continue;
+                // the cells the stair passes over (in its level) and under (in the next) are left as rock
+                List<Integer> pass = new ArrayList<>();
+                int jEnd = a.sectorOf(a0 + da);
+                for (int s = Math.floorMod(j + dir, a.sectors), guard = 0; guard < a.sectors; s = Math.floorMod(s + dir, a.sectors), guard++) {
+                    pass.add(offset[k] + i * a.sectors + s);
+                    if (s == jEnd) break;
+                }
+                int jStart = b.sectorOf(a0);
+                for (int s = jStart, guard = 0; s != j2 && guard < b.sectors; s = Math.floorMod(s + dir, b.sectors), guard++) {
+                    pass.add(offset[k + 1] + i2 * b.sectors + s);
+                }
+                boolean ok = !pass.contains(startCell) && !pass.contains(endCell);
+                for (int q : pass) if (reserved[q] || blocked[q]) ok = false;
+                if (!ok) continue;
+                for (int q : pass) blocked[q] = true;
+                reserved[startCell] = reserved[endCell] = true;
+                forced.add(new int[]{startCell, endCell, 2, k, i, j});
+                pieces.add(new Piece(ARC, a0, da, r0, r1, a.y, b.y, hw, t.height()));
+                made++;
             }
         }
-        // Windows into the crater from the upper levels (each with a ledge), chambers and blind side tunnels.
-        for (int k = 0; k < levels; k++) {
-            if (kinds.get(k) == 1) continue;
-            double r = rs.get(k);
-            int up = ups.get(k);
-            int y = base + up;
-            List<double[]> here = arcs.get(k);
-            double inner = kinds.get(k) == 2 ? l.lakeRadius() + 10 : Math.max(craterRadius(set, up + t.height()), l.lakeRadius());
-            double outer = kinds.get(k) == 2 ? l.radius() - 24 : outerRadius(set, up + t.height());
-            if (up > ringUp) {
-                for (int w = 0; w < o.windows(); w++) {
-                    double a = inside(here.get(rnd.nextInt(here.size())), rnd, 0.1);
-                    double face = craterRadius(set, up);
-                    if (r - face > 24) continue;
-                    pieces.add(new Piece(RADIAL, a, 0, face - 1.5, r + t.wobble() + 1, y, y, 1.6, 4, false));
-                    ledges.add(new Ledge(a, y, face - 1));
-                }
+        // Every level's halls are routes to one root: on the lowest level the tube's mouth, on the others the stair
+        // that leads toward the lowest level. The ways in, the other stairs, the crater openings and windows, and a few
+        // chambers (side rooms) are the targets; each gets the cheapest route to the root over randomly weighted cell
+        // links, so the routes merge as they go in, like streams into a river, and everything leads to the factory.
+        List<List<Integer>> targets = new ArrayList<>();
+        int[] tubeLink = null;
+        int[] rootCell = new int[levels.size()];
+        Arrays.fill(rootCell, -1);
+        for (int k = 0; k < levels.size(); k++) targets.add(new ArrayList<>());
+        for (int[] e : forced) {
+            if (e[2] == 0) {                       // the tube's mouth: the lane passage it opens onto
+                rootCell[mouth] = e[0];
+                targets.get(mouth).add(e[1]);
+                tubeLink = new int[]{e[0], e[1]};
+                continue;
             }
+            int k = e[3];                          // a stair from level k up to k + 1
+            targets.get(k).add(e[0]);
+            targets.get(k + 1).add(e[1]);
+            if (k + 1 > mouth && rootCell[k + 1] < 0) rootCell[k + 1] = e[1];
+            if (k < mouth && rootCell[k] < 0) rootCell[k] = e[0];
+        }
+        if (entry >= 0) {
+            Level lv = levels.get(entry);
+            for (Piece p : pieces) {
+                if (p.type == RADIAL && p.y1 == base) targets.get(entry).add(offset[entry] + (lv.lane.length - 1) * lv.sectors + lv.sectorOf(p.a0));
+            }
+        }
+        // Crater openings from the crater ring's inner lane, and windows from the upper levels, each with a ledge.
+        for (int k = 0; k < levels.size(); k++) {
+            Level lv = levels.get(k);
+            int up = lv.y - base;
+            int count = lv.kind == 1 ? o.craterOpenings() : up > ringUp ? o.windows() : 0;
+            double face = craterRadius(set, up);
+            if (rootCell[k] < 0 || lv.lane[0] - face > 24) continue;
+            for (int w = 0; w < count; w++) {
+                int sct = Math.floorMod(lv.sectors * w / Math.max(1, count) + rnd.nextInt(Math.max(1, lv.sectors / Math.max(1, count))), lv.sectors);
+                if (blocked[offset[k] + sct]) continue;
+                double a = lv.centre(sct);
+                pieces.add(new Piece(RADIAL, a, 0, face - 1.5, lv.lane[0] + 1, lv.y, lv.y, 1.6, 4));
+                ledges.add(new Ledge(a, lv.y, face - 1));
+                targets.get(k).add(offset[k] + sct);
+            }
+        }
+        // Chambers: side rooms (guard posts) off the routes.
+        List<Integer> posts = new ArrayList<>();
+        double cr = Math.min(o.chamberRadius(), t.lanePitch() - hw);
+        for (int k = 0; k < levels.size(); k++) {
+            Level lv = levels.get(k);
+            if (rootCell[k] < 0 || cr < hw + 1) continue;
             for (int ch = 0; ch < o.chambers(); ch++) {
-                double a = inside(here.get(rnd.nextInt(here.size())), rnd, 0.2);
-                double cr = Math.min(o.chamberRadius(), (outer - inner) / 2 - 2);
-                if (cr < hw + 1) continue;
-                pieces.add(new Piece(CHAMBER, a, 0, r, r, y, y, cr, t.height() + 2, false));
-            }
-            for (int s = 0; s < o.spurs(); s++) {
-                double a = inside(here.get(rnd.nextInt(here.size())), rnd, 0.1);
-                double len = 5 + rnd.nextInt(4);
-                boolean outward = rnd.nextBoolean();
-                double end = outward ? Math.min(r + len, outer - 5) : Math.max(r - len, inner + 4);
-                if (Math.abs(end - r) < 3) continue;
-                pieces.add(new Piece(RADIAL, a, 0, r, end, y, y, hw, t.height(), false));
+                int i = rnd.nextInt(lv.lane.length), sct = rnd.nextInt(lv.sectors);
+                int id = offset[k] + i * lv.sectors + sct;
+                if (blocked[id]) continue;
+                pieces.add(new Piece(CHAMBER, lv.centre(sct), 0, lv.lane[i], lv.lane[i], lv.y, lv.y, cr, t.height() + 2));
+                targets.get(k).add(id);
+                posts.add(id);
             }
         }
-        return new Plan(pieces, ledges, tube, c, set);
+        for (int k = 0; k < levels.size(); k++) {
+            Level lv = levels.get(k);
+            for (boolean[] row : lv.cell) Arrays.fill(row, false);
+            if (rootCell[k] < 0) continue;
+            int m = lv.lane.length, n = lv.sectors, size = m * n;
+            int root = rootCell[k] - offset[k];
+            int[] prev = routes(lv, rnd, t.lanePitch(), blocked, offset[k], root, 1);
+            lv.cell[root / n][root % n] = true;
+            for (int target : targets.get(k)) {
+                int q = target - offset[k];
+                if (q < 0 || q >= size || (q != root && prev[q] < 0)) continue;
+                lv.cell[q / n][q % n] = true;
+                // walk back toward the root until this route joins one already dug
+                while (q != root) {
+                    int p = prev[q];
+                    if (p < 0) break;
+                    open(lv, p, q);
+                    boolean joined = lv.cell[p / n][p % n];
+                    lv.cell[p / n][p % n] = true;
+                    if (joined) break;
+                    q = p;
+                }
+            }
+            // second routes: laid with fresh costs that make dug halls dear, so they run beside the first ones as a
+            // parallel way in, meeting them again nearer the root
+            int[] alt = routes(lv, rnd, t.lanePitch(), blocked, offset[k], root, 4);
+            for (int target : targets.get(k)) {
+                int q = target - offset[k];
+                if (rnd.nextDouble() >= hs.alternates() || q < 0 || q >= size) continue;
+                for (int guard = 0; q != root && guard < size; guard++) {
+                    int p = alt[q];
+                    if (p < 0) break;
+                    open(lv, p, q);
+                    lv.cell[p / n][p % n] = true;
+                    q = p;
+                }
+            }
+            if (k == mouth && tubeLink != null) open(lv, tubeLink[0] - offset[k], tubeLink[1] - offset[k]);
+            // dead ends: short spurs off the halls into rock, going nowhere
+            List<Integer> dug = new ArrayList<>();
+            for (int q = 0; q < size; q++) if (lv.cell[q / n][q % n]) dug.add(q);
+            int spurs = Math.round(dug.size() * hs.deadEnds());
+            for (int sp = 0; sp < spurs && !dug.isEmpty(); sp++) {
+                int q = dug.get(rnd.nextInt(dug.size()));
+                int len = 2 + rnd.nextInt(Math.max(1, hs.deadEndLength() - 1));
+                for (int st = 0; st < len; st++) {
+                    int i = q / n, sct = q % n;
+                    int[] nb = {i * n + (sct + 1) % n, i * n + Math.floorMod(sct - 1, n), i + 1 < m ? q + n : -1, i > 0 ? q - n : -1};
+                    List<Integer> free = new ArrayList<>();
+                    for (int v : nb) if (v >= 0 && !lv.cell[v / n][v % n] && !blocked[offset[k] + v]) free.add(v);
+                    if (free.isEmpty()) break;
+                    int v = free.get(rnd.nextInt(free.size()));
+                    open(lv, q, v);
+                    lv.cell[v / n][v % n] = true;
+                    q = v;
+                }
+            }
+            // a few short cuts between neighbouring halls
+            for (int q = 0; q < size; q++) {
+                int i = q / n, sct = q % n;
+                if (!lv.cell[i][sct]) continue;
+                if (lv.cell[i][(sct + 1) % n] && !lv.around[i][sct] && rnd.nextDouble() < hs.loops()) lv.around[i][sct] = true;
+                if (i + 1 < m && lv.cell[i + 1][sct] && !lv.radial[i][sct] && rnd.nextDouble() < hs.loops()) lv.radial[i][sct] = true;
+            }
+        }
+        List<int[]> stairs = new ArrayList<>();
+        for (int[] e : forced) if (e[2] == 2) stairs.add(new int[]{e[0], e[1]});
+        return new Plan(levels, pieces, ledges, tube, c, set, offset, stairs, posts);
+    }
+
+    /**
+     * Cheapest routes over a level's cell links to its root, with random costs (along a lane its cell length, across
+     * lanes the lane pitch, each times 1 to 1.8); stepping onto a cell already dug costs dug times more. Returns
+     * each cell's next cell toward the root (-1 where none).
+     */
+    private static int[] routes(Level lv, Random rnd, int pitch, boolean[] blocked, int offset, int root, double dug) {
+        int m = lv.lane.length, n = lv.sectors, size = m * n;
+        double[] wa = new double[size], wr = new double[size];
+        for (int q = 0; q < size; q++) {
+            wa[q] = lv.span() * lv.lane[q / n] * (1 + 0.8 * rnd.nextDouble());
+            wr[q] = pitch * (1 + 0.8 * rnd.nextDouble());
+        }
+        double[] dist = new double[size];
+        int[] prev = new int[size];
+        Arrays.fill(dist, Double.MAX_VALUE);
+        Arrays.fill(prev, -1);
+        dist[root] = 0;
+        java.util.PriorityQueue<double[]> queue = new java.util.PriorityQueue<>((x, y) -> Double.compare(x[0], y[0]));
+        queue.add(new double[]{0, root});
+        while (!queue.isEmpty()) {
+            double[] top = queue.poll();
+            int q = (int) top[1];
+            if (top[0] > dist[q]) continue;
+            int i = q / n, sct = q % n;
+            int[] nb = {i * n + (sct + 1) % n, i * n + Math.floorMod(sct - 1, n), i + 1 < m ? q + n : -1, i > 0 ? q - n : -1};
+            double[] cost = {wa[q], wa[i * n + Math.floorMod(sct - 1, n)], i + 1 < m ? wr[q] : 0, i > 0 ? wr[q - n] : 0};
+            for (int d = 0; d < 4; d++) {
+                int v = nb[d];
+                if (v < 0 || blocked[offset + v]) continue;
+                double nd = dist[q] + cost[d] * (lv.cell[v / n][v % n] ? dug : 1);
+                if (nd < dist[v]) {
+                    dist[v] = nd;
+                    prev[v] = q;
+                    queue.add(new double[]{nd, v});
+                }
+            }
+        }
+        return prev;
     }
 
     // ---- building -----------------------------------------------------------------------------------------------
@@ -802,8 +1182,16 @@ public final class VolcanoField {
                     block("ad_astra", "venus_calorite_ore")};
             BlockState tubeFloor = Blocks.POLISHED_DEEPSLATE.defaultBlockState(), tubeWall = Blocks.DEEPSLATE_TILES.defaultBlockState();
             BlockState tubeRoof = Blocks.DEEPSLATE_BRICKS.defaultBlockState(), glass = Blocks.TINTED_GLASS.defaultBlockState();
+            // The factory's own stone, lining the hallways round the tube's mouth (walls, then floors).
+            BlockState[] factoryWall = {Blocks.DEEPSLATE_BRICKS.defaultBlockState(), Blocks.DEEPSLATE_BRICKS.defaultBlockState(),
+                    Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState(), Blocks.POLISHED_BLACKSTONE.defaultBlockState(),
+                    Blocks.POLISHED_BASALT.defaultBlockState(), Blocks.POLISHED_DEEPSLATE.defaultBlockState()};
+            BlockState[] factoryFloor = {Blocks.POLISHED_DEEPSLATE.defaultBlockState(), Blocks.DEEPSLATE_TILES.defaultBlockState(),
+                    Blocks.POLISHED_BLACKSTONE.defaultBlockState()};
             ChunkWriter w = new ChunkWriter(c);
             int[] iv = new int[64];
+            int[][] niv = new int[4][64];
+            int[] nn = new int[4];
             boolean any = false;
             for (Center center : centers) {
                 FactoryLayout f = center.factory();
@@ -823,6 +1211,15 @@ public final class VolcanoField {
                         boolean lake = r <= l.lakeRadius();
                         int n = plan.intervals(rw[0], rw[1], cx, cz, iv);
                         int ledge = plan.ledge(rw[0], rw[1], cx, cz);
+                        // How far the factory's stone has crept here: none past CREEP blocks from the tube's mouth, all of it there.
+                        double creep = Mth.clamp(1 - (plan.mouthDistance(cx, cz) - CREEP_FULL) / (CREEP - CREEP_FULL), 0, 1);
+                        if (creep > 0) {
+                            for (int k = 0; k < 4; k++) {
+                                double ox = cx + (k == 0 ? 1 : k == 1 ? -1 : 0), oz = cz + (k == 2 ? 1 : k == 3 ? -1 : 0);
+                                double[] nw = bend(center, set, ox, oz);
+                                nn[k] = plan.intervals(nw[0], nw[1], ox, oz, niv[k]);
+                            }
+                        }
                         int low = Math.min(natural, base) - 3;
                         if (lake) low = Math.min(low, top - 2);
                         for (int i = 0; i < n; i += 2) low = Math.min(low, iv[i] - 2);
@@ -855,7 +1252,24 @@ public final class VolcanoField {
                                 else if (y == fl + fs.tubeHeight()) s = inLava && windowRow && Math.abs(tb[1]) < 1.5 ? glass : tubeRoof;
                                 else s = inLava && windowRow && y > fl && y < fl + fs.tubeHeight() - 1 ? glass : tubeWall;
                             } else if (solid) {
-                                s = rock[rockKind(center.seedSalt(), set, r, cx, y, cz, top, floor || y == top)];
+                                int kind = rockKind(center.seedSalt(), set, r, cx, y, cz, top, floor || y == top);
+                                s = rock[kind];
+                                if (creep > 0 && kind <= 1) {
+                                    boolean ceiling = false, wall = false;
+                                    for (int i = 0; i < n; i += 2) if (y - 1 == iv[i + 1]) ceiling = true;
+                                    for (int k = 0; k < 4 && !wall; k++) {
+                                        for (int i = 0; i < nn[k]; i += 2) if (y >= niv[k][i] && y <= niv[k][i + 1]) wall = true;
+                                    }
+                                    if (floor || ceiling || wall) {
+                                        long h = hash(center.seedSalt() + 313, (long) x * 73856093L ^ (long) z * 19349663L, y);
+                                        // walls first, floors a little later: they need a bit more creep to turn
+                                        double need = floor ? creep * creep : creep;
+                                        if (unit(h) < need) {
+                                            int pick = (int) ((h >>> 40) & 0xFFFF);
+                                            s = floor ? factoryFloor[pick % factoryFloor.length] : factoryWall[pick % factoryWall.length];
+                                        }
+                                    }
+                                }
                             } else if (lake && y <= lava && y > top) {
                                 s = lavaBlock;
                             } else {
@@ -888,8 +1302,18 @@ public final class VolcanoField {
      */
     public static class CleanupFeature extends Feature<NoneFeatureConfiguration> {
 
+        /** How far the tube's clearing reaches back past its start, into the factory's doorway. */
+        private static final double DOORWAY = 6;
+
         public CleanupFeature(Codec<NoneFeatureConfiguration> codec) {
             super(codec);
+        }
+
+        /** Rock the volcano or the planet put there (not the factory's own blocks). */
+        private static boolean natural(BlockState b) {
+            var id = ForgeRegistries.BLOCKS.getKey(b.getBlock());
+            return !b.getFluidState().isEmpty() || b.is(Blocks.MAGMA_BLOCK)
+                    || (id != null && (id.getNamespace().equals("ad_astra") || id.getPath().startsWith("radrock")));
         }
 
         @Override
@@ -912,6 +1336,23 @@ public final class VolcanoField {
                         double cx = chunk.getMinBlockX() + lx + 0.5, cz = chunk.getMinBlockZ() + lz + 0.5;
                         double[] rw = bend(center, set, cx, cz);
                         double r = Math.sqrt(rw[0] * rw[0] + rw[1] * rw[1]);
+                        // The entrance tube is kept open the whole way into the factory's doorway: features placed
+                        // after the carve (pillars, spires) or rock left in the doorway used to wall it off. Inside the
+                        // factory's own boxes only natural rock is cleared (Venus stone, ores, magma, lava), never the
+                        // factory's blocks.
+                        if (plan.tube != null) {
+                            double[] tb = plan.tube.at(cx, cz, DOORWAY);
+                            if (tb != null && Math.abs(tb[1]) < plan.tube.hw()) {
+                                boolean inFactory = f.distance(cx, cz) <= 0.5;
+                                int fl = (int) tb[2];
+                                for (int y = fl; y < fl + plan.tube.h(); y++) {
+                                    BlockState b = w.get(lx, y, lz);
+                                    if (b.isAir() || (inFactory && !natural(b))) continue;
+                                    w.set(lx, y, lz, air);
+                                    any = true;
+                                }
+                            }
+                        }
                         if (r > l.radius() - l.blend() || r <= l.lakeRadius()) continue;
                         if (f.distance(cx, cz) <= set.factory().keepClear() + 2) continue;
                         if (r > l.rimRadius() + 2) {
@@ -934,8 +1375,62 @@ public final class VolcanoField {
                         }
                     }
                 }
+                if (breachRoof(w, chunk, f, center.seedSalt())) any = true;
             }
             w.finish();
+            return any;
+        }
+
+        /** How many ways in through the factory roof each volcano gets (some may land on solid floor and be skipped). */
+        private static final int ROOF_BREACHES = 5;
+
+        /**
+         * Ways in from above for a player in a heat suit: a few 3x3 shafts through the dungeon-block roof (and the
+         * casing over it) made of plain deepslate, down to the first room under them. The spots are worked out the
+         * same way in every chunk; each chunk only builds the ones that lie wholly inside it.
+         */
+        private static boolean breachRoof(ChunkWriter w, ChunkPos chunk, FactoryLayout f, int salt) {
+            BlockState deepslate = Blocks.DEEPSLATE.defaultBlockState();
+            boolean any = false;
+            int found = 0;
+            for (int i = 0; i < 40 && found < ROOF_BREACHES && !f.boxes().isEmpty(); i++) {
+                BoundingBox b = f.boxes().get((int) (unit(hash(salt, 7001, i)) * f.boxes().size()));
+                if (b.getXSpan() < 9 || b.getZSpan() < 9) continue;
+                int x = b.minX() + 3 + (int) (unit(hash(salt, 7002, i)) * (b.getXSpan() - 6));
+                int z = b.minZ() + 3 + (int) (unit(hash(salt, 7003, i)) * (b.getZSpan() - 6));
+                int mx = Math.floorMod(x, 16), mz = Math.floorMod(z, 16);
+                if (mx < 1 || mx > 14 || mz < 1 || mz > 14) continue;
+                found++;
+                if (SectionPos.blockToSectionCoord(x) != chunk.x || SectionPos.blockToSectionCoord(z) != chunk.z) continue;
+                // The top of the roof (lava over it doesn't count), then the first air under it in the middle column.
+                int top = Integer.MIN_VALUE;
+                for (int y = b.maxY() + 3; y >= b.minY(); y--) {
+                    BlockState s = w.get(mx, y, mz);
+                    if (!s.isAir() && s.getFluidState().isEmpty()) {
+                        top = y;
+                        break;
+                    }
+                }
+                if (top == Integer.MIN_VALUE) continue;
+                int room = Integer.MIN_VALUE;
+                for (int y = top - 1; y >= Math.max(b.minY(), top - 16); y--) {
+                    if (w.get(mx, y, mz).isAir()) {
+                        room = y;
+                        break;
+                    }
+                }
+                if (room == Integer.MIN_VALUE) continue;
+                for (int y = room + 1; y <= top; y++) {
+                    for (int dx = -1; dx <= 1; dx++) {
+                        for (int dz = -1; dz <= 1; dz++) {
+                            BlockState s = w.get(mx + dx, y, mz + dz);
+                            if (s.isAir() || !s.getFluidState().isEmpty() || s.hasBlockEntity()) continue;
+                            w.set(mx + dx, y, mz + dz, deepslate);
+                            any = true;
+                        }
+                    }
+                }
+            }
             return any;
         }
     }

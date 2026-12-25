@@ -22,7 +22,7 @@ import net.minecraftforge.registries.RegistryObject;
  * <ul>
  *   <li>{@code quicreate:echo_relay}: wireless power over echo channels (the Moon's Deep Dark tech).</li>
  *   <li>{@code quicreate:acid_flakes}: habitat food that keeps fish alive in an acid tank (Ore Fish Farm).</li>
- *   <li>{@code quicreate:sinkhole}: sky-open shafts down into a cave biome (Venus, into the Primordial Caves).</li>
+ *   <li>{@code quicreate:sinkhole}: sky-open shafts down into a cave biome (Venus, into the Toxic Caves).</li>
  *   <li>{@code quicreate:block_swap}: structure processor that swaps blocks and keeps their state (Thornwood on Mars).</li>
  * </ul>
  * Plus a Volcanic Core boiler heater (Create) and netherite space suits counting as hazmat (see {@link CaveEvents}).
@@ -67,6 +67,8 @@ public final class CaveContent {
             () -> new VolcanoField.CleanupFeature(net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
     public static final RegistryObject<VolcanoHillFeature> VOLCANO_HILL = FEATURES.register("volcano_hill",
             () -> new VolcanoHillFeature(VolcanoHillFeature.Config.CODEC));
+    /** Carved abyssal chasms on planets with no oceans (Glacio). */
+    public static final RegistryObject<ChasmFeature> CHASM = FEATURES.register("chasm", () -> new ChasmFeature(ChasmFeature.Config.CODEC));
     public static final RegistryObject<CaveFixupFeature> CAVE_FIXUP = FEATURES.register("cave_fixup", () -> new CaveFixupFeature(CaveFixupConfiguration.CODEC));
     public static final RegistryObject<SinkholeFeature> SINKHOLE = FEATURES.register("sinkhole", () -> new SinkholeFeature(SinkholeConfiguration.CODEC));
     public static final RegistryObject<StructureProcessorType<BlockSwapProcessor>> BLOCK_SWAP = PROCESSORS.register("block_swap",

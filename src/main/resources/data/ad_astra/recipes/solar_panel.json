@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "BCB",
+    "BDB"
+  ],
+  "key": {
+    "A": {
+      "item": "ad_astra:photovoltaic_etrium_cell"
+    },
+    "B": {
+      "item": "ad_astra:steel_plate"
+    },
+    "C": {
+      "item": "quicreate:amethyst_circuit"
+    },
+    "D": {
+      "item": "ad_astra:etrionic_core"
+    }
+  },
+  "result": {
+    "item": "ad_astra:solar_panel"
+  }
+}
