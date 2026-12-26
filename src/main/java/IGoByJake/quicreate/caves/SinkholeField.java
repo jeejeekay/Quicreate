@@ -47,9 +47,13 @@ public final class SinkholeField {
     }
 
     private static final int CACHE = 4096;
-    private static final Map<Long, Optional<Sink>> SINKS = new LinkedHashMap<>(CACHE, 0.75F, true) {
+    /** Whole, not hashed together: a chunk and the one opposite it hash alike, and used to be handed each other's sinkholes. */
+    private record Key(long seed, int kind, int x, int z) {
+    }
+
+    private static final Map<Key, Optional<Sink>> SINKS = new LinkedHashMap<>(CACHE, 0.75F, true) {
         @Override
-        protected boolean removeEldestEntry(Map.Entry<Long, Optional<Sink>> e) {
+        protected boolean removeEldestEntry(Map.Entry<Key, Optional<Sink>> e) {
             return size() > CACHE;
         }
     };
@@ -69,7 +73,7 @@ public final class SinkholeField {
     @Nullable
     public static Sink at(WorldGenLevel level, int chunkX, int chunkZ, SinkholeConfiguration cfg) {
         long seed = level.getSeed();
-        long key = hash(seed ^ System.identityHashCode(cfg), chunkX, chunkZ);
+        Key key = new Key(seed, System.identityHashCode(cfg), chunkX, chunkZ);
         synchronized (SINKS) {
             Optional<Sink> known = SINKS.get(key);
             if (known != null) return known.orElse(null);
