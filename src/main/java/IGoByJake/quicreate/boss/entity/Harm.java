@@ -31,9 +31,9 @@ public final class Harm {
         return true;
     }
 
-    /** Sets something going, whatever it was doing. */
+    /** Sets something going, whatever it was doing: as high and as far as in the Overworld, wherever this is. */
     public static void shove(Entity e, Vec3 to) {
-        e.setDeltaMovement(to);
+        e.setDeltaMovement(IGoByJake.quicreate.boss.core.Toss.here(e, to));
         e.hurtMarked = true;
         e.hasImpulse = true;
     }

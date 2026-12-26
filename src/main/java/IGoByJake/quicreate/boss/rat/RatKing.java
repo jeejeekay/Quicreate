@@ -531,7 +531,7 @@ public class RatKing extends BeastBoss implements Merchant {
         k.belongs(this, seat);
         Vec3 at = s.at().add(s.out().scale(0.5));
         k.moveTo(at.x, Math.max(at.y - 0.4, getY() + 0.1), at.z, (float) Gait.yawOf(s.way()), 0);
-        k.setDeltaMovement(s.out().x * force, 0.3 + 0.35 * force, s.out().z * force);
+        k.setDeltaMovement(IGoByJake.quicreate.boss.core.Toss.here(k, new Vec3(s.out().x * force, 0.3 + 0.35 * force, s.out().z * force)));
         server.addFreshEntity(k);
         burst(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SCULK.defaultBlockState()), at, 16, 0.3, 0.1);
         echo(at, 6, 0.4, 0.5);

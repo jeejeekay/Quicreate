@@ -679,6 +679,7 @@ public abstract class LairBoss extends PhasedBoss {
     protected final void carries(LivingEntity e, Vec3 at) {
         if (!e.isAlive()) return;
         e.fallDistance = 0;
+        Toss.forget(e);
         if (level().isClientSide ? !(e instanceof Player p && p.isLocalPlayer()) : e instanceof Player) return;
         e.setPos(at.x, Math.max(getY() + 0.05, at.y - e.getBbHeight() * 0.35), at.z);
         e.setDeltaMovement(Vec3.ZERO);

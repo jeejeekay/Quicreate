@@ -403,26 +403,24 @@ public abstract class PhasedBoss extends Monster {
         return level().clip(new net.minecraft.world.level.ClipContext(a, b, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, this)).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
     }
 
-    /** Throws reckon with how hard the planet pulls. Off while the fights are tried out in the Overworld. */
-    public static final boolean PLANETS = false;
-
-    /** Throws this one so that they come down there: reckons with the air. */
+    /** Throws this one so that they come down there: reckons with the air, and with how hard it pulls here. How steeply is in the Overworld's numbers ({@link Toss}). */
     public final void sends(LivingEntity who, Vec3 to, double up) {
         Vec3 d = to.subtract(who.position()).multiply(1, 0, 1);
-        double pull = 0.08 * (PLANETS ? IGoByJake.quicreate.boss.entity.Pack.gravity(who) : 1), y = 0, v = up, slows = 1, goes = 0;
-        for (int t = 0; t < 70 && (y > 0 || t == 0); t++) {
-            y += v;
-            v = (v - pull) * 0.98;
-            goes += slows;
-            slows *= t == 0 && who.onGround() ? 0.91 * 0.6 : 0.91;            // the floor holds on to whoever stands on it for one more tick
-        }
-        goes += slows * 1.2;
-        Vec3 push = d.lengthSqr() < 0.01 ? Vec3.ZERO : d.scale(1 / goes);
+        double pull = IGoByJake.quicreate.boss.entity.Pack.gravity(who), rises = Toss.up(up, pull);
+        Vec3 push = d.lengthSqr() < 0.01 ? Vec3.ZERO : d.scale(1 / Toss.flies(rises, pull, who.onGround()).far());
         if (push.length() > 3.4) push = push.normalize().scale(3.4);
-        who.setDeltaMovement(push.x, up, push.z);
+        who.setDeltaMovement(push.x, rises, push.z);
         who.hurtMarked = true;
         who.hasImpulse = true;
         who.fallDistance = 0;                       // the fall counts from this throw on, and coming down from it hurts like any other
+        Toss.falls(who, up);
+    }
+
+    /** A blow, or the weight behind one: as high and as far as in the Overworld, wherever this is. */
+    private static void knocks(LivingEntity who, Vec3 push) {
+        who.setDeltaMovement(Toss.here(who, push));
+        who.hurtMarked = true;
+        Toss.falls(who, push.y);
     }
 
     /** The move it throws people off with when it is crowded: quick, harmless, and it sends them a good way back. Null = it has none, or not now. */
@@ -811,13 +809,11 @@ public abstract class PhasedBoss extends Monster {
         boolean blocked = who.invulnerableTime <= 10 && who.isDamageSourceBlocked(blow);
         if (!who.hurt(blow, damage * eased())) {
             if (!blocked || push.lengthSqr() < 1.0E-4) return false;
-            who.setDeltaMovement(push);                              // a shield stops the harm, not the weight behind it
-            who.hurtMarked = true;
+            knocks(who, push);                                       // a shield stops the harm, not the weight behind it
             return false;
         }
         meets();
-        who.setDeltaMovement(push);
-        who.hurtMarked = true;
+        knocks(who, push);
         return true;
     }
 

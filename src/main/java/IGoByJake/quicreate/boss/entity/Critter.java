@@ -78,7 +78,7 @@ public class Critter extends Monster {
         c.entityData.set(BOSS, boss.getId());
         c.kind(kind);
         c.moveTo(at.x, at.y, at.z, way.lengthSqr() < 0.01 ? boss.getRandom().nextFloat() * 360 : (float) Gait.yawOf(way), 0);
-        c.setDeltaMovement(way);
+        c.setDeltaMovement(IGoByJake.quicreate.boss.core.Toss.here(c, way));
         c.setTarget(boss.nearest());
         Enters.soon(c);
         return c;
@@ -110,6 +110,11 @@ public class Critter extends Monster {
     }
 
     @Override
+    protected float getJumpPower() {
+        return (float) IGoByJake.quicreate.boss.core.Toss.up(super.getJumpPower(), Pack.gravity(this));
+    }
+
+    @Override
     public net.minecraft.world.entity.MobType getMobType() {
         return kind() == Kind.CRABLET ? net.minecraft.world.entity.MobType.ARTHROPOD : super.getMobType();
     }
@@ -126,7 +131,7 @@ public class Critter extends Monster {
             int left = entityData.get(FUSE) - 1;
             entityData.set(FUSE, left);
             getNavigation().stop();
-            if (tumbles && onGround() && left > 3) setDeltaMovement(getDeltaMovement().multiply(1.5, 0, 1.5).add(0, 0.34, 0));      // and off it bounces
+            if (tumbles && onGround() && left > 3) setDeltaMovement(IGoByJake.quicreate.boss.core.Toss.here(this, getDeltaMovement().multiply(1.5, 0, 1.5).add(0, 0.34, 0)));      // and off it bounces
             if (left % 4 == 0) playSound(SoundEvents.SLIME_SQUISH_SMALL, 1.4F, 1.9F - left * 0.03F);
             if (left > 0) return;
             if (boss != null) boss.bursts(this);
@@ -143,7 +148,7 @@ public class Critter extends Monster {
         getLookControl().setLookAt(e, 30, 30);
         boolean near = getBoundingBox().inflate(0.35).intersects(e.getBoundingBox());
         if (kind() == Kind.NEWT && wait <= 0 && onGround() && !near && distanceToSqr(e) < 3.4 * 3.4) {              // the last bit of it in a hop, mouth first
-            setDeltaMovement(d.multiply(1, 0, 1).normalize().scale(0.42).add(0, 0.26, 0));
+            setDeltaMovement(IGoByJake.quicreate.boss.core.Toss.here(this, d.multiply(1, 0, 1).normalize().scale(0.42).add(0, 0.26, 0)));
             bites();
             wait = 5;
             return;
@@ -228,7 +233,7 @@ public class Critter extends Monster {
                 tumbles = true;
                 Vec3 from = source.getSourcePosition(), d = from == null ? Vec3.ZERO : position().subtract(from).multiply(1, 0, 1);
                 if (source.getEntity() instanceof LivingEntity l && l.getLookAngle().horizontalDistance() > 0.2) d = l.getLookAngle().multiply(1, 0, 1);
-                setDeltaMovement(d.normalize().scale(1.05).add(0, 0.5, 0));
+                setDeltaMovement(IGoByJake.quicreate.boss.core.Toss.here(this, d.normalize().scale(1.05).add(0, 0.5, 0)));
                 hasImpulse = true;
                 setHealth(1);
                 entityData.set(FUSE, 0);

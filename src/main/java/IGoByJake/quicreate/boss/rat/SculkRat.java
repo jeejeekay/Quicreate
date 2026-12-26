@@ -86,6 +86,16 @@ public class SculkRat extends Monster {
         state(RETURNING);
     }
 
+    /** A leap of so much, in the Overworld's numbers. They live on the Moon: there it would carry them clean over whoever they are after. */
+    private void hops(Vec3 way) {
+        setDeltaMovement(IGoByJake.quicreate.boss.core.Toss.here(this, way));
+    }
+
+    @Override
+    protected float getJumpPower() {
+        return (float) IGoByJake.quicreate.boss.core.Toss.up(super.getJumpPower(), IGoByJake.quicreate.boss.entity.Pack.gravity(this));
+    }
+
     void dart() {
         if (state() == CIRCLING) state(DARTING);
     }
@@ -105,7 +115,7 @@ public class SculkRat extends Monster {
         double r = 4.2 + getId() % 4 * 0.9;
         Vec3 to = boss.position().add(Math.cos(angle + 0.6) * r, 0, Math.sin(angle + 0.6) * r);
         if (tickCount % 3 == 0) getNavigation().moveTo(to.x, boss.getY(), to.z, 1.9);
-        if (onGround() && random.nextInt(14) == 0) setDeltaMovement(getDeltaMovement().add(0, 0.3, 0));
+        if (onGround() && random.nextInt(14) == 0) hops(getDeltaMovement().add(0, 0.3, 0));
         if (tickCount % 17 == getId() % 17) playSound(SoundEvents.SCULK_CLICKING, 1.2F, 1.8F);
     }
 
@@ -179,7 +189,7 @@ public class SculkRat extends Monster {
         getLookControl().setLookAt(by, 90, 90);
         playSound(SoundEvents.SCULK_SHRIEKER_PLACE, 2, 1.7F);
         playSound(SoundEvents.BAT_HURT, 1.4F, 0.6F);
-        setDeltaMovement(0, 0.22, 0);
+        hops(new Vec3(0, 0.22, 0));
     }
 
     /** To the hole, over its edge in one leap, down, and off to the King. It leaves enough behind it to be followed. */
@@ -190,10 +200,10 @@ public class SculkRat extends Monster {
         if (getY() > hole.getY() + 5) {
             if (onGround() && off > 8.5) {
                 getNavigation().moveTo(getX() + in.x * 4, getY(), getZ() + in.z * 4, 1.7);
-                if (since % 10 == 9) setDeltaMovement(in.x * 0.4, 0.3, in.z * 0.4);          // over whatever is in the way
+                if (since % 10 == 9) hops(new Vec3(in.x * 0.4, 0.3, in.z * 0.4));          // over whatever is in the way
             } else if (onGround()) {
                 getNavigation().stop();
-                setDeltaMovement(in.x * 0.5, 0.36, in.z * 0.5);
+                hops(new Vec3(in.x * 0.5, 0.36, in.z * 0.5));
                 playSound(SoundEvents.SCULK_CLICKING, 2, 1.8F);
             } else setDeltaMovement(getDeltaMovement().multiply(0.9, 1, 0.9).add(in.scale(Math.min(0.05, off * 0.02))));
             if (since > 600) away();
@@ -296,13 +306,13 @@ public class SculkRat extends Monster {
         if (tickCount % 3 == 0) getNavigation().moveTo(prey, 1.5);
         if (far < 4 && far > 1.8 && onGround()) {
             Vec3 d = prey.position().subtract(position()).multiply(1, 0, 1).normalize();
-            setDeltaMovement(d.x * 0.5, 0.32, d.z * 0.5);
+            hops(new Vec3(d.x * 0.5, 0.32, d.z * 0.5));
         }
         if (far < 1.7) {
             doHurtTarget(prey);
             state(CIRCLING);
             Vec3 d = position().subtract(prey.position()).multiply(1, 0, 1).normalize();
-            setDeltaMovement(d.x * 0.45, 0.25, d.z * 0.45);
+            hops(new Vec3(d.x * 0.45, 0.25, d.z * 0.45));
         }
     }
 

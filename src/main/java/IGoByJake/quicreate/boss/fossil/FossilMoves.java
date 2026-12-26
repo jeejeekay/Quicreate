@@ -334,8 +334,7 @@ final class FossilMoves {
             dust(boss.gait.now.head, 40, 0.8);
             for (LivingEntity e : ahead(5.4, 0.35)) {
                 if (FossilBoss.guards(e, boss.position())) {                                      // a shield sends you back instead of up
-                    e.setDeltaMovement(away(e, 1.5, 0.4));
-                    e.hurtMarked = true;
+                    IGoByJake.quicreate.boss.entity.Harm.shove(e, away(e, 1.5, 0.4));
                     boss.say(SoundEvents.SHIELD_BLOCK, 2F, 0.6F);
                 } else if (boss.strike(e, 5, boss.forward().scale(0.12).add(0, 1.3, 0))) boss.tossed = e;
             }
@@ -350,7 +349,7 @@ final class FossilMoves {
     /** It stands under whoever it threw with its mouth open. Strike the amber on the way down. */
     private final class Catch extends Move {
         Catch() {
-            super("catch", 5, 56, 12);
+            super("catch", 5, 80, 12);                 // on Mars they are up there for a good while; it is over as soon as they are down
         }
 
         @Override

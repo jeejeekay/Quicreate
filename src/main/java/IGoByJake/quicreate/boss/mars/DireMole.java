@@ -996,7 +996,7 @@ public class DireMole extends Quarry {
             LivingEntity e = boss.nearest();
             if (e != null) m.setTarget(e);
             Vec3 d = prey().subtract(at).multiply(1, 0, 1).normalize();
-            m.setDeltaMovement(d.x * 0.3, 0.45, d.z * 0.3);
+            m.setDeltaMovement(IGoByJake.quicreate.boss.core.Toss.here(m, new Vec3(d.x * 0.3, 0.45, d.z * 0.3)));
             if (t == 0) boss.possesses(m);
         }
     };
@@ -1022,7 +1022,7 @@ public class DireMole extends Quarry {
         LivingEntity e = nearest();
         if (e != null && possessedFor % 30 == 10 && m.onGround()) {      // comes at you in leaps
             Vec3 d = ahead(e, 10).subtract(at).multiply(1, 0, 1);
-            m.setDeltaMovement(d.scale(Math.min(1.1, d.length() * 0.12) / Math.max(0.1, d.length())).add(0, 0.42, 0));
+            m.setDeltaMovement(IGoByJake.quicreate.boss.core.Toss.here(m, d.scale(Math.min(1.1, d.length() * 0.12) / Math.max(0.1, d.length())).add(0, 0.42, 0)));
         }
         if (--possessedFor > 0 && m.isAlive()) return;
         possessed = null;

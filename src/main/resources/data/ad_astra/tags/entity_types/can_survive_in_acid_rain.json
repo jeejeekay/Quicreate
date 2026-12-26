@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#quicreate:planet_natives"
+    "#quicreate:planet_natives",
+    "#quicreate:survives_anywhere"
   ]
 }

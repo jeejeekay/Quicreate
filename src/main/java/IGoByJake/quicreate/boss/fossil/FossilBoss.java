@@ -429,8 +429,8 @@ public class FossilBoss extends BeastBoss {
             Vec3 d = tossed.position().subtract(throat()).multiply(1, 0, 1);
             d = d.lengthSqr() < 0.01 ? forward() : d.normalize();
             tossed.fallDistance = 0;
-            tossed.setDeltaMovement(d.x * 0.55, 0.5, d.z * 0.55);
-            tossed.hurtMarked = true;
+            IGoByJake.quicreate.boss.core.Toss.forget(tossed);
+            IGoByJake.quicreate.boss.entity.Harm.shove(tossed, new Vec3(d.x * 0.55, 0.5, d.z * 0.55));
         }
         startMove(moves.flinch);
     }
@@ -496,6 +496,7 @@ public class FossilBoss extends BeastBoss {
                 if (e.fallDistance > 1.5F || SOFT.getOrDefault(e, 0L) > level().getGameTime()) {
                     SOFT.put(e, level().getGameTime() + 100);
                     e.resetFallDistance();
+                    IGoByJake.quicreate.boss.core.Toss.forget(e);
                 }
                 if (player) continue;
             } else if (!player || !((Player) e).isLocalPlayer()) continue;
@@ -503,7 +504,7 @@ public class FossilBoss extends BeastBoss {
             if (v.y > -0.3 || !e.getBoundingBox().expandTowards(v).intersects(heap)) continue;
             Vec3 off = e.position().subtract(position()).multiply(1, 0, 1);
             off = off.lengthSqr() < 0.04 ? forward().scale(0.32) : off.normalize().scale(0.28);
-            e.setDeltaMovement(v.x * 0.5 + off.x, Mth.clamp(-v.y * 0.75, 0.5, 1.15), v.z * 0.5 + off.z);
+            e.setDeltaMovement(IGoByJake.quicreate.boss.core.Toss.here(e, new Vec3(v.x * 0.5 + off.x, Mth.clamp(-v.y * 0.75, 0.5, 1.15), v.z * 0.5 + off.z)));
             e.resetFallDistance();
             e.hasImpulse = true;
             if (!player) e.hurtMarked = true;

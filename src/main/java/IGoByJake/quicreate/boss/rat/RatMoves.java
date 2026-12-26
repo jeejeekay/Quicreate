@@ -376,8 +376,7 @@ final class RatMoves {
                 double along = to.dot(way);
                 if (along < 0 || along > reach + 0.8 || to.subtract(way.scale(along)).length() > 1.5) continue;
                 e.hurt(boss.damageSources().sonicBoom(boss), 11);
-                e.setDeltaMovement(way.x * 1.3, 0.4, way.z * 1.3);
-                e.hurtMarked = true;
+                IGoByJake.quicreate.boss.entity.Harm.shove(e, new Vec3(way.x * 1.3, 0.4, way.z * 1.3));
             }
             BlockPos hoard = hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK ? near(hit.getBlockPos()) : null;
             if (hoard != null) boss.smash(hoard);                  // it is good for one

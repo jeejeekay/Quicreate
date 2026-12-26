@@ -20,8 +20,9 @@ public class Charge extends PrimedTnt {
     public static Charge lob(LivingEntity owner, Vec3 from, Vec3 to, int flies, int lies, Consumer<Vec3> goesOff) {
         Charge c = new Charge(owner.level(), from, owner, goesOff);
         double runs = (1 - Math.pow(0.98, flies)) / 0.02, v = 0, falls = 0;
+        double pull = 0.04 * Pack.gravity(c);
         for (int i = 0; i < flies; i++) {
-            v -= 0.04;
+            v -= pull;
             falls -= v;
             v *= 0.98;
         }

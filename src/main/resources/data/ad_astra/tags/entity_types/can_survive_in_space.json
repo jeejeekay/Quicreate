@@ -176,18 +176,6 @@
       "id": "ad_astra:sulfur_creeper",
       "required": false
     },
-    "quicreate:boss_critter",
-    "quicreate:young_toxolotl",
-    "quicreate:dire_mole",
-    "quicreate:moonshear",
-    "quicreate:crescent_ray",
-    "quicreate:toxolotl",
-    "quicreate:ferrox_azur",
-    "quicreate:driftback",
-    "quicreate:wreckhermit",
-    "quicreate:rat_king",
-    "quicreate:sculk_rat",
-    "quicreate:dredge",
-    "quicreate:captive_fossil"
+    "#quicreate:survives_anywhere"
   ]
 }
