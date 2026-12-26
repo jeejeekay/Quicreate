@@ -114,6 +114,8 @@ public abstract class ShapedFeature<C extends FeatureConfiguration> extends Feat
     }
 
     /** True if {@code box} touches a structure in {@link #AVOIDED} (only known while generating). */
+    public static final ThreadLocal<String> WHY = new ThreadLocal<>();
+
     public static boolean touchesAvoided(WorldGenLevel level, BoundingBox box) {
         if (!(level instanceof WorldGenRegion region)) {
             return false;
@@ -137,10 +139,12 @@ public abstract class ShapedFeature<C extends FeatureConfiguration> extends Feat
                         int sx = ChunkPos.getX(packed);
                         int sz = ChunkPos.getZ(packed);
                         if (!region.hasChunk(sx, sz)) {
+                            WHY.set("far " + registry.getKey(reference.getKey()) + " from chunk " + cx + " " + cz + " start " + sx + " " + sz + " region " + region.getCenter());
                             return true; // can't look at it from here, so stay away
                         }
                         StructureStart start = region.getChunk(sx, sz, ChunkStatus.STRUCTURE_STARTS).getStartForStructure(reference.getKey());
                         if (start != null && start.isValid() && start.getBoundingBox().intersects(box)) {
+                            WHY.set("touch " + registry.getKey(reference.getKey()) + start.getBoundingBox());
                             return true;
                         }
                     }

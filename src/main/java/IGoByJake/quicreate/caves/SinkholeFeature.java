@@ -76,7 +76,7 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
         // a feature may only change its own chunk and the ones round it
         BoundingBox near = new BoundingBox(chunk.getMinBlockX() - 16, level.getMinBuildHeight(), chunk.getMinBlockZ() - 16, chunk.getMaxBlockX() + 16, level.getMaxBuildHeight(), chunk.getMaxBlockZ() + 16);
         // nothing that was built here is cut into
-        if (ShapedFeature.touchesAvoided(level, new BoundingBox(o.getX() - 16, bottom - 3, o.getZ() - 16, o.getX() + 16, top + 4, o.getZ() + 16))) return false;
+        if (ShapedFeature.touchesAvoided(level, new BoundingBox(o.getX() - 16, bottom - 3, o.getZ() - 16, o.getX() + 16, top + 4, o.getZ() + 16))) { LOG.merge(chunk.toString() + level.getLevel().dimension().location().getPath(), "; kept off " + ShapedFeature.WHY.get(), String::concat); return false; }
         dig(level, sink, cfg, wall, top, bottom, near);
         LOG.merge(chunk.toString() + level.getLevel().dimension().location().getPath(), "; dug " + top + " to " + bottom + " " + sink, String::concat);
         return true;
