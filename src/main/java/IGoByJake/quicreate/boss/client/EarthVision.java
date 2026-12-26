@@ -108,7 +108,19 @@ public final class EarthVision {
         }
     }
 
+    private static volatile int columns, missing;
+
     private EarthVision() {
+    }
+
+    /** For looking for faults: how the last look went. */
+    static String state() {
+        int faces = 0, scents = 0;
+        for (Mesh m : SEEN.values()) {
+            if (m.ore != null) faces++;
+            scents += m.scent.length / 2;
+        }
+        return "shown " + shown + ", look " + run + " at " + looked + ": " + columns + " columns looked at, " + missing + " not there; " + SEEN.size() + " held, " + faces + " with ores, " + scents + " scents, " + FOUND.size() + " waiting";
     }
 
     @SubscribeEvent
@@ -169,11 +181,14 @@ public final class EarthVision {
         List<int[]> all = new ArrayList<>();
         for (int x = -reach; x <= reach; x++) for (int z = -reach; z <= reach; z++) if (x * x + z * z <= (reach + 0.5) * (reach + 0.5)) all.add(new int[]{cx + x, cz + z, x * x + z * z});
         all.sort(Comparator.comparingInt(a -> a[2]));
+        columns = missing = 0;
         int[] what = new int[256 * (level.getMaxBuildHeight() - level.getMinBuildHeight())];
         for (int[] c : all) {
             if (run != now) return;
             LevelChunk chunk = level.getChunkSource().getChunk(c[0], c[1], ChunkStatus.FULL, false);
-            if (chunk != null) try {
+            if (chunk == null) missing++;
+            else try {
+                columns++;
                 FOUND.add(column(now, chunk, what, at, reach * 16.0, c[2] <= 9));
             } catch (RuntimeException e) {                         // it went or changed while it was looked at: the next look finds it
                 complains(chunk.getPos(), e);
