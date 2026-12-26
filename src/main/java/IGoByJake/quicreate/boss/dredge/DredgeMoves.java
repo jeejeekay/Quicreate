@@ -987,7 +987,7 @@ final class DredgeMoves {
                 boss.burst(ParticleTypes.EXPLOSION_EMITTER, boss.centre(), 1, 0, 0);
                 boss.say(SoundEvents.GENERIC_EXPLODE, 4F, 0.5F);
                 boss.end();
-                Breach.tear(boss);
+                WayDown.tear(boss);
             }
         }
     }

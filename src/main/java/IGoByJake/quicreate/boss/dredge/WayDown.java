@@ -17,12 +17,12 @@ import javax.annotation.Nullable;
  * What the Dredge's end does to the factory under it: a hole through the crust, the lava and the roof, walled with basalt, with
  * broken steps going round and down in it, and a heap of rubble in the room below. A second way in, for whoever has earned it.
  */
-final class Breach {
+final class WayDown {
     /** Round the middle cell of the shaft, one after the other. */
     private static final int[][] STEPS = {{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}};
     private static final int FAR = 20, THICK = 10;
 
-    private Breach() {
+    private WayDown() {
     }
 
     static void tear(Dredge boss) {

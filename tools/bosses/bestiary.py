@@ -229,8 +229,6 @@ def driftback():
     for n, g in (('', 1.), ('_horn', 1.5)):
         lay(r.part('scute' + n), 'r3' + n[1:2], f, [(3.9, .9, 2.5, (0, -1.17, 11.45), S), (2.5, .16, 1.5, (0, -.66, 11.3), S)])
         lay(r.part('scute_low' + n), 'ro' + n[1:2], f, [(4.6, .9, 2.4, (0, -2.17, 13.45), S), (3., .16, 1.4, (0, -1.66, 13.3), S), (2.4, .9, 1.7*g, (0, -2.3, 15), S, -.12), (1.2, .7, 1.2*g, (0, -2.1, 15.5 + g*.5), I, -.12)])
-    q = r.part('hump'); lay(q, 'hu', 1., [(60, 15, 68, (0, 5.5, 0), S), (44, 5, 50, (0, 15, 0), S), (26, 4, 30, (0, 19, 0), S)])
-    for i in range(14): a = (i + .5) / 14 * math.tau; q.part(f'hs{i}', (math.sin(a)*31, -4, -math.cos(a)*35), (-20, -math.degrees(a), 0)).box(-6, -4, -7, 12, 8, 12, 'turtle', S).box(-3, -3, -13, 6, 5, 8, 'turtle', I)
     q = r.part('charm'); q.box(-9, -9, -4, 18, 18, 5, 'turtle', S).box(-6, -6, -7, 12, 12, 4, 'turtle', B).box(-3, -3, -9, 6, 6, 3, 'lantern')
     for i in range(6): q.part(f'cm_{i}', rot=(0, 0, i*60)).box(-4, -13, -2, 8, 6, 3, 'turtle', I)
     return m
