@@ -30,6 +30,8 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  */
 public class SinkholeFeature extends Feature<SinkholeConfiguration> {
 
+    public static final java.util.Map<String, String> LOG = new java.util.concurrent.ConcurrentHashMap<>();
+
     public SinkholeFeature(Codec<SinkholeConfiguration> codec) {
         super(codec);
     }
@@ -41,6 +43,7 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
         // Where sinkholes go comes from the seed (SinkholeField), so other features can keep off them.
         var chunk = new ChunkPos(ctx.origin());
         SinkholeField.Sink sink = SinkholeField.at(level, chunk.x, chunk.z, cfg);
+        LOG.put(chunk.toString() + level.getLevel().dimension().location().getPath(), "called " + (sink != null) + " at " + ctx.origin());
         if (sink == null) return false;
         // centred in its chunk, so the widest shaft still stays inside the chunks being decorated
         BlockPos o = new BlockPos(chunk.getMinBlockX() + 8, ctx.origin().getY(), chunk.getMinBlockZ() + 8);
@@ -75,6 +78,7 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
         // nothing that was built here is cut into
         if (ShapedFeature.touchesAvoided(level, new BoundingBox(o.getX() - 16, bottom - 3, o.getZ() - 16, o.getX() + 16, top + 4, o.getZ() + 16))) return false;
         dig(level, sink, cfg, wall, top, bottom, near);
+        LOG.merge(chunk.toString() + level.getLevel().dimension().location().getPath(), "; dug " + top + " to " + bottom + " " + sink, String::concat);
         return true;
     }
 
