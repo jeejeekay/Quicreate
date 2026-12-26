@@ -126,7 +126,7 @@ public abstract class Arena {
             for (int z = Math.max(-wide, box.minZ() - centre.getZ()); z <= Math.min(wide, box.maxZ() - centre.getZ()); z++) {
                 double r = Math.sqrt(x * x + z * z), low = deep - hangs(x, z, r);
                 for (int y = Math.max(deep - HANGS, box.minY() - centre.getY()); y <= Math.min(top + LUMPS, box.maxY() - centre.getY()); y++) {
-                    if (!level.getBlockState(p.set(centre.getX() + x, centre.getY() + y, centre.getZ() + z)).isAir() || at(x, y, z) != null) continue;
+                    if (!level.getBlockState(p.set(centre.getX() + x, centre.getY() + y, centre.getZ() + z)).isAir() || y >= deep && at(x, y, z) != null) continue;
                     if (z > 0 && Math.abs(x) <= 5 && y >= -1 && y <= 7) continue;
                     if (y < deep ? y >= low || leg(x, y, z) : swells(x, y, z, r)) level.setBlock(p, bed(x, y, z), Block.UPDATE_CLIENTS);
                 }
