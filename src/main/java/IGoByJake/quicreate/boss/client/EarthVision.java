@@ -56,7 +56,11 @@ import java.util.concurrent.Executors;
  * One thread looks through the chunks that are loaded, the nearest first, and makes lists of faces out of them; another keeps
  * looking at the few round the wearer, and at what has only just come into reach, so that whatever is dug up or built there is
  * gone or there a moment later. The game's own thread puts the lists on the graphics card, a few a frame, and leaves alone what
- * has not changed. What is seen spreads outward from the wearer. Nothing here is asked of the server.
+ * has not changed. Nothing here is asked of the server.
+ * <p>
+ * It spreads as a wave: a bright edge that runs outward from the wearer over the ground, the world blue behind it and as it was
+ * before it, and whatever it passes lights up. Two shaders of our own do that (shaders/core/earth_veil and earth_shape); the first
+ * one asks the picture's own depth how far off everything is.
  */
 @Mod.EventBusSubscriber(modid = Bosses.MODID, value = Dist.CLIENT)
 public final class EarthVision {
@@ -64,8 +68,9 @@ public final class EarthVision {
     private static final TagKey<Block> GROUND = TagKey.create(Registries.BLOCK, Bosses.id("earth_vision_ground"));
     /** How far it reaches at most, in chunks; otherwise as far as the wearer's render distance. */
     private static final int MOST = 16;
-    /** Blocks a tick at which it spreads; ticks after which everything is looked at again; the most faces a chunk may have, of either sort. */
-    private static final double SPREAD = 3.2;
+    /** How the wave starts out, and how it gathers speed: 16 blocks after 17 ticks, 64 after 42, 256 after 97. */
+    private static final double SETS_OUT = 0.5, GATHERS = 0.08;
+    /** Ticks after which everything is looked at again; the most faces a chunk may have, of either sort. */
     private static final int AGAIN = 100, FACES = 24000;
     /** Every so many ticks the chunks this near are looked at once more (squared, in chunks); and how many new ones at a time. */
     private static final int OFTEN = 5, CLOSE = 5, NEW = 24;
@@ -94,7 +99,11 @@ public final class EarthVision {
     private static volatile int run;
     private static ClientLevel where;
     private static float shown, shownO;
-    private static int since, looked = -1, opened, unused;
+    private static int since, looked = -1, unused;
+    /** How far the wave has got, now and a tick ago; and how far off the farthest column is that is ready to be shown. */
+    private static double front, frontO, ready;
+    /** How long a frame may take for putting lists on the graphics card, in nanoseconds. */
+    static long spends = 3_000_000L;
 
     /** What a look at one column of chunks has brought: faces of dull shapes, faces of ores, and where a scent comes from. */
     private record Found(int run, int x, int z, int[] dull, int[] ore, int[] scent, int dullSum, int oreSum) {
@@ -132,7 +141,7 @@ public final class EarthVision {
             if (m.ore != null) faces++;
             scents += m.scent.length / 2;
         }
-        return "shown " + shown + ", look " + run + " at " + looked + ": " + columns + " columns looked at, " + missing + " not there; " + SEEN.size() + " held, " + faces + " with ores, " + scents + " scents, " + FOUND.size() + " waiting";
+        return "shown " + shown + ", wave " + (int) front + " of " + (int) ready + ", look " + run + " at " + looked + ": " + columns + " columns looked at, " + missing + " not there; " + SEEN.size() + " held, " + faces + " with ores, " + scents + " scents, " + FOUND.size() + " waiting";
     }
 
     @SubscribeEvent
@@ -161,30 +170,37 @@ public final class EarthVision {
         if (!on) {
             if (looked >= 0) run++;
             looked = -1;
-            if (shown <= 0) opened = 0;
+            frontO = front;
+            if (shown <= 0) front = frontO = 0;
             if (shown <= 0 && !SEEN.isEmpty() && ++unused > 400) forget();
             return;
         }
         unused = 0;
-        opened++;
-        int now = run, reach = Math.min(MOST, mc.options.getEffectiveRenderDistance());
+        int now = run, reach = reach();
         BlockPos at = BlockPos.containing(p.getEyePosition());
         ClientLevel level = mc.level;
+        frontO = front;
+        if (looked < 0) ready = SEEN.isEmpty() ? 0 : 1.0E9;
+        else {                                                     // never ahead of what there is to show
+            double to = Math.min(4096, front + Math.sqrt(SETS_OUT + GATHERS * front));
+            front = Math.max(front, far || !FOUND.isEmpty() ? Math.min(to, ready) : to);
+        }
         if (looked < 0 || ++looked >= AGAIN && !far) {
             looked = 0;
             far = true;
             EYE.execute(() -> {
                 try {
-                    look(now, level, at, reach, null);
+                    look(now, level, at, reach, null, 0);
                 } finally {
                     far = false;
                 }
             });
         } else if (looked % OFTEN == 0 && BUSY.compareAndSet(false, true)) {
             java.util.Set<Long> had = new java.util.HashSet<>(SEEN.keySet());
+            int fresh = FOUND.size() > 60 ? 0 : NEW;               // there is enough waiting as it is
             NOSE.execute(() -> {
                 try {
-                    look(now, level, at, reach, had);
+                    look(now, level, at, reach, had, fresh);
                 } finally {
                     BUSY.set(false);
                 }
@@ -195,6 +211,10 @@ public final class EarthVision {
     /** The great look round is still under way. */
     private static volatile boolean far;
 
+    private static int reach() {
+        return Math.min(MOST, Minecraft.getInstance().options.getEffectiveRenderDistance());
+    }
+
     private static void forget() {
         run++;
         FOUND.clear();
@@ -202,14 +222,14 @@ public final class EarthVision {
         SEEN.clear();
         shown = shownO = 0;
         looked = -1;
-        opened = 0;
+        front = frontO = 0;
         unused = 0;
     }
 
     // ------------------------------------------------------------------ looking, on a thread of its own
 
-    /** @param had null: everything. Otherwise only what is close by, and what is not among these */
-    private static void look(int now, ClientLevel level, BlockPos at, int reach, @javax.annotation.Nullable java.util.Set<Long> had) {
+    /** @param had null: everything. Otherwise only what is close by, and so many of what is not among these */
+    private static void look(int now, ClientLevel level, BlockPos at, int reach, @javax.annotation.Nullable java.util.Set<Long> had, int most) {
         int cx = at.getX() >> 4, cz = at.getZ() >> 4;
         List<int[]> all = new ArrayList<>();
         for (int x = -reach; x <= reach; x++) for (int z = -reach; z <= reach; z++) if (x * x + z * z <= (reach + 0.5) * (reach + 0.5)) all.add(new int[]{cx + x, cz + z, x * x + z * z});
@@ -219,7 +239,7 @@ public final class EarthVision {
         int[] what = new int[256 * (level.getMaxBuildHeight() - level.getMinBuildHeight())];
         for (int[] c : all) {
             if (run != now) return;
-            if (had != null && c[2] > CLOSE && (fresh >= NEW || had.contains(net.minecraft.world.level.ChunkPos.asLong(c[0], c[1])))) continue;
+            if (had != null && c[2] > CLOSE && (fresh >= most || had.contains(net.minecraft.world.level.ChunkPos.asLong(c[0], c[1])))) continue;
             LevelChunk chunk = level.getChunkSource().getChunk(c[0], c[1], ChunkStatus.FULL, false);
             if (chunk == null) {
                 if (had == null) missing++;
@@ -338,7 +358,7 @@ public final class EarthVision {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || shown <= 0 && shownO <= 0) return;
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
-        if (p == null || mc.level != where) return;
+        if (p == null || mc.level != where || veil == null || shape == null) return;
         float partial = event.getPartialTick(), f = Mth.lerp(partial, shownO, shown);
         f = f * f * (3 - 2 * f);
         takes(p.tickCount);
@@ -351,30 +371,48 @@ public final class EarthVision {
         VertexSorting sorting = RenderSystem.getVertexSorting();
         RenderSystem.setProjectionMatrix(projection, VertexSorting.DISTANCE_TO_ORIGIN);
 
+        // where the wave comes from: a block over the wearer's feet, wherever the camera is
+        double wave = Mth.lerp(partial, frontO, front), end = reach() * 16.0;
+        Vec3 nose = p.getPosition(partial).add(0, 1, 0).subtract(eye);
+        Matrix4f turned = new Matrix4f(projection).mul(pose.last().pose());
+        far(mc);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
-        veil(f);
+        veil.safeGetUniform("Back").set(new Matrix4f(turned).invert());
+        veil.safeGetUniform("Nose").set((float) nose.x, (float) nose.y, (float) nose.z);
+        veil.safeGetUniform("Place").set((float) Mth.positiveModulo(eye.x, 256), (float) Mth.positiveModulo(eye.y, 256), (float) Mth.positiveModulo(eye.z, 256));
+        veil.safeGetUniform("Front").set((float) wave);
+        veil.safeGetUniform("Reach").set((float) end);
+        veil.safeGetUniform("Strength").set(f);
+        veil();
         RenderSystem.depthMask(true);
         RenderSystem.clear(256, Minecraft.ON_OSX);                 // nothing of the real world is in the way from here on; the hand clears it again by itself
         RenderSystem.enableDepthTest();
         RenderSystem.depthFunc(515);
         RenderSystem.enableCull();
-        double spread = (opened + partial) * SPREAD;
+        org.joml.Vector3f from = pose.last().pose().transformPosition(new org.joml.Vector3f((float) nose.x, (float) nose.y, (float) nose.z));
+        shape.safeGetUniform("Nose").set(from.x, from.y, from.z);
+        shape.safeGetUniform("Front").set((float) wave);
+        shape.safeGetUniform("Reach").set((float) end);
+        shape.safeGetUniform("Halo").set(0F);
         List<Mesh> on = new ArrayList<>();
         for (Mesh m : SEEN.values()) {
+            if (Math.hypot(Math.max(0, Math.abs(m.x * 16 + 8 - p.getX()) - 8), Math.max(0, Math.abs(m.z * 16 + 8 - p.getZ()) - 8)) > wave + 2) continue;
             AABB box = new AABB(m.x * 16, mc.level.getMinBuildHeight(), m.z * 16, m.x * 16 + 16, mc.level.getMaxBuildHeight(), m.z * 16 + 16);
             if (event.getFrustum().isVisible(box)) on.add(m);
         }
-        for (Mesh m : on) mesh(m, m.dull, eye, pose, projection, f * grown(m, p, partial, spread) * 0.94F);
+        for (Mesh m : on) mesh(m, m.dull, eye, pose, projection, f * grown(m, p, partial) * 0.94F);
         RenderSystem.clear(256, Minecraft.ON_OSX);                 // and ores shine through buildings
-        for (Mesh m : on) mesh(m, m.ore, eye, pose, projection, f * grown(m, p, partial, spread));
+        for (Mesh m : on) mesh(m, m.ore, eye, pose, projection, f * grown(m, p, partial));
         RenderSystem.depthMask(false);
         RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
         float pulse = 0.3F + 0.08F * Mth.sin((p.tickCount + partial) * 0.12F);
-        for (Mesh m : on) mesh(m, m.halo, eye, pose, projection, f * grown(m, p, partial, spread) * pulse);
+        shape.safeGetUniform("Halo").set(1.2F);
+        for (Mesh m : on) mesh(m, m.halo, eye, pose, projection, f * grown(m, p, partial) * pulse);
         RenderSystem.disableCull();
-        scents(on, p, eye, pose, partial, f, spread);
+        scents(on, p, eye, pose, partial, f, wave);
+        crosshair(mc, f);
         RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();
@@ -383,10 +421,9 @@ public final class EarthVision {
         RenderSystem.setProjectionMatrix(was, sorting);
     }
 
-    /** A column comes up as the wave reaches it, or as soon as it has been looked at. */
-    private static float grown(Mesh m, LocalPlayer p, float partial, double spread) {
-        double far = Math.hypot(m.x * 16 + 8 - p.getX(), m.z * 16 + 8 - p.getZ());
-        return (float) Mth.clamp(Math.min((spread - far) / 20, (p.tickCount + partial - m.born) / 6), 0, 1);
+    /** What has been looked at only after the wave had passed there comes up softly. */
+    private static float grown(Mesh m, LocalPlayer p, float partial) {
+        return Mth.clamp((p.tickCount + partial - m.born) / 6, 0, 1);
     }
 
     private static void mesh(Mesh m, VertexBuffer b, Vec3 eye, PoseStack pose, Matrix4f projection, float alpha) {
@@ -395,30 +432,73 @@ public final class EarthVision {
         pose.translate(m.x * 16 - eye.x, -eye.y, m.z * 16 - eye.z);
         RenderSystem.setShaderColor(1, 1, 1, alpha);
         b.bind();
-        b.drawWithShader(pose.last().pose(), projection, GameRenderer.getPositionColorShader());
+        b.drawWithShader(pose.last().pose(), projection, shape);
         VertexBuffer.unbind();
         pose.popPose();
     }
 
-    /** Blue over all of the world: rock is still there, but far away and cold. */
-    private static void veil(float f) {
+    private static net.minecraft.client.renderer.ShaderInstance veil, shape;
+    /** A copy of how far off everything in the picture is: what is being drawn on cannot be read as well. */
+    private static com.mojang.blaze3d.pipeline.RenderTarget depths;
+
+    private static void far(Minecraft mc) {
+        com.mojang.blaze3d.pipeline.RenderTarget main = mc.getMainRenderTarget();
+        if (depths == null || depths.width != main.width || depths.height != main.height || depths.isStencilEnabled() != main.isStencilEnabled()) {
+            if (depths != null) depths.destroyBuffers();
+            depths = new com.mojang.blaze3d.pipeline.TextureTarget(main.width, main.height, true, Minecraft.ON_OSX);
+            if (main.isStencilEnabled()) depths.enableStencil();
+        }
+        depths.copyDepthFrom(main);
+        main.bindWrite(false);
+    }
+
+    /** The wave, and blue over all it has passed: rock is still there, but far away and cold. */
+    private static void veil() {
+        RenderSystem.disableDepthTest();
+        RenderSystem.depthMask(false);
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+        RenderSystem.setShaderTexture(0, depths.getDepthTextureId());
+        RenderSystem.setShader(() -> veil);
+        BUILDER.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        BUILDER.vertex(-1, -1, 0).endVertex();
+        BUILDER.vertex(1, -1, 0).endVertex();
+        BUILDER.vertex(1, 1, 0).endVertex();
+        BUILDER.vertex(-1, 1, 0).endVertex();
+        com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(BUILDER.end());
+        RenderSystem.enableDepthTest();
+    }
+
+    private static final net.minecraft.resources.ResourceLocation ICONS = new net.minecraft.resources.ResourceLocation("textures/gui/icons.png");
+
+    /**
+     * The game's crosshair turns the colour of whatever is behind it round, and over ores of a middling colour that is nearly the
+     * same colour again: it was gone there. So it gets something dark of its own shape to lie on, a pixel wider, and is light everywhere.
+     */
+    private static void crosshair(Minecraft mc, float f) {
+        if (mc.options.hideGui || mc.options.renderDebug || !mc.options.getCameraType().isFirstPerson()) return;
+        com.mojang.blaze3d.platform.Window w = mc.getWindow();
         Matrix4f was = RenderSystem.getProjectionMatrix();
         VertexSorting sorting = RenderSystem.getVertexSorting();
-        RenderSystem.setProjectionMatrix(new Matrix4f(), VertexSorting.ORTHOGRAPHIC_Z);
+        RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0, (float) (w.getWidth() / w.getGuiScale()), (float) (w.getHeight() / w.getGuiScale()), 0, -1, 1), VertexSorting.ORTHOGRAPHIC_Z);
         PoseStack view = RenderSystem.getModelViewStack();
         view.pushPose();
         view.setIdentity();
         RenderSystem.applyModelViewMatrix();
         RenderSystem.disableDepthTest();
-        RenderSystem.depthMask(false);
+        RenderSystem.defaultBlendFunc();
         RenderSystem.setShaderColor(1, 1, 1, 1);
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
-        BUILDER.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        int a = (int) (222 * f);
-        BUILDER.vertex(-1, -1, 0).color(8, 30, 74, a).endVertex();
-        BUILDER.vertex(1, -1, 0).color(8, 30, 74, a).endVertex();
-        BUILDER.vertex(1, 1, 0).color(16, 58, 118, a).endVertex();
-        BUILDER.vertex(-1, 1, 0).color(16, 58, 118, a).endVertex();
+        RenderSystem.setShaderTexture(0, ICONS);
+        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+        int left = (w.getGuiScaledWidth() - 15) / 2, top = (w.getGuiScaledHeight() - 15) / 2;
+        float u = 15 / 256F;
+        BUILDER.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+        for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) {
+            float x = left + dx, y = top + dy;
+            BUILDER.vertex(x, y + 15, 0).uv(0, u).color(0.02F, 0.06F, 0.15F, f).endVertex();
+            BUILDER.vertex(x + 15, y + 15, 0).uv(u, u).color(0.02F, 0.06F, 0.15F, f).endVertex();
+            BUILDER.vertex(x + 15, y, 0).uv(u, 0).color(0.02F, 0.06F, 0.15F, f).endVertex();
+            BUILDER.vertex(x, y, 0).uv(0, 0).color(0.02F, 0.06F, 0.15F, f).endVertex();
+        }
         com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(BUILDER.end());
         view.popPose();
         RenderSystem.applyModelViewMatrix();
@@ -426,12 +506,26 @@ public final class EarthVision {
         RenderSystem.enableDepthTest();
     }
 
+    @Mod.EventBusSubscriber(modid = Bosses.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class Shaders {
+        private Shaders() {
+        }
+
+        @SubscribeEvent
+        public static void shaders(net.minecraftforge.client.event.RegisterShadersEvent event) throws java.io.IOException {
+            event.registerShader(new net.minecraft.client.renderer.ShaderInstance(event.getResourceProvider(), Bosses.id("earth_veil"), DefaultVertexFormat.POSITION), s -> veil = s);
+            event.registerShader(new net.minecraft.client.renderer.ShaderInstance(event.getResourceProvider(), Bosses.id("earth_shape"), DefaultVertexFormat.POSITION_COLOR), s -> shape = s);
+        }
+    }
+
     // ------------------------------------------------------------------ from lists to the graphics card
 
     private static void takes(int now) {
-        long until = System.nanoTime() + 3_000_000L;
+        long until = System.nanoTime() + spends;
+        LocalPlayer who = Minecraft.getInstance().player;
         for (Found f; System.nanoTime() < until && (f = FOUND.poll()) != null; ) {
             if (f.run != run) continue;
+            ready = Math.max(ready, Math.hypot(f.x * 16 + 8 - who.getX(), f.z * 16 + 8 - who.getZ()) - 14);
             long key = net.minecraft.world.level.ChunkPos.asLong(f.x, f.z);
             Mesh m = SEEN.get(key);
             if (m == null) SEEN.put(key, m = new Mesh(f.x, f.z, now));
@@ -444,8 +538,8 @@ public final class EarthVision {
             m.oreSum = f.oreSum;
             m.scent = f.scent;
         }
-        LocalPlayer p = Minecraft.getInstance().player;
-        int reach = Math.min(MOST, Minecraft.getInstance().options.getEffectiveRenderDistance()) + 2;
+        LocalPlayer p = who;
+        int reach = reach() + 2;
         if (now % 40 == 0) for (Iterator<Mesh> i = SEEN.values().iterator(); i.hasNext(); ) {
             Mesh m = i.next();
             if (Math.abs(m.x - p.chunkPosition().x) <= reach && Math.abs(m.z - p.chunkPosition().z) <= reach) continue;

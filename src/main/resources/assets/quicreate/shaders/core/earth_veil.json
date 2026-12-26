@@ -1,0 +1,15 @@
+{
+    "blend": {"func": "add", "srcrgb": "srcalpha", "dstrgb": "1-srcalpha"},
+    "vertex": "quicreate:earth_veil",
+    "fragment": "quicreate:earth_veil",
+    "attributes": ["Position"],
+    "samplers": [{"name": "Sampler0"}],
+    "uniforms": [
+        {"name": "Back", "type": "matrix4x4", "count": 16, "values": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]},
+        {"name": "Nose", "type": "float", "count": 3, "values": [0.0, 0.0, 0.0]},
+        {"name": "Place", "type": "float", "count": 3, "values": [0.0, 0.0, 0.0]},
+        {"name": "Front", "type": "float", "count": 1, "values": [0.0]},
+        {"name": "Reach", "type": "float", "count": 1, "values": [256.0]},
+        {"name": "Strength", "type": "float", "count": 1, "values": [1.0]}
+    ]
+}
