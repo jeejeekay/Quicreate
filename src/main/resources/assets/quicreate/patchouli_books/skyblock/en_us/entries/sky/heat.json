@@ -79,25 +79,25 @@
       "multiblock": {
         "pattern": [
           [
-            "  G",
+            " 0 ",
             "   ",
-            " 0 "
+            "  G"
           ],
           [
-            "ADB",
+            " C ",
             " E ",
-            " C "
+            "ADB"
           ]
         ],
         "mapping": {
-          "0": "create_new_age:stirling_engine[axis=x]",
+          "0": "create_new_age:stirling_engine[axis=z]",
           "A": "create_new_age:basic_solar_heating_plate",
-          "B": "create_new_age:heat_pipe[down=false,east=false,north=false,south=false,up=true,west=true]",
-          "C": "create_new_age:heat_pipe[down=false,east=false,north=true,south=false,up=true,west=false]",
-          "D": "create_new_age:heat_pipe[down=false,east=true,north=false,south=true,up=false,west=true]",
-          "E": "create_new_age:heat_pump[down=false,east=false,facing=south,north=true,south=true,up=false,west=false]",
-          "F": "create_new_age:stirling_engine[axis=x]",
-          "G": "create_new_age:stirling_engine[axis=z]"
+          "B": "create_new_age:heat_pipe[down=false,east=false,north=true,south=false,up=true,west=false]",
+          "C": "create_new_age:heat_pipe[down=false,east=true,north=false,south=false,up=true,west=false]",
+          "D": "create_new_age:heat_pipe[down=false,east=false,north=true,south=true,up=false,west=true]",
+          "E": "create_new_age:heat_pump[down=false,east=true,facing=west,north=false,south=false,up=false,west=true]",
+          "F": "create_new_age:stirling_engine[axis=z]",
+          "G": "create_new_age:stirling_engine[axis=x]"
         }
       },
       "enable_visualize": true,

@@ -47,46 +47,40 @@
       "multiblock": {
         "pattern": [
           [
-            "     ",
-            "  HHH",
-            "  JJJ",
-            "  JJJ",
-            "  JJJ",
-            "  HHH",
-            "     "
+            " HJJJH ",
+            " HJJJH ",
+            " HJJJH ",
+            "       ",
+            "       "
           ],
           [
-            "   A ",
-            "  HIH",
-            "  JLJ",
-            "  JLJ",
-            "  JLJ",
-            "  HKH",
-            "   F "
+            " HJJJH ",
+            "FKLLLIA",
+            " HJJJH ",
+            "       ",
+            "       "
           ],
           [
-            "     ",
-            "  HHH",
-            "0 HHH",
-            "G HHH",
-            "G HHH",
-            "C HHH",
-            "EDDB "
+            " HHHHH ",
+            "BHHHHH ",
+            "DHHHHH ",
+            "D      ",
+            "ECGG0  "
           ]
         ],
         "mapping": {
           "0": "create_new_age:heater[blaze=none]",
-          "A": "create:andesite_funnel[extracting=true,facing=north,powered=false,waterlogged=false]",
-          "B": "create_new_age:heat_pipe[down=false,east=false,north=false,south=false,up=true,west=true]",
+          "A": "create:andesite_funnel[extracting=false,facing=south,powered=false,waterlogged=false]",
+          "B": "create_new_age:heat_pipe[down=false,east=true,north=false,south=false,up=true,west=false]",
           "C": "create_new_age:heat_pipe[down=false,east=false,north=true,south=true,up=false,west=false]",
           "D": "create_new_age:heat_pipe[down=false,east=true,north=false,south=false,up=false,west=true]",
-          "E": "create_new_age:heat_pipe[down=false,east=true,north=true,south=false,up=false,west=false]",
-          "F": "create_new_age:heat_pipe[down=true,east=false,north=true,south=false,up=false,west=false]",
+          "E": "create_new_age:heat_pipe[down=false,east=false,north=false,south=true,up=false,west=true]",
+          "F": "create_new_age:heat_pipe[down=true,east=false,north=false,south=true,up=false,west=false]",
           "G": "create_new_age:heater[blaze=none]",
           "H": "create_new_age:reactor_casing",
-          "I": "create_new_age:reactor_fuel_acceptor",
+          "I": "create_new_age:reactor_fuel_acceptor[facing=south]",
           "J": "create_new_age:reactor_glass",
-          "K": "create_new_age:reactor_heat_vent[facing=south]",
+          "K": "create_new_age:reactor_heat_vent[facing=north]",
           "L": "create_new_age:reactor_rod[axis=z,lit=false]"
         }
       },
