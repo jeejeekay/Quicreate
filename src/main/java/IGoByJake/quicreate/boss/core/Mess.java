@@ -1,5 +1,6 @@
 package IGoByJake.quicreate.boss.core;
 
+import IGoByJake.quicreate.boss.world.Arena;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -34,9 +35,21 @@ public final class Mess {
         return before.get(at);
     }
 
+    /**
+     * Everything back first, and only then does anything hear of it: or a flower that is there again before the ground under it pops off.
+     * Sand with nothing under it comes back as stone.
+     */
     public void restore(Level level) {
+        before.keySet().removeIf(p -> !level.isLoaded(p));
+        before.forEach((p, s) -> level.setBlock(p, s, 2 | 16));
         before.forEach((p, s) -> {
-            if (level.isLoaded(p)) level.setBlockAndUpdate(p, s);
+            BlockState firm = Arena.firm(level, p, s);
+            if (firm != s) level.setBlock(p, firm, 2 | 16);
+        });
+        before.forEach((p, s) -> {
+            BlockState now = level.getBlockState(p);
+            level.updateNeighborsAt(p, now.getBlock());
+            now.updateNeighbourShapes(level, p, 2);
         });
         before.clear();
     }

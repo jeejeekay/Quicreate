@@ -8,7 +8,11 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Screen shake, scaled by the game's own "Distortion Effects" setting. */
+/**
+ * Screen shake, and the deck that tips. How strong it is goes by the game's own accessibility settings: whichever of "Distortion
+ * Effects" and "Damage Tilt" is set higher, so that turning down one of them for the sake of portals does not quietly take the
+ * Driftback's tilt away; with both at 0 there is none.
+ */
 @Mod.EventBusSubscriber(modid = Bosses.MODID, value = Dist.CLIENT)
 public final class Shake {
     private static float amount, before;
@@ -16,6 +20,10 @@ public final class Shake {
     private static float lean, leanO, want;
 
     private Shake() {
+    }
+
+    private static float much(Minecraft mc) {
+        return (float) Math.max(mc.options.screenEffectScale().get(), mc.options.damageTiltStrength().get());
     }
 
     public static void add(float much) {
@@ -45,12 +53,12 @@ public final class Shake {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null && Math.abs(lean) + Math.abs(leanO) > 0.02F) {
             double a = Math.toRadians(mc.player.getYRot());        // side on it is roll, looking along the slope it is pitch
-            float tip = (leanO + (lean - leanO) * (float) event.getPartialTick()) * mc.options.screenEffectScale().get().floatValue();
+            float tip = (leanO + (lean - leanO) * (float) event.getPartialTick()) * much(mc);
             event.setRoll(event.getRoll() + tip * (float) Math.cos(a));
             event.setPitch(event.getPitch() + tip * 0.5F * (float) Math.sin(a));
         }
         if (amount <= 0 && before <= 0 || mc.player == null) return;
-        float a = (before + (amount - before) * (float) event.getPartialTick()) * mc.options.screenEffectScale().get().floatValue();
+        float a = (before + (amount - before) * (float) event.getPartialTick()) * much(mc);
         double t = mc.player.tickCount + event.getPartialTick();
         event.setPitch(event.getPitch() + (float) Math.sin(t * 2.3) * a * 1.6F);
         event.setYaw(event.getYaw() + (float) Math.sin(t * 1.9 + 1) * a * 1.3F);

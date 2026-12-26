@@ -201,7 +201,7 @@ public abstract class Arena {
      * What is put here in place of this: sand and gravel only where there is something under them to lie on, or the first tick of the
      * chunk lets them go, and under an island there is nothing for a long way. Everything has to be put down from below upward.
      */
-    static BlockState firm(net.minecraft.world.level.BlockGetter level, BlockPos p, BlockState s) {
+    public static BlockState firm(net.minecraft.world.level.BlockGetter level, BlockPos p, BlockState s) {
         if (!(s.getBlock() instanceof net.minecraft.world.level.block.Fallable) || !net.minecraft.world.level.block.FallingBlock.isFree(level.getBlockState(p.below()))) return s;
         if (s.is(Blocks.SAND)) return Blocks.SANDSTONE.defaultBlockState();
         if (s.is(Blocks.RED_SAND)) return Blocks.RED_SANDSTONE.defaultBlockState();
