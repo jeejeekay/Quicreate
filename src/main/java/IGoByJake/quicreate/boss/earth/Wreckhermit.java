@@ -384,7 +384,7 @@ public class Wreckhermit extends Quarry {
 
     /**
      * Does the big claw stop this one? Only what really goes for the middle of it: the box round it is bigger than that, and what
-     * only catches the edge goes past. Held in front of it as a shield it covers a little more.
+     * only catches the edge goes past. Held in front of it as a shield it covers a little more, and there is no way in under it.
      */
     private boolean covered(DamageSource source, @Nullable Vec3 from) {
         if (entityData.get(LOST) == CrabBody.CRUSHER) return false;                 // it has thrown it
@@ -393,7 +393,12 @@ public class Wreckhermit extends Quarry {
         // it stops what comes at the crab from the side the claw is on, wherever it holds it just now, ship or no ship
         if (from.subtract(position()).multiply(1, 0, 1).normalize().dot(metal.subtract(position()).multiply(1, 0, 1).normalize()) < 0.1) return false;
         boolean shield = doing("bulwark") && stage() == BossMove.Stage.ACTIVE;
-        return meets(source, metal, shield ? 1.25 : CrabBody.guards(move() == null ? "" : move().id, stage().ordinal(), stageTicks()) ? 0.95 : 0.6);
+        if (!shield && !CrabBody.guards(move() == null ? "" : move().id, stage().ordinal(), stageTicks())) return meets(source, metal, 0.6);
+        double wide = shield ? 1.25 : 0.95, floor = ground(metal.x, metal.z, position().y);
+        for (Vec3 at = metal; ; at = at.add(0, -0.4, 0)) {          // from the claw down to the sand
+            if (meets(source, at, wide)) return true;
+            if (at.y < floor + 0.3) return false;
+        }
     }
 
     /** The lantern on top of the lightship is a target of its own. */

@@ -53,6 +53,7 @@ public class Ray extends Entity {
     public Ray(EntityType<? extends Ray> type, Level level) {
         super(type, level);
         noPhysics = true;
+        noCulling = true;
     }
 
     /** @param warn ticks before it burns; live = ticks it burns after that */

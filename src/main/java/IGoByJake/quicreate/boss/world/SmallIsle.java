@@ -126,14 +126,18 @@ public class SmallIsle extends LairPiece {
         switch (kind) {
             case STACKS -> {
                 int n = roll(x, y, z);
-                return n < 3 && under > 0 ? (n == 0 ? Blocks.IRON_ORE : n == 1 ? Blocks.COPPER_ORE : Blocks.COAL_ORE).defaultBlockState() : y < 0 && n < 14 ? Blocks.MOSSY_COBBLESTONE.defaultBlockState() : stone.is(Blocks.GRAVEL) ? Blocks.COBBLESTONE.defaultBlockState() : stone;
+                if (n == 0 && under > 0) {                          // about three in all of it: a head start for whoever takes the trouble, and no way round the sieve
+                    int k = roll(x, y + 31, z);
+                    if (k < 22) return (k < 10 ? Blocks.COAL_ORE : k < 16 ? Blocks.COPPER_ORE : Blocks.IRON_ORE).defaultBlockState();
+                }
+                return y < 0 && n < 14 ? Blocks.MOSSY_COBBLESTONE.defaultBlockState() : stone.is(Blocks.GRAVEL) ? Blocks.COBBLESTONE.defaultBlockState() : stone;
             }
             case RING -> {
                 return under > 2 ? (under > 4 ? stone : Blocks.SANDSTONE.defaultBlockState()) : wave(x, 2, z, 2.4) > 0.42 && top < 1 ? Blocks.CLAY.defaultBlockState() : y == low ? Blocks.SANDSTONE.defaultBlockState() : Blocks.SAND.defaultBlockState();
             }
             default -> {
                 if (top <= 0 && under < 2) return (wave(x, 2, z, 3) > 0.1 && y > low ? Blocks.GRAVEL : Blocks.DIRT).defaultBlockState();
-                if (under == 0) return (roll(x, 4, z) < 9 ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK).defaultBlockState();
+                if (under == 0) return Blocks.GRASS_BLOCK.defaultBlockState();
                 return under <= 2 ? Blocks.DIRT.defaultBlockState() : stone;
             }
         }
@@ -146,7 +150,7 @@ public class SmallIsle extends LairPiece {
             if (!box.isInside(p.set(at.getX() + x, at.getY(), at.getZ() + z))) continue;
             for (int y = -DEEP; y <= TOP; y++) {
                 BlockState s = at(x, y, z);
-                if (s != null) level.setBlock(p.set(at.getX() + x, at.getY() + y, at.getZ() + z), s, Block.UPDATE_CLIENTS);
+                if (s != null) level.setBlock(p.set(at.getX() + x, at.getY() + y, at.getZ() + z), Arena.firm(level, p, s), Block.UPDATE_CLIENTS);
             }
             int top = ground(x, z);
             if (kind != Kind.STACKS && kind != Kind.RING && top > 0 && at(x, top, z).is(Blocks.GRASS_BLOCK) && roll(x, 6, z) < 16) put(level, box, x, top + 1, z, (roll(x, 7, z) < 12 ? Blocks.DANDELION : Blocks.GRASS).defaultBlockState());

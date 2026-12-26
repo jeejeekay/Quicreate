@@ -71,6 +71,7 @@ public abstract class PhasedBoss extends Monster {
     protected PhasedBoss(EntityType<? extends PhasedBoss> type, Level level) {
         super(type, level);
         setMaxUpStep(1.1F);
+        noCulling = true;                                        // mods that leave out what nobody looks at would stop its ticks on a client, and with them its boxes, its pulls and its warnings
         lookControl = new LookControl(this) {
             @Override
             public void tick() {                                   // the head is turned with the body, in turnTo

@@ -37,7 +37,7 @@ import java.util.Map;
  */
 public class Chakram extends Entity {
     /** Blocks a tick on the way out, how far it goes, what each bounce adds to that, and how far from the thrower it ever gets. */
-    private static final double SPEED = 2.0, FAR = 72, MORE = 28, LEASH = 112;
+    private static final double SPEED = 2.0, FAR = 36, MORE = 14, LEASH = 56;
     private static final int BOUNCES = 16;
     /** What the little moon does to whom it hits, and to those round about, from next to it to the edge of it. */
     private static final float HIT = 40, NEAR = 28, EDGE = 12;
@@ -54,6 +54,7 @@ public class Chakram extends Entity {
     public Chakram(EntityType<? extends Chakram> type, Level level) {
         super(type, level);
         noPhysics = true;
+        noCulling = true;
     }
 
     public static Chakram fly(Player owner) {

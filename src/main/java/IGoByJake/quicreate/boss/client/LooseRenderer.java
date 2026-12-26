@@ -51,6 +51,12 @@ public abstract class LooseRenderer<T extends Entity> extends EntityRenderer<T> 
         return Bosses.id("textures/entity/boss/" + name + ".png");
     }
 
+    /** Nothing of ours is ever left out by {@link Entity#noCulling}, so whether it is in the picture is asked here: by the box it says it fills, for its pieces are all over the place. */
+    @Override
+    public boolean shouldRender(T e, net.minecraft.client.renderer.culling.Frustum picture, double x, double y, double z) {
+        return e.shouldRender(x, y, z) && picture.isVisible(e.getBoundingBoxForCulling().inflate(0.5));
+    }
+
     /** Every piece, in world coordinates. */
     protected abstract void pieces(T e, float partial, float age, Pieces.Sink out);
 

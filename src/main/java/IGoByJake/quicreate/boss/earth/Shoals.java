@@ -14,7 +14,9 @@ public final class Shoals extends Arena {
     /** The top of the sea, as the offset of its highest block. */
     static final int SEA = -2;
     /** Keels: x, z, which way they lie, how many ribs. */
-    private static final double[][] KEELS = {{-24.5, 5, 1.35, 7}, {14, 21.5, -0.55, 6}, {23, -11, 1.95, 6}};
+    private static final double[][] KEELS = {{-24.5, 5, 1.35, 7}, {14, 21.5, -0.55, 6}, {23, -11, 1.4, 6}};
+    /** How far they have sunk in since: where they lie the bank goes down into the sea, and only their ribs still stand out of it. */
+    private static final int SUNK = 4;
 
     public Shoals() {
         super("shoals", 31, -30, 16);
@@ -46,11 +48,12 @@ public final class Shoals extends Arena {
         if (r > 21.8) for (double[] k : KEELS) {                                  // somebody's ribs, ship-sized
             double c = Math.cos(k[2]), s = Math.sin(k[2]), along = (x - k[0]) * c + (z - k[1]) * s, across = -(x - k[0]) * s + (z - k[1]) * c;
             if (Math.abs(along) > k[3] * 1.5 + 0.5) continue;
-            if (Math.abs(across) < 0.6 && y == 0) return Blocks.SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Math.abs(c) > 0.7 ? net.minecraft.core.Direction.Axis.X : net.minecraft.core.Direction.Axis.Z);
+            int up = y + SUNK;
+            if (Math.abs(across) < 0.6 && up == 0) return Blocks.SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Math.abs(c) > 0.7 ? net.minecraft.core.Direction.Axis.X : net.minecraft.core.Direction.Axis.Z);
             boolean rib = Math.floorMod((int) Math.round(along), 3) == 0;
-            double out = 2.6 * Math.sin(Math.min(1, (y + 1) / 5.0) * 1.7);
-            if (rib && y >= 0 && y < 3 + Math.floorMod((int) Math.round(along) * 7, 4) && Math.abs(Math.abs(across) - out) < 0.62) return Blocks.SPRUCE_WOOD.defaultBlockState();
-            if (y == 1 && !rib && Math.abs(Math.abs(across) - out) < 0.6 && roll(x, y, z) < 40) return Blocks.SPRUCE_PLANKS.defaultBlockState();
+            double out = 2.6 * Math.sin(Math.min(1, (up + 1) / 5.0) * 1.7);
+            if (rib && up >= 0 && up < 4 + Math.floorMod((int) Math.round(along) * 7, 4) && Math.abs(Math.abs(across) - out) < 0.62) return Blocks.SPRUCE_WOOD.defaultBlockState();
+            if (up == 1 && !rib && Math.abs(Math.abs(across) - out) < 0.6 && roll(x, y, z) < 40) return Blocks.SPRUCE_PLANKS.defaultBlockState();
         }
         if (y <= SEA) return Blocks.WATER.defaultBlockState();
         if (y == 0 && r > 11 && r < 21.5 && pool < 0.4) {

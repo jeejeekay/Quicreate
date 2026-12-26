@@ -33,6 +33,7 @@ public class FacePiece extends Entity {
     public FacePiece(EntityType<? extends FacePiece> type, Level level) {
         super(type, level);
         noPhysics = true;
+        noCulling = true;
     }
 
     static void fly(FossilBoss boss, int kind, Vec3 from, Vec3 to) {

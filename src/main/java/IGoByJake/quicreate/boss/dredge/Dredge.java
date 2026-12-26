@@ -82,7 +82,6 @@ public class Dredge extends PhasedBoss {
         for (int i = 0; i < parts.length; i++) parts[i] = new SerpentPart(this, i == parts.length - 1 ? 1.1F : 1.45F);
         setId(getId());
         noPhysics = true;
-        noCulling = true;
         setNoGravity(true);
         xpReward = 400;
         barColour(net.minecraft.world.BossEvent.BossBarColor.RED);

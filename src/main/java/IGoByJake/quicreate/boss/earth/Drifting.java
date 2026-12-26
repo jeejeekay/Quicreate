@@ -98,7 +98,10 @@ public final class Drifting extends SavedData {
         Arena isle = Arenas.ISLE;
         if (next == null) {
             next = spot(l, isle);
-            if (next != null) holds(l, next, true);
+            if (next != null) {
+                holds(l, next, true);
+                setDirty();
+            }
             return;
         }
         if (!here(l, next, isle.out + ROOM)) return;
@@ -240,12 +243,14 @@ public final class Drifting extends SavedData {
         d.at = tag.contains("At") ? NbtUtils.readBlockPos(tag.getCompound("At")) : null;
         d.until = tag.getLong("Until");
         d.shoals = tag.getBoolean("Shoals");
+        d.next = tag.contains("Next") ? NbtUtils.readBlockPos(tag.getCompound("Next")) : null;
         return d;
     }
 
     @Override
     public CompoundTag save(CompoundTag tag) {
         if (at != null) tag.put("At", NbtUtils.writeBlockPos(at));
+        if (next != null) tag.put("Next", NbtUtils.writeBlockPos(next));      // the land it has asked for stays fetched until it has said what comes of it
         tag.putLong("Until", until);
         tag.putBoolean("Shoals", shoals);
         return tag;

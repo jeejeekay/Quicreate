@@ -38,6 +38,7 @@ public class GroundSpike extends Entity {
     public GroundSpike(EntityType<? extends GroundSpike> type, Level level) {
         super(type, level);
         noPhysics = true;
+        noCulling = true;
     }
 
     public static void raise(LivingEntity owner, int kind, Vec3 at, Vec3 way, int wait, float size) {

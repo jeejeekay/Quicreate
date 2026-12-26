@@ -62,6 +62,7 @@ public class Field extends Entity {
     public Field(EntityType<? extends Field> type, Level level) {
         super(type, level);
         noPhysics = true;
+        noCulling = true;
     }
 
     private static Field make(LivingEntity owner, int kind, Vec3 at, double radius, double height, int life, int colour) {

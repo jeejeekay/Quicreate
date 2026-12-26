@@ -41,6 +41,7 @@ public class Mirage extends Entity {
     public Mirage(EntityType<? extends Mirage> type, Level level) {
         super(type, level);
         noPhysics = true;
+        noCulling = true;
         setNoGravity(true);
     }
 

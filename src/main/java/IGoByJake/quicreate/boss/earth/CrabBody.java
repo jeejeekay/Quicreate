@@ -92,7 +92,7 @@ public final class CrabBody {
             case "bulwark", "shove" -> {                            // all anyone sees of it is that claw
                 boolean shove = move.equals("shove");
                 double k = shove ? stage == 0 ? 1 : 0 : in, back = shove && stage == 0 ? in : 0;
-                c.hand[0] = shove && stage > 0 ? v(-0.3, 0.1, 3.0) : v(mix(0.35, -0.75, k), mix(0.15, 0.35, k), mix(1.7, 2.1, k) - 0.9 * back);
+                c.hand[0] = shove && stage > 0 ? v(-0.3, 0.1, 3.0) : v(mix(0.35, -0.75, k), mix(0.15, 0.0, k), mix(1.7, 2.1, k) - 0.9 * back);
                 c.point[0] = shove && stage > 0 ? v(0, 0.05, 1) : v(-1.1 * k, 0.12, mix(1, 0.35, k));
                 c.hand[1] = v(-1.6, 0.9 + 0.15 * Math.sin(age * 0.3), -0.2);
                 c.point[1] = v(-0.1, 0.35, 1);
@@ -234,7 +234,7 @@ public final class CrabBody {
             }
         }
         if (!move.equals("bulwark") && guards(move, stage, t)) {           // across in front of its face, the flat of it to you
-            c.hand[0] = v(-0.3, 0.3 + 0.05 * Math.sin(age * 0.08), 1.95);
+            c.hand[0] = v(-0.3, -0.12 + 0.05 * Math.sin(age * 0.08), 1.95);
             c.point[0] = v(-0.95, 0.12, 0.5);
         }
     }

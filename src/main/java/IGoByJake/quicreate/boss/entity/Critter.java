@@ -64,6 +64,7 @@ public class Critter extends Monster {
 
     public Critter(EntityType<? extends Critter> type, Level level) {
         super(type, level);
+        noCulling = true;
         xpReward = 1;
     }
 

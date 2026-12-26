@@ -58,6 +58,7 @@ public class Prop extends Entity {
 
     public Prop(EntityType<? extends Prop> type, Level level) {
         super(type, level);
+        noCulling = true;
     }
 
     public static Prop put(LairBoss boss, Kind kind, Vec3 at, double yaw) {

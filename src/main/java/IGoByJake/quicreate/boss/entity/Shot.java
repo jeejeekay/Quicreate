@@ -102,6 +102,7 @@ public class Shot extends Entity {
     public Shot(EntityType<? extends Shot> type, Level level) {
         super(type, level);
         noPhysics = true;
+        noCulling = true;
     }
 
     public static Shot fire(LivingEntity owner, Kind kind, Vec3 from, Vec3 way, float damage) {

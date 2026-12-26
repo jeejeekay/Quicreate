@@ -53,9 +53,10 @@ import java.util.concurrent.Executors;
  * a colour of its own (see {@link OreScent}) and gives off a scent that drifts to your nose, and whatever is neither rock nor ore
  * stands in it as a dull, black shape: that is somebody's building.
  * <p>
- * One thread looks through the chunks that are loaded, the nearest first, and makes lists of faces out of them; the game's own
- * thread puts those on the graphics card, a few a frame. What is seen spreads outward from the wearer. Nothing here is asked of
- * the server.
+ * One thread looks through the chunks that are loaded, the nearest first, and makes lists of faces out of them; another keeps
+ * looking at the few round the wearer, and at what has only just come into reach, so that whatever is dug up or built there is
+ * gone or there a moment later. The game's own thread puts the lists on the graphics card, a few a frame, and leaves alone what
+ * has not changed. What is seen spreads outward from the wearer. Nothing here is asked of the server.
  */
 @Mod.EventBusSubscriber(modid = Bosses.MODID, value = Dist.CLIENT)
 public final class EarthVision {
@@ -65,17 +66,26 @@ public final class EarthVision {
     private static final int MOST = 16;
     /** Blocks a tick at which it spreads; ticks after which everything is looked at again; the most faces a chunk may have, of either sort. */
     private static final double SPREAD = 3.2;
-    private static final int AGAIN = 100, FACES = 14000;
+    private static final int AGAIN = 100, FACES = 24000;
+    /** Every so many ticks the chunks this near are looked at once more (squared, in chunks); and how many new ones at a time. */
+    private static final int OFTEN = 5, CLOSE = 5, NEW = 24;
     /** How far off ores still give off a scent, and how many of them. */
     private static final double SMELLS = 30;
     private static final int SCENTS = 40;
 
-    private static final ExecutorService EYE = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "Quicreate earth vision");
-        t.setDaemon(true);
-        t.setPriority(Thread.MIN_PRIORITY + 1);
-        return t;
-    });
+    private static final ExecutorService EYE = eye("Quicreate earth vision"), NOSE = eye("Quicreate earth vision, close by");
+    /** The one that looks close by has not come back yet. */
+    private static final java.util.concurrent.atomic.AtomicBoolean BUSY = new java.util.concurrent.atomic.AtomicBoolean();
+
+    private static ExecutorService eye(String name) {
+        return Executors.newSingleThreadExecutor(r -> {
+            Thread t = new Thread(r, name);
+            t.setDaemon(true);
+            t.setPriority(Thread.MIN_PRIORITY + 1);
+            return t;
+        });
+    }
+
     /** What each block is: 0 nothing to show, 1 a dull shape, anything else the colour of an ore. */
     private static final Map<BlockState, Integer> WHAT = new ConcurrentHashMap<>();
     private static final Queue<Found> FOUND = new ConcurrentLinkedQueue<>();
@@ -87,13 +97,15 @@ public final class EarthVision {
     private static int since, looked = -1, opened, unused;
 
     /** What a look at one column of chunks has brought: faces of dull shapes, faces of ores, and where a scent comes from. */
-    private record Found(int run, int x, int z, int[] dull, int[] ore, int[] scent) {
+    private record Found(int run, int x, int z, int[] dull, int[] ore, int[] scent, int dullSum, int oreSum) {
     }
 
     private static final class Mesh {
         final int x, z;
         VertexBuffer dull, ore, halo;
         int[] scent = {};
+        /** What the buffers were made of, in short. */
+        int dullSum, oreSum;
         final int born;
 
         Mesh(int x, int z, int born) {
@@ -147,21 +159,41 @@ public final class EarthVision {
         else if (!p.isShiftKeyDown()) since = 0;
         shown = Mth.clamp(shown + (on ? 0.09F : -0.16F), 0, 1);
         if (!on) {
+            if (looked >= 0) run++;
             looked = -1;
-            run++;
             if (shown <= 0) opened = 0;
             if (shown <= 0 && !SEEN.isEmpty() && ++unused > 400) forget();
             return;
         }
         unused = 0;
         opened++;
-        if (looked >= 0 && ++looked < AGAIN) return;
-        looked = 0;
-        int now = ++run, reach = Math.min(MOST, mc.options.getEffectiveRenderDistance());
+        int now = run, reach = Math.min(MOST, mc.options.getEffectiveRenderDistance());
         BlockPos at = BlockPos.containing(p.getEyePosition());
         ClientLevel level = mc.level;
-        EYE.execute(() -> look(now, level, at, reach));
+        if (looked < 0 || ++looked >= AGAIN && !far) {
+            looked = 0;
+            far = true;
+            EYE.execute(() -> {
+                try {
+                    look(now, level, at, reach, null);
+                } finally {
+                    far = false;
+                }
+            });
+        } else if (looked % OFTEN == 0 && BUSY.compareAndSet(false, true)) {
+            java.util.Set<Long> had = new java.util.HashSet<>(SEEN.keySet());
+            NOSE.execute(() -> {
+                try {
+                    look(now, level, at, reach, had);
+                } finally {
+                    BUSY.set(false);
+                }
+            });
+        }
     }
+
+    /** The great look round is still under way. */
+    private static volatile boolean far;
 
     private static void forget() {
         run++;
@@ -176,19 +208,24 @@ public final class EarthVision {
 
     // ------------------------------------------------------------------ looking, on a thread of its own
 
-    private static void look(int now, ClientLevel level, BlockPos at, int reach) {
+    /** @param had null: everything. Otherwise only what is close by, and what is not among these */
+    private static void look(int now, ClientLevel level, BlockPos at, int reach, @javax.annotation.Nullable java.util.Set<Long> had) {
         int cx = at.getX() >> 4, cz = at.getZ() >> 4;
         List<int[]> all = new ArrayList<>();
         for (int x = -reach; x <= reach; x++) for (int z = -reach; z <= reach; z++) if (x * x + z * z <= (reach + 0.5) * (reach + 0.5)) all.add(new int[]{cx + x, cz + z, x * x + z * z});
         all.sort(Comparator.comparingInt(a -> a[2]));
-        columns = missing = 0;
+        if (had == null) columns = missing = 0;
+        int fresh = 0;
         int[] what = new int[256 * (level.getMaxBuildHeight() - level.getMinBuildHeight())];
         for (int[] c : all) {
             if (run != now) return;
+            if (had != null && c[2] > CLOSE && (fresh >= NEW || had.contains(net.minecraft.world.level.ChunkPos.asLong(c[0], c[1])))) continue;
             LevelChunk chunk = level.getChunkSource().getChunk(c[0], c[1], ChunkStatus.FULL, false);
-            if (chunk == null) missing++;
-            else try {
-                columns++;
+            if (chunk == null) {
+                if (had == null) missing++;
+            } else try {
+                if (had == null) columns++;
+                else if (c[2] > CLOSE) fresh++;
                 FOUND.add(column(now, chunk, what, at, reach * 16.0, c[2] <= 9));
             } catch (RuntimeException e) {                         // it went or changed while it was looked at: the next look finds it
                 complains(chunk.getPos(), e);
@@ -209,7 +246,7 @@ public final class EarthVision {
             some[s] = any = true;
             for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) for (int x = 0; x < 16; x++) what[from + (y << 8 | z << 4 | x)] = what(in.getBlockState(x, y, z));
         }
-        if (!any) return new Found(now, chunk.getPos().x, chunk.getPos().z, new int[0], new int[0], new int[0]);
+        if (!any) return new Found(now, chunk.getPos().x, chunk.getPos().z, new int[0], new int[0], new int[0], 1, 1);
         Faces dull = new Faces(), ore = new Faces(), scent = new Faces();
         java.util.Set<Long> cells = near ? new java.util.HashSet<>() : null;
         for (int s = 0; s < sections.length; s++) if (some[s]) for (int i = s * 4096; i < s * 4096 + 4096; i++) {
@@ -217,14 +254,13 @@ public final class EarthVision {
             if (w == 0) continue;
             int x = i & 15, z = i >> 4 & 15, y = i >> 8, wx = x0 + x, wy = y0 + y, wz = z0 + z;
             double dx = wx + 0.5 - eye.getX(), dy = wy + 0.5 - eye.getY(), dz = wz + 0.5 - eye.getZ(), t = Mth.clamp(Math.sqrt(dx * dx + dy * dy + dz * dz) / far, 0, 1);
+            t = Math.floor(t * 24) / 24;                           // in steps, so that a column is not another one after every step of the wearer
             Faces into = w == 1 ? dull : ore;
-            // only the sides that are turned to the eye, and only where the same thing does not go on
-            if (wx != eye.getX()) side(into, what, high, x, y, z, w, wx > eye.getX() ? 4 : 5, t);
-            if (wy != eye.getY()) side(into, what, high, x, y, z, w, wy > eye.getY() ? 0 : 1, t);
-            if (wz != eye.getZ()) side(into, what, high, x, y, z, w, wz > eye.getZ() ? 2 : 3, t);
+            for (int s2 = 0; s2 < 6; s2++) side(into, what, high, x, y, z, w, s2, t);          // every side where the same thing does not go on; the graphics card leaves out what is turned away, wherever one goes
             if (near && w != 1 && dx * dx + dy * dy + dz * dz < SMELLS * SMELLS && cells.add(((long) w << 24) ^ (x >> 2 | z >> 2 << 2 | y >> 2 << 4))) scent.add(x | z << 4 | y << 8, w);
         }
-        return new Found(now, chunk.getPos().x, chunk.getPos().z, dull.done(), ore.done(), scent.done());
+        int[] a = dull.done(), b = ore.done();
+        return new Found(now, chunk.getPos().x, chunk.getPos().z, a, b, scent.done(), Arrays.hashCode(a), Arrays.hashCode(b));
     }
 
     private static final int[][] WAYS = {{0, -1, 0}, {0, 1, 0}, {0, 0, -1}, {0, 0, 1}, {-1, 0, 0}, {1, 0, 0}};
@@ -323,6 +359,7 @@ public final class EarthVision {
         RenderSystem.clear(256, Minecraft.ON_OSX);                 // nothing of the real world is in the way from here on; the hand clears it again by itself
         RenderSystem.enableDepthTest();
         RenderSystem.depthFunc(515);
+        RenderSystem.enableCull();
         double spread = (opened + partial) * SPREAD;
         List<Mesh> on = new ArrayList<>();
         for (Mesh m : SEEN.values()) {
@@ -336,6 +373,7 @@ public final class EarthVision {
         RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
         float pulse = 0.3F + 0.08F * Mth.sin((p.tickCount + partial) * 0.12F);
         for (Mesh m : on) mesh(m, m.halo, eye, pose, projection, f * grown(m, p, partial, spread) * pulse);
+        RenderSystem.disableCull();
         scents(on, p, eye, pose, partial, f, spread);
         RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.defaultBlendFunc();
@@ -397,9 +435,13 @@ public final class EarthVision {
             long key = net.minecraft.world.level.ChunkPos.asLong(f.x, f.z);
             Mesh m = SEEN.get(key);
             if (m == null) SEEN.put(key, m = new Mesh(f.x, f.z, now));
-            m.dull = load(m.dull, f.dull, 0, false);
-            m.ore = load(m.ore, f.ore, 0.03F, false);
-            m.halo = load(m.halo, f.ore, -0.14F, true);
+            if (m.dullSum != f.dullSum) m.dull = load(m.dull, f.dull, 0, false);
+            if (m.oreSum != f.oreSum) {
+                m.ore = load(m.ore, f.ore, 0.03F, false);
+                m.halo = load(m.halo, f.ore, -0.14F, true);
+            }
+            m.dullSum = f.dullSum;
+            m.oreSum = f.oreSum;
             m.scent = f.scent;
         }
         LocalPlayer p = Minecraft.getInstance().player;

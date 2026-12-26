@@ -73,7 +73,7 @@ public abstract class Arena {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int y = deep; y <= top; y++) for (int x = -out; x <= out; x++) for (int z = -out; z <= out; z++) {
             BlockState s = at(x, y, z);
-            if (s != null && level.setBlock(p.setWithOffset(centre, x, y, z), s, Block.UPDATE_CLIENTS)) set++;
+            if (s != null && level.setBlock(p.setWithOffset(centre, x, y, z), firm(level, p, s), Block.UPDATE_CLIENTS)) set++;
         }
         settle(level, centre, reach(centre));
         lay(level, centre);
@@ -97,7 +97,7 @@ public abstract class Arena {
             for (int x = Math.max(centre.getX() - out, box.minX()); x <= Math.min(centre.getX() + out, box.maxX()); x++)
                 for (int z = Math.max(centre.getZ() - out, box.minZ()); z <= Math.min(centre.getZ() + out, box.maxZ()); z++) {
                     BlockState s = at(x - centre.getX(), y - centre.getY(), z - centre.getZ());
-                    if (s != null) level.setBlock(p.set(x, y, z), s, Block.UPDATE_CLIENTS);
+                    if (s != null) level.setBlock(p.set(x, y, z), firm(level, p, s), Block.UPDATE_CLIENTS);
                 }
         settle(level, centre, box);
         if (box.isInside(centre)) lay(level, centre);
@@ -128,7 +128,7 @@ public abstract class Arena {
                 for (int y = Math.max(Math.max(deep - HANGS, level.getMinBuildHeight() + 1 - centre.getY()), box.minY() - centre.getY()); y <= Math.min(Math.min(top + LUMPS, level.getMaxBuildHeight() - 1 - centre.getY()), box.maxY() - centre.getY()); y++) {
                     if (!level.getBlockState(p.set(centre.getX() + x, centre.getY() + y, centre.getZ() + z)).isAir() || y >= deep && at(x, y, z) != null) continue;
                     if (z > 0 && Math.abs(x) <= 5 && y >= -1 && y <= 7) continue;
-                    if (y < deep ? y >= low || leg(x, y, z) : swells(x, y, z, r)) level.setBlock(p, bed(x, y, z), Block.UPDATE_CLIENTS);
+                    if (y < deep ? y >= low || leg(x, y, z) : swells(x, y, z, r)) level.setBlock(p, firm(level, p, bed(x, y, z)), Block.UPDATE_CLIENTS);
                 }
             }
     }
@@ -192,9 +192,21 @@ public abstract class Arena {
                 if (y >= floor ? d * d * 0.85 + up * up >= 6.4 + (n - 50) * 0.02 : d >= 2.4 || litter == null || n >= 30) continue;
                 BlockState s = level.getBlockState(p);
                 if (s.isAir() || s.is(Blocks.BEDROCK)) continue;
-                level.setBlock(p, y >= floor ? air() : litter, Block.UPDATE_CLIENTS);
+                level.setBlock(p, y >= floor ? air() : firm(level, p, litter), Block.UPDATE_CLIENTS);
             }
         }
+    }
+
+    /**
+     * What is put here in place of this: sand and gravel only where there is something under them to lie on, or the first tick of the
+     * chunk lets them go, and under an island there is nothing for a long way. Everything has to be put down from below upward.
+     */
+    static BlockState firm(net.minecraft.world.level.BlockGetter level, BlockPos p, BlockState s) {
+        if (!(s.getBlock() instanceof net.minecraft.world.level.block.Fallable) || !net.minecraft.world.level.block.FallingBlock.isFree(level.getBlockState(p.below()))) return s;
+        if (s.is(Blocks.SAND)) return Blocks.SANDSTONE.defaultBlockState();
+        if (s.is(Blocks.RED_SAND)) return Blocks.RED_SANDSTONE.defaultBlockState();
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(s.getBlock());          // another mod's sand: that mod's stone of the same name
+        return id != null && id.getPath().endsWith("_sand") ? other(id.toString().replaceAll("_sand$", "_stone"), Blocks.SANDSTONE) : Blocks.STONE.defaultBlockState();
     }
 
     // ------------------------------------------------------------------ helpers for the plans
