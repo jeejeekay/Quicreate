@@ -193,7 +193,7 @@ public final class Drifting extends SavedData {
         BlockPos c = new BlockPos(spawn.getX() + (int) (Math.cos(a) * r), l.getSeaLevel() - 1 - (what == Arenas.ISLE ? DriftIsle.SEA : Shoals.SEA), spawn.getZ() + (int) (Math.sin(a) * r));
         if (Isles.off(l, c, what == Arenas.ISLE) < APART || other != null && Math.hypot(other.getX() - c.getX(), other.getZ() - c.getZ()) < APART) return null;
         AABB round = new AABB(c).inflate(APART, 60, APART);        // and from any that came into this world before there was such a rule
-        if (!l.getEntitiesOfClass(what == Arenas.ISLE ? Wreckhermit.class : Driftback.class, round).isEmpty()) return null;
+        if (!l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, round, e -> what == Arenas.ISLE ? e instanceof Wreckhermit : e instanceof Driftback).isEmpty()) return null;
         return unseen(l, c) ? c : null;
     }
 

@@ -108,7 +108,7 @@ public abstract class PhasedBoss extends Monster {
     }
 
     /** How far from the middle of its room anything else is in the way of its blows. */
-    protected abstract double room();
+    protected abstract double roomWide();
 
     /** Is it in a fight at all: awake, and not at peace? */
     protected abstract boolean fights();
@@ -129,7 +129,7 @@ public abstract class PhasedBoss extends Monster {
         if (lookedRound == tickCount) return bystanders;
         lookedRound = tickCount;
         Vec3 m = roomMiddle();
-        double r = room();
+        double r = roomWide();
         return bystanders = level().getEntitiesOfClass(LivingEntity.class, new AABB(m.x - r, m.y - 5, m.z - r, m.x + r, m.y + 16, m.z + r),
                 e -> e != this && !(e instanceof Player) && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand) && e.isAlive() && !e.isInvulnerable() && !e.getType().is(IGoByJake.quicreate.boss.Bosses.SPARED)
                         && e.position().subtract(m).horizontalDistance() < r);

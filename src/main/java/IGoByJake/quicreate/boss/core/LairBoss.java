@@ -636,7 +636,7 @@ public abstract class LairBoss extends PhasedBoss {
     }
 
     @Override
-    protected double room() {
+    protected double roomWide() {
         return arena() + 2;
     }
 

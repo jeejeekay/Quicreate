@@ -675,7 +675,7 @@ public class Dredge extends PhasedBoss {
     }
 
     @Override
-    protected double room() {
+    protected double roomWide() {
         return ARENA + 2;
     }
 
