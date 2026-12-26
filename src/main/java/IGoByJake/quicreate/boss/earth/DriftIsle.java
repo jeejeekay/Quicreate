@@ -97,6 +97,7 @@ public final class DriftIsle extends Arena {
     /** What has settled on it in all these years: sand and stone all round and underneath, so that nobody sees a plate or a round edge. Null: open water. */
     @Nullable
     private BlockState skin(int x, int y, int z, double r) {
+        if (y == -1 && r < 10.7 + 1.1 * wave(x, 4, z, 3.4) || y == -2 && r < Math.min(13.6, 12.7 + 1.3 * wave(x, 2, z, 4))) return Blocks.SAND.defaultBlockState();
         if (y > SEA) return null;
         double rough = wave(x, y * 0.6, z, 5), shore = 1.7 + 1.9 * wave(x, 0, z, 7) + 0.8 * rough;
         boolean side = r < Math.max(5, girth(y)) + shore * (y == SEA ? 1.3 : 1) && y > -9, under = y > -7 - 1.1 * hangs(x, z, r * 2) && r < 11;

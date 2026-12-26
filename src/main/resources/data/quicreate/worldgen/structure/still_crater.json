@@ -4,7 +4,7 @@
     "ad_astra:lunar_wastelands",
     "quicreate:lunar_cratered_maria"
   ],
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "spawn_overrides": {
     "monster": {
       "bounding_box": "full",

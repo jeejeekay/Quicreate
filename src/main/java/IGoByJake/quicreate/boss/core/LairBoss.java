@@ -254,6 +254,13 @@ public abstract class LairBoss extends PhasedBoss {
         run(bed(), 0.5, 9);
     }
 
+    /** A sleeper's bar is never shown, not even from so far away that it does not tick there. */
+    @Override
+    public void startSeenByPlayer(net.minecraft.server.level.ServerPlayer player) {
+        showBar(!asleep() && !peaceful());
+        super.startSeenByPlayer(player);
+    }
+
     @Override
     public void tick() {
         super.tick();

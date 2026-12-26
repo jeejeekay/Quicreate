@@ -203,6 +203,13 @@ public class Dredge extends PhasedBoss {
         yBodyRot = yHeadRot = getYRot();
     }
 
+    /** A sleeper's bar is never shown, not even from so far away that it does not tick there. */
+    @Override
+    public void startSeenByPlayer(net.minecraft.server.level.ServerPlayer player) {
+        showBar(!asleep());
+        super.startSeenByPlayer(player);
+    }
+
     public void rouse() {
         phase();                                                 // makes its moves, the first time
         entityData.set(ASLEEP, false);

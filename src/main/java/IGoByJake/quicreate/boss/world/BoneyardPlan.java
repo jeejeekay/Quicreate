@@ -105,7 +105,7 @@ public final class BoneyardPlan extends Arena {
             if (d < (y < 1 || y > 13 ? 2.3 : 1.6)) return y % 5 == 3 ? carved() : y < 1 || y > 13 ? smooth() : cut();
         }
         if (y == 0 && r > RADIUS - 2.2 && roll(x, y, z) < 38 && !(z > 0 && Math.abs(x) < 5)) return roll(x, 5, z) < 45 ? bone(roll(x, 9, z) < 50 ? Direction.Axis.X : Direction.Axis.Z) : sand();
-        return lit(x, y, z, 7, 12);
+        return lit(x, y, z, 6, 15);
     }
 
     /** One of the herd, seen from the front: brow horns, frill, two eyes. dx in degrees along the wall. */
