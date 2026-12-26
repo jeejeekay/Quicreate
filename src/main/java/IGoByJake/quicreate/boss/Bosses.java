@@ -28,7 +28,13 @@ import IGoByJake.quicreate.boss.dredge.Dredge;
 import IGoByJake.quicreate.boss.world.ArenaCommand;
 import IGoByJake.quicreate.boss.world.ArenaPiece;
 import IGoByJake.quicreate.boss.world.ArenaStructure;
+import IGoByJake.quicreate.boss.world.Isles;
+import IGoByJake.quicreate.boss.world.LairBelowStructure;
+import IGoByJake.quicreate.boss.world.ShaftPiece;
+import IGoByJake.quicreate.boss.world.SmallIsle;
+import IGoByJake.quicreate.boss.world.WayPiece;
 import net.minecraft.advancements.Advancement;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
@@ -38,6 +44,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -45,6 +52,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.ForgeSpawnEggItem;
@@ -52,7 +60,9 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -79,6 +89,7 @@ public final class Bosses {
     private static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, MODID);
     private static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, MODID);
     private static final DeferredRegister<StructurePieceType> PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, MODID);
+    private static final DeferredRegister<StructurePlacementType<?>> PLACEMENTS = DeferredRegister.create(Registries.STRUCTURE_PLACEMENT, MODID);
 
     public static final RegistryObject<Block> BONE_GATE = block("bone_gate", () -> new BoneGateBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.SAND).strength(8.0F, 1200.0F).sound(SoundType.BONE_BLOCK).requiresCorrectToolForDrops().noOcclusion()));
@@ -144,19 +155,31 @@ public final class Bosses {
     public static final RegistryObject<Item> DREDGE_EGG = ITEMS.register("dredge_spawn_egg", () -> new ForgeSpawnEggItem(DREDGE, 0x353035, 0xD0261C, new Item.Properties()));
     public static final RegistryObject<Item> FOSSIL_EGG = ITEMS.register("captive_fossil_spawn_egg", () -> new ForgeSpawnEggItem(CAPTIVE_FOSSIL, 0xCDBB97, 0xF79A35, new Item.Properties()));
 
+    /** The Wreckhermit's small claw was an engine once, and can be one again: it goes into a first rocket in place of a steel one. */
+    public static final RegistryObject<Item> ROCKET_CLAW = ITEMS.register("rocket_claw_remnant", () -> new Item(new Item.Properties().stacksTo(16)));
+
     public static final RegistryObject<StructureType<ArenaStructure>> ARENA = STRUCTURES.register("boss_arena", () -> () -> ArenaStructure.CODEC);
+    public static final RegistryObject<StructureType<LairBelowStructure>> LAIR_BELOW = STRUCTURES.register("lair_below", () -> () -> LairBelowStructure.CODEC);
+    public static final RegistryObject<StructureType<Isles.Small>> SMALL_ISLE = STRUCTURES.register("small_isle", () -> () -> Isles.Small.CODEC);
     public static final RegistryObject<StructurePieceType> ARENA_PIECE = PIECES.register("boss_arena", () -> (StructurePieceType.ContextlessType) ArenaPiece::new);
+    public static final RegistryObject<StructurePieceType> WAY_PIECE = PIECES.register("boss_way", () -> (StructurePieceType.ContextlessType) WayPiece::new);
+    public static final RegistryObject<StructurePieceType> SHAFT_PIECE = PIECES.register("boss_shaft", () -> (StructurePieceType.ContextlessType) ShaftPiece::new);
+    public static final RegistryObject<StructurePieceType> SMALL_ISLE_PIECE = PIECES.register("small_isle", () -> (StructurePieceType.ContextlessType) SmallIsle::new);
+    public static final RegistryObject<StructurePlacementType<Isles.NearSpawn>> NEAR_SPAWN = PLACEMENTS.register("near_spawn", () -> () -> Isles.NearSpawn.CODEC);
+    public static final RegistryObject<StructurePlacementType<Isles.Spread>> SEA_SPREAD = PLACEMENTS.register("sea_spread", () -> () -> Isles.Spread.CODEC);
 
     private Bosses() {
     }
 
     public static void register(IEventBus bus) {
+        if (net.minecraftforge.fml.ModList.get().isLoaded("ad_astra")) ITEMS.register("air_shell", IGoByJake.quicreate.boss.item.AirShellItem::new);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
         PARTICLES.register(bus);
         STRUCTURES.register(bus);
         PIECES.register(bus);
+        PLACEMENTS.register(bus);
         bus.addListener(Bosses::attributes);
         bus.addListener((net.minecraftforge.event.entity.SpawnPlacementRegisterEvent e) -> e.register(YOUNG_TOXOLOTL.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND, net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, why, at, random) -> net.minecraft.world.entity.monster.Monster.checkMonsterSpawnRules(type, level, why, at, random) && !level.canSeeSky(at), net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE));
@@ -167,6 +190,8 @@ public final class Bosses {
         MinecraftForge.EVENT_BUS.addListener(Bosses::placed);
         MinecraftForge.EVENT_BUS.addListener(DireMole::trodden);
         MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.boss.earth.Drifting::tick);
+        MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.boss.earth.Drifting::slept);
+        MinecraftForge.EVENT_BUS.addListener(Bosses::intrudes);
         MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.boss.entity.Enters::tick);
     }
 
@@ -184,6 +209,16 @@ public final class Bosses {
         event.put(CRITTER.get(), Critter.attributes().build());
         event.put(SCULK_RAT.get(), SculkRat.attributes().build());
         event.put(DREDGE.get(), Dredge.attributes().build());
+    }
+
+    /** Nothing turns up by itself in a boss's room, even where the building over it has creatures of its own. */
+    private static void intrudes(MobSpawnEvent.PositionCheck event) {
+        if (event.getSpawnType() != MobSpawnType.NATURAL) return;
+        BlockPos at = BlockPos.containing(event.getX(), event.getY(), event.getZ());
+        var structures = event.getLevel().getLevel().structureManager();
+        for (var e : structures.getAllStructuresAt(at).keySet()) if (e instanceof LairBelowStructure || e instanceof IGoByJake.quicreate.caves.OutsideHoodooStructure) {
+            for (var piece : structures.getStructureAt(at, e).getPieces()) if (piece instanceof ArenaPiece && piece.getBoundingBox().isInside(at)) event.setResult(Event.Result.DENY);
+        }
     }
 
     /** Cheese, anywhere near him, and it is all over. */

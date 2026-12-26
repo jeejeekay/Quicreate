@@ -11,12 +11,13 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** A bank of sand that is only there at low water, and what it has cost people. */
 public final class Shoals extends Arena {
-    private static final int SEA = -2;
+    /** The top of the sea, as the offset of its highest block. */
+    static final int SEA = -2;
     /** Keels: x, z, which way they lie, how many ribs. */
     private static final double[][] KEELS = {{-24.5, 5, 1.35, 7}, {14, 21.5, -0.55, 6}, {23, -11, 1.95, 6}};
 
     public Shoals() {
-        super("shoals", 31, -26, 16);
+        super("shoals", 31, -30, 16);
     }
 
     @Override
@@ -27,7 +28,7 @@ public final class Shoals extends Arena {
     @Override
     public int build(ServerLevel level, BlockPos centre) {
         basin(level, centre, SEA);
-        return super.build(level, centre);
+        return rises(level, centre);
     }
 
     @Override
@@ -35,7 +36,7 @@ public final class Shoals extends Arena {
         double r = Math.sqrt(x * x + z * z);
         if (r > out - 0.5) return null;
         double top = r < 22.5 ? 0 : -(r - 22.5) * 0.85 + 0.4 * wave(x, 0, z, 4), pool = r > 13 && r < 20 ? wave(x, 0, z, 5.5) : 0;
-        if (y < -8 && r > 29 - (-8 - y) * 0.35 + wave(x, y, z, 6)) return Blocks.WATER.defaultBlockState();      // the bank goes down to the sea floor
+        if (y < -5 - 1.6 * hangs(x, z, r)) return Blocks.WATER.defaultBlockState();      // the sea here has no floor, so the bank is closed underneath
         if (y < top - 0.5) {
             if (pool > 0.62 && y == -1) return Blocks.WATER.defaultBlockState();
             if (y < -3) return Blocks.SANDSTONE.defaultBlockState();

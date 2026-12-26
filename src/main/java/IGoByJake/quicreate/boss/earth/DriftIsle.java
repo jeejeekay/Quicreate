@@ -9,14 +9,16 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** A small green island with a beach all round it. The charts disagree about where it is. */
+import javax.annotation.Nullable;
+
+/** A small green island with a beach all round it, like any other. The charts disagree about where it is. */
 public final class DriftIsle extends Arena {
     /** The top of the sea, as the offset of its highest block. */
     public static final int SEA = -3;
     private static final int[][] PALMS = {{5, 2, 7, 1}, {-5, 4, 8, -1}, {-2, -6, 6, 1}};
 
     public DriftIsle() {
-        super("isle", 27, -12, 14);
+        super("isle", 27, -17, 14);
     }
 
     @Override
@@ -28,7 +30,7 @@ public final class DriftIsle extends Arena {
     @Override
     public int build(ServerLevel level, BlockPos centre) {
         basin(level, centre, SEA);
-        return super.build(level, centre);
+        return rises(level, centre);
     }
 
     /** How far out the back of it reaches at this height. */
@@ -92,6 +94,17 @@ public final class DriftIsle extends Arena {
         }).defaultBlockState();
     }
 
+    /** What has settled on it in all these years: sand and stone all round and underneath, so that nobody sees a plate or a round edge. Null: open water. */
+    @Nullable
+    private BlockState skin(int x, int y, int z, double r) {
+        if (y > SEA) return null;
+        double rough = wave(x, y * 0.6, z, 5), shore = 1.7 + 1.9 * wave(x, 0, z, 7) + 0.8 * rough;
+        boolean side = r < Math.max(5, girth(y)) + shore * (y == SEA ? 1.3 : 1) && y > -9, under = y > -7 - 1.1 * hangs(x, z, r * 2) && r < 11;
+        if (!side && !under) return null;
+        if (y >= SEA - 1) return (y == SEA ? Blocks.SAND : Blocks.SANDSTONE).defaultBlockState();
+        return (rough > 0.45 ? Blocks.GRAVEL : rough < -0.5 ? Blocks.ANDESITE : y > -7 && wave(x, 3, z, 4) > 0 ? Blocks.SANDSTONE : Blocks.STONE).defaultBlockState();
+    }
+
     @Override
     public BlockState at(int x, int y, int z) {
         double r = Math.sqrt(x * x + z * z);
@@ -104,6 +117,8 @@ public final class DriftIsle extends Arena {
             if (beach) return (open ? Blocks.SAND : Blocks.SANDSTONE).defaultBlockState();
             return (open ? wave(x, 0, z, 3) > 0.3 ? Blocks.MOSS_BLOCK : Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState();
         }
+        BlockState skin = skin(x, y, z, r);
+        if (skin != null) return skin;
         if (y <= SEA) return Blocks.WATER.defaultBlockState();
         for (int[] t : PALMS) {
             int h = t[2];

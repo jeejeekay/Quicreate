@@ -1,0 +1,16 @@
+{
+  "type": "quicreate:small_isle",
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "kinds": {
+    "bare": 6,
+    "garden": 4,
+    "animals": 2,
+    "tree": 3,
+    "stacks": 3,
+    "ring": 3
+  },
+  "animals_beyond": 12
+}

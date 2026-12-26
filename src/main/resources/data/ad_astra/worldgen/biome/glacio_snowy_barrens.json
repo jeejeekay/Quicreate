@@ -38,7 +38,9 @@
       "ad_astra:glacio_deepslate_lapis_ore"
     ],
     [],
-    [],
+    [
+      "quicreate:glacio_sinkhole"
+    ],
     [
       "minecraft:glow_lichen",
       "quicreate:glacian_trees_sparse",

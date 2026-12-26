@@ -17,7 +17,7 @@ import java.util.Optional;
  * ground (giant mushrooms, spires, boulders) use {@code quicreate:outside_sinkhole} to stay off the openings;
  * otherwise a neighbour decorated first could put a mushroom where a later sinkhole cuts its stem away.
  * <p>A chunk gets one in {@code chance}, centred on its middle, if the target cave biome lies under that middle
- * and it isn't on a volcano.
+ * and it isn't on a volcano or in a maze.
  */
 public final class SinkholeField {
 
@@ -86,7 +86,7 @@ public final class SinkholeField {
         long h = hash(seed + 0x51C4L, chunkX, chunkZ);
         if (Math.floorMod(h >>> 8, (long) cfg.chance()) != 0) return null;
         int bx = (chunkX << 4) + 8, bz = (chunkZ << 4) + 8;
-        if (VolcanoField.inField(level, new BlockPos(bx, 0, bz), 8)) return null;
+        if (VolcanoField.inField(level, new BlockPos(bx, 0, bz), 8) || HoodooField.inField(level, new BlockPos(bx, 0, bz), 24)) return null;
         // The target biome somewhere under the middle (from the biome noise, the same in every chunk).
         var source = level.getLevel().getChunkSource();
         var sampler = source.randomState().sampler();

@@ -206,5 +206,7 @@
   "advancements.quicreate.boss.wreckhermit.title": "Out of House and Home",
   "advancements.quicreate.boss.wreckhermit.description": "Leave the Wreckhermit nothing to wear",
   "advancements.quicreate.boss.cheese.title": "The Moon Is Made Of",
-  "advancements.quicreate.boss.cheese.description": "End a fight with a block of cheese"
+  "advancements.quicreate.boss.cheese.description": "End a fight with a block of cheese",
+  "item.quicreate.rocket_claw_remnant": "Rocket Claw Remnant",
+  "item.quicreate.air_shell": "Air Shell"
 }

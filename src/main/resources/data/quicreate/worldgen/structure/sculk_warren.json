@@ -1,6 +1,6 @@
 {
   "type": "quicreate:boss_arena",
-  "biomes": "#quicreate:has_structure/sculk_warren",
+  "biomes": "minecraft:deep_dark",
   "step": "underground_structures",
   "spawn_overrides": {
     "monster": {
@@ -10,7 +10,8 @@
   },
   "terrain_adaptation": "none",
   "arena": "warren",
-  "where": "buried",
-  "depth": 30,
-  "tunnel": true
+  "where": "below",
+  "at": 20,
+  "sinkhole": true,
+  "only_where_there_is": "ad_astra:lunar_wastelands"
 }

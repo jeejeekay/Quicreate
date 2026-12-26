@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "quicreate:wreck_shoals_near",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "quicreate:near_spawn",
+    "salt": 128840557,
+    "from": 5,
+    "to": 7
+  }
+}

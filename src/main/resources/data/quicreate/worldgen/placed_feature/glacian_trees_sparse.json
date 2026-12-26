@@ -34,6 +34,11 @@
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "quicreate:outside_sinkhole",
+      "margin": 4,
+      "sinkhole": "quicreate:glacio_sinkhole"
     }
   ]
 }

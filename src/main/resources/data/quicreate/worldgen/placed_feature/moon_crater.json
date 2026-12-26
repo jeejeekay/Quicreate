@@ -14,6 +14,15 @@
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "quicreate:avoid_structures",
+      "radius": 14
+    },
+    {
+      "type": "quicreate:outside_sinkhole",
+      "margin": 10,
+      "sinkhole": "quicreate:moon_sinkhole"
     }
   ]
 }

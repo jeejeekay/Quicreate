@@ -1,0 +1,27 @@
+{
+  "structures": [
+    {
+      "structure": "quicreate:small_isle",
+      "weight": 36
+    },
+    {
+      "structure": "quicreate:wreck_shoals",
+      "weight": 4
+    },
+    {
+      "structure": "quicreate:drift_isle",
+      "weight": 4
+    }
+  ],
+  "placement": {
+    "type": "quicreate:sea_spread",
+    "salt": 604417723,
+    "spacing": 7,
+    "separation": 4,
+    "beyond": 4,
+    "exclusion_zone": {
+      "other_set": "quicreate:wreck_shoals_near",
+      "chunk_count": 4
+    }
+  }
+}

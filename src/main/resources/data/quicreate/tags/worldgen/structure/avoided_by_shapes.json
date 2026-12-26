@@ -55,6 +55,34 @@
     {
       "id": "cataclysm:frosted_prison",
       "required": false
+    },
+    {
+      "id": "cataclysm:desert_site",
+      "required": false
+    },
+    {
+      "id": "cataclysm:desert_occupied_village",
+      "required": false
+    },
+    {
+      "id": "quicreate:sculk_warren",
+      "required": false
+    },
+    {
+      "id": "quicreate:still_crater",
+      "required": false
+    },
+    {
+      "id": "quicreate:sunken_shrine",
+      "required": false
+    },
+    {
+      "id": "quicreate:glow_pit",
+      "required": false
+    },
+    {
+      "id": "quicreate:lode_yard",
+      "required": false
     }
   ]
 }

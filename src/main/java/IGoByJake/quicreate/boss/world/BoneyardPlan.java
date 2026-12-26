@@ -6,13 +6,15 @@ import IGoByJake.quicreate.boss.fossil.FossilBoss;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The Boneyard: a round hall cut through a bed of old bones. The herd lies in its walls, ribs and skulls showing in the
- * stone between seams of amber, and the walls are thick enough to be run into. Four worn pillars, a gate to the south.
+ * The Boneyard under the unfinished pyramid: a round hall cut into red Martian sandstone, layer on layer, for what they found down
+ * here. The rest of the herd still lies in its walls, ribs and skulls showing, and the walls are thick enough to be run into. Four
+ * pillars hold the roof up, a gate leads out to the south. It is built of what the buildings above it are built of.
  */
 public final class BoneyardPlan extends Arena {
     private static final int RADIUS = 24;
@@ -29,38 +31,41 @@ public final class BoneyardPlan extends Arena {
 
     @Override
     protected BlockState litter() {
-        return dust();
+        return sand();
     }
 
-    // the bed of limestone the Primordial Caves are made of, where that mod is there
-    private static BlockState stone() {
-        return other("alexscaves:limestone", Blocks.CALCITE);
+    @Override
+    protected BlockState bed(int x, int y, int z) {
+        return rock(x, y, z);
+    }
+
+    private static BlockState cut() {
+        return other("quicreate:cut_mars_sandstone", Blocks.CUT_RED_SANDSTONE);
     }
 
     private static BlockState smooth() {
-        return other("alexscaves:smooth_limestone", Blocks.SMOOTH_SANDSTONE);
+        return other("quicreate:smooth_mars_sandstone", Blocks.SMOOTH_RED_SANDSTONE);
     }
 
     private static BlockState carved() {
-        return other("alexscaves:limestone_chiseled", Blocks.CHISELED_SANDSTONE);
+        return other("quicreate:chiseled_mars_sandstone", Blocks.CHISELED_RED_SANDSTONE);
     }
 
-    private static BlockState amber() {
-        return other("alexscaves:amber", Blocks.HONEYCOMB_BLOCK);
-    }
-
-    private static BlockState dust() {
-        return Blocks.PACKED_MUD.defaultBlockState();
+    /** It must not fall, so it only lies where there is something under it. */
+    private static BlockState sand() {
+        return other("ad_astra:mars_sand", Blocks.RED_SAND);
     }
 
     private static BlockState bone(Direction.Axis axis) {
         return Blocks.BONE_BLOCK.defaultBlockState().setValue(RotatedPillarBlock.AXIS, axis);
     }
 
+    /** Beds of sandstone, some darker, some smooth, rising and falling a little, with the planet's own stone between them. */
     private static BlockState rock(int x, int y, int z) {
-        double seam = Math.abs(wave(x, y * 1.4 + 3, z, 15) - 0.1);
-        if (seam < 0.03) return amber();
-        return stone();
+        double at = y + 1.6 * wave(x, 0, z, 17);
+        int bed = Math.floorMod((int) Math.floor(at), 11);
+        Block stone = Blocks.RED_SANDSTONE;
+        return bed == 4 || bed == 5 ? other("ad_astra:mars_stone", Blocks.BROWN_TERRACOTTA) : bed == 9 ? smooth() : other("quicreate:mars_sandstone", stone);
     }
 
     /** How far the open space reaches at this height. */
@@ -77,9 +82,9 @@ public final class BoneyardPlan extends Arena {
             if (y < -1 || r > RADIUS + 1) return rock(x, y, z);
             if (r < 5.4 && r > 4.5) return carved();
             double drift = wave(x, 0, z, 5);
-            if (drift > 0.5) return dust();
+            if (drift > 0.5) return sand();
             if (Math.abs(Math.sin(a * 6)) < 0.09 && r > 6 && r < 21) return bone(Math.abs(x) > Math.abs(z) ? Direction.Axis.X : Direction.Axis.Z);   // the spokes of something very big
-            return smooth();
+            return drift < -0.55 ? cut() : smooth();
         }
         boolean gate = z > 0 && Math.abs(x) <= 2 && y <= (Math.abs(x) == 2 ? 4 : 5);
         double in = inner(a, y), shell = y <= 9 ? out - 0.5 : in + 5;
@@ -88,7 +93,7 @@ public final class BoneyardPlan extends Arena {
             if (r > shell) return null;
             if (r < in + 1.6) {                                                    // the face of the wall
                 double deg = Math.toDegrees(a) + 360, rib = deg % 30;
-                if (Math.abs(x) <= 4 && z > 0 && y <= 7) return carved();
+                if (Math.abs(x) <= 4 && z > 0 && y <= 7) return y == 7 || y == 0 ? carved() : cut();
                 double bow = 6 + 7 * Math.sin(Math.min(1, y / 12.0) * Math.PI * 0.5);     // ribs, bending over with height
                 if (y < 15 && Math.abs(rib - bow) < 1.5 && (int) (deg / 30) % 3 != 1) return bone(Direction.Axis.Y);
                 if ((int) (deg / 30) % 3 == 1 && skull(rib - 15, y - 4)) return bone(Direction.Axis.Y);
@@ -97,10 +102,9 @@ public final class BoneyardPlan extends Arena {
         }
         for (int[] p : PILLARS) {
             double d = Math.hypot(x - p[0], z - p[1]);
-            if (d < (y < 1 || y > 13 ? 2.3 : 1.6)) return y % 5 == 3 ? carved() : other("alexscaves:limestone_pillar", Blocks.SMOOTH_SANDSTONE);
-            if (y == 14 - (roll(x, 1, z) % 2) && d < 3 && d > 2.2 && roll(x, 3, z) < 40) return amber();
+            if (d < (y < 1 || y > 13 ? 2.3 : 1.6)) return y % 5 == 3 ? carved() : y < 1 || y > 13 ? smooth() : cut();
         }
-        if (y == 0 && r > RADIUS - 2.2 && roll(x, y, z) < 38 && !(z > 0 && Math.abs(x) < 5)) return roll(x, 5, z) < 45 ? bone(roll(x, 9, z) < 50 ? Direction.Axis.X : Direction.Axis.Z) : dust();
+        if (y == 0 && r > RADIUS - 2.2 && roll(x, y, z) < 38 && !(z > 0 && Math.abs(x) < 5)) return roll(x, 5, z) < 45 ? bone(roll(x, 9, z) < 50 ? Direction.Axis.X : Direction.Axis.Z) : sand();
         return lit(x, y, z, 7, 12);
     }
 

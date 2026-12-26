@@ -48,7 +48,9 @@
       "minecraft:dripstone_cluster",
       "minecraft:pointed_dripstone"
     ],
-    [],
+    [
+      "quicreate:mars_sinkhole"
+    ],
     [],
     [
       "quicreate:hoodoo_cleanup"

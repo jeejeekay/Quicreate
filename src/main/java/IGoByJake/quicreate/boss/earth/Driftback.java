@@ -47,8 +47,7 @@ import java.util.List;
  * back into the sea and does not come up again. Its head comes down on the deck only for one who lets it bite a shield: the one
  * thing that ever stops it. What it has left it uses all the harder. The end of it is a head, a shell, and a great deal of sea.
  * <p>
- * Out at sea it is only a green hump that drifts by now and then, and goes its way if it is let be ({@link Drifting}).
- * Strike it, and it comes up under you.
+ * Nobody can tell its island from any other, except that it is not always there ({@link Drifting}).
  * <p>
  * The entity itself stays in the middle of the deck and cannot be touched; all there is to hit are its boxes.
  */
@@ -56,11 +55,8 @@ public class Driftback extends Quarry {
     /** From the middle of the deck: where the move under way is aimed, and where the one it is after is. */
     private static final EntityDataAccessor<Vector3f> SPOT = SynchedEntityData.defineId(Driftback.class, EntityDataSerializers.VECTOR3);
     private static final EntityDataAccessor<Vector3f> EYES = SynchedEntityData.defineId(Driftback.class, EntityDataSerializers.VECTOR3);
-    /** Passing by, not lying anywhere. */
-    private static final EntityDataAccessor<Boolean> ADRIFT = SynchedEntityData.defineId(Driftback.class, EntityDataSerializers.BOOLEAN);
+    /** How far one can go on its deck. */
     public static final double ARENA = 12.6;
-    /** How long it stays about before it goes down again. */
-    private static final int STAYS = 6000;
     private static final int HEAD = 0, NECK = 1, FLIPPER = 3, TAIL = 11, BEAK = 14, WORM = 16, WATER = 0x7FD4E8;
     /** What of it has had enough: a bit for each flipper, and one for the tail. */
     private static final EntityDataAccessor<Integer> LOST = SynchedEntityData.defineId(Driftback.class, EntityDataSerializers.INT);
@@ -75,9 +71,6 @@ public class Driftback extends Quarry {
     private double leans;
     private int stripped, turn;
     private boolean bit;
-    /** It came in from the sea, and that is where it goes when this is over. */
-    private boolean wild;
-    private int about, sinks;
     @Nullable
     private BossMove<?> after;
 
@@ -90,119 +83,6 @@ public class Driftback extends Quarry {
 
     public static AttributeSupplier.Builder attributes() {
         return PhasedBoss.attributes().add(Attributes.MAX_HEALTH, 520).add(Attributes.ARMOR, 6);
-    }
-
-    // ------------------------------------------------------------------ passing by
-
-    public boolean adrift() {
-        return entityData.get(ADRIFT);
-    }
-
-    /** Sets it swimming here, on top of the sea. */
-    public static Driftback pass(net.minecraft.server.level.ServerLevel level, Vec3 at, float way) {
-        Driftback d = Bosses.DRIFTBACK.get().create(level);
-        d.wild = true;
-        d.entityData.set(ADRIFT, true);
-        d.moveTo(at.x, at.y, at.z, way, 0);
-        level.addFreshEntity(d);
-        return d;
-    }
-
-    private void drift() {
-        showBar(false);
-        if (sinks > 0 || ++about > STAYS || about > 400 && level().getNearestPlayer(getX(), getY(), getZ(), 170, false) == null) {                // and down it goes
-            if (sinks == 0) splash(position(), 60, 3);
-            setPos(getX(), getY() - 0.06, getZ());
-            if (++sinks > 90) discard();
-            return;
-        }
-        Vec3 way = forward();
-        if (tickCount % 10 == 0) for (int far = 8; far <= 20; far += 6) if (!sea(position().add(way.scale(far)))) {
-            setYRot(getYRot() + 12);                               // round it goes, nose along the shore
-            break;
-        }
-        way = forward();
-        setPos(getX() + way.x * 0.06, seaTop() + 0.1 + 0.12 * Math.sin(tickCount * 0.04), getZ() + way.z * 0.06);
-        yHeadRot = yBodyRot = getYRot();
-        if (tickCount % 420 == 200) {                              // it breathes, now and then
-            burst(ParticleTypes.CLOUD, position().add(way.scale(-0.8)).add(0, 2, 0), 24, 0.2, 0.12);
-            level().playSound(null, blockPosition(), SoundEvents.PLAYER_SPLASH, getSoundSource(), 0.6F, 0.5F);
-        }
-    }
-
-    private double seaTop() {
-        return level().getSeaLevel() - 0.1;
-    }
-
-    private boolean sea(Vec3 at) {
-        BlockPos p = BlockPos.containing(at.x, level().getSeaLevel() - 1, at.z);
-        return level().getFluidState(p).is(net.minecraft.tags.FluidTags.WATER) && level().getBlockState(p.above()).isAir();
-    }
-
-    /** Somebody has struck it. Where there is sea enough all round, it comes up; otherwise it slips away. */
-    private void engage(@Nullable LivingEntity by) {
-        if (sinks > 0) return;
-        int open = 0;
-        for (int i = 0; i < 24; i++) if (sea(position().add(new Vec3(i % 2 == 0 ? 26 : 14, 0, 0).yRot(i * 0.2618F)))) open++;
-        if (open < 21) {
-            sinks = 1;
-            splash(position(), 80, 3);
-            return;
-        }
-        home = new BlockPos(Mth.floor(getX()), level().getSeaLevel() - 1 - DriftIsle.SEA, Mth.floor(getZ()));
-        entityData.set(ADRIFT, false);
-        refreshDimensions();
-        BlockPos c = home;
-        for (int y = 0; y >= -12; y--) for (int x = -19; x <= 19; x++) for (int z = -19; z <= 19; z++) {
-            BlockState shell = DriftIsle.shell(x, y, z);
-            if (shell != null) mess.quiet(level(), c.offset(x, y, z), shell);
-        }
-        stripped = 22;
-        Vec3 m = middle();
-        setPos(m.x, m.y, m.z);
-        for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, AABB.ofSize(m, 40, 30, 40), e -> e != this)) if (e.position().subtract(m).horizontalDistance() < 14 && e.getY() < m.y) {
-            e.teleportTo(e.getX(), floor(e.position()).y + 0.1, e.getZ());                  // up with it
-            e.fallDistance = 0;
-        }
-        if (by != null) setTarget(by);
-        for (int i = 0; i < 24; i++) burst(ParticleTypes.SPLASH, m.add(new Vec3(13, -1.2, 0).yRot(i * 0.262F)), 40, 1, 0.4);
-        rouse();
-    }
-
-    @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (adrift() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            if (level().isClientSide || !(source.getEntity() instanceof LivingEntity by)) return false;
-            engage(by);
-            return true;
-        }
-        return super.hurt(source, amount);
-    }
-
-    /** Nobody is left to fight: one that came from the sea goes back to it. */
-    @Override
-    protected void settle() {
-        super.settle();
-        if (!wild) return;
-        splash(position().add(0, -2, 0), 200, 8);
-        discard();
-    }
-
-    @Override
-    public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
-        return entityData != null && adrift() ? net.minecraft.world.entity.EntityDimensions.scalable(4.4F, 1.7F) : super.getDimensions(pose);
-    }
-
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        super.onSyncedDataUpdated(key);
-        if (ADRIFT.equals(key)) refreshDimensions();
-    }
-
-    /** You can stand on it. It does not mind. */
-    @Override
-    public boolean canBeCollidedWith() {
-        return adrift();
     }
 
     /** From the head, for that is where the noise is made; what lands on the deck is heard where it lands. */
@@ -271,7 +151,6 @@ public class Driftback extends Quarry {
 
     @Override
     protected void live(String move, int stage, double t, double n) {
-        if (adrift()) return;
         body.pose(move, stage, t, n, asleep(), spot(), new Vec3(entityData.get(EYES)), side(), entityData.get(LOST), tickCount);
         body.tick(position(), !asleep() && !(move.equals("wake") && stage == 0));
         if (!level().isClientSide && !asleep()) for (int i = 0; i < 4; i++) {      // into the sea, or out of it
@@ -286,31 +165,11 @@ public class Driftback extends Quarry {
     @Override
     public void tick() {
         super.tick();
-        if (!isRemoved() && !adrift() && Math.abs(leans) > 2) tugs(e -> e.onGround() && e.position().subtract(position()).horizontalDistance() < ARENA ? new Vec3(Math.sin(Math.toRadians(leans)) * (e.isShiftKeyDown() ? 0.08 : 0.24), 0, 0) : null);
+        if (!isRemoved() && Math.abs(leans) > 2) tugs(e -> e.onGround() && e.position().subtract(position()).horizontalDistance() < ARENA ? new Vec3(Math.sin(Math.toRadians(leans)) * (e.isShiftKeyDown() ? 0.08 : 0.24), 0, 0) : null);
     }
 
     @Override
     public void draw(float partial, float age, Pieces.Sink out) {
-        if (adrift()) {
-            Vec3 at = getPosition(partial), w = Gait.forward(getViewYRot(partial)), u = new Vec3(0, 1, 0).add(w.scale(0.03 * Math.sin(age * 0.05))).normalize(), l = u.cross(w).normalize();
-            double nod = Math.sin(age * 0.045);
-            out.piece("hump", at.add(0, 0.1, 0), w, u, 1.3, 1.3, 0.6);
-            Vec3 way = w.scale(0.98).add(l.scale(0.2 * Math.sin(age * 0.02))).normalize(), nose = at.add(w.scale(4.1)).add(0, 0.05 + 0.2 * nod, 0);
-            out.piece("neck", at.add(w.scale(2.4)).add(0, -0.35 + 0.1 * nod, 0), way, u, 0.55, 0.9, 0.6);
-            out.piece("head", nose, way, u, 0.55, 0.55, 0.6);
-            out.piece("jaw", nose, way, u, 0.55, 0.55, 0.6);
-            for (int i = 0; i < 4; i++) {                          // paddling
-                double s = i % 2 == 0 ? 1 : -1, stroke = Math.sin(age * 0.06 + (i < 2 ? 0 : 2.4));
-                Vec3 arm = l.scale(s).add(w.scale((i < 2 ? 0.5 : -0.6) + 0.4 * stroke)).add(0, -0.3 - 0.25 * Math.cos(age * 0.06 + (i < 2 ? 0 : 2.4)), 0).normalize();
-                Vec3 p = at.add(l.scale(s * 1.9)).add(w.scale(i < 2 ? 1.8 : -2)).add(0, -0.6, 0);
-                for (int k = 1; k < 5; k++) {                      // the end of it always a little late
-                    Vec3 way2 = arm.add(w.scale(-0.12 * k * Math.cos(age * 0.06 + (i < 2 ? 0 : 2.4)))).add(0, -0.05 * k, 0).normalize();
-                    out.piece("arm_" + k, p, way2, Pieces.square(way2, u), 0.5, 0.5, 0.6);
-                    p = p.add(way2.scale(0.56));
-                }
-            }
-            return;
-        }
         if (!body.ready() || asleep()) return;
         frame.between(body.before, body.now, partial);
         TurtleBody.place(frame, position(), age, 0.8, out);
@@ -319,7 +178,7 @@ public class Driftback extends Quarry {
     /** Its middle may be inside one of its own plates. */
     @Override
     public Vec3 getLightProbePosition(float partial) {
-        return adrift() ? super.getLightProbePosition(partial) : position().add(0, 6, 0);
+        return position().add(0, 6, 0);
     }
 
     @Override
@@ -329,7 +188,7 @@ public class Driftback extends Quarry {
 
     @Override
     public boolean isPickable() {
-        return adrift();
+        return false;
     }
 
     @Override
@@ -350,7 +209,7 @@ public class Driftback extends Quarry {
 
     @Override
     protected double wakesAt() {
-        return adrift() ? 0 : 11;
+        return 11;
     }
 
     @Override
@@ -374,10 +233,6 @@ public class Driftback extends Quarry {
 
     @Override
     protected void customServerAiStep() {
-        if (adrift()) {
-            drift();
-            return;
-        }
         super.customServerAiStep();
         if (isRemoved()) return;
         Vec3 m = middle();
@@ -414,9 +269,9 @@ public class Driftback extends Quarry {
         for (int x = -20; x <= 20; x++) for (int z = -20; z <= 20; z++) {
             double r = Math.sqrt(x * x + z * z);
             if (r < stripped || r >= to) continue;
-            for (int y = 13; y >= DriftIsle.SEA; y--) {
+            for (int y = 13; y >= -17; y--) {
                 BlockPos p = c.offset(x, y, z);
-                BlockState now = level().getBlockState(p), shell = DriftIsle.shell(x, y, z), want = shell != null ? shell : Blocks.AIR.defaultBlockState();
+                BlockState now = level().getBlockState(p), shell = DriftIsle.shell(x, y, z), want = shell != null ? shell : (y <= DriftIsle.SEA ? Blocks.WATER : Blocks.AIR).defaultBlockState();
                 if (now == want || shell == null && (now.isAir() || !now.getFluidState().isEmpty())) continue;
                 if (shell == null && now.is(Blocks.LIGHT)) continue;
                 if (random.nextInt(6) == 0) burst(new BlockParticleOption(ParticleTypes.BLOCK, now), Vec3.atCenterOf(p), 6, 0.4, 0.2);
@@ -936,15 +791,11 @@ public class Driftback extends Quarry {
         entityData.define(SPOT, new Vector3f(0, 0, 8));
         entityData.define(LOST, 0);
         entityData.define(EYES, new Vector3f(0, 0, 8));
-        entityData.define(ADRIFT, false);
     }
 
     @Override
     public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putBoolean("Wild", wild);
-        tag.putBoolean("Adrift", adrift());
-        tag.putInt("About", about);
         tag.putInt("Lost", entityData.get(LOST));
     }
 
@@ -953,9 +804,6 @@ public class Driftback extends Quarry {
         super.readAdditionalSaveData(tag);
         noPhysics = true;
         setNoGravity(true);
-        wild = tag.getBoolean("Wild");
-        about = tag.getInt("About");
-        entityData.set(ADRIFT, tag.getBoolean("Adrift"));
         if (!asleep()) stripped = 22;
         entityData.set(LOST, tag.getInt("Lost"));
     }

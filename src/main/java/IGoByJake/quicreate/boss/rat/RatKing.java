@@ -43,6 +43,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
@@ -253,7 +254,25 @@ public class RatKing extends BeastBoss implements Merchant {
         LivingEntity e = asleep() ? null : nearest();
         if (e != null && (heard == null || !quiet(e))) heard = e.position();
         if (friend()) showBar(false);
+        keepsWatch();
         super.customServerAiStep();
+    }
+
+    /** The hole his lookout came down by; it goes up again when nobody is about. */
+    @javax.annotation.Nullable
+    private BlockPos hole;
+
+    void posts(BlockPos hole) {
+        this.hole = hole;
+    }
+
+    private void keepsWatch() {
+        if (hole == null || !asleep() || tickCount % 100 != 0) return;
+        int sky = level().getHeight(Heightmap.Types.MOTION_BLOCKING, hole.getX() + 16, hole.getZ() + 2);
+        BlockPos post = SculkRat.post(hole, sky);
+        if (!level().isLoaded(post) || level().hasNearbyAlivePlayer(post.getX(), post.getY(), post.getZ(), 56) || level().hasNearbyAlivePlayer(getX(), getY(), getZ(), 40)) return;
+        SculkRat.lookout((net.minecraft.server.level.ServerLevel) level(), post, hole);
+        hole = null;
     }
 
     /** Sneaking, and not right under his nose. */
@@ -668,6 +687,7 @@ public class RatKing extends BeastBoss implements Merchant {
         super.addAdditionalSaveData(tag);
         tag.putInt("Bound", bound());
         tag.putBoolean("Friend", friend());
+        if (hole != null) tag.put("Hole", NbtUtils.writeBlockPos(hole));
         ListTag all = new ListTag();
         hoards.forEach(p -> all.add(NbtUtils.writeBlockPos(p)));
         tag.put("Hoards", all);
@@ -678,6 +698,7 @@ public class RatKing extends BeastBoss implements Merchant {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Bound")) entityData.set(BOUND, tag.getInt("Bound"));
         entityData.set(FRIEND, tag.getBoolean("Friend"));
+        hole = tag.contains("Hole") ? NbtUtils.readBlockPos(tag.getCompound("Hole")) : null;
         hoards.clear();
         for (Tag t : tag.getList("Hoards", Tag.TAG_COMPOUND)) hoards.add(NbtUtils.readBlockPos((CompoundTag) t));
     }

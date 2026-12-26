@@ -42,7 +42,9 @@
       "minecraft:spring_lava",
       "minecraft:blackstone_blobs"
     ],
-    [],
+    [
+      "quicreate:mercury_sinkhole"
+    ],
     [
       "quicreate:mercury_fissure",
       "quicreate:mercury_spike_cluster",

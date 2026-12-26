@@ -45,7 +45,9 @@
       "minecraft:dripstone_cluster",
       "minecraft:pointed_dripstone"
     ],
-    [],
+    [
+      "quicreate:mars_sinkhole"
+    ],
     [
       "quicreate:mars_crater",
       "quicreate:mars_crater_small",

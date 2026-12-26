@@ -86,21 +86,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "cataclysm:vitality_ankh"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.25
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "functions": [
             {
               "function": "minecraft:set_count",

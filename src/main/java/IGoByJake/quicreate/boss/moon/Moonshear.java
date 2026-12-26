@@ -245,6 +245,41 @@ public class Moonshear extends Quarry {
         l.addFreshEntity(crab);
     }
 
+    /** Where that is going, and how long it stands about first. */
+    @Nullable
+    private Vec3 amble;
+    private int stands = 40;
+
+    /** Until it is eaten it lives there: goes from one spot of the crater to another in its own time, stops, looks round. */
+    private void grazes() {
+        for (Mob crab : meals()) {
+            if (stands > 0) {
+                stands--;
+                if (stands % 34 == 5) crab.yHeadRot = crab.yBodyRot + (random.nextFloat() - 0.5F) * 50;
+                continue;
+            }
+            if (amble == null) amble = middle().add(new Vec3(2 + random.nextDouble() * 9, 0, 0).yRot(random.nextFloat() * 6.283F));
+            if (scuttles(crab, amble, 0.075, 3.5F) < 0.6) {
+                amble = null;
+                stands = 50 + random.nextInt(110);
+            }
+        }
+    }
+
+    /** One tick of its way there, round and not on the spot. Returns how far there is left. */
+    private double scuttles(Mob crab, Vec3 to, double speed, float turn) {
+        Vec3 d = to.subtract(crab.position()).multiply(1, 0, 1);
+        double far = d.length();
+        if (far < 0.05) return 0;
+        float by = Mth.wrapDegrees((float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90 - crab.getYRot());
+        crab.setYRot(crab.getYRot() + Mth.clamp(by, -turn, turn));
+        crab.yBodyRot = crab.yHeadRot = crab.getYRot();
+        double go = Math.min(far, speed * Mth.clamp(1.3 - Math.abs(by) / 70, 0.1, 1));
+        Vec3 at = crab.position().add(Vec3.directionFromRotation(0, crab.getYRot()).scale(go));
+        crab.setPos(at.x, ground(at.x, at.z, crab.getY()), at.z);
+        return far;
+    }
+
     public List<Mob> meals() {
         return level().getEntitiesOfClass(Mob.class, AABB.ofSize(middle(), 30, 20, 30), m -> m.getTags().contains(MEAL));
     }
@@ -269,6 +304,7 @@ public class Moonshear extends Quarry {
         super.customServerAiStep();
         if (isRemoved()) return;
         setDeltaMovement(Vec3.ZERO);
+        if (asleep()) grazes();
         if (asleep() || dying()) return;
         if (tickCount % 2 == 0) {
             Vec3 to = prey().subtract(position());
@@ -466,8 +502,9 @@ public class Moonshear extends Quarry {
                 double a = boss.random.nextDouble() * Math.PI * 2, r = 1.5 + boss.random.nextDouble() * 3.5;
                 boss.burst(boss.soil(), boss.middle().add(Math.cos(a) * r, 0.1, Math.sin(a) * r), 4, 0.3, 0.05);
             }
-            for (Mob m : boss.meals()) {
-                m.setPos(m.getX(), m.getY() - 0.012, m.getZ());
+            for (Mob m : boss.meals()) {                           // it runs from you, to the worst place there is, and finds that out
+                if (t < 26 && boss.scuttles(m, boss.middle(), 0.36, 24) > 0.4) continue;
+                m.setPos(m.getX(), m.getY() - 0.02, m.getZ());
                 m.setYRot(m.getYRot() + (t % 4 < 2 ? 5 : -5));
                 m.yBodyRot = m.yHeadRot = m.getYRot();
             }

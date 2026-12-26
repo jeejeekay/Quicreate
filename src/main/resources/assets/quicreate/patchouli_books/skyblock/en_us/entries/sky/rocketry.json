@@ -18,6 +18,11 @@
       "text": "$(li)$(l:sky/rocketry#nasa_workbench)NASA Workbench$(/l)$(li)$(l:sky/rocketry#space_suit)Space Suit$(/l)$(li)$(l:sky/rocketry#rocket_fuel)Rocket Fuel$(/l)$(li)$(l:sky/rocketry#rocket)Rocket$(/l)$(li)$(l:sky/rocketry#launch_pad)Launch Pad$(/l)"
     },
     {
+      "type": "patchouli:text",
+      "title": "Shortcut",
+      "text": "Two things live on the sea near home.$(br2)The $(item)Wreckhermit$() drops a claw that works as a rocket engine, and $(l)6$() Copper Circuits.$(br2)The $(item)Driftback$() drops $(l)9$() Steel Blocks and an Air Shell. The shell fills itself under open sky and fills your suit when used.$(br2)Together that is a whole rocket and suit."
+    },
+    {
       "type": "quicreate:milestone",
       "anchor": "nasa_workbench",
       "title": "NASA Workbench",

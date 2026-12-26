@@ -6,6 +6,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -42,14 +44,28 @@ public abstract class Arena {
     /** Puts its boss where it waits. */
     public abstract PhasedBoss lay(ServerLevelAccessor level, BlockPos centre);
 
-    /** What the way down to it is floored with, now and then; null for none. */
+    /** The rock it is set in, for what sticks out of it where there is a cave below it or beside it. Null: nothing does. */
+    @Nullable
+    protected BlockState bed(int x, int y, int z) {
+        return null;
+    }
+
+    /** What the way to its gate is floored with, now and then; null for none. */
     @Nullable
     protected BlockState litter() {
         return null;
     }
 
-    /** Builds it round this point now, and puts the boss in it. Whatever was left of an older one goes. */
+    /** How far past its own edges it may put rock: beside it and on top, and below. */
+    static final int LUMPS = 4, HANGS = 44;
+
+    /** For the command and the tests: builds it here, wherever this is. */
     public int build(ServerLevel level, BlockPos centre) {
+        return rises(level, centre);
+    }
+
+    /** Builds it round this point now, and puts the boss in it. Whatever was left of an older one goes. */
+    public final int rises(ServerLevel level, BlockPos centre) {
         for (Entity e : level.getEntitiesOfClass(Entity.class, new AABB(centre).inflate(out + 30))) {
             if (e.getType().is(THINGS)) e.discard();
         }
@@ -59,6 +75,7 @@ public abstract class Arena {
             BlockState s = at(x, y, z);
             if (s != null && level.setBlock(p.setWithOffset(centre, x, y, z), s, Block.UPDATE_CLIENTS)) set++;
         }
+        settle(level, centre, reach(centre));
         lay(level, centre);
         return set;
     }
@@ -74,7 +91,7 @@ public abstract class Arena {
     }
 
     /** The part of it that lies in this box; the boss with the part that holds the middle. */
-    void place(WorldGenLevel level, BlockPos centre, int tunnel, BoundingBox box) {
+    void place(WorldGenLevel level, BlockPos centre, BoundingBox box) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int y = Math.max(centre.getY() + deep, box.minY()); y <= Math.min(centre.getY() + top, box.maxY()); y++)
             for (int x = Math.max(centre.getX() - out, box.minX()); x <= Math.min(centre.getX() + out, box.maxX()); x++)
@@ -82,25 +99,100 @@ public abstract class Arena {
                     BlockState s = at(x - centre.getX(), y - centre.getY(), z - centre.getZ());
                     if (s != null) level.setBlock(p.set(x, y, z), s, Block.UPDATE_CLIENTS);
                 }
-        if (tunnel > 0) tunnel(level, centre, tunnel, box);
+        settle(level, centre, box);
         if (box.isInside(centre)) lay(level, centre);
     }
 
-    /** A crooked way down from the open air to the south side: one up for every two along. */
-    private void tunnel(WorldGenLevel level, BlockPos centre, int rise, BoundingBox box) {
+    /** Everything it may touch. */
+    BoundingBox reach(BlockPos centre) {
+        int more = bed(0, deep, 0) == null ? 0 : LUMPS;
+        return new BoundingBox(centre.getX() - out - more, centre.getY() + deep - (more == 0 ? 0 : HANGS), centre.getZ() - out - more, centre.getX() + out + more, centre.getY() + top + more, centre.getZ() + out + more);
+    }
+
+    // ------------------------------------------------------------------ how it sits in a cave
+
+    /** Four legs of rock that go on down: how far out and which way, and how thick at the top. */
+    private static final double[][] LEGS = {{0.62, 0.7, 3.4}, {0.5, 2.5, 2.6}, {0.72, 3.9, 3.0}, {0.35, 5.4, 2.2}};
+
+    /**
+     * Where part of it hangs in a cave, it is not a box: its floor bulges and hangs down in teeth, a few legs of rock go on to the
+     * ground, and there are lumps on its walls and its roof. Only ever put where there is air, and never before the gate.
+     */
+    private void settle(LevelAccessor level, BlockPos centre, BoundingBox box) {
+        if (bed(0, deep, 0) == null) return;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int wide = out + LUMPS;
+        for (int x = Math.max(-wide, box.minX() - centre.getX()); x <= Math.min(wide, box.maxX() - centre.getX()); x++)
+            for (int z = Math.max(-wide, box.minZ() - centre.getZ()); z <= Math.min(wide, box.maxZ() - centre.getZ()); z++) {
+                double r = Math.sqrt(x * x + z * z), low = deep - hangs(x, z, r);
+                for (int y = Math.max(deep - HANGS, box.minY() - centre.getY()); y <= Math.min(top + LUMPS, box.maxY() - centre.getY()); y++) {
+                    if (!level.getBlockState(p.set(centre.getX() + x, centre.getY() + y, centre.getZ() + z)).isAir() || at(x, y, z) != null) continue;
+                    if (z > 0 && Math.abs(x) <= 5 && y >= -1 && y <= 7) continue;
+                    if (y < deep ? y >= low || leg(x, y, z) : swells(x, y, z, r)) level.setBlock(p, bed(x, y, z), Block.UPDATE_CLIENTS);
+                }
+            }
+    }
+
+    /** How far down it hangs here. */
+    protected final double hangs(int x, int z, double r) {
+        double in = 1 - Math.pow(r / (out + 1.5), 2);
+        if (in <= 0) return -99;
+        double by = 1.5 + 6.5 * Math.pow(in, 0.6) * (0.75 + 0.4 * wave(x, 0, z, 9)) + 1.7 * wave(x, 5, z, 3.4), tooth = 0;
+        int cx = Math.floorDiv(x, 7), cz = Math.floorDiv(z, 7);
+        for (int i = -1; i <= 1; i++) for (int k = -1; k <= 1; k++) {                // one tooth in every other square of seven
+            int n = roll(cx + i, 11, cz + k);
+            if (n >= 55) continue;
+            double tx = (cx + i) * 7 + 1 + roll(cx + i, 12, cz + k) / 20.0, tz = (cz + k) * 7 + 1 + roll(cx + i, 13, cz + k) / 20.0;
+            tooth = Math.max(tooth, (5 + n / 6.0) * (0.35 + 0.65 * in) * (1 - Math.hypot(x - tx, z - tz) / (2.1 + n / 45.0)));
+        }
+        return by + tooth;
+    }
+
+    private boolean leg(int x, int y, int z) {
+        double down = deep - y;
+        for (double[] l : LEGS) {
+            double bend = 1.6 * wave(l[1] * 9, y, 3, 9), mx = Math.cos(l[1]) * l[0] * out + bend, mz = Math.sin(l[1]) * l[0] * out - bend;
+            double thick = l[2] * (0.55 + 0.45 * Math.exp(-down / 7)) * (1 - 0.35 * down / HANGS) + 0.5 * wave(x, y, z, 3);
+            if (Math.hypot(x - mx, z - mz) < thick) return true;
+        }
+        return false;
+    }
+
+    /** Is this just outside its walls or on its roof, where they are thicker? */
+    private boolean swells(int x, int y, int z, double r) {
+        double thick = 1.3 + 2.4 * wave(x, y * 1.3, z, 4.5);
+        for (int k = 1; k <= Math.min(LUMPS - 1, thick); k++) {
+            double in = r < 1 ? 1 : (r - k) / r;
+            if (rock(at((int) Math.round(x * in), y, (int) Math.round(z * in))) || rock(at(x, y - k, z))) return true;
+        }
+        return false;
+    }
+
+    private static boolean rock(@Nullable BlockState s) {
+        return s != null && s.canOcclude();
+    }
+
+    /**
+     * A crooked way on foot from one place to another, two and a half blocks to each side and five high: the part that lies in this
+     * box. It goes down or up as evenly as it can; its ends are where it is told.
+     */
+    void digs(WorldGenLevel level, BlockPos from, BlockPos to, BoundingBox box) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         BlockState litter = litter();
-        for (int along = -2; along <= rise * 2 + 8; along++) {
-            int z = centre.getZ() + out + along, floor = centre.getY() + Math.max(0, along) / 2;
-            if (z < box.minZ() || z > box.maxZ()) continue;
-            double mid = Math.min(1, Math.max(0, along) / 14.0) * Math.sin(along * 0.17) * 4;
-            for (int x = -9; x <= 9; x++) for (int y = -1; y <= 5; y++) {
-                p.set(centre.getX() + x, floor + y, z);
-                if (!box.isInside(p)) continue;
-                int roll = roll(x, floor + y, z);
-                double dx = x - mid, dy = y - 1.6;
-                if (y >= 0 && dx * dx * 0.8 + dy * dy < 6.6 + (roll - 50) * 0.02) level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-                else if (y == -1 && Math.abs(dx) < 3 && litter != null && roll < 30 && !level.getBlockState(p).isAir()) level.setBlock(p, litter, Block.UPDATE_CLIENTS);
+        double dx = to.getX() - from.getX(), dz = to.getZ() - from.getZ(), flat = Math.max(1, Math.hypot(dx, dz)), sx = -dz / flat, sz = dx / flat;
+        int steps = (int) Math.ceil(flat * 2);
+        for (int i = -4; i <= steps + 4; i++) {
+            double t = Math.min(1, Math.max(0, i / (double) steps)), over = (i - t * steps) / 2, bow = Math.sin(t * Math.PI) * Math.sin(t * flat * 0.16) * 3;
+            double mx = from.getX() + dx * t + dx / flat * over + sx * bow, mz = from.getZ() + dz * t + dz / flat * over + sz * bow;
+            int floor = (int) Math.round(from.getY() + (to.getY() - from.getY()) * t);
+            for (int x = Mth.floor(mx) - 3; x <= Mth.floor(mx) + 3; x++) for (int z = Mth.floor(mz) - 3; z <= Mth.floor(mz) + 3; z++) for (int y = floor - 1; y <= floor + 4; y++) {
+                if (!box.isInside(p.set(x, y, z))) continue;
+                double d = Math.hypot(x - mx, z - mz), up = y - floor - 1.4;
+                int n = roll(x, y, z);
+                if (y >= floor ? d * d * 0.85 + up * up >= 6.4 + (n - 50) * 0.02 : d >= 2.4 || litter == null || n >= 30) continue;
+                BlockState s = level.getBlockState(p);
+                if (s.isAir() || s.is(Blocks.BEDROCK)) continue;
+                level.setBlock(p, y >= floor ? air() : litter, Block.UPDATE_CLIENTS);
             }
         }
     }

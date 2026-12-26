@@ -32,6 +32,11 @@ final class WarrenPlan extends Arena {
     }
 
     @Override
+    protected BlockState bed(int x, int y, int z) {
+        return rock(x, y, z);
+    }
+
+    @Override
     protected BlockState litter() {
         return Blocks.SCULK.defaultBlockState();
     }

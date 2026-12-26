@@ -1,6 +1,6 @@
 {
   "type": "quicreate:boss_arena",
-  "biomes": "#quicreate:has_structure/glow_pit",
+  "biomes": "alexscaves:toxic_caves",
   "step": "underground_structures",
   "spawn_overrides": {
     "monster": {
@@ -10,7 +10,7 @@
   },
   "terrain_adaptation": "none",
   "arena": "pit",
-  "where": "buried",
-  "depth": 44,
-  "tunnel": false
+  "where": "below",
+  "at": 4,
+  "only_where_there_is": "ad_astra:venus_wastelands"
 }

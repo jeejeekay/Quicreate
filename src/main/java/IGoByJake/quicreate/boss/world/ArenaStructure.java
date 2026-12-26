@@ -1,27 +1,38 @@
 package IGoByJake.quicreate.boss.world;
 
 import IGoByJake.quicreate.boss.Bosses;
+import IGoByJake.quicreate.caves.HoodooField;
+import IGoByJake.quicreate.caves.VolcanoField;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.material.Fluids;
 
+import javax.annotation.Nullable;
 import java.util.Locale;
 import java.util.Optional;
 
-/** Puts an {@link Arena} into the world: buried, on the ground, on the sea floor, or out in the open sky. */
+/**
+ * Puts an {@link Arena} into the world: at a fixed height under the ground, with a way to its gate; on the ground; or in the sea.
+ * It is its own middle that has to lie in one of the structure's biomes, so a lair under the ground asks for a cave biome.
+ */
 public class ArenaStructure extends Structure {
     public enum Where implements StringRepresentable {
-        /** depth = blocks from the ground down to its floor. */
-        BURIED,
-        /** depth = blocks its floor lies below the ground. */
+        /** at = the height of its floor. A cave has to be near its gate, or else it gets a sinkhole of its own. */
+        BELOW,
+        /** at = how far its floor lies above the ground. */
         GROUND,
-        SEA_FLOOR,
-        /** depth = the height of its floor. */
-        SKY;
+        /** at = where the sea's highest block lies, seen from its floor. */
+        SEA;
 
         public static final Codec<Where> CODEC = StringRepresentable.fromEnum(Where::values);
 
@@ -34,51 +45,121 @@ public class ArenaStructure extends Structure {
     public static final Codec<ArenaStructure> CODEC = RecordCodecBuilder.create(i -> i.group(settingsCodec(i),
             Codec.STRING.fieldOf("arena").forGetter(s -> s.arena.id),
             Where.CODEC.fieldOf("where").forGetter(s -> s.where),
-            Codec.INT.fieldOf("depth").forGetter(s -> s.depth),
-            Codec.BOOL.optionalFieldOf("tunnel", false).forGetter(s -> s.tunnel)).apply(i, ArenaStructure::new));
+            Codec.INT.fieldOf("at").forGetter(s -> s.at),
+            Codec.BOOL.optionalFieldOf("sinkhole", false).forGetter(s -> s.sinkhole),
+            Codec.INT.optionalFieldOf("beyond", 0).forGetter(s -> s.beyond),
+            ResourceKey.codec(Registries.BIOME).optionalFieldOf("only_where_there_is").forGetter(s -> s.beside)).apply(i, ArenaStructure::new));
+
+    /** How many places it tries round the one it was given, and how far off they are. */
+    private static final int[][] TRIES = {{0, 0}, {24, 0}, {0, 24}, {-24, 0}, {0, -24}, {24, 24}, {-24, 24}, {-24, -24}, {24, -24}};
 
     private final Arena arena;
     private final Where where;
-    private final int depth;
-    private final boolean tunnel;
+    private final int at;
+    private final boolean sinkhole;
+    /** Not within so many chunks of the middle of the world. */
+    private final int beyond;
+    /** A biome that this world has to have somewhere. The Deep Dark is under the Overworld too. */
+    private final Optional<ResourceKey<Biome>> beside;
 
-    public ArenaStructure(StructureSettings settings, String arena, Where where, int depth, boolean tunnel) {
+    public ArenaStructure(StructureSettings settings, String arena, Where where, int at, boolean sinkhole, int beyond, Optional<ResourceKey<Biome>> beside) {
         super(settings);
         this.arena = Arenas.get(arena);
         this.where = where;
-        this.depth = depth;
-        this.tunnel = tunnel;
+        this.at = at;
+        this.sinkhole = sinkhole;
+        this.beyond = beyond;
+        this.beside = beside;
     }
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        int x = c.chunkPos().getMiddleBlockX(), z = c.chunkPos().getMiddleBlockZ(), y = depth, r = arena.out * 2 / 3, bottom = c.heightAccessor().getMinBuildHeight();
-        if (where != Where.SKY) {
-            int low = Integer.MAX_VALUE, high = Integer.MIN_VALUE;
-            for (int[] d : new int[][]{{0, 0}, {r, 0}, {-r, 0}, {0, r}, {0, -r}}) {
-                int h = height(c, x + d[0], z + d[1]);
-                low = Math.min(low, h);
-                high = Math.max(high, h);
-            }
-            if (where == Where.BURIED) y = Math.max(low - depth, bottom - arena.deep + 6);
-            else {
-                if (high - low > 14) return Optional.empty();              // too steep to stand on
-                y = (low + high) / 2 - depth;
-            }
-            if (where == Where.BURIED && y + arena.top + 2 > low || y + arena.deep <= bottom) return Optional.empty();
+        if (beside.isPresent() && c.biomeSource().possibleBiomes().stream().noneMatch(b -> b.is(beside.get()))) return Optional.empty();
+        if (Isles.out(c.chunkPos()) < beyond) return Optional.empty();
+        for (int[] t : TRIES) {
+            int x = c.chunkPos().getMiddleBlockX() + t[0], z = c.chunkPos().getMiddleBlockZ() + t[1];
+            GenerationStub s = switch (where) {
+                case BELOW -> below(c, x, z);
+                case GROUND -> ground(c, x, z);
+                case SEA -> sea(c, x, z);
+            };
+            if (s != null && c.validBiome().test(c.biomeSource().getNoiseBiome(s.position().getX() >> 2, s.position().getY() >> 2, s.position().getZ() >> 2, c.randomState().sampler())) && clear(c, x, z)) return Optional.of(s);
         }
-        int rise = 0;
-        if (tunnel) {
-            rise = Math.max(1, height(c, x, z) - y);
-            rise = Math.max(1, Math.min(40, height(c, x, z + arena.out + rise * 2) - y));
+        return Optional.empty();
+    }
+
+    /** Lowest and highest ground over it, or under it. */
+    private int[] lie(GenerationContext c, int x, int z) {
+        int r = arena.out * 2 / 3, low = Integer.MAX_VALUE, high = Integer.MIN_VALUE;
+        for (int[] d : new int[][]{{0, 0}, {r, 0}, {-r, 0}, {0, r}, {0, -r}}) {
+            int h = height(c, x + d[0], z + d[1]);
+            low = Math.min(low, h);
+            high = Math.max(high, h);
         }
-        BlockPos centre = new BlockPos(x, y, z);
-        int climb = rise;
-        return Optional.of(new GenerationStub(centre, pieces -> pieces.addPiece(new ArenaPiece(arena, centre, climb))));
+        return new int[]{low, high};
+    }
+
+    @Nullable
+    private GenerationStub below(GenerationContext c, int x, int z) {
+        if (at + arena.deep <= c.heightAccessor().getMinBuildHeight() + 4 || at + arena.top + 5 > lie(c, x, z)[0]) return null;
+        BlockPos centre = new BlockPos(x, at, z), gate = centre.south(arena.out);
+        BlockPos end = sinkhole ? gate.south(16) : cave(c, gate);
+        if (end == null) return null;
+        int sky = sinkhole ? height(c, end.getX(), end.getZ()) - 1 : 0;
+        return new GenerationStub(centre, pieces -> {
+            pieces.addPiece(new ArenaPiece(arena, centre));
+            pieces.addPiece(new WayPiece(arena, gate, end, sky));
+        });
+    }
+
+    /** The nearest open cave one can stand in before its gate, or null. */
+    @Nullable
+    private static BlockPos cave(GenerationContext c, BlockPos gate) {
+        for (int far = 3; far <= 48; far += 3) for (int side = 0; side <= far; side += 6) for (int s = -1; s <= (side == 0 ? -1 : 1); s += 2) {
+            int x = gate.getX() + side * s, z = gate.getZ() + far;
+            NoiseColumn column = c.chunkGenerator().getBaseColumn(x, z, c.heightAccessor(), c.randomState());
+            for (int up = 0; up <= Math.min(10, far); up = up <= 0 ? 1 - up : -up) {
+                int y = gate.getY() + up;
+                boolean open = !column.getBlock(y - 1).isAir();
+                for (int k = 0; k < 5 && open; k++) open = column.getBlock(y + k).isAir();
+                if (open) return new BlockPos(x, y, z);
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private GenerationStub ground(GenerationContext c, int x, int z) {
+        int[] lie = lie(c, x, z);
+        if (lie[1] - lie[0] > 7) return null;                      // too steep to stand on
+        BlockPos centre = new BlockPos(x, (lie[0] + lie[1]) / 2 + at, z);
+        return new GenerationStub(centre, pieces -> pieces.addPiece(new ArenaPiece(arena, centre)));
+    }
+
+    @Nullable
+    private GenerationStub sea(GenerationContext c, int x, int z) {
+        int sea = c.chunkGenerator().getSeaLevel() - 1;
+        if (!Isles.open(c, x, z, arena.out, sea)) return null;
+        BlockPos centre = new BlockPos(x, sea - at, z);
+        return new GenerationStub(centre, pieces -> pieces.addPiece(new ArenaPiece(arena, centre)));
+    }
+
+    /** Not in a volcano, nor in the maze round the Cursed Pyramid. Only Venus and Mars have those. */
+    private boolean clear(GenerationContext c, int x, int z) {
+        if (where == Where.SEA) return true;
+        ChunkPos chunk = new ChunkPos(x >> 4, z >> 4);
+        int far = arena.out + (where == Where.BELOW ? 52 : 8);
+        boolean venus = has(c, "venus_wastelands"), mars = has(c, "martian_wastelands");
+        return !(venus && !VolcanoField.near(c.registryAccess(), c.chunkGenerator(), c.randomState(), c.structureTemplateManager(), c.heightAccessor(), c.seed(), null, chunk, far).isEmpty()
+                || mars && !HoodooField.near(c.registryAccess(), c.chunkGenerator(), c.randomState(), c.heightAccessor(), c.seed(), null, chunk, far).isEmpty());
+    }
+
+    private static boolean has(GenerationContext c, String biome) {
+        return c.biomeSource().possibleBiomes().stream().anyMatch(b -> b.unwrapKey().map(k -> k.location().getNamespace().equals("ad_astra") && k.location().getPath().equals(biome)).orElse(false));
     }
 
     private int height(GenerationContext c, int x, int z) {
-        return c.chunkGenerator().getFirstFreeHeight(x, z, where == Where.SEA_FLOOR ? Heightmap.Types.OCEAN_FLOOR_WG : Heightmap.Types.WORLD_SURFACE_WG, c.heightAccessor(), c.randomState());
+        return c.chunkGenerator().getFirstFreeHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, c.heightAccessor(), c.randomState());
     }
 
     @Override

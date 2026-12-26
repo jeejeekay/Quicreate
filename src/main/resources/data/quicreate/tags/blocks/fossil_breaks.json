@@ -2,29 +2,22 @@
   "replace": false,
   "values": [
     "minecraft:bone_block",
-    "minecraft:calcite",
-    "minecraft:smooth_sandstone",
-    "minecraft:chiseled_sandstone",
-    "minecraft:honeycomb_block",
-    "minecraft:packed_mud",
+    "minecraft:red_sandstone",
+    "minecraft:smooth_red_sandstone",
+    "minecraft:cut_red_sandstone",
+    "minecraft:chiseled_red_sandstone",
+    "minecraft:brown_terracotta",
+    "minecraft:red_sand",
+    "quicreate:mars_sandstone",
+    "quicreate:smooth_mars_sandstone",
+    "quicreate:cut_mars_sandstone",
+    "quicreate:chiseled_mars_sandstone",
     {
-      "id": "alexscaves:limestone",
+      "id": "ad_astra:mars_stone",
       "required": false
     },
     {
-      "id": "alexscaves:smooth_limestone",
-      "required": false
-    },
-    {
-      "id": "alexscaves:limestone_chiseled",
-      "required": false
-    },
-    {
-      "id": "alexscaves:limestone_pillar",
-      "required": false
-    },
-    {
-      "id": "alexscaves:amber",
+      "id": "ad_astra:mars_sand",
       "required": false
     }
   ]

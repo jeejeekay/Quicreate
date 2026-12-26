@@ -1,0 +1,17 @@
+{
+  "type": "quicreate:sinkhole",
+  "config": {
+    "target": "alexscaves:forlorn_hollows",
+    "wall": "ad_astra:mars_stone",
+    "min_radius": 3,
+    "max_radius": 5,
+    "stretch": 1.7,
+    "extra_depth": 48,
+    "funnel_depth": 16,
+    "funnel_width": 6,
+    "slope": 5.0,
+    "tilt": 12.0,
+    "roughness": 2.0,
+    "chance": 40
+  }
+}

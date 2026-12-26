@@ -3,7 +3,7 @@
   "config": {
     "layout": {
       "radius": 300,
-      "plaza_radius": 80,
+      "plaza_radius": 72,
       "slope_width": 8,
       "mound_width": 0,
       "bowl_width": 26,

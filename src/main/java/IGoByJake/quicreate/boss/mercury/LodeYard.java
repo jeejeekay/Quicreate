@@ -25,6 +25,11 @@ public final class LodeYard extends Arena {
     }
 
     @Override
+    protected BlockState bed(int x, int y, int z) {
+        return galena(x, y, z);
+    }
+
+    @Override
     protected BlockState litter() {
         return other("alexscaves:metal_swarf", Blocks.RAW_IRON_BLOCK);
     }

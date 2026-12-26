@@ -38,7 +38,9 @@
       "minecraft:dripstone_cluster",
       "minecraft:pointed_dripstone"
     ],
-    [],
+    [
+      "quicreate:moon_sinkhole"
+    ],
     [
       "quicreate:moon_crater_rare",
       "quicreate:moon_strophar_cave_mushroom",

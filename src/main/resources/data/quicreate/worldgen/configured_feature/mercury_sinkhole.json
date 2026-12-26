@@ -1,0 +1,17 @@
+{
+  "type": "quicreate:sinkhole",
+  "config": {
+    "target": "alexscaves:magnetic_caves",
+    "wall": "ad_astra:mercury_stone",
+    "min_radius": 3,
+    "max_radius": 5,
+    "stretch": 1.7,
+    "extra_depth": 40,
+    "funnel_depth": 8,
+    "funnel_width": 5,
+    "slope": 2.0,
+    "tilt": 5.0,
+    "roughness": 2.0,
+    "chance": 30
+  }
+}
