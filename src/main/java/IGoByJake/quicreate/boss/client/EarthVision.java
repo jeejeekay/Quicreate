@@ -310,7 +310,10 @@ public final class EarthVision {
         PoseStack pose = new PoseStack();                          // the one that comes with this event is the lens, not the way the camera is turned
         pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(event.getCamera().getXRot()));
         pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(event.getCamera().getYRot() + 180));
-        Matrix4f projection = RenderSystem.getProjectionMatrix();
+        // the lens from the event: whoever puts a picture of his own over the world last (a hologram of the Notor in the caves does) leaves a flat one behind
+        Matrix4f projection = event.getProjectionMatrix(), was = RenderSystem.getProjectionMatrix();
+        VertexSorting sorting = RenderSystem.getVertexSorting();
+        RenderSystem.setProjectionMatrix(projection, VertexSorting.DISTANCE_TO_ORIGIN);
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -339,6 +342,7 @@ public final class EarthVision {
         RenderSystem.disableBlend();
         RenderSystem.depthMask(true);
         RenderSystem.enableCull();
+        RenderSystem.setProjectionMatrix(was, sorting);
     }
 
     /** A column comes up as the wave reaches it, or as soon as it has been looked at. */
