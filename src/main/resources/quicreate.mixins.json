@@ -8,7 +8,8 @@
     "CrescentGlideMixin",
     "LanderSoftLandingMixin",
     "MachineDrainMixin",
-    "SkyblockIslesMixin"
+    "SkyblockIslesMixin",
+    "WorldEdgeMixin"
   ],
   "client": [
     "GuideLockedLabelMixin",
