@@ -148,13 +148,7 @@ public final class EarthVision {
         int now = ++run, reach = Math.min(MOST, mc.options.getEffectiveRenderDistance());
         BlockPos at = BlockPos.containing(p.getEyePosition());
         ClientLevel level = mc.level;
-        EYE.execute(() -> {
-            try {
-                look(now, level, at, reach);
-            } catch (RuntimeException e) {                         // a chunk went while it was looked at: the next look finds the rest
-                org.slf4j.LoggerFactory.getLogger("quicreate").debug("earth vision", e);
-            }
-        });
+        EYE.execute(() -> look(now, level, at, reach));
     }
 
     private static void forget() {
@@ -179,7 +173,11 @@ public final class EarthVision {
         for (int[] c : all) {
             if (run != now) return;
             LevelChunk chunk = level.getChunkSource().getChunk(c[0], c[1], ChunkStatus.FULL, false);
-            if (chunk != null) FOUND.add(column(now, chunk, what, at, reach * 16.0, c[2] <= 9));
+            if (chunk != null) try {
+                FOUND.add(column(now, chunk, what, at, reach * 16.0, c[2] <= 9));
+            } catch (RuntimeException e) {                         // it went or changed while it was looked at: the next look finds it
+                complains(chunk.getPos(), e);
+            }
         }
     }
 
@@ -253,8 +251,23 @@ public final class EarthVision {
 
     private static int what(BlockState s) {
         Integer w = WHAT.get(s);
-        if (w == null) WHAT.put(s, w = judge(s));
+        if (w == null) {
+            try {
+                w = judge(s);
+            } catch (RuntimeException | LinkageError e) {          // some other mod's block that will not say what it is without a world round it
+                complains(s, e);
+                w = 0;
+            }
+            WHAT.put(s, w);
+        }
         return w;
+    }
+
+    private static boolean complained;
+
+    private static void complains(Object about, Throwable e) {
+        if (!complained) org.slf4j.LoggerFactory.getLogger("quicreate").warn("Star Nose: left out {}", about, e);
+        complained = true;
     }
 
     private static int judge(BlockState s) {
@@ -435,7 +448,8 @@ public final class EarthVision {
             for (int i = 0; i < motes; i++) {
                 double t = Mth.frac(time * 0.011 + i / (double) motes + (hash & 63) / 64.0), e = t * t * (3 - 2 * t), sway = Math.sin(t * 9 + hash + time * 0.03) * Math.sin(Math.PI * t) * 0.8;
                 Vec3 q = from.add(way.scale(e)).add(side.scale(sway)).add(0, Math.sin(Math.PI * t) * 1.1, 0).subtract(eye);
-                float big = (float) (0.11 * (1 - 0.6 * t)) * (i % 3 == 0 ? 1.5F : 1), a = (float) (Math.min(1, t * 6) * Math.min(1, (1 - t) * 4)) * f * 0.9F;
+                double close = q.length();
+                float big = (float) (0.075 * (1 - 0.5 * t) * Math.min(1, close / 4)) * (i % 3 == 0 ? 1.5F : 1), a = (float) (Math.min(1, t * 6) * Mth.clamp((close - 0.9) / 1.6, 0, 1)) * f;
                 int r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255, al = (int) (255 * a);
                 for (int k = 0; k < 4; k++) {
                     float w = k == 0 || k == 3 ? -big : big, h = k < 2 ? -big : big;

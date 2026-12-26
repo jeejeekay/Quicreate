@@ -204,7 +204,7 @@ public class Chakram extends Entity {
         if (!moon()) return;
         double a = age * 0.3;
         Vec3 f = new Vec3(Math.cos(a), 0, Math.sin(a));
-        out.piece("moonorb", getPosition(partial).add(0, getBbHeight() / 2, 0), f, Pieces.square(f, new Vec3(0.2 * Math.sin(age * 0.2), 1, 0)), 0.42, 0.42, 1);
+        out.piece("moonorb", getPosition(partial).add(0, getBbHeight() / 2, 0), f, Pieces.square(f, new Vec3(0.2 * Math.sin(age * 0.2), 1, 0)), 0.36, 0.36, 1);
     }
 
     @Override

@@ -48,6 +48,7 @@ public final class CrescentFin implements ICurioRenderer {
         ICurioRenderer.rotateIfSneaking(pose, who);
         pose.translate(0, Mth.lerp(s, 0.06F, 0.16F), Mth.lerp(s, 0.17F, 0.2F));
         pose.mulPose(Axis.ZP.rotationDegrees(180));                 // from here up is up
+        pose.mulPose(Axis.XP.rotationDegrees(-20 * s));             // the horns a little off the back, so that whoever flies behind sees a crescent and not a line
         for (int side = 1; side >= -1; side -= 2) {
             pose.pushPose();
             if (side < 0) pose.mulPose(Axis.YP.rotationDegrees(180));
