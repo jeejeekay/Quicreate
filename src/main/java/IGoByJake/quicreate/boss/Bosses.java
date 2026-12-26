@@ -158,6 +158,20 @@ public final class Bosses {
     /** The Wreckhermit's small claw was an engine once, and can be one again: it goes into a first rocket in place of a steel one. */
     public static final RegistryObject<Item> ROCKET_CLAW = ITEMS.register("rocket_claw_remnant", () -> new Item(new Item.Properties().stacksTo(16)));
 
+    // what they leave behind to wear: what each does is in trinket/Trinkets
+    public static final RegistryObject<Item> CRESCENT_FIN = ITEMS.register("crescent_fin", IGoByJake.quicreate.boss.trinket.TrinketItem::make);
+    public static final RegistryObject<Item> STAR_NOSE = ITEMS.register("star_nose", IGoByJake.quicreate.boss.trinket.TrinketItem::make);
+    public static final RegistryObject<Item> STREAMER_GILL = ITEMS.register("streamer_gill", IGoByJake.quicreate.boss.trinket.TrinketItem::make);
+    public static final RegistryObject<Item> POLE_RING = ITEMS.register("pole_ring", IGoByJake.quicreate.boss.trinket.TrinketItem::make);
+
+    /** One edge of the Moonshear's jaws. Two of them and a little moon make the chakram. */
+    public static final RegistryObject<Item> SHEAR_EDGE = ITEMS.register("shear_edge", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE).fireResistant()));
+    public static final RegistryObject<Item> MOON_CHAKRAM = ITEMS.register("moon_chakram", IGoByJake.quicreate.boss.item.ChakramItem::new);
+    public static final RegistryObject<EntityType<IGoByJake.quicreate.boss.entity.Chakram>> CHAKRAM = thing("moon_chakram", IGoByJake.quicreate.boss.entity.Chakram::new, 0.9F, 0.4F, 1);
+
+    /** What the Dredge looked through. An etrionic blast furnace needs one, so nobody has more of those than they have beaten Dredges. */
+    public static final RegistryObject<Item> ORE_LASER_LENS = ITEMS.register("ore_laser_lens", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE).fireResistant()));
+
     public static final RegistryObject<StructureType<ArenaStructure>> ARENA = STRUCTURES.register("boss_arena", () -> () -> ArenaStructure.CODEC);
     public static final RegistryObject<StructureType<LairBelowStructure>> LAIR_BELOW = STRUCTURES.register("lair_below", () -> () -> LairBelowStructure.CODEC);
     public static final RegistryObject<StructureType<Isles.Small>> SMALL_ISLE = STRUCTURES.register("small_isle", () -> () -> Isles.Small.CODEC);
@@ -189,6 +203,7 @@ public final class Bosses {
         MinecraftForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new RatTrades()));
         MinecraftForge.EVENT_BUS.addListener(Bosses::placed);
         MinecraftForge.EVENT_BUS.addListener(DireMole::trodden);
+        MinecraftForge.EVENT_BUS.addListener(FossilBoss::lands);
         MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.boss.earth.Drifting::tick);
         MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.boss.earth.Drifting::slept);
         MinecraftForge.EVENT_BUS.addListener(Bosses::intrudes);

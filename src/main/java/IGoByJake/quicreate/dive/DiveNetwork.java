@@ -11,10 +11,10 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-/** Quicreate's network channel. One message so far: "I dived" (client → server). */
+/** Quicreate's network channel. Two messages, both client → server: "I dived" and "I open the Crescent Fin". */
 public final class DiveNetwork {
 
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(Quicreate.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -24,6 +24,11 @@ public final class DiveNetwork {
     public static void register() {
         CHANNEL.registerMessage(0, DivePacket.class, (msg, buf) -> { }, buf -> new DivePacket(), DiveNetwork::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(1, GlidePacket.class, (msg, buf) -> { }, buf -> new GlidePacket(), (msg, ctx) -> {
+            ServerPlayer player = ctx.get().getSender();
+            if (player != null) ctx.get().enqueueWork(() -> IGoByJake.quicreate.boss.trinket.Glide.start(player));
+            ctx.get().setPacketHandled(true);
+        }, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     private static void handle(DivePacket msg, Supplier<NetworkEvent.Context> ctx) {
@@ -37,6 +42,14 @@ public final class DiveNetwork {
 
     /** Empty: the server works everything out from the player. */
     public static final class DivePacket {
+    }
+
+    /** Empty too. */
+    public static final class GlidePacket {
+    }
+
+    public static void sendGlide() {
+        CHANNEL.sendToServer(new GlidePacket());
     }
 
     static void sendDive() {

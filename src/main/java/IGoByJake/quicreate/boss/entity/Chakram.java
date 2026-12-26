@@ -1,0 +1,232 @@
+package IGoByJake.quicreate.boss.entity;
+
+import IGoByJake.quicreate.boss.Bosses;
+import IGoByJake.quicreate.boss.body.Pieces;
+import IGoByJake.quicreate.boss.item.ChakramItem;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.entity.PartEntity;
+import net.minecraftforge.network.NetworkHooks;
+
+import javax.annotation.Nullable;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * The Moon Chakram in the air. It flies straight and far; every wall, floor or roof it glances off gives it more way to go. The
+ * little moon in its middle goes off on whatever it hits, or where it has no way left, and the empty ring comes back through
+ * anything. No block is ever hurt.
+ */
+public class Chakram extends Entity {
+    /** Blocks a tick on the way out, how far it goes, what each bounce adds to that, and how far from the thrower it ever gets. */
+    private static final double SPEED = 2.0, FAR = 72, MORE = 28, LEASH = 112;
+    private static final int BOUNCES = 16;
+    /** What the little moon does to whom it hits, and to those round about, from next to it to the edge of it. */
+    private static final float HIT = 40, NEAR = 28, EDGE = 12;
+    private static final double BLAST = 5;
+
+    private static final EntityDataAccessor<Boolean> MOON = SynchedEntityData.defineId(Chakram.class, EntityDataSerializers.BOOLEAN);
+    @Nullable
+    private Player owner;
+    private Vec3 way = Vec3.ZERO;
+    private double left = FAR;
+    private int bounces;
+    private double homing = 1.2;
+
+    public Chakram(EntityType<? extends Chakram> type, Level level) {
+        super(type, level);
+        noPhysics = true;
+    }
+
+    public static Chakram fly(Player owner) {
+        Chakram c = Bosses.CHAKRAM.get().create(owner.level());
+        c.owner = owner;
+        c.way = owner.getLookAngle().scale(SPEED);
+        Vec3 at = owner.getEyePosition().add(0, -0.25, 0);
+        c.setPos(at.x, at.y - c.getBbHeight() / 2, at.z);
+        c.setDeltaMovement(c.way);
+        c.faces(c.way);
+        owner.level().addFreshEntity(c);
+        return c;
+    }
+
+    /** The little moon is still in it, so it is on its way out. */
+    public boolean moon() {
+        return entityData.get(MOON);
+    }
+
+    public Vec3 middle() {
+        return position().add(0, getBbHeight() / 2, 0);
+    }
+
+    private void faces(Vec3 v) {
+        setYRot((float) Math.toDegrees(Math.atan2(-v.x, v.z)));
+        setXRot((float) -Math.toDegrees(Math.atan2(v.y, v.horizontalDistance())));
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide) {
+            Vec3 v = getDeltaMovement(), m = middle();
+            for (int i = 0; i < 3; i++) level().addParticle(new Mote(moon() ? i == 0 ? 0xFFFFFF : 0xB7CDF5 : 0x57D6DE, moon() ? 2.6F - i * 0.5F : 1.6F, 7 + i * 2, i == 1 ? Mote.STAR : Mote.PLAIN), true, m.x - v.x * i / 3, m.y - v.y * i / 3, m.z - v.z * i / 3, 0, 0, 0);
+            return;
+        }
+        if (owner == null || !owner.isAlive() || owner.isRemoved() || owner.level() != level() || tickCount > 380) {
+            gone();
+            return;
+        }
+        if (moon()) out();
+        else back();
+    }
+
+    private void out() {
+        Vec3 from = middle(), to = from.add(way);
+        BlockHitResult wall = level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        boolean met = wall.getType() != HitResult.Type.MISS;
+        if (met) to = wall.getLocation();
+        Entity on = null;
+        double nearest = Double.MAX_VALUE;
+        for (Entity e : level().getEntities(this, new AABB(from, to).inflate(0.8), this::may)) {
+            AABB box = e.getBoundingBox().inflate(0.45);
+            Vec3 at = box.contains(from) ? from : box.clip(from, to).orElse(null);
+            if (at == null || at.distanceToSqr(from) >= nearest) continue;
+            nearest = at.distanceToSqr(from);
+            on = e;
+        }
+        if (on != null) {
+            Vec3 at = from.add(way.normalize().scale(Math.sqrt(nearest)));
+            put(at);
+            bursts(at, on);
+            return;
+        }
+        left -= to.distanceTo(from);
+        if (met) {
+            Vec3 n = Vec3.atLowerCornerOf(wall.getDirection().getNormal());
+            way = way.subtract(n.scale(2 * way.dot(n)));
+            to = to.add(n.scale(0.15));
+            left += MORE;
+            Harm.burst(level(), new Mote(0xB8FBFF, 2.2F, 9, Mote.SHARD), to, 8, 0.15, 0.22);
+            level().playSound(null, to.x, to.y, to.z, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 1.4F, 1 + 0.06F * bounces);
+            level().playSound(null, to.x, to.y, to.z, SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.5F, 1.8F);
+            bounces++;
+        }
+        put(to);
+        setDeltaMovement(way);
+        faces(way);
+        if (left <= 0 || bounces > BOUNCES || to.distanceTo(owner.position()) > LEASH) bursts(to, null);
+    }
+
+    /** Through anything, faster and faster. */
+    private void back() {
+        Vec3 m = middle(), d = owner.position().add(0, owner.getBbHeight() * 0.6, 0).subtract(m);
+        homing = Math.min(3.4, homing + 0.22);
+        if (d.length() < homing + 0.8) {
+            level().playSound(null, owner.getX(), owner.getY(), owner.getZ(), SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 0.8F, 1.5F);
+            gone();
+            return;
+        }
+        Vec3 v = d.normalize().scale(homing);
+        put(m.add(v));
+        setDeltaMovement(v);
+        faces(v);
+    }
+
+    private void put(Vec3 middle) {
+        setPos(middle.x, middle.y - getBbHeight() / 2, middle.z);
+    }
+
+    private void gone() {
+        if (owner != null) ChakramItem.back(owner, getId());
+        discard();
+    }
+
+    /** Anything that lives, or a part of it, and is not the thrower's own. */
+    private boolean may(Entity e) {
+        return root(e) instanceof LivingEntity l && owner != null && !l.isSpectator() && GroundSpike.foe(owner, l) && !(l instanceof Player p && !owner.canHarmPlayer(p));
+    }
+
+    private static Entity root(Entity e) {
+        return e instanceof PartEntity<?> p ? p.getParent() : e;
+    }
+
+    private void bursts(Vec3 at, @Nullable Entity on) {
+        entityData.set(MOON, false);
+        Map<Entity, Entity> struck = new HashMap<>();                  // whom, and by which of their parts
+        if (on != null) struck.put(root(on), on);
+        for (Entity e : level().getEntities(this, AABB.ofSize(at, BLAST * 2, BLAST * 2, BLAST * 2), this::may)) {
+            if (away(e, at) > BLAST) continue;
+            struck.merge(root(e), e, (a, b) -> a == on || away(a, at) <= away(b, at) ? a : b);
+        }
+        struck.forEach((who, part) -> {
+            double t = away(part, at) / BLAST;
+            who.invulnerableTime = 0;
+            if (!part.hurt(damageSources().explosion(this, owner), part == on ? HIT : (float) (NEAR + (EDGE - NEAR) * t)) || !(who instanceof LivingEntity l)) return;
+            Vec3 push = who.position().add(0, 0.6, 0).subtract(at).normalize();
+            l.knockback(0.9 * (1 - 0.6 * t), -push.x, -push.z);
+        });
+        Harm.burst(level(), new Mote(0xFFFFFF, 6, 6, Mote.STAR), at, 6, 0.3, 0.1);
+        Harm.burst(level(), new Mote(0xB7CDF5, 4, 14, Mote.PUFF), at, 26, 0.5, 0.35);
+        Harm.burst(level(), new Mote(0x57D6DE, 2.6F, 18, Mote.SHARD), at, 22, 0.4, 0.5);
+        Harm.burst(level(), new Mote(0xE7B8E0, 2.2F, 22, Mote.EMBER), at, 14, 0.4, 0.4);
+        if (level() instanceof ServerLevel l) l.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 4, 1.1, 1.1, 1.1, 0);
+        level().playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 2.2F, 1.35F);
+        level().playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 2, 0.7F);
+    }
+
+    /** From here to the nearest side of its box. */
+    private static double away(Entity e, Vec3 at) {
+        AABB b = e.getBoundingBox();
+        double x = Math.max(0, Math.max(b.minX - at.x, at.x - b.maxX)), y = Math.max(0, Math.max(b.minY - at.y, at.y - b.maxY)), z = Math.max(0, Math.max(b.minZ - at.z, at.z - b.maxZ));
+        return Math.sqrt(x * x + y * y + z * z);
+    }
+
+    /** Only the little moon; the ring round it is drawn by its renderer. */
+    public void draw(float partial, float age, Pieces.Sink out) {
+        if (!moon()) return;
+        double a = age * 0.3;
+        Vec3 f = new Vec3(Math.cos(a), 0, Math.sin(a));
+        out.piece("moonorb", getPosition(partial).add(0, getBbHeight() / 2, 0), f, Pieces.square(f, new Vec3(0.2 * Math.sin(age * 0.2), 1, 0)), 0.42, 0.42, 1);
+    }
+
+    @Override
+    public boolean shouldRenderAtSqrDistance(double d) {
+        return d < 160 * 160;
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        entityData.define(MOON, true);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag tag) {
+    }
+
+    @Override
+    protected void addAdditionalSaveData(CompoundTag tag) {
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getAddEntityPacket() {
+        return NetworkHooks.getEntitySpawningPacket(this);
+    }
+}

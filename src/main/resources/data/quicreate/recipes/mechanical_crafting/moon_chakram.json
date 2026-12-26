@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "key": {
+    "D": {
+      "item": "ad_astra:desh_plate"
+    },
+    "A": {
+      "item": "quicreate:amethyst_circuit"
+    },
+    "S": {
+      "item": "quicreate:shear_edge"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "E": {
+      "item": "ad_astra:etrionic_core"
+    }
+  },
+  "pattern": [
+    " DDD ",
+    "DASAD",
+    "DPEPD",
+    "DASAD",
+    " DDD "
+  ],
+  "result": {
+    "count": 1,
+    "item": "quicreate:moon_chakram"
+  }
+}

@@ -23,8 +23,9 @@ import java.util.List;
 @JeiPlugin
 public class HiddenItemsJeiPlugin implements IModPlugin {
 
-    /** Ad Astra's iron plate: Create's iron sheet does its job everywhere in the pack. */
-    private static final List<ResourceLocation> REPLACED = List.of(new ResourceLocation("ad_astra", "iron_plate"));
+    /** Ad Astra's iron plate: Create's iron sheet does its job everywhere in the pack. Its fluid pipes and water pump: they move fluids by themselves, and that is what Create's pipes and pumps are for. */
+    private static final List<ResourceLocation> REPLACED = List.of(new ResourceLocation("ad_astra", "iron_plate"), new ResourceLocation("ad_astra", "desh_fluid_pipe"),
+            new ResourceLocation("ad_astra", "ostrum_fluid_pipe"), new ResourceLocation("ad_astra", "fluid_pipe_duct"), new ResourceLocation("ad_astra", "water_pump"));
 
     @Override
     public ResourceLocation getPluginUid() {

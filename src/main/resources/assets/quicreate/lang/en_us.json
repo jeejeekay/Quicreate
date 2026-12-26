@@ -208,5 +208,19 @@
   "advancements.quicreate.boss.cheese.title": "The Moon Is Made Of",
   "advancements.quicreate.boss.cheese.description": "End a fight with a block of cheese",
   "item.quicreate.rocket_claw_remnant": "Rocket Claw Remnant",
-  "item.quicreate.air_shell": "Air Shell"
+  "item.quicreate.air_shell": "Air Shell",
+  "item.quicreate.crescent_fin": "Crescent Fin",
+  "item.quicreate.crescent_fin.desc": "Allows you to glide, but not with rockets",
+  "item.quicreate.star_nose": "Star Nose",
+  "item.quicreate.star_nose.desc": "Sneak to see ores and structures underground",
+  "item.quicreate.streamer_gill": "Streamer Gill",
+  "item.quicreate.streamer_gill.desc": "Slowly regenerates health",
+  "item.quicreate.pole_ring": "Pole Ring",
+  "item.quicreate.pole_ring.desc": "Attracts nearby items unless you sneak",
+  "item.quicreate.shear_edge": "Shear Edge",
+  "item.quicreate.moon_chakram": "Moon Chakram",
+  "item.quicreate.moon_chakram.desc": "Explodes on hit or at full range, then returns",
+  "item.quicreate.moon_chakram.desc2": "Bouncing off blocks extends its range",
+  "entity.quicreate.moon_chakram": "Moon Chakram",
+  "item.quicreate.ore_laser_lens": "Ore Laser Lens"
 }

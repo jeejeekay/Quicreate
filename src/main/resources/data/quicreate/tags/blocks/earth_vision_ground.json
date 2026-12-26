@@ -1,0 +1,239 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:overworld_carver_replaceables",
+    "#minecraft:nether_carver_replaceables",
+    "#minecraft:base_stone_overworld",
+    "#minecraft:base_stone_nether",
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "#minecraft:terracotta",
+    "#minecraft:leaves",
+    "#minecraft:logs",
+    "#minecraft:ice",
+    "#minecraft:snow",
+    "#minecraft:nylium",
+    "#minecraft:wart_blocks",
+    "#minecraft:coral_blocks",
+    "#minecraft:corals",
+    "#minecraft:wall_corals",
+    "minecraft:bedrock",
+    "minecraft:obsidian",
+    "minecraft:magma_block",
+    "minecraft:glowstone",
+    "minecraft:shroomlight",
+    "minecraft:basalt",
+    "minecraft:smooth_basalt",
+    "minecraft:blackstone",
+    "minecraft:gravel",
+    "minecraft:clay",
+    "minecraft:soul_sand",
+    "minecraft:soul_soil",
+    "minecraft:end_stone",
+    "minecraft:calcite",
+    "minecraft:tuff",
+    "minecraft:dripstone_block",
+    "minecraft:amethyst_block",
+    "minecraft:budding_amethyst",
+    "minecraft:sculk",
+    "minecraft:sculk_vein",
+    "minecraft:sculk_catalyst",
+    "minecraft:sculk_sensor",
+    "minecraft:sculk_shrieker",
+    "minecraft:moss_block",
+    "minecraft:moss_carpet",
+    "minecraft:mushroom_stem",
+    "minecraft:brown_mushroom_block",
+    "minecraft:red_mushroom_block",
+    "minecraft:cactus",
+    "minecraft:bamboo",
+    "minecraft:chorus_plant",
+    "minecraft:chorus_flower",
+    "minecraft:cocoa",
+    "minecraft:lily_pad",
+    {
+      "id": "ad_astra:moon_stone",
+      "required": false
+    },
+    {
+      "id": "ad_astra:moon_sand",
+      "required": false
+    },
+    {
+      "id": "ad_astra:moon_deepslate",
+      "required": false
+    },
+    {
+      "id": "ad_astra:mars_stone",
+      "required": false
+    },
+    {
+      "id": "ad_astra:mars_sand",
+      "required": false
+    },
+    {
+      "id": "ad_astra:venus_stone",
+      "required": false
+    },
+    {
+      "id": "ad_astra:venus_sand",
+      "required": false
+    },
+    {
+      "id": "ad_astra:infernal_spire_block",
+      "required": false
+    },
+    {
+      "id": "ad_astra:mercury_stone",
+      "required": false
+    },
+    {
+      "id": "ad_astra:glacio_stone",
+      "required": false
+    },
+    {
+      "id": "ad_astra:permafrost",
+      "required": false
+    },
+    {
+      "id": "ad_astra:conglomerate",
+      "required": false
+    },
+    {
+      "id": "ad_astra:sky_stone",
+      "required": false
+    },
+    {
+      "id": "ad_astra:venus_sandstone",
+      "required": false
+    },
+    {
+      "id": "#alexscaves:primordial_caves_base_blocks",
+      "required": false
+    },
+    {
+      "id": "#alexscaves:magnetic_caves_base_blocks",
+      "required": false
+    },
+    {
+      "id": "#alexscaves:volcano_blocks",
+      "required": false
+    },
+    {
+      "id": "#alexscaves:galena_gen_replaceables",
+      "required": false
+    },
+    {
+      "id": "#alexscaves:radrock_gen_replaceables",
+      "required": false
+    },
+    {
+      "id": "#alexscaves:trench_generation_ignores",
+      "required": false
+    },
+    {
+      "id": "#alexscaves:rock_candies",
+      "required": false
+    },
+    {
+      "id": "alexscaves:guanostone",
+      "required": false
+    },
+    {
+      "id": "alexscaves:guano_block",
+      "required": false
+    },
+    {
+      "id": "alexscaves:coprolith",
+      "required": false
+    },
+    {
+      "id": "alexscaves:radrock",
+      "required": false
+    },
+    {
+      "id": "alexscaves:acidic_radrock",
+      "required": false
+    },
+    {
+      "id": "alexscaves:geothermal_vent",
+      "required": false
+    },
+    {
+      "id": "alexscaves:limestone",
+      "required": false
+    },
+    {
+      "id": "alexscaves:galena",
+      "required": false
+    },
+    {
+      "id": "alexscaves:packed_galena",
+      "required": false
+    },
+    {
+      "id": "alexscaves:galena_spire",
+      "required": false
+    },
+    {
+      "id": "alexscaves:energized_galena_neutral",
+      "required": false
+    },
+    {
+      "id": "alexscaves:energized_galena_azure",
+      "required": false
+    },
+    {
+      "id": "alexscaves:energized_galena_scarlet",
+      "required": false
+    },
+    {
+      "id": "alexscaves:abyssmarine",
+      "required": false
+    },
+    {
+      "id": "alexscaves:muck",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sulfur",
+      "required": false
+    },
+    {
+      "id": "alexscaves:flood_basalt",
+      "required": false
+    },
+    {
+      "id": "alexscaves:amber",
+      "required": false
+    },
+    {
+      "id": "alexscaves:peering_coprolith",
+      "required": false
+    },
+    {
+      "id": "alexscaves:primal_magma",
+      "required": false
+    },
+    {
+      "id": "alexscaves:fissure_primal_magma",
+      "required": false
+    },
+    {
+      "id": "alexscaves:ambersol",
+      "required": false
+    },
+    {
+      "id": "alexscaves:ambersol_light",
+      "required": false
+    },
+    {
+      "id": "alexscaves:guano_layer",
+      "required": false
+    },
+    {
+      "id": "alexscaves:porous_coprolith",
+      "required": false
+    }
+  ]
+}

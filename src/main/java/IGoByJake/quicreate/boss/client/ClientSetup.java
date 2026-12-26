@@ -72,6 +72,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(Bosses.MIRAGE.get(), MirageRenderer::new);
         event.registerEntityRenderer(Bosses.SHOT.get(), ThingRenderers::shot);
         event.registerEntityRenderer(Bosses.PROP.get(), ThingRenderers::prop);
+        event.registerEntityRenderer(Bosses.CHAKRAM.get(), ChakramRenderer::new);
         event.registerEntityRenderer(Bosses.CRITTER.get(), ThingRenderers::critter);
         event.registerEntityRenderer(Bosses.FIELD.get(), ThingRenderers.Fields::new);
         event.registerEntityRenderer(Bosses.RAY.get(), ThingRenderers.Rays::new);

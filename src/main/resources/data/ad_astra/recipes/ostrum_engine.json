@@ -14,7 +14,7 @@
       "item": "quicreate:ancient_metal_circuit"
     },
     "C": {
-      "item": "ad_astra:ostrum_fluid_pipe"
+      "item": "create:fluid_pipe"
     },
     "D": {
       "item": "ad_astra:engine_frame"

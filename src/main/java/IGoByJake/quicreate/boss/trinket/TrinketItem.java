@@ -1,0 +1,44 @@
+package IGoByJake.quicreate.boss.trinket;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.fml.ModList;
+import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.type.capability.ICurioItem;
+
+import javax.annotation.Nullable;
+import java.util.List;
+
+/** Something a boss leaves behind that does one thing, always, as long as it is worn (Curios slots). What it does is in {@link Trinkets}. */
+public class TrinketItem extends Item {
+    protected TrinketItem() {
+        super(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
+    }
+
+    /** Without Curios it is only something to look at, but the game still starts. */
+    public static Item make() {
+        return ModList.get().isLoaded("curios") ? Worn.make() : new TrinketItem();
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
+        lines.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.DARK_GREEN));
+    }
+
+    /** A click with it in the hand puts it on. A class of its own, so that Curios is only touched when it is there. */
+    private static final class Worn extends TrinketItem implements ICurioItem {
+        static Item make() {
+            return new Worn();
+        }
+
+        @Override
+        public boolean canEquipFromUse(SlotContext slot, ItemStack stack) {
+            return true;
+        }
+    }
+}

@@ -14,7 +14,7 @@
       "item": "quicreate:amethyst_circuit"
     },
     "C": {
-      "item": "ad_astra:desh_fluid_pipe"
+      "item": "create:fluid_pipe"
     },
     "D": {
       "item": "ad_astra:engine_frame"

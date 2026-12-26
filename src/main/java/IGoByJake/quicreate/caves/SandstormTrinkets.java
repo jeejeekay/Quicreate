@@ -42,7 +42,8 @@ public final class SandstormTrinkets {
         return wears(entity, s -> s.is(CaveContent.ENCHANTED_NECKLACE.get()));
     }
 
-    private static boolean wears(LivingEntity entity, Predicate<ItemStack> test) {
+    /** Is something like that in one of its Curios slots? */
+    public static boolean wears(LivingEntity entity, Predicate<ItemStack> test) {
         return entity != null && ModList.get().isLoaded("curios") && CuriosHook.wears(entity, test);
     }
 

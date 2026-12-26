@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "quicreate:item/moon_chakram"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "quicreate:out": 1
+      },
+      "model": "quicreate:item/moon_chakram_out"
+    }
+  ]
+}

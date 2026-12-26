@@ -464,6 +464,7 @@ public class FossilBoss extends BeastBoss {
     @Override
     public void tick() {
         super.tick();
+        if (loose(0) > (doing("wake") ? 0.3 : 0.6) && !isRemoved()) springs();
         if (doing("breath") && stage() == BossMove.Stage.WINDUP) tugs(e -> {                // and draws them in with it
             Vec3 d = position().subtract(e.position()).multiply(1, 0, 1);
             return d.length() > 14 || d.length() < 3 || d.normalize().dot(forward()) > -0.5 ? null : d.normalize().scale(e.onGround() ? 0.06 : 0.025);
@@ -479,6 +480,46 @@ public class FossilBoss extends BeastBoss {
             Vec3 from = mouth.add(forward().yRot((random.nextFloat() - 0.5F) * 1.5F).scale(5 + random.nextDouble() * 8)).add(0, random.nextDouble() * 2 - 1.8, 0), v = mouth.subtract(from).scale(0.09);
             level().addParticle(ParticleTypes.CLOUD, from.x, from.y, from.z, v.x, v.y, v.z);
         }
+    }
+
+    // ------------------------------------------------------------------ a soft landing
+
+    /** Until when, in its own world's time, somebody it has bounced lands softly. */
+    private static final java.util.Map<LivingEntity, Long> SOFT = new java.util.WeakHashMap<>();
+
+    /** As a heap it is a bed of bones: whoever falls on it is not hurt, and is flung up and off it again. A player's own game moves the player, the server everybody else. */
+    private void springs() {
+        net.minecraft.world.phys.AABB heap = new net.minecraft.world.phys.AABB(getX() - 2.7, getY(), getZ() - 2.7, getX() + 2.7, getY() + 2.1, getZ() + 2.7);
+        for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, heap.inflate(1.2, 0, 1.2).expandTowards(0, 5, 0), e -> e != this && !(e instanceof PhasedBoss) && e.isAlive() && !e.isSpectator())) {
+            boolean player = e instanceof Player;
+            if (!level().isClientSide) {                                     // near enough: from here on nothing it has fallen counts
+                if (e.fallDistance > 1.5F || SOFT.getOrDefault(e, 0L) > level().getGameTime()) {
+                    SOFT.put(e, level().getGameTime() + 100);
+                    e.resetFallDistance();
+                }
+                if (player) continue;
+            } else if (!player || !((Player) e).isLocalPlayer()) continue;
+            Vec3 v = e.getDeltaMovement();
+            if (v.y > -0.3 || !e.getBoundingBox().expandTowards(v).intersects(heap)) continue;
+            Vec3 off = e.position().subtract(position()).multiply(1, 0, 1);
+            off = off.lengthSqr() < 0.04 ? forward().scale(0.32) : off.normalize().scale(0.28);
+            e.setDeltaMovement(v.x * 0.5 + off.x, Mth.clamp(-v.y * 0.75, 0.5, 1.15), v.z * 0.5 + off.z);
+            e.resetFallDistance();
+            e.hasImpulse = true;
+            if (!player) e.hurtMarked = true;
+            level().playSound(level().isClientSide ? (Player) e : null, e.getX(), getY() + 1, e.getZ(), net.minecraft.sounds.SoundEvents.BONE_BLOCK_FALL, net.minecraft.sounds.SoundSource.NEUTRAL, 1.6F, 0.7F);
+            level().playSound(level().isClientSide ? (Player) e : null, e.getX(), getY() + 1, e.getZ(), net.minecraft.sounds.SoundEvents.SLIME_BLOCK_FALL, net.minecraft.sounds.SoundSource.NEUTRAL, 1, 0.8F);
+            if (level().isClientSide) for (int i = 0; i < 14; i++) level().addParticle(new Mote(i % 3 == 0 ? 0xE8DCC0 : 0xB8A07A, 3, 16, Mote.PUFF), e.getX() + random.nextGaussian(), getY() + 1.4, e.getZ() + random.nextGaussian(), random.nextGaussian() * 0.08, 0.1, random.nextGaussian() * 0.08);
+            else IGoByJake.quicreate.boss.entity.Harm.burst(level(), new Mote(0xB8A07A, 3, 16, Mote.PUFF), new Vec3(e.getX(), getY() + 1.4, e.getZ()), 14, 0.8, 0.08);
+        }
+    }
+
+    /** Off the heap and down beside it: that does not hurt either. */
+    public static void lands(net.minecraftforge.event.entity.living.LivingFallEvent event) {
+        Long until = SOFT.get(event.getEntity());
+        if (until == null || event.getEntity().level().isClientSide) return;
+        if (until > event.getEntity().level().getGameTime()) event.setCanceled(true);
+        else SOFT.remove(event.getEntity());
     }
 
     // ------------------------------------------------------------------ entity plumbing
