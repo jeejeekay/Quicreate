@@ -1,0 +1,22 @@
+{
+  "parent": "quicreate:boss/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:yellow_glazed_terracotta"
+    },
+    "title": {
+      "translate": "advancements.quicreate.boss.cheese.title"
+    },
+    "description": {
+      "translate": "advancements.quicreate.boss.cheese.description"
+    },
+    "frame": "goal",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

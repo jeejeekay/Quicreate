@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:basalt",
+    "minecraft:smooth_basalt",
+    "minecraft:polished_basalt",
+    "minecraft:blackstone",
+    "minecraft:magma_block",
+    "minecraft:polished_blackstone"
+  ]
+}

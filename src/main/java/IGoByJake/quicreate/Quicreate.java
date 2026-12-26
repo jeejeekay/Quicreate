@@ -43,6 +43,8 @@ public class Quicreate {
     IGoByJake.quicreate.fabricator.FabricatorContent.register(modEventBus);
     net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
             () -> () -> IGoByJake.quicreate.client.CaveClient.init(modEventBus));
+    // The bosses, their lairs and what comes with them
+    IGoByJake.quicreate.boss.Bosses.register(modEventBus);
     // Quicreate omelettes (amethyst crab, blessed crab, moon cheese)
     IGoByJake.quicreate.food.QuicreateFoods.register(modEventBus);
     // guide book progress: the "quicreate:has_items" advancement trigger

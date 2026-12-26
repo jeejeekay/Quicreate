@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#quicreate:has_loose_toxolotls",
+  "spawners": {
+    "type": "quicreate:young_toxolotl",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

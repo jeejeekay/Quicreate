@@ -172,6 +172,19 @@
       "id": "mowziesmobs:sculptor",
       "required": false
     },
-    "#quicreate:planet_natives"
+    "#quicreate:planet_natives",
+    "quicreate:boss_critter",
+    "quicreate:young_toxolotl",
+    "quicreate:dire_mole",
+    "quicreate:moonshear",
+    "quicreate:crescent_ray",
+    "quicreate:toxolotl",
+    "quicreate:ferrox_azur",
+    "quicreate:driftback",
+    "quicreate:wreckhermit",
+    "quicreate:rat_king",
+    "quicreate:sculk_rat",
+    "quicreate:dredge",
+    "quicreate:captive_fossil"
   ]
 }

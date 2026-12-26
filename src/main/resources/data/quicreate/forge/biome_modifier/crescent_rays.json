@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#quicreate:has_crescent_rays",
+  "spawners": {
+    "type": "quicreate:crescent_ray",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

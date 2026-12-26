@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "quicreate:block/bone_gate"
+    },
+    "open=true": {
+      "model": "quicreate:block/bone_gate_open"
+    }
+  }
+}

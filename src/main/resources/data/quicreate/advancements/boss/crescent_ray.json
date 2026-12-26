@@ -1,0 +1,27 @@
+{
+  "parent": "quicreate:boss/root",
+  "display": {
+    "icon": {
+      "item": "quicreate:crescent_ray_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.quicreate.boss.crescent_ray.title"
+    },
+    "description": {
+      "translate": "advancements.quicreate.boss.crescent_ray.description"
+    },
+    "frame": "challenge",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "quicreate:crescent_ray"
+        }
+      }
+    }
+  }
+}

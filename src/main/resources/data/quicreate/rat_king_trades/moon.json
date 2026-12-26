@@ -1,0 +1,125 @@
+{
+  "trades": [
+    {
+      "cost": {
+        "item": "ad_astra:cheese",
+        "else": "minecraft:honeycomb",
+        "count": 6
+      },
+      "result": {
+        "item": "minecraft:echo_shard",
+        "count": 2
+      }
+    },
+    {
+      "cost": {
+        "item": "ad_astra:cheese",
+        "else": "minecraft:honeycomb",
+        "count": 4
+      },
+      "result": {
+        "item": "ad_astra:ice_shard",
+        "count": 8
+      }
+    },
+    {
+      "cost": {
+        "item": "ad_astra:cheese",
+        "else": "minecraft:honeycomb",
+        "count": 12
+      },
+      "result": {
+        "item": "ad_astra:desh_ingot",
+        "count": 3
+      }
+    },
+    {
+      "cost": {
+        "item": "ad_astra:cheese",
+        "else": "minecraft:honeycomb",
+        "count": 4
+      },
+      "result": {
+        "item": "minecraft:amethyst_shard",
+        "count": 16
+      }
+    },
+    {
+      "cost": {
+        "item": "ad_astra:cheese",
+        "else": "minecraft:honeycomb",
+        "count": 6
+      },
+      "result": {
+        "item": "minecraft:ender_pearl",
+        "count": 4
+      }
+    },
+    {
+      "cost": {
+        "item": "ad_astra:cheese",
+        "else": "minecraft:honeycomb",
+        "count": 4
+      },
+      "result": {
+        "item": "minecraft:sculk",
+        "count": 16
+      }
+    },
+    {
+      "cost": {
+        "item": "ad_astra:cheese",
+        "else": "minecraft:honeycomb",
+        "count": 10
+      },
+      "result": {
+        "item": "minecraft:sculk_sensor",
+        "count": 1
+      }
+    },
+    {
+      "cost": {
+        "item": "ad_astra:cheese",
+        "else": "minecraft:honeycomb",
+        "count": 20
+      },
+      "result": {
+        "item": "minecraft:sculk_shrieker",
+        "count": 1
+      }
+    },
+    {
+      "cost": {
+        "item": "ad_astra:cheese",
+        "else": "minecraft:honeycomb",
+        "count": 16
+      },
+      "result": {
+        "item": "minecraft:sculk_catalyst",
+        "count": 1
+      }
+    },
+    {
+      "cost": {
+        "item": "ad_astra:cheese",
+        "else": "minecraft:honeycomb",
+        "count": 48
+      },
+      "result": {
+        "item": "minecraft:recovery_compass",
+        "count": 1
+      }
+    },
+    {
+      "cost": {
+        "item": "ad_astra:cheese",
+        "else": "minecraft:honeycomb",
+        "count": 8
+      },
+      "result": {
+        "item": "quicreate:rat_hoard",
+        "count": 1
+      }
+    }
+  ]
+}

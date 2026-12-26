@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "quicreate:lode_yard",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 30,
+    "separation": 12,
+    "salt": 733901825
+  }
+}

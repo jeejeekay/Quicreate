@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "#quicreate:bosses",
+    "quicreate:young_toxolotl",
+    "quicreate:sculk_rat",
+    "quicreate:crescent_reflection",
+    "quicreate:boss_critter",
+    "quicreate:boss_shot",
+    "quicreate:boss_mark",
+    "quicreate:boss_beam",
+    "quicreate:boss_prop",
+    "quicreate:boss_slag",
+    "quicreate:boss_shard",
+    "quicreate:boss_spike"
+  ]
+}

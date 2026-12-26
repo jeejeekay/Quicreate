@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "quicreate:rat_hoard",
+    "minecraft:raw_copper_block",
+    "minecraft:barrel",
+    "minecraft:amethyst_block",
+    "minecraft:packed_mud",
+    "minecraft:sculk"
+  ]
+}

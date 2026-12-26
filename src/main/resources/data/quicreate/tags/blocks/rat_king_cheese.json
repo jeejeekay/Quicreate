@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ad_astra:cheese_block",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/cheese",
+      "required": false
+    },
+    {
+      "id": "#forge:cheese_blocks",
+      "required": false
+    }
+  ]
+}

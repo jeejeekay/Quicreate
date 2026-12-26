@@ -1,0 +1,27 @@
+{
+  "parent": "quicreate:boss/root",
+  "display": {
+    "icon": {
+      "item": "quicreate:captive_fossil_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.quicreate.boss.win.title"
+    },
+    "description": {
+      "translate": "advancements.quicreate.boss.win.description"
+    },
+    "frame": "challenge",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "quicreate:captive_fossil"
+        }
+      }
+    }
+  }
+}

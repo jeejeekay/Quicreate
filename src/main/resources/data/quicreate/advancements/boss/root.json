@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "item": "quicreate:captive_fossil_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.quicreate.boss.root.title"
+    },
+    "description": {
+      "translate": "advancements.quicreate.boss.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/bone_block_side.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": {
+          "type": "#quicreate:bosses"
+        }
+      }
+    }
+  }
+}

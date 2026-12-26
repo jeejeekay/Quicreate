@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "echo=false": {
+      "model": "quicreate:block/rat_hoard"
+    },
+    "echo=true": {
+      "model": "quicreate:block/rat_hoard_echo"
+    }
+  }
+}
