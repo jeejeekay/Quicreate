@@ -107,7 +107,7 @@ public class Chakram extends Entity {
         for (int i = 0; i < 10; i++) {
             double t = tickCount - i / 10.0, a = t * 0.9 + i % 2 * Math.PI;
             Vec3 p = m.subtract(v.scale(i / 10.0)).add(l.scale(Math.cos(a) * 0.75)).add(u.scale(Math.sin(a) * 0.75));
-            level().addParticle(new Mote(rainbow(t), 1.25F, 10, Mote.EXACT), true, p.x, p.y, p.z, 0, 0, 0);
+            level().addParticle(new Mote(rainbow(t * 2.6), 1.25F, 10, Mote.EXACT), true, p.x, p.y, p.z, 0, 0, 0);
         }
     }
 

@@ -727,10 +727,13 @@ public class Wreckhermit extends Quarry {
             return boss.floor(at[leg].lerp(at[leg + 1], p)).add(0, 0.4, 0);
         }
 
-        /** It turns with its own water, head first. Both take a moment to come round, so they are given a little of what is to come. */
+        /** It turns with its own water: the body slowly, on its way to where that will be, and the head points along it. That takes a moment to come round, so it is asked for more the farther it is off. */
         private void faces(Vec3 body, Vec3 head, float most) {
             boss.turnTo(body, most);
-            boss.lookAt = head;
+            Vec3 to = head.subtract(mouth()), way = boss.body.now.headWay;
+            double at = Math.atan2(to.z, to.x), off = Mth.wrapDegrees(Math.toDegrees(at - Math.atan2(way.z, way.x)));
+            at += Math.toRadians(Mth.clamp(off * 1.5, -70, 70));
+            boss.lookAt = boss.position().add(Math.cos(at) * 10, 0, Math.sin(at) * 10);
         }
 
         private void stroke(int leg, int ticks) {
@@ -788,7 +791,7 @@ public class Wreckhermit extends Quarry {
             }
             Vec3 way = boss.body.now.headWay, to = on.subtract(mouth());
             astray = Math.toDegrees(Math.atan2(way.z * to.x - way.x * to.z, way.x * to.x + way.z * to.z));
-            faces(falls(t + 4), falls(t + 3), 7);
+            faces(falls(t + 8), falls(t + 1), 7);
             for (int i = 0; i < 3; i++) freezes(before.lerp(on, i / 3.0), 2.1);
             if (t % 5 == 3 && on.distanceTo(before) > 0.3) lump(boss.floor(on.add((boss.random.nextDouble() - 0.5) * 2.4, 0, (boss.random.nextDouble() - 0.5) * 2.4)));
             before = on;
