@@ -44,6 +44,8 @@ import javax.annotation.Nullable;
 public final class Drifting extends SavedData {
     /** How far from where the world begins, how often it looks, and how long it stays and stays away: all in ticks but the first. */
     private static final int NEAR = 80, FAR = 128, EVERY = 40, DAY = 24000;
+    /** How much open water it wants round it. */
+    private static final int ROOM = 9;
     /** Nobody nearer than this may be about; from beyond the other nobody sees it. */
     private static final int CLOSE = 48, SIGHT = 230;
     private static final ResourceKey<Structure> SHOALS = ResourceKey.create(Registries.STRUCTURE, Bosses.id("wreck_shoals_near"));
@@ -99,10 +101,10 @@ public final class Drifting extends SavedData {
             if (next != null) holds(l, next, true);
             return;
         }
-        if (!here(l, next, isle.out)) return;
+        if (!here(l, next, isle.out + ROOM)) return;
         BlockPos c = next;
         next = null;
-        if (open(l, c, isle.out) && unseen(l, c)) {
+        if (open(l, c, isle.out + ROOM) && unseen(l, c)) {
             isle.rises(l, c);
             at = c;
             wait(l, 1.5, 3);
@@ -176,7 +178,7 @@ public final class Drifting extends SavedData {
     }
 
     private static void holds(ServerLevel l, BlockPos c, boolean on) {
-        int out = Arenas.SHOALS.out;
+        int out = Arenas.ISLE.out + ROOM;
         for (int x = c.getX() - out >> 4; x <= c.getX() + out >> 4; x++) for (int z = c.getZ() - out >> 4; z <= c.getZ() + out >> 4; z++) l.setChunkForced(x, z, on);
     }
 
@@ -225,7 +227,7 @@ public final class Drifting extends SavedData {
         }
         if (l.getGameTime() % 200 != 0) return;
         BlockPos c = spot(l, Arenas.SHOALS);
-        if (c == null || !here(l, c, Arenas.SHOALS.out) || !open(l, c, Arenas.SHOALS.out)) return;
+        if (c == null || !here(l, c, Arenas.SHOALS.out + ROOM) || !open(l, c, Arenas.SHOALS.out + ROOM)) return;
         Arenas.SHOALS.rises(l, c);
         shoals = true;
         setDirty();
