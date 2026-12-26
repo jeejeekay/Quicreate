@@ -86,7 +86,7 @@ public abstract class Arena {
         for (int x = -out - 1; x <= out + 1; x++) for (int z = -out - 1; z <= out + 1; z++) {
             double r = Math.sqrt(x * x + z * z);
             if (r > out + 1) continue;
-            for (int y = deep - 1; y <= sea; y++) if ((y == deep - 1 || r > out - 0.5) && level.getBlockState(p.setWithOffset(centre, x, y, z)).isAir()) level.setBlock(p, Blocks.SANDSTONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            for (int y = deep - 1; y <= sea; y++) if ((y == deep - 1 || r > out - 0.5) && level.getBlockState(p.setWithOffset(centre, x, y, z)).isAir()) level.setBlock(p, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
         }
     }
 
@@ -198,15 +198,17 @@ public abstract class Arena {
     }
 
     /**
-     * What is put here in place of this: sand and gravel only where there is something under them to lie on, or the first tick of the
-     * chunk lets them go, and under an island there is nothing for a long way. Everything has to be put down from below upward.
+     * For what is about to be put here: sand and gravel need something under them to lie on, or the first tick of the chunk lets them go,
+     * and under an island there is nothing for a long way. So a block of stone goes under them (of the same mod, for another mod's sand);
+     * they stay what they are. Everything has to be put down from below upward.
      */
-    public static BlockState firm(net.minecraft.world.level.BlockGetter level, BlockPos p, BlockState s) {
-        if (!(s.getBlock() instanceof net.minecraft.world.level.block.Fallable) || !net.minecraft.world.level.block.FallingBlock.isFree(level.getBlockState(p.below()))) return s;
-        if (s.is(Blocks.SAND)) return Blocks.SANDSTONE.defaultBlockState();
-        if (s.is(Blocks.RED_SAND)) return Blocks.RED_SANDSTONE.defaultBlockState();
-        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(s.getBlock());          // another mod's sand: that mod's stone of the same name
-        return id != null && id.getPath().endsWith("_sand") ? other(id.toString().replaceAll("_sand$", "_stone"), Blocks.SANDSTONE) : Blocks.STONE.defaultBlockState();
+    public static BlockState firm(LevelAccessor level, BlockPos p, BlockState s) {
+        if (!(s.getBlock() instanceof net.minecraft.world.level.block.Fallable)) return s;
+        BlockPos under = p.below();
+        if (under.getY() < level.getMinBuildHeight() || !net.minecraft.world.level.block.FallingBlock.isFree(level.getBlockState(under))) return s;
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(s.getBlock());
+        level.setBlock(under, id != null && !id.getNamespace().equals("minecraft") && id.getPath().endsWith("_sand") ? other(id.toString().replaceAll("_sand$", "_stone"), Blocks.STONE) : Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        return s;
     }
 
     // ------------------------------------------------------------------ helpers for the plans

@@ -158,7 +158,7 @@ public class DireMole extends Quarry {
 
     /** Opens it, on one of those who are here. */
     private void opens() {
-        List<LivingEntity> all = challengers();
+        List<LivingEntity> all = rivals();
         if (all.isEmpty()) return;
         marked = all.get(random.nextInt(all.size()));
         sore = 0;

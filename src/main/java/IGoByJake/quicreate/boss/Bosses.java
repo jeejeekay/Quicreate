@@ -74,6 +74,8 @@ import java.util.function.Supplier;
 public final class Bosses {
     public static final String MODID = IGoByJake.quicreate.Quicreate.MODID;
 
+    /** What a boss's blows go past: bosses, everything of theirs, and what other mods' creatures they call. */
+    public static final TagKey<EntityType<?>> SPARED = TagKey.create(Registries.ENTITY_TYPE, id("spared_by_bosses"));
     /** What the Dredge can drill through. */
     public static final TagKey<Block> DREDGE_BREAKS = TagKey.create(Registries.BLOCK, id("dredge_breaks"));
     /** What the Captive Fossil goes through face first. */
@@ -182,11 +184,14 @@ public final class Bosses {
     public static final RegistryObject<StructurePlacementType<Isles.NearSpawn>> NEAR_SPAWN = PLACEMENTS.register("near_spawn", () -> () -> Isles.NearSpawn.CODEC);
     public static final RegistryObject<StructurePlacementType<Isles.Spread>> SEA_SPREAD = PLACEMENTS.register("sea_spread", () -> () -> Isles.Spread.CODEC);
 
+    private static final DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<?>> RECIPES = DeferredRegister.create(net.minecraftforge.registries.ForgeRegistries.RECIPE_SERIALIZERS, MODID);
+    public static final RegistryObject<net.minecraft.world.item.crafting.RecipeSerializer<IGoByJake.quicreate.boss.item.PlateCapacityRecipe>> PLATE_CAPACITY = RECIPES.register("plate_capacity", IGoByJake.quicreate.boss.item.PlateCapacityRecipe.Serializer::new);
+
     private Bosses() {
     }
 
     public static void register(IEventBus bus) {
-        if (net.minecraftforge.fml.ModList.get().isLoaded("ad_astra")) ITEMS.register("air_shell", IGoByJake.quicreate.boss.item.AirShellItem::new);
+        if (net.minecraftforge.fml.ModList.get().isLoaded("ad_astra")) ITEMS.register("oxsorption_plate", IGoByJake.quicreate.boss.item.OxsorptionPlateItem::new);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
@@ -194,6 +199,7 @@ public final class Bosses {
         STRUCTURES.register(bus);
         PIECES.register(bus);
         PLACEMENTS.register(bus);
+        RECIPES.register(bus);
         bus.addListener(Bosses::attributes);
         bus.addListener((net.minecraftforge.event.entity.SpawnPlacementRegisterEvent e) -> e.register(YOUNG_TOXOLOTL.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND, net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, why, at, random) -> net.minecraft.world.entity.monster.Monster.checkMonsterSpawnRules(type, level, why, at, random) && !level.canSeeSky(at), net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE));

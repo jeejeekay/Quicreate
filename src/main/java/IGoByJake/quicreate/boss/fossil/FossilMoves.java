@@ -727,7 +727,7 @@ final class FossilMoves {
                 Vec3 p = boss.middle().add(i * 2.7 + jitter(i, j, t), 0, j * 2.7 + jitter(j, i, t + 5));
                 if (p.subtract(boss.middle()).horizontalDistance() < INNER) spike(p, 1.75F);
             }
-            for (LivingEntity e : boss.challengers()) {            // and one for each of them, in there or in a hole in the wall
+            for (LivingEntity e : boss.rivals()) {                 // and one for each of them, in there or in a hole in the wall
                 double r = e.position().subtract(boss.middle()).horizontalDistance();
                 if (r < INNER + 0.6 || r > 21.2) spike(boss.ahead(e, 16), 1.5F);
             }

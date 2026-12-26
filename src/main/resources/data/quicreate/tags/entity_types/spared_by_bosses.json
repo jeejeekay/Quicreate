@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "#quicreate:boss_things",
+    {
+      "id": "alexscaves:underzealot",
+      "required": false
+    },
+    {
+      "id": "alexscaves:watcher",
+      "required": false
+    },
+    {
+      "id": "alexscaves:corrodent",
+      "required": false
+    },
+    {
+      "id": "cataclysm:amethyst_crab",
+      "required": false
+    },
+    {
+      "id": "minecraft:phantom",
+      "required": false
+    }
+  ]
+}

@@ -102,8 +102,8 @@ public final class DriftIsle extends Arena {
         double rough = wave(x, y * 0.6, z, 5), shore = 1.7 + 1.9 * wave(x, 0, z, 7) + 0.8 * rough;
         boolean side = r < Math.max(5, girth(y)) + shore * (y == SEA ? 1.3 : 1) && y > -9, under = y > -7 - 1.1 * hangs(x, z, r * 2) && r < 11;
         if (!side && !under) return null;
-        if (y >= SEA - 1) return (y == SEA ? Blocks.SAND : Blocks.SANDSTONE).defaultBlockState();
-        return (rough > 0.45 ? Blocks.GRAVEL : rough < -0.5 ? Blocks.ANDESITE : y > -7 && wave(x, 3, z, 4) > 0 ? Blocks.SANDSTONE : Blocks.STONE).defaultBlockState();
+        if (y >= SEA - 1) return (y == SEA ? Blocks.SAND : Blocks.STONE).defaultBlockState();
+        return (rough > 0.45 ? Blocks.GRAVEL : rough < -0.5 ? Blocks.ANDESITE : Blocks.STONE).defaultBlockState();
     }
 
     @Override
@@ -115,7 +115,7 @@ public final class DriftIsle extends Arena {
         if (shell != null) {
             if (y < SEA || !open && y < -2) return shell;
             boolean beach = r > 8 + 1.6 * wave(x, 0, z, 5);
-            if (beach) return (open ? Blocks.SAND : Blocks.SANDSTONE).defaultBlockState();
+            if (beach) return (open ? Blocks.SAND : Blocks.STONE).defaultBlockState();
             return (open ? wave(x, 0, z, 3) > 0.3 ? Blocks.MOSS_BLOCK : Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState();
         }
         BlockState skin = skin(x, y, z, r);

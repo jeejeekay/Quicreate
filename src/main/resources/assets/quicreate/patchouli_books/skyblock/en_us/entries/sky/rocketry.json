@@ -20,7 +20,7 @@
     {
       "type": "patchouli:text",
       "title": "Shortcut",
-      "text": "Two things live on the sea near home.$(br2)The $(item)Wreckhermit$() drops a claw that works as a rocket engine, and $(l)6$() Copper Circuits.$(br2)The $(item)Driftback$() drops $(l)9$() Steel Blocks and an Air Shell. The shell fills itself under open sky and fills your suit when used.$(br2)Together that is a whole rocket and suit."
+      "text": "Two things live on the sea near home.$(br2)The $(item)Wreckhermit$() drops a claw that works as a rocket engine, and $(l)6$() Copper Circuits.$(br2)The $(item)Driftback$() drops $(l)9$() Steel Blocks and an $(item)Oxsorption Plate$(). The plate gathers oxygen wherever you can breathe and fills your suit when used.$(br2)Together that is a whole rocket and suit."
     },
     {
       "type": "quicreate:milestone",

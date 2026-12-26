@@ -3,14 +3,12 @@ package IGoByJake.quicreate.boss.entity;
 import IGoByJake.quicreate.boss.Bosses;
 import IGoByJake.quicreate.boss.body.Pieces;
 import IGoByJake.quicreate.boss.item.ChakramItem;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -88,7 +86,8 @@ public class Chakram extends Entity {
         super.tick();
         if (level().isClientSide) {
             Vec3 v = getDeltaMovement(), m = middle();
-            for (int i = 0; i < 3; i++) level().addParticle(new Mote(moon() ? i == 0 ? 0xFFFFFF : 0xB7CDF5 : 0x57D6DE, moon() ? 2.6F - i * 0.5F : 1.6F, 7 + i * 2, i == 1 ? Mote.STAR : Mote.PLAIN), true, m.x - v.x * i / 3, m.y - v.y * i / 3, m.z - v.z * i / 3, 0, 0, 0);
+            if (moon()) for (int i = 0; i < 4; i++) level().addParticle(new Mote(rainbow(tickCount - i / 4.0), 2.3F, 11, Mote.EXACT), true, m.x - v.x * i / 4, m.y - v.y * i / 4, m.z - v.z * i / 4, 0, 0, 0);
+            else level().addParticle(new Mote(0xD6F6FF, 1.5F, 6, Mote.EXACT), true, m.x, m.y, m.z, 0, 0, 0);
             return;
         }
         if (owner == null || !owner.isAlive() || owner.isRemoved() || owner.level() != level() || tickCount > 380) {
@@ -97,6 +96,11 @@ public class Chakram extends Entity {
         }
         if (moon()) out();
         else back();
+    }
+
+    /** One colour after another along the way of something that flies: once round in a good second. */
+    static int rainbow(double t) {
+        return net.minecraft.util.Mth.hsvToRgb((float) (((t * 0.045) % 1 + 1) % 1), 0.55F, 1);
     }
 
     private void out() {
@@ -125,7 +129,7 @@ public class Chakram extends Entity {
             way = way.subtract(n.scale(2 * way.dot(n)));
             to = to.add(n.scale(0.15));
             left += MORE;
-            Harm.burst(level(), new Mote(0xB8FBFF, 2.2F, 9, Mote.SHARD), to, 8, 0.15, 0.22);
+            Harm.burst(level(), new Mote(0xCFF8FF, 0.9F, 9, Mote.BLOOM), to, 1, 0, 0);
             level().playSound(null, to.x, to.y, to.z, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 1.4F, 1 + 0.06F * bounces);
             level().playSound(null, to.x, to.y, to.z, SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.5F, 1.8F);
             bounces++;
@@ -184,11 +188,7 @@ public class Chakram extends Entity {
             Vec3 push = who.position().add(0, 0.6, 0).subtract(at).normalize();
             l.knockback(0.9 * (1 - 0.6 * t), -push.x, -push.z);
         });
-        Harm.burst(level(), new Mote(0xFFFFFF, 6, 6, Mote.STAR), at, 6, 0.3, 0.1);
-        Harm.burst(level(), new Mote(0xB7CDF5, 4, 14, Mote.PUFF), at, 26, 0.5, 0.35);
-        Harm.burst(level(), new Mote(0x57D6DE, 2.6F, 18, Mote.SHARD), at, 22, 0.4, 0.5);
-        Harm.burst(level(), new Mote(0xE7B8E0, 2.2F, 22, Mote.EMBER), at, 14, 0.4, 0.4);
-        if (level() instanceof ServerLevel l) l.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 4, 1.1, 1.1, 1.1, 0);
+        Harm.burst(level(), new Mote(0, (float) BLAST, 17, Mote.BLOOM), at, 1, 0, 0);          // as wide as it hurts
         level().playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 2.2F, 1.35F);
         level().playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 2, 0.7F);
     }

@@ -2,15 +2,7 @@
   "structures": [
     {
       "structure": "quicreate:small_isle",
-      "weight": 36
-    },
-    {
-      "structure": "quicreate:wreck_shoals",
-      "weight": 4
-    },
-    {
-      "structure": "quicreate:drift_isle",
-      "weight": 4
+      "weight": 1
     }
   ],
   "placement": {
@@ -19,9 +11,15 @@
     "spacing": 7,
     "separation": 4,
     "beyond": 4,
-    "exclusion_zone": {
-      "other_set": "quicreate:wreck_shoals_near",
-      "chunk_count": 4
-    }
+    "clear_of": [
+      {
+        "other_set": "quicreate:wreck_shoals_near",
+        "chunk_count": 4
+      },
+      {
+        "other_set": "quicreate:boss_isles",
+        "chunk_count": 4
+      }
+    ]
   }
 }

@@ -48,6 +48,8 @@ public final class Drifting extends SavedData {
     private static final int ROOM = 9;
     /** Nobody nearer than this may be about; from beyond the other nobody sees it. */
     private static final int CLOSE = 48, SIGHT = 230;
+    /** It is never nearer than this to where a Wreckhermit or another Driftback lives: nobody wants to fight two at once. */
+    private static final int APART = 128;
     private static final ResourceKey<Structure> SHOALS = ResourceKey.create(Registries.STRUCTURE, Bosses.id("wreck_shoals_near"));
 
     /** Where it is now, and when it means to change that. Null: it is away. */
@@ -58,6 +60,9 @@ public final class Drifting extends SavedData {
     @Nullable
     private BlockPos next;
     private boolean shoals;
+    /** Where the sandbank was put into a world that was there before it. */
+    @Nullable
+    private BlockPos bank;
 
     public static Drifting of(ServerLevel l) {
         return l.getDataStorage().computeIfAbsent(Drifting::read, Drifting::new, "quicreate_drifting_isle");
@@ -85,10 +90,23 @@ public final class Drifting extends SavedData {
         until = l.getGameTime() - 1;
     }
 
+    /** For a test: one try at a place for it. */
+    @Nullable
+    public static BlockPos tries(ServerLevel l) {
+        return spot(l, Arenas.ISLE, of(l).bank);
+    }
+
     public void looks(ServerLevel l) {
         long now = l.getGameTime();
         if (until < 0) wait(l, 0.4, 0.5);
         if (!shoals) older(l);
+        else if (bank == null) {                                   // put there by an earlier version, which did not write down where
+            BlockPos s = l.getSharedSpawnPos();
+            l.getEntitiesOfClass(Wreckhermit.class, new AABB(s).inflate(FAR + APART, 120, FAR + APART), Entity::isAlive).stream().min(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(s.getX(), e.getY(), s.getZ()))).ifPresent(e -> {
+                bank = BlockPos.containing(e.middle());
+                setDirty();
+            });
+        }
         if (at != null) {
             if (now >= until && l.isLoaded(at)) goes(l);
             else if (now >= until + DAY && !l.isLoaded(at)) holds(l, at, true);      // nobody has been there for a long time
@@ -97,7 +115,7 @@ public final class Drifting extends SavedData {
         if (now < until) return;
         Arena isle = Arenas.ISLE;
         if (next == null) {
-            next = spot(l, isle);
+            next = spot(l, isle, bank);
             if (next != null) {
                 holds(l, next, true);
                 setDirty();
@@ -158,6 +176,8 @@ public final class Drifting extends SavedData {
         for (int y = isle.deep; y <= isle.top; y++) for (int x = -isle.out; x <= isle.out; x++) for (int z = -isle.out; z <= isle.out; z++) {
             BlockState was = isle.at(x, y, z), is = l.getBlockState(p.setWithOffset(at, x, y, z));
             if (was == null || is.is(was.getBlock()) || is.canBeReplaced() || is.is(Blocks.LIGHT)) continue;
+            BlockState over = isle.at(x, y + 1, z);
+            if (is.is(Blocks.STONE) && over != null && over.getBlock() instanceof net.minecraft.world.level.block.Fallable) continue;      // that is what its sand lies on: Arena.firm
             if (!was.canOcclude() && !is.is(net.minecraft.tags.BlockTags.LEAVES) && !is.is(net.minecraft.tags.BlockTags.SAND) || is.hasBlockEntity()) return true;
         }
         return false;
@@ -165,12 +185,15 @@ public final class Drifting extends SavedData {
 
     // ------------------------------------------------------------------ coming
 
-    /** Somewhere round where the world begins, on open sea; null if this try was none. */
+    /** Somewhere round where the world begins, on open sea, and well away from the other one and from all that live somewhere for good; null if this try was none. */
     @Nullable
-    private static BlockPos spot(ServerLevel l, Arena what) {
+    private static BlockPos spot(ServerLevel l, Arena what, @Nullable BlockPos other) {
         BlockPos spawn = l.getSharedSpawnPos();
         double a = l.random.nextDouble() * Math.PI * 2, r = NEAR + l.random.nextDouble() * (FAR - NEAR);
         BlockPos c = new BlockPos(spawn.getX() + (int) (Math.cos(a) * r), l.getSeaLevel() - 1 - (what == Arenas.ISLE ? DriftIsle.SEA : Shoals.SEA), spawn.getZ() + (int) (Math.sin(a) * r));
+        if (Isles.off(l, c, what == Arenas.ISLE) < APART || other != null && Math.hypot(other.getX() - c.getX(), other.getZ() - c.getZ()) < APART) return null;
+        AABB round = new AABB(c).inflate(APART, 60, APART);        // and from any that came into this world before there was such a rule
+        if (!l.getEntitiesOfClass(what == Arenas.ISLE ? Wreckhermit.class : Driftback.class, round).isEmpty()) return null;
         return unseen(l, c) ? c : null;
     }
 
@@ -229,9 +252,10 @@ public final class Drifting extends SavedData {
             return;
         }
         if (l.getGameTime() % 200 != 0) return;
-        BlockPos c = spot(l, Arenas.SHOALS);
+        BlockPos c = spot(l, Arenas.SHOALS, at != null ? at : next);
         if (c == null || !here(l, c, Arenas.SHOALS.out + ROOM) || !open(l, c, Arenas.SHOALS.out + ROOM)) return;
         Arenas.SHOALS.rises(l, c);
+        bank = c;
         shoals = true;
         setDirty();
     }
@@ -244,6 +268,7 @@ public final class Drifting extends SavedData {
         d.until = tag.getLong("Until");
         d.shoals = tag.getBoolean("Shoals");
         d.next = tag.contains("Next") ? NbtUtils.readBlockPos(tag.getCompound("Next")) : null;
+        d.bank = tag.contains("Bank") ? NbtUtils.readBlockPos(tag.getCompound("Bank")) : null;
         return d;
     }
 
@@ -251,6 +276,7 @@ public final class Drifting extends SavedData {
     public CompoundTag save(CompoundTag tag) {
         if (at != null) tag.put("At", NbtUtils.writeBlockPos(at));
         if (next != null) tag.put("Next", NbtUtils.writeBlockPos(next));      // the land it has asked for stays fetched until it has said what comes of it
+        if (bank != null) tag.put("Bank", NbtUtils.writeBlockPos(bank));
         tag.putLong("Until", until);
         tag.putBoolean("Shoals", shoals);
         return tag;

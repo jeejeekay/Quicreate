@@ -589,7 +589,7 @@ public class RatKing extends BeastBoss implements Merchant {
         if (dying()) return super.hurt(source, amount);                               // only his own end gets through
         if (friend() || source.getEntity() instanceof SculkRat || source.getEntity() == this) return false;
         if (asleep()) {
-            if (source.getEntity() != null) rouse();
+            if (counts(source.getEntity())) rouse();                      // a skeleton's stray arrow is no challenge
             return false;
         }
         if (doing("shed")) return false;                                              // nobody skips a third of it

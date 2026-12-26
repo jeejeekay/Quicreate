@@ -375,7 +375,7 @@ public class FossilBoss extends BeastBoss {
         if (dying()) return super.hurt(source, amount);                               // only its own end gets through
         if (source.getEntity() == this) return false;
         if (asleep()) {
-            if (source.getEntity() != null) rouse();
+            if (counts(source.getEntity())) rouse();                      // a skeleton's stray arrow is no challenge
             return false;
         }
         if (loose(0) > 0.4 && !doing("dive") || doing("wake") || doing("shatter")) return false;

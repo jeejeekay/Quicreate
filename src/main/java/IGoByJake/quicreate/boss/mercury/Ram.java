@@ -308,7 +308,7 @@ public class Ram extends Paired {
     private void dethrones() {
         Vec3 top = LodeYard.top(middle());
         boolean any = false;
-        for (LivingEntity e : challengers()) any |= e.getY() > top.y - 0.6 && e.position().subtract(top).horizontalDistance() < 3;
+        for (LivingEntity e : rivals()) any |= e.getY() > top.y - 0.6 && e.position().subtract(top).horizontalDistance() < 3;
         if (!any) {
             sat = 0;
             return;

@@ -66,6 +66,8 @@ public class Moonshear extends Quarry {
     /** How near is too near, and how long before it does it again. */
     private static final double CLOSE = 5.4;
     private static final int AGAIN = 40;
+    /** What the crab it eats is made of, light to dark. */
+    private static final int[] AMETHYST = {0xE6D2FF, 0xB07CFF, 0x8A5CD0};
 
     public final ShearBody body = new ShearBody();
     private final ShearBody.Frame frame = new ShearBody.Frame();
@@ -318,7 +320,7 @@ public class Moonshear extends Quarry {
     /** Somebody has come too close, and it is doing nothing that matters: off with them. */
     private void crowds() {
         if (tickCount < flung + AGAIN || !(move() == null || doing("watch") || doing("spray") || doing("orb") && stage() != BossMove.Stage.WINDUP || stage() == BossMove.Stage.RECOVER && !doing("daze") && !move().whole() && !doing("fling"))) return;
-        for (LivingEntity e : challengers()) if (e.position().subtract(position()).horizontalDistance() < CLOSE && Math.abs(e.getY() - getY()) < 4) {
+        for (LivingEntity e : rivals()) if (e.position().subtract(position()).horizontalDistance() < CLOSE && Math.abs(e.getY() - getY()) < 4) {
             startMove(fling);
             return;
         }
@@ -363,8 +365,7 @@ public class Moonshear extends Quarry {
         LivingEntity e = nearest();
         orb.turned(this, (e == null ? forward() : e.getBoundingBox().getCenter().subtract(orb.middle()).normalize()).scale(quick));
         orb.homes(e, 3);
-        burst(new Mote(0xFFFFFF, 3.4F, 7, Mote.STAR), orb.middle(), 8, 0.3, 0.25);
-        burst(new Mote(0x9BF2EA, 2.6F, 14, Mote.SHARD), orb.middle(), 16, 0.3, 0.35);
+        burst(new Mote(0xDDEBFF, 1.8F, 10, Mote.BLOOM), orb.middle(), 1, 0, 0);
         say(SoundEvents.SHIELD_BLOCK, 4F, 0.7F);
         say(SoundEvents.AMETHYST_BLOCK_RESONATE, 4F, 1.7F);
         shake(false);
@@ -383,10 +384,7 @@ public class Moonshear extends Quarry {
 
     /** What it has between its jaws goes off, and down it comes. */
     private void goesOff(Vec3 at, @Nullable LivingEntity by) {
-        burst(new Mote(0xDDEBFF, 5F, 14), at, 30, 0.5, 0.5);
-        burst(new Mote(0x9BF2EA, 3F, 20, Mote.SHARD), at, 26, 0.5, 0.5);
-        burst(ParticleTypes.FLASH, at, 1, 0, 0);
-        burst(ParticleTypes.EXPLOSION, at, 3, 0.6, 0);
+        burst(ParticleTypes.FLASH, at, 1, 0, 0);                    // the rainbow is its own: see Shot.end
         say(SoundEvents.GENERIC_EXPLODE, 3F, 1.3F);
         shake(true);
         if (dying()) return;
@@ -464,7 +462,7 @@ public class Moonshear extends Quarry {
 
     /** It never goes long without the orb: that is what the fight is about. */
     private BossMove<?> choose() {
-        boolean clear = challengers().stream().noneMatch(e -> e.position().subtract(position()).horizontalDistance() < CLOSE);
+        boolean clear = rivals().stream().noneMatch(e -> e.position().subtract(position()).horizontalDistance() < CLOSE);
         if (!clear && tickCount >= flung + AGAIN) return fling;
         if (since >= (act() == 0 ? 2 : 3) && clear) {
             since = 0;
@@ -518,8 +516,7 @@ public class Moonshear extends Quarry {
                 List<Mob> all = boss.meals();
                 all.forEach(Mob::discard);
                 if (!all.isEmpty()) {
-                    boss.burst(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState()), at, 90, 0.9, 0.4);
-                    boss.burst(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PURPUR_BLOCK.defaultBlockState()), at, 40, 0.8, 0.3);
+                    for (int c : AMETHYST) boss.burst(new Mote(c, 3F, 24, Mote.CRUMB), at, 26, 0.8, 0.45);
                     boss.say(SoundEvents.AMETHYST_CLUSTER_BREAK, 5F, 0.6F);
                     boss.say(SoundEvents.TURTLE_EGG_CRACK, 4F, 0.4F);
                     boss.say(SoundEvents.GENERIC_EXPLODE, 2F, 1.6F);
@@ -531,11 +528,10 @@ public class Moonshear extends Quarry {
             if (t > 14 && t < 34 && t % 7 == 0) {                  // and down it goes
                 boss.say(SoundEvents.GENERIC_EAT, 4F, 0.4F);
                 boss.say(SoundEvents.AMETHYST_CLUSTER_BREAK, 3F, 0.7F);
-                boss.burst(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState()), boss.body.now.mouth(), 24, 0.5, 0.2);
-                boss.burst(new Mote(0xC89CFF, 3.4F, 26, Mote.SHARD), boss.body.now.tips(), 16, 0.4, 0.3);
+                for (int c : AMETHYST) boss.burst(new Mote(c, 2.8F, 22, Mote.CRUMB), boss.body.now.mouth(), 10, 0.45, 0.28);
             }
             if (t > 8 && t < 36 && t % 2 == 0) {                   // crumbs, all the way down
-                boss.burst(new Mote(t % 4 == 0 ? 0xE6D2FF : 0x8A5CD0, 2.4F, 28, t % 4 == 0 ? Mote.SHARD : Mote.GRAIN), boss.body.now.mouth(), 7, 0.6, 0.1);
+                boss.burst(new Mote(AMETHYST[t / 2 % 3], 2F, 26, Mote.CRUMB), boss.body.now.mouth(), 6, 0.5, 0.1);
             }
             if (t == 38) {
                 boss.say(SoundEvents.RAVAGER_ROAR, 4F, 0.5F);
@@ -571,7 +567,6 @@ public class Moonshear extends Quarry {
             if (orb == null || orb.isRemoved()) return;
             Vec3 at = boss.side() > 0 ? boss.body.now.tips() : boss.body.now.mouth().lerp(boss.body.now.tips(), 0.4);
             orb.setPos(at.x, at.y - orb.getBbHeight() / 2, at.z);
-            if (t % 9 == 0 && boss.side() > 0) boss.burst(new Mote(0xFFFFFF, 3F, 8, Mote.STAR), at, 3, 0.5, 0.05);
             if (boss.level() instanceof net.minecraft.server.level.ServerLevel l) for (int i = 0; i < 3; i++) {
                 Vec3 o = new Vec3(boss.random.nextGaussian(), boss.random.nextGaussian(), boss.random.nextGaussian()).normalize().scale(1.9);
                 l.sendParticles(new Mote(0xDDEBFF, 1.6F, 9), at.x + o.x, at.y + o.y, at.z + o.z, 0, -o.x, -o.y, -o.z, 0.12);
@@ -988,7 +983,7 @@ public class Moonshear extends Quarry {
                 if (t == 3) boss.say(SoundEvents.SNIFFER_DIGGING, 4F, 0.5F);
                 if (t > 3 && t < 18 && t % 2 == 0) {
                     boss.sand(boss.floor(boss.body.now.tips()), 16);
-                    boss.burst(new Mote(0xC89CFF, 3F, 16, Mote.SHARD), boss.floor(boss.body.now.tips()).add(0, 0.3, 0), 3, 0.4, 0.2);
+                    boss.burst(new Mote(0xC89CFF, 2.2F, 14, Mote.CRUMB), boss.floor(boss.body.now.tips()).add(0, 0.3, 0), 4, 0.4, 0.25);
                 }
                 if (t == LOCKS) {
                     Vec3 d = ahead(12).subtract(boss.position()).multiply(1, 0, 1);
@@ -1015,7 +1010,6 @@ public class Moonshear extends Quarry {
                         Vec3 to = boss.floor(boss.position().add(d.scale(8 + boss.random.nextInt(10))));
                         Shot.fire(boss, kind, from, Shot.lob(kind, from, to, FAST), 0).pierces().big(sand ? 0.7F + boss.random.nextFloat() * 0.5F : 1.1F).lands((s, on) -> {
                             if (sand) boss.sand(boss.floor(s.middle()), 10);
-                            else boss.burst(new Mote(0xC89CFF, 2.8F, 16, Mote.SHARD), boss.floor(s.middle()).add(0, 0.3, 0), 8, 0.3, 0.25);
                         });
                     }
                 }
@@ -1054,7 +1048,7 @@ public class Moonshear extends Quarry {
             last = whom.position();
             from = body.now.tips();
             for (int i = 0; i < 3; i++) all[i] = Prop.put(Moonshear.this, Prop.Kind.PRISM, from, i * 120).floats();
-            burst(new Mote(0x9BF2EA, 2.6F, 14, Mote.SHARD), from, 26, 0.5, 0.3);
+            burst(new Mote(0x9BF2EA, 2F, 11, Mote.BLOOM), from, 1, 0, 0);
             say(SoundEvents.AMETHYST_CLUSTER_BREAK, 4F, 0.7F);
         }
 
@@ -1095,7 +1089,7 @@ public class Moonshear extends Quarry {
                 Vec3 to = place(i), at = p < 1 ? from.lerp(to, on).add(0, 5 * p * (1 - p), 0) : new Vec3(to.x, Mth.lerp(0.5, all[i].getY(), to.y), to.z);
                 all[i].setPos(at);
                 if (t == FLIES) {
-                    burst(new Mote(0x9BF2EA, 3F, 18, Mote.SHARD), at.add(0, 0.5, 0), 14, 0.4, 0.3);
+                    burst(new Mote(0x9BF2EA, 1.4F, 10, Mote.BLOOM), at.add(0, 0.5, 0), 1, 0, 0);
                     sand(floor(at), 14);
                 } else if (t > FLIES && t % 5 == 0) sand(floor(at), 3);
             }
@@ -1128,7 +1122,7 @@ public class Moonshear extends Quarry {
     @Override
     public void broken(Prop prop, @Nullable LivingEntity by) {
         if (by == null || cage == null) return;
-        burst(new Mote(0x9BF2EA, 3.4F, 16, Mote.SHARD), body.now.tips(), 24, 0.5, 0.4);
+        burst(new Mote(0x9BF2EA, 2.6F, 13, Mote.BLOOM), body.now.tips(), 1, 0, 0);
         burst(ParticleTypes.FLASH, body.now.tips(), 1, 0, 0);
         say(SoundEvents.RAVAGER_HURT, 4F, 0.6F);
         take(getMaxHealth() * 0.025F, by);

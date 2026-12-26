@@ -25,7 +25,7 @@ import java.util.List;
  */
 @Mixin(targets = "com.jeejeekay.easyskyblockisland.world.LayeredVoidChunkGenerator", remap = false)
 public abstract class SkyblockIslesMixin {
-    private static final String[] OURS = {"wreck_shoals_near", "isles"};
+    private static final String[] OURS = {"wreck_shoals_near", "boss_isles", "isles"};
 
     @Inject(method = "m_255169_", at = @At("RETURN"), cancellable = true, remap = false, require = 0)
     private void quicreate$isles(HolderLookup<StructureSet> sets, RandomState random, long seed, CallbackInfoReturnable<ChunkGeneratorStructureState> cir) {

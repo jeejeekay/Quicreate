@@ -44,6 +44,11 @@ public class ChakramItem extends Item {
         super(new Item.Properties().durability(2400).rarity(Rarity.EPIC).fireResistant());
     }
 
+    @Override
+    public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        consumer.accept(IGoByJake.quicreate.boss.client.ChakramInHand.of());
+    }
+
     public static boolean out(ItemStack stack) {
         return stack.getTag() != null && stack.getTag().contains(OUT);
     }

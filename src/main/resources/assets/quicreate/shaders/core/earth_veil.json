@@ -9,6 +9,7 @@
         {"name": "Nose", "type": "float", "count": 3, "values": [0.0, 0.0, 0.0]},
         {"name": "Place", "type": "float", "count": 3, "values": [0.0, 0.0, 0.0]},
         {"name": "Front", "type": "float", "count": 1, "values": [0.0]},
+        {"name": "Clouds", "type": "float", "count": 1, "values": [1000000.0]},
         {"name": "Reach", "type": "float", "count": 1, "values": [256.0]},
         {"name": "Strength", "type": "float", "count": 1, "values": [1.0]}
     ]

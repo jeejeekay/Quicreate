@@ -160,7 +160,7 @@ public abstract class Quarry extends LairBoss {
         if (dying()) return super.hurt(source, amount);
         if (peaceful() || source.getEntity() == this || source.getEntity() instanceof Critter) return false;
         if (asleep()) {
-            if (source.getEntity() != null) rouse();
+            if (counts(source.getEntity())) rouse();                      // a skeleton's stray arrow is no challenge
             return false;
         }
         Entity by = source.getDirectEntity();

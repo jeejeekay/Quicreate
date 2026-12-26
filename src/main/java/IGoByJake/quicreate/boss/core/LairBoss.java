@@ -164,7 +164,7 @@ public abstract class LairBoss extends PhasedBoss {
     protected void customServerAiStep() {
         phase();                                                 // makes its moves, the first time
         if (home == null) home = blockPosition();
-        List<LivingEntity> near = challengers();
+        List<LivingEntity> near = rivals();
         if (peaceful()) alone = 0;
         else if (asleep()) {
             showBar(false);
@@ -636,7 +636,17 @@ public abstract class LairBoss extends PhasedBoss {
     }
 
     @Override
-    public List<LivingEntity> challengers() {
+    protected double room() {
+        return arena() + 2;
+    }
+
+    @Override
+    protected boolean fights() {
+        return !asleep() && !peaceful();
+    }
+
+    @Override
+    public List<LivingEntity> rivals() {
         Vec3 c = middle();
         List<LivingEntity> all = new ArrayList<>();
         for (Player p : level().players()) if (p.isAlive() && !p.isSpectator() && p.position().distanceToSqr(c) < (arena() + 14) * (arena() + 14)) all.add(p);

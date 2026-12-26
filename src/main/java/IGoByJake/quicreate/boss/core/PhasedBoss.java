@@ -99,8 +99,41 @@ public abstract class PhasedBoss extends Monster {
     /** Moves outside any phase's own list: waking, staggering, changing shape, dying. Called once. */
     protected abstract List<BossMove<?>> createScripted();
 
-    /** Everyone taking part. */
-    public abstract List<LivingEntity> challengers();
+    /** The people in this fight. They alone wake it, keep it going and decide what it does. */
+    public abstract List<LivingEntity> rivals();
+
+    /** Is a blow from this one a challenge? Only people start a fight. */
+    protected final boolean counts(@Nullable Entity by) {
+        return by instanceof Player || by instanceof LivingEntity l && rivals().contains(l);
+    }
+
+    /** How far from the middle of its room anything else is in the way of its blows. */
+    protected abstract double room();
+
+    /** Is it in a fight at all: awake, and not at peace? */
+    protected abstract boolean fights();
+
+    /** Everything its blows can meet: its rivals first, then whatever else has strayed in there. */
+    public final List<LivingEntity> challengers() {
+        List<LivingEntity> all = new ArrayList<>(rivals());
+        for (LivingEntity e : bystanders()) if (e.isAlive() && !e.isRemoved() && !all.contains(e)) all.add(e);
+        return all;
+    }
+
+    private List<LivingEntity> bystanders = List.of();
+    private int lookedRound = -1;
+
+    /** Pigs, zombies, somebody's dog: not people, and nothing that belongs to a boss (tag spared_by_bosses). Looked for once a tick, and only by the server. */
+    private List<LivingEntity> bystanders() {
+        if (level().isClientSide || dying || !fights()) return List.of();
+        if (lookedRound == tickCount) return bystanders;
+        lookedRound = tickCount;
+        Vec3 m = roomMiddle();
+        double r = room();
+        return bystanders = level().getEntitiesOfClass(LivingEntity.class, new AABB(m.x - r, m.y - 5, m.z - r, m.x + r, m.y + 16, m.z + r),
+                e -> e != this && !(e instanceof Player) && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand) && e.isAlive() && !e.isInvulnerable() && !e.getType().is(IGoByJake.quicreate.boss.Bosses.SPARED)
+                        && e.position().subtract(m).horizontalDistance() < r);
+    }
 
     /** Its health has run out. Play a death scene and then call {@link #finish()}. */
     protected abstract void beaten();
@@ -313,7 +346,7 @@ public abstract class PhasedBoss extends Monster {
         if (move == null) {
             phase.idle();
             if (pressed()) rest = Math.min(rest, 2);
-            if (!dying && --rest <= 0 && !challengers().isEmpty()) pick(phase);
+            if (!dying && --rest <= 0 && !rivals().isEmpty()) pick(phase);
             return;
         }
         BossMove<?> now = move;
@@ -469,7 +502,7 @@ public abstract class PhasedBoss extends Monster {
     /** Whoever stays on the rim: the ground there is marked, heaves, and throws them back in. It does not hurt. */
     private void rims() {
         if (rim() <= 0 || dying || sheltered() && !doing("stalk")) return;
-        for (LivingEntity e : challengers()) {
+        for (LivingEntity e : rivals()) {
             if (e instanceof Player p && p.getAbilities().flying) continue;
             int n = perches.getOrDefault(e, 0);
             if (n >= PATIENCE) {
@@ -510,9 +543,10 @@ public abstract class PhasedBoss extends Monster {
     /** Keeps an eye on how everyone moves. A player's own speed is not known on the server, so it is measured. */
     private void watch() {
         crowded = Math.max(0, crowded - 0.022F);
+        List<LivingEntity> people = rivals();
         for (LivingEntity e : challengers()) {
             Vec3 off = e.position().subtract(position()).multiply(1, 0, 1);
-            if (flanked() && off.length() < getBbWidth() / 2 + 4.6 && off.length() > 0.1 && off.normalize().dot(forward()) < 0.35 && Math.abs(e.getY() - getY()) < 3) crowded = Math.min(6, crowded + 0.045F);      // at its flank, or behind it
+            if (people.contains(e) && flanked() && off.length() < getBbWidth() / 2 + 4.6 && off.length() > 0.1 && off.normalize().dot(forward()) < 0.35 && Math.abs(e.getY() - getY()) < 3) crowded = Math.min(6, crowded + 0.045F);      // at its flank, or behind it
             hid.merge(e, guards(e, position()) ? 2 : 0, (a, b) -> Mth.clamp(a + (b > 0 ? 1 : tickCount % 3 == 0 ? -1 : 0), 0, 90));
             Vec3[] v = seen.computeIfAbsent(e, k -> new Vec3[]{k.position(), Vec3.ZERO});
             Vec3 by = e.position().subtract(v[0]).multiply(1, 0, 1);
@@ -662,7 +696,7 @@ public abstract class PhasedBoss extends Monster {
         if (source.getDirectEntity() != null && source.getDirectEntity() == source.getEntity()) crowded = Math.min(6, crowded + 1);
         if (source.getEntity() instanceof LivingEntity by && by != after && random.nextInt(4) == 0 && challengers().contains(by)) {
             after = by;                                          // whoever hurts it gets its attention, now and then
-            afterFor = tickCount + 160;
+            afterFor = tickCount + (rivals().contains(by) ? 160 : 60);
         }
         passPhases();
         showProgress();
@@ -782,24 +816,36 @@ public abstract class PhasedBoss extends Monster {
         setDeltaMovement(flat.x, getDeltaMovement().y, flat.z);
     }
 
-    /** Whom it is after. With several people in the room it keeps to one for a while, then looks round for another; nearer ones are likelier. */
+    /**
+     * Whom it is after. With several people in the room it keeps to one for a while, then looks round for another; nearer ones are likelier.
+     * Now and then it is some creature that has got under its feet, for a moment. Never without people there.
+     */
     @Nullable
     public final LivingEntity nearest() {
-        List<LivingEntity> all = challengers();
-        if (all.isEmpty()) return after = null;
-        if (all.size() == 1) return after = all.get(0);
-        if (after != null && all.contains(after) && afterFor > tickCount) return after;
+        List<LivingEntity> people = rivals();
+        if (people.isEmpty()) return after = null;
+        List<LivingEntity> others = bystanders();
+        if (after != null && after.isAlive() && !after.isRemoved() && afterFor > tickCount && (people.contains(after) || others.contains(after))) return after;
+        if (people.size() == 1 && others.isEmpty()) return after = people.get(0);
         LivingEntity best = null;
         double least = 0;
-        for (LivingEntity e : all) {
+        for (LivingEntity e : people) {
             double d = (e.distanceTo(this) + 4) * (0.5 + random.nextDouble()) * (e == after ? 1.6 : 1);
             if (best == null || d < least) {
                 best = e;
                 least = d;
             }
         }
+        boolean person = true;
+        for (LivingEntity e : others) {
+            double far = e.distanceTo(this), d = (far + 4) * (0.5 + random.nextDouble()) * 3;
+            if (far > 14 || d >= least || !hasLineOfSight(e)) continue;
+            best = e;
+            least = d;
+            person = false;
+        }
         after = best;
-        afterFor = tickCount + 120 + random.nextInt(120);
+        afterFor = tickCount + (person ? 120 + random.nextInt(120) : 40 + random.nextInt(30));
         return best;
     }
 

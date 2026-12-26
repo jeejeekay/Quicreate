@@ -302,7 +302,11 @@ public class Shot extends Entity {
             } else if (k == Kind.CLOD) {                           // it comes to pieces as it flies
                 Vec3 m = middle();
                 level().addParticle(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, stuff()), true, m.x + (random.nextDouble() - 0.5) * getBbWidth(), m.y, m.z + (random.nextDouble() - 0.5) * getBbWidth(), 0, 0, 0);
-            } else if (tickCount % 2 == 0) level().addParticle(trail(), getX(), getY() + getBbHeight() / 2, getZ(), -v.x * 0.1, -v.y * 0.1 + 0.01, -v.z * 0.1);
+            } else if (k == Kind.MOON) {
+                Vec3 m = middle();
+                for (int i = 0; i < 3; i++) level().addParticle(new Mote(Chakram.rainbow(tickCount - i / 3.0), 2.8F * big(), 14, Mote.EXACT), true, m.x - v.x * i / 3, m.y - v.y * i / 3, m.z - v.z * i / 3, 0, 0, 0);
+            } else if (k == Kind.CRYSTAL) level().addParticle(new Mote(tickCount % 2 == 0 ? 0xE6D2FF : 0xB07CFF, 1.7F, 9, Mote.EXACT), true, getX(), getY() + getBbHeight() / 2, getZ(), 0, 0, 0);
+            else if (tickCount % 2 == 0) level().addParticle(trail(), getX(), getY() + getBbHeight() / 2, getZ(), -v.x * 0.1, -v.y * 0.1 + 0.01, -v.z * 0.1);
             return;
         }
         if (owner == null || owner.isRemoved() || owner instanceof LairBoss b && b.asleep() || tickCount > life + entityData.get(WAIT)) {
@@ -370,7 +374,9 @@ public class Shot extends Entity {
     public void end(@Nullable LivingEntity on) {
         if (struck) return;
         struck = true;
-        Harm.burst(level(), trail(), middle(), 10, 0.3, 0.25);
+        if (kind() == Kind.MOON) Harm.burst(level(), new Mote(0, 4.5F, 18, Mote.BLOOM), middle(), 1, 0, 0);
+        else if (kind() == Kind.CRYSTAL) Harm.burst(level(), new Mote(0xC89CFF, 1, 9, Mote.BLOOM), middle(), 1, 0, 0);
+        else Harm.burst(level(), trail(), middle(), 10, 0.3, 0.25);
         playSound(kind().land, 1.2F, 0.7F + random.nextFloat() * 0.3F);
         if (landed != null && owner != null && !owner.isRemoved()) landed.accept(this, on);
         discard();

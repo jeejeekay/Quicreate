@@ -8,6 +8,7 @@ uniform vec3 Nose;          // where the wave comes from, measured from the eye
 uniform vec3 Place;         // where the eye is, so that the grain lies still on the ground
 uniform float Front;        // how far the wave has got
 uniform float Reach;        // how far it goes
+uniform float Clouds;       // the underside of the clouds, measured from the eye
 uniform float Strength;
 
 in vec2 at;
@@ -44,8 +45,9 @@ void main() {
     float far = length(p), wide = 1.0 + Front * 0.022, ends = 1.0 - smoothstep(Reach * 0.75, Reach, Front);
     vec3 way = p / far;
     float under, light = 0.0;
-    if (depth > 0.99999) {
-        under = smoothstep(Reach * 0.45, Reach, Front);           // nothing there but sky: it goes blue last of all
+    bool cloud = far > 24.0 && p.y > Clouds - 0.6 && p.y < Clouds + 4.8;
+    if (depth > 0.99999 || cloud || distance(p.xz, Nose.xz) > Reach + 8.0) {
+        under = smoothstep(Reach * 0.45, Reach, Front);           // nothing there but sky, or clouds, which go with it: blue last of all, and all at once
     } else {
         vec3 n = cross(dFdx(p), dFdy(p));
         n = dot(n, n) > 0.0 ? normalize(n) : way;

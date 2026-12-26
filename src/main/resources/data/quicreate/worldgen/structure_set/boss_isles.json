@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "quicreate:wreck_shoals",
+      "weight": 1
+    },
+    {
+      "structure": "quicreate:drift_isle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "quicreate:sea_spread",
+    "salt": 604417781,
+    "spacing": 16,
+    "separation": 10,
+    "beyond": 17
+  }
+}

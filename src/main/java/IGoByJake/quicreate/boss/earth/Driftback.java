@@ -251,7 +251,7 @@ public class Driftback extends Quarry {
             heard(at, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 3F, 0.5F);
             startMove(flinch);
         }
-        for (LivingEntity e : challengers()) if (e.getY() < m.y - 24) {                          // nobody drowns in the abyss for this
+        for (LivingEntity e : rivals()) if (e.getY() < m.y - 24) {                          // nobody drowns in the abyss for this
             e.teleportTo(m.x, m.y + 1, m.z);
             e.fallDistance = 0;
         }

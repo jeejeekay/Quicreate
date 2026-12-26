@@ -384,6 +384,8 @@ public final class EarthVision {
         veil.safeGetUniform("Place").set((float) Mth.positiveModulo(eye.x, 256), (float) Mth.positiveModulo(eye.y, 256), (float) Mth.positiveModulo(eye.z, 256));
         veil.safeGetUniform("Front").set((float) wave);
         veil.safeGetUniform("Reach").set((float) end);
+        float clouds = mc.level.effects().getCloudHeight();
+        veil.safeGetUniform("Clouds").set(Float.isNaN(clouds) || mc.options.getCloudsType() == net.minecraft.client.CloudStatus.OFF ? 1.0E6F : (float) (clouds + 0.33 - eye.y));
         veil.safeGetUniform("Strength").set(f);
         veil();
         RenderSystem.depthMask(true);

@@ -37,15 +37,12 @@ public final class Mess {
 
     /**
      * Everything back first, and only then does anything hear of it: or a flower that is there again before the ground under it pops off.
-     * Sand with nothing under it comes back as stone.
+     * Sand with nothing under it gets a stone to lie on.
      */
     public void restore(Level level) {
         before.keySet().removeIf(p -> !level.isLoaded(p));
         before.forEach((p, s) -> level.setBlock(p, s, 2 | 16));
-        before.forEach((p, s) -> {
-            BlockState firm = Arena.firm(level, p, s);
-            if (firm != s) level.setBlock(p, firm, 2 | 16);
-        });
+        before.forEach((p, s) -> Arena.firm(level, p, s));
         before.forEach((p, s) -> {
             BlockState now = level.getBlockState(p);
             level.updateNeighborsAt(p, now.getBlock());

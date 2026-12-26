@@ -91,7 +91,7 @@ public class Mirage extends Entity {
         if (isRemoved()) return;
         if (level() instanceof ServerLevel l) for (int s = 0; s < 3; s++) {
             Vec3 c = s == 0 || !body.ready() ? centre() : centre().lerp(body.tip(s - 1), 0.6);
-            l.sendParticles(new Mote(0xDDF4FF, 3F, 22, Mote.SHARD), c.x, c.y, c.z, 16, 0.7, 0.2, 0.7, 0.22);
+            l.sendParticles(new Mote(0xDDF4FF, 2.4F, 20, Mote.CRUMB), c.x, c.y, c.z, 16, 0.7, 0.2, 0.7, 0.22);
             l.sendParticles(new Mote(0xF4F8FF, 2.6F, 26, Mote.STAR), c.x, c.y, c.z, 10, 0.7, 0.2, 0.7, 0.12);
         }
         playSound(SoundEvents.GLASS_BREAK, 2.4F, 0.8F + random.nextFloat() * 0.3F);

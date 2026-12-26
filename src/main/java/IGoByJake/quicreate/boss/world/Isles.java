@@ -2,9 +2,12 @@ package IGoByJake.quicreate.boss.world;
 
 import IGoByJake.quicreate.boss.Bosses;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
@@ -15,8 +18,10 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -33,6 +38,22 @@ public final class Isles {
             if (!column.getBlock(sea + 1).isAir()) return false;
         }
         return true;
+    }
+
+    /** How far, in blocks, the nearest place where one of the two bosses at sea lives for good is from here; with the sandbank near the middle of the world, or without. */
+    public static double off(ServerLevel l, BlockPos at, boolean bank) {
+        var sets = l.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
+        double least = Double.MAX_VALUE;
+        for (String name : new String[]{"wreck_shoals_near", "boss_isles"}) {
+            var set = sets.get(Bosses.id(name));
+            if (set == null) continue;
+            if (set.placement() instanceof Spread s) least = Math.min(least, s.off(l.getSeed(), at));
+            else if (bank && set.placement() instanceof NearSpawn s) {
+                ChunkPos c = s.chunk(l.getSeed());
+                least = Math.min(least, Math.hypot(c.getMiddleBlockX() - at.getX(), c.getMiddleBlockZ() - at.getZ()));
+            }
+        }
+        return least;
     }
 
     /** How many chunks this is from the middle of the world, which is where a skyblock begins. */
@@ -80,23 +101,40 @@ public final class Isles {
         }
     }
 
-    /** Scattered as usual, but none within so many chunks of the middle of the world. */
+    /** Where none of them are: within so many chunks of the middle of the world, and of whatever belongs to these other sets. */
+    public record Away(int beyond, List<StructurePlacement.ExclusionZone> clearOf) {
+        static final MapCodec<Away> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(Codec.INT.fieldOf("beyond").forGetter(Away::beyond),
+                StructurePlacement.ExclusionZone.CODEC.listOf().optionalFieldOf("clear_of", List.of()).forGetter(Away::clearOf)).apply(i, Away::new));
+    }
+
+    /** Scattered as usual, but {@link Away} from what they should be away from. */
     public static class Spread extends RandomSpreadStructurePlacement {
         public static final Codec<Spread> CODEC = RecordCodecBuilder.create(i -> placementCodec(i).and(i.group(
                 Codec.INT.fieldOf("spacing").forGetter(RandomSpreadStructurePlacement::spacing), Codec.INT.fieldOf("separation").forGetter(RandomSpreadStructurePlacement::separation),
-                Codec.INT.fieldOf("beyond").forGetter(p -> p.beyond))).apply(i, Spread::new));
+                Away.CODEC.forGetter(p -> p.away))).apply(i, Spread::new));
 
-        private final int beyond;
+        private final Away away;
 
         @SuppressWarnings("deprecation")
-        public Spread(Vec3i offset, FrequencyReductionMethod method, float frequency, int salt, Optional<ExclusionZone> zone, int spacing, int separation, int beyond) {
+        public Spread(Vec3i offset, FrequencyReductionMethod method, float frequency, int salt, Optional<ExclusionZone> zone, int spacing, int separation, Away away) {
             super(offset, method, frequency, salt, zone, spacing, separation, RandomSpreadType.LINEAR);
-            this.beyond = beyond;
+            this.away = away;
         }
 
         @Override
         protected boolean isPlacementChunk(ChunkGeneratorStructureState state, int x, int z) {
-            return Math.hypot(x, z) >= beyond && super.isPlacementChunk(state, x, z);
+            return Math.hypot(x, z) >= away.beyond && super.isPlacementChunk(state, x, z) && away.clearOf.stream().noneMatch(o -> state.hasStructureChunkInRange(o.otherSet(), x, z, o.chunkCount()));
+        }
+
+        /** How far it is, in blocks, from here to the nearest spot of these, whether anything has come of that one or not. */
+        double off(long seed, BlockPos at) {
+            double least = Double.MAX_VALUE;
+            int x = at.getX() >> 4, z = at.getZ() >> 4;
+            for (int i = -1; i <= 1; i++) for (int k = -1; k <= 1; k++) {
+                ChunkPos c = getPotentialStructureChunk(seed, x + i * spacing(), z + k * spacing());
+                if (Math.hypot(c.x, c.z) >= away.beyond) least = Math.min(least, Math.hypot(c.getMiddleBlockX() - at.getX(), c.getMiddleBlockZ() - at.getZ()));
+            }
+            return least;
         }
 
         @Override

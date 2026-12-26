@@ -173,7 +173,7 @@ public class Dredge extends PhasedBoss {
         phase();                                                 // makes its moves, the first time
         if (home == null) home = blockPosition();
         if (sinceHole > 0) sinceHole--;
-        List<LivingEntity> near = challengers();
+        List<LivingEntity> near = rivals();
         if (asleep()) {
             showBar(false);
             for (LivingEntity e : near) {
@@ -602,7 +602,7 @@ public class Dredge extends PhasedBoss {
 
     /** Whoever falls down a hole comes straight up again, hurt, and beside it. */
     private void spitsOut() {
-        for (LivingEntity e : challengers()) {
+        for (LivingEntity e : rivals()) {
             if (e.getY() > floor() - 0.7 || e.getY() < floor() - 9 || e.getDeltaMovement().y > 0.3 || e.position().subtract(middle()).horizontalDistance() > ARENA + 4) continue;
             Vec3 hole = middle();
             double best = 1.0E9;
@@ -675,7 +675,17 @@ public class Dredge extends PhasedBoss {
     }
 
     @Override
-    public List<LivingEntity> challengers() {
+    protected double room() {
+        return ARENA + 2;
+    }
+
+    @Override
+    protected boolean fights() {
+        return !asleep();
+    }
+
+    @Override
+    public List<LivingEntity> rivals() {
         Vec3 c = middle();
         List<LivingEntity> all = new ArrayList<>();
         for (Player p : level().players()) if (p.isAlive() && !p.isSpectator() && p.position().distanceToSqr(c) < (ARENA + 16) * (ARENA + 16)) all.add(p);

@@ -702,6 +702,9 @@ public class Wreckhermit extends Quarry {
         }
     };
 
+    /** For checks: how far, in degrees, its head is off where its water falls just now. */
+    public double astray;
+
     /**
      * Ice water, straight from the bottom, in one heavy jet that draws a Z over the sand: across in front of it, back, and the last stroke
      * at you and past you. Wherever it falls everything freezes over, sand and sea, and lumps of ice are left standing in the way to it.
@@ -724,6 +727,12 @@ public class Wreckhermit extends Quarry {
             return boss.floor(at[leg].lerp(at[leg + 1], p)).add(0, 0.4, 0);
         }
 
+        /** It turns with its own water, head first. Both take a moment to come round, so they are given a little of what is to come. */
+        private void faces(Vec3 body, Vec3 head, float most) {
+            boss.turnTo(body, most);
+            boss.lookAt = head;
+        }
+
         private void stroke(int leg, int ticks) {
             lane(at[leg], at[leg + 1], 2.4, ticks, at[leg].distanceTo(at[leg + 1]) / STROKE);
         }
@@ -741,6 +750,7 @@ public class Wreckhermit extends Quarry {
             boss.burst(ParticleTypes.SNOWFLAKE, mouth(), 5, 0.5, 0.04);
             boss.burst(new Mote(0xE6F8FF, 3F, 14, Mote.PUFF), mouth(), 2, 0.3, 0.04);
             if (t % 5 == 0) boss.say(SoundEvents.POWDER_SNOW_BREAK, 4F, 0.4F + t * 0.02F);
+            if (t > 8) faces(at[0], at[0], 8);                     // round to where the first stroke begins, before it begins
             if (t != 8) return;
             Vec3 f = boss.forward(), l = Gait.left(boss.getYRot()).scale(boss.side()), c = boss.position();
             double far = Mth.clamp(far() * 0.7, 5.5, 8.5);
@@ -776,13 +786,14 @@ public class Wreckhermit extends Quarry {
                 var hit = boss.level().clip(new net.minecraft.world.level.ClipContext(mouth(), on, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, boss));
                 if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || !clears(hit.getLocation(), hit.getBlockPos())) break;
             }
-            boss.turnTo(on, 5);
+            astray = Math.toDegrees(Math.acos(Mth.clamp(boss.body.now.headWay.multiply(1, 0, 1).normalize().dot(on.subtract(mouth()).multiply(1, 0, 1).normalize()), -1, 1)));
+            faces(falls(t + 4), falls(t + 3), 7);
             for (int i = 0; i < 3; i++) freezes(before.lerp(on, i / 3.0), 2.1);
             if (t % 5 == 3 && on.distanceTo(before) > 0.3) lump(boss.floor(on.add((boss.random.nextDouble() - 0.5) * 2.4, 0, (boss.random.nextDouble() - 0.5) * 2.4)));
             before = on;
             boss.burst(ParticleTypes.SNOWFLAKE, on, 16, 0.9, 0.12);
             boss.burst(new Mote(0xE6F8FF, 5F, 26, Mote.PUFF), on, 4, 0.8, 0.05);
-            boss.burst(new Mote(0x8FD8FF, 2.6F, 18, Mote.SHARD), on, 6, 0.6, 0.25);
+            boss.burst(new Mote(0x8FD8FF, 2.2F, 16, Mote.CRUMB), on, 6, 0.6, 0.25);
             if (t % 4 == 0) {
                 boss.say(SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 3F, 0.7F);
                 boss.level().playSound(null, on.x, on.y, on.z, SoundEvents.GLASS_BREAK, boss.getSoundSource(), 1.6F, 0.6F);

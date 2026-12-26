@@ -1,0 +1,17 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "adastra_sealing"
+    }
+  ],
+  "type": "quicreate:plate_capacity",
+  "template": {
+    "item": "adastra_sealing:capacity_upgrade_template"
+  },
+  "addition": {
+    "item": "ad_astra:ostrum_tank"
+  },
+  "amount": 500,
+  "max_capacity": 8000
+}

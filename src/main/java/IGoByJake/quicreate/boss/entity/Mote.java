@@ -16,6 +16,13 @@ import net.minecraft.network.FriendlyByteBuf;
 public record Mote(int colour, float size, int life, int look) implements ParticleOptions {
     /** The looks, in the order of the pictures in particles/mote.json. */
     public static final int PLAIN = 0, EMBER = 1, FLAME = 2, PUFF = 3, DROP = 4, GRAIN = 5, SHARD = 6, STAR = 7, WISP = 8, BOLT = 9;
+    /** Plain squares too: one of exactly this colour, size and life, for whatever is laid out in a pattern; and one that falls. */
+    public static final int EXACT = 10, CRUMB = 11;
+    /**
+     * Not one square but a whole burst of them, so far across (size, in blocks from the middle): laid evenly over a ball that opens, slows
+     * and is gone, all at the same moment. In one colour, or in none (0): then the rainbow goes round it once.
+     */
+    public static final int BLOOM = 12;
 
     public Mote(int colour, float size, int life) {
         this(colour, size, life, PLAIN);
