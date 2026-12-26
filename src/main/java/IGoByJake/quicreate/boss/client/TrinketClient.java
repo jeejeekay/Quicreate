@@ -47,8 +47,25 @@ public final class TrinketClient {
         }
 
         /** A jump in the air, not the one off the ground, opens the wings: the same moment at which an elytra opens. */
+        /** For the chakram: in whose hand it is being drawn, and since when. */
+        @SubscribeEvent
+        public static void hand(net.minecraftforge.client.event.RenderHandEvent event) {
+            ChakramInHand.hand(event);
+        }
+
+        @SubscribeEvent
+        public static void before(net.minecraftforge.client.event.RenderLivingEvent.Pre<?, ?> event) {
+            ChakramInHand.body(event.getEntity());
+        }
+
+        @SubscribeEvent
+        public static void after(net.minecraftforge.client.event.RenderLivingEvent.Post<?, ?> event) {
+            ChakramInHand.body(null);
+        }
+
         @SubscribeEvent
         public static void tick(TickEvent.ClientTickEvent event) {
+            if (event.phase == TickEvent.Phase.END) ChakramInHand.tick(Minecraft.getInstance());
             LocalPlayer p = Minecraft.getInstance().player;
             if (event.phase != TickEvent.Phase.END || p == null) return;
             boolean jumps = p.input != null && p.input.jumping;

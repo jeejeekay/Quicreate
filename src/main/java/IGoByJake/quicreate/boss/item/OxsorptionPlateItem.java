@@ -4,9 +4,11 @@ import earth.terrarium.adastra.api.systems.OxygenApi;
 import earth.terrarium.adastra.common.items.GasTankItem;
 import earth.terrarium.adastra.common.registry.ModFluids;
 import earth.terrarium.botarium.common.fluid.FluidConstants;
+import earth.terrarium.botarium.common.fluid.base.FluidContainer;
 import earth.terrarium.botarium.common.fluid.base.FluidHolder;
 import earth.terrarium.botarium.common.fluid.impl.SimpleFluidContainer;
 import earth.terrarium.botarium.common.fluid.impl.WrappedItemFluidContainer;
+import earth.terrarium.botarium.common.item.ItemStackHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -47,7 +49,9 @@ public class OxsorptionPlateItem extends GasTankItem {
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity who, int slot, boolean held) {
         if (level.isClientSide || who.tickCount % EVERY != 0 || who.isUnderWater() || !OxygenApi.API.hasOxygen(who)) return;
-        getFluidContainer(stack).internalInsert(FluidHolder.ofMillibuckets(ModFluids.OXYGEN.get(), EVERY), false);
+        // through the one tank this stack keeps, the one its use drains and its bar shows: a second one beside it would be forgotten
+        var tank = FluidContainer.of(new ItemStackHolder(stack));
+        if (tank != null) tank.insertFluid(FluidHolder.ofMillibuckets(ModFluids.OXYGEN.get(), EVERY), false);
     }
 
     /** Not at every breath. */

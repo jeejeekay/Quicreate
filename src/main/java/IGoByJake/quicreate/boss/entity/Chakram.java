@@ -86,7 +86,7 @@ public class Chakram extends Entity {
         super.tick();
         if (level().isClientSide) {
             Vec3 v = getDeltaMovement(), m = middle();
-            if (moon()) for (int i = 0; i < 4; i++) level().addParticle(new Mote(rainbow(tickCount - i / 4.0), 2.3F, 11, Mote.EXACT), true, m.x - v.x * i / 4, m.y - v.y * i / 4, m.z - v.z * i / 4, 0, 0, 0);
+            if (moon()) winds(m, v);
             else level().addParticle(new Mote(0xD6F6FF, 1.5F, 6, Mote.EXACT), true, m.x, m.y, m.z, 0, 0, 0);
             return;
         }
@@ -96,6 +96,19 @@ public class Chakram extends Entity {
         }
         if (moon()) out();
         else back();
+    }
+
+    /** Two threads of small squares wound round its way: whoever has thrown it looks along that way, and sees it in the middle of them. */
+    private void winds(Vec3 m, Vec3 v) {
+        if (tickCount < 3 || v.lengthSqr() < 0.01) return;
+        Vec3 f = v.normalize(), l = new Vec3(f.z, 0, -f.x);
+        l = l.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : l.normalize();
+        Vec3 u = f.cross(l);
+        for (int i = 0; i < 10; i++) {
+            double t = tickCount - i / 10.0, a = t * 0.9 + i % 2 * Math.PI;
+            Vec3 p = m.subtract(v.scale(i / 10.0)).add(l.scale(Math.cos(a) * 0.75)).add(u.scale(Math.sin(a) * 0.75));
+            level().addParticle(new Mote(rainbow(t), 1.25F, 10, Mote.EXACT), true, p.x, p.y, p.z, 0, 0, 0);
+        }
     }
 
     /** One colour after another along the way of something that flies: once round in a good second. */

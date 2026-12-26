@@ -702,7 +702,7 @@ public class Wreckhermit extends Quarry {
         }
     };
 
-    /** For checks: how far, in degrees, its head is off where its water falls just now. */
+    /** For checks: how far, in degrees and to its left, its water falls just now from where its head points. */
     public double astray;
 
     /**
@@ -786,7 +786,8 @@ public class Wreckhermit extends Quarry {
                 var hit = boss.level().clip(new net.minecraft.world.level.ClipContext(mouth(), on, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, boss));
                 if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || !clears(hit.getLocation(), hit.getBlockPos())) break;
             }
-            astray = Math.toDegrees(Math.acos(Mth.clamp(boss.body.now.headWay.multiply(1, 0, 1).normalize().dot(on.subtract(mouth()).multiply(1, 0, 1).normalize()), -1, 1)));
+            Vec3 way = boss.body.now.headWay, to = on.subtract(mouth());
+            astray = Math.toDegrees(Math.atan2(way.z * to.x - way.x * to.z, way.x * to.x + way.z * to.z));
             faces(falls(t + 4), falls(t + 3), 7);
             for (int i = 0; i < 3; i++) freezes(before.lerp(on, i / 3.0), 2.1);
             if (t % 5 == 3 && on.distanceTo(before) > 0.3) lump(boss.floor(on.add((boss.random.nextDouble() - 0.5) * 2.4, 0, (boss.random.nextDouble() - 0.5) * 2.4)));
