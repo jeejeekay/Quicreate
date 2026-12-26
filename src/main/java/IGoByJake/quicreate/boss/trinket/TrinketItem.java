@@ -27,7 +27,7 @@ public class TrinketItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.DARK_GREEN));
+        lines.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.BLUE));
     }
 
     /** A click with it in the hand puts it on. A class of its own, so that Curios is only touched when it is there. */

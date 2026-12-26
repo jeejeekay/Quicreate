@@ -22,7 +22,7 @@ import top.theillusivec4.curios.api.client.ICurioRenderer;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/** The Crescent Fin on somebody's back: two horns that hang down like a cape, and one great crescent as soon as it glides. Only loaded with Curios. */
+/** The Crescent Fin on somebody's back: folded, two horns that hang down like a cape, and one great crescent as soon as it glides. Only loaded with Curios. */
 public final class CrescentFin implements ICurioRenderer {
     static final ResourceLocation HALF = Bosses.id("item/crescent_fin_half");
     /** How far open they are on each back, and when that was. */
@@ -52,9 +52,9 @@ public final class CrescentFin implements ICurioRenderer {
             pose.pushPose();
             if (side < 0) pose.mulPose(Axis.YP.rotationDegrees(180));
             pose.mulPose(Axis.YP.rotationDegrees(side * (Mth.lerp(s, 9, -4) + s * 4 * Mth.sin(age * 0.18F) + step)));
-            pose.mulPose(Axis.ZP.rotationDegrees(-Mth.lerp(s, 46, -6)));
+            pose.mulPose(Axis.ZP.rotationDegrees(-Mth.lerp(s, 16, -6)));
             pose.mulPose(Axis.XP.rotationDegrees(180));             // the horns down, the light rim to the feet
-            float k = Mth.lerp(s, 1.05F, 2.0F);
+            float k = Mth.lerp(s, 0.72F, 2.0F);
             pose.scale(k, k, k);
             pose.translate(0.5, 0.5 - 6 / 32.0, side * 0.012);
             mc.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, pose, buffers, lit, OverlayTexture.NO_OVERLAY, half);

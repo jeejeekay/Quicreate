@@ -279,13 +279,16 @@ public final class EarthVision {
         f = f * f * (3 - 2 * f);
         takes(p.tickCount);
         Vec3 eye = event.getCamera().getPosition();
-        PoseStack pose = event.getPoseStack();
-        Matrix4f projection = event.getProjectionMatrix();
+        PoseStack pose = new PoseStack();                          // the one that comes with this event is the lens, not the way the camera is turned
+        pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(event.getCamera().getXRot()));
+        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(event.getCamera().getYRot() + 180));
+        Matrix4f projection = RenderSystem.getProjectionMatrix();
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
         veil(f);
+        RenderSystem.depthMask(true);
         RenderSystem.clear(256, Minecraft.ON_OSX);                 // nothing of the real world is in the way from here on; the hand clears it again by itself
         RenderSystem.enableDepthTest();
         RenderSystem.depthFunc(515);
@@ -295,7 +298,6 @@ public final class EarthVision {
             AABB box = new AABB(m.x * 16, mc.level.getMinBuildHeight(), m.z * 16, m.x * 16 + 16, mc.level.getMaxBuildHeight(), m.z * 16 + 16);
             if (event.getFrustum().isVisible(box)) on.add(m);
         }
-        RenderSystem.depthMask(true);
         for (Mesh m : on) mesh(m, m.dull, eye, pose, projection, f * grown(m, p, partial, spread) * 0.94F);
         RenderSystem.clear(256, Minecraft.ON_OSX);                 // and ores shine through buildings
         for (Mesh m : on) mesh(m, m.ore, eye, pose, projection, f * grown(m, p, partial, spread));

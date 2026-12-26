@@ -106,7 +106,6 @@ public class ChakramItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.DARK_GREEN));
-        lines.add(Component.translatable(getDescriptionId() + ".desc2").withStyle(ChatFormatting.DARK_GREEN));
+        lines.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.BLUE));
     }
 }
