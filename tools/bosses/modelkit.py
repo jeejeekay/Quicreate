@@ -162,6 +162,8 @@ class Part:
 
 
 class Model:
+    seed = None   # draw it as if it had this name
+
     def __init__(self, name, size):
         self.name, self.size, self.root = name, size, Part('root')
 
@@ -229,7 +231,7 @@ class Model:
         for n, (p, c) in enumerate(self.cubes()):
             for face, (x, y, w, h) in self.faces(c).items():
                 if w == 0 or h == 0: continue
-                seed = zlib.crc32(f'{self.name}/{p.name}/{n}/{face}'.encode())
+                seed = zlib.crc32(f'{self.seed or self.name}/{p.name}/{n}/{face}'.encode())
                 if c['style'] in GLASS: img[y:y+h, x:x+w] = GLASS[c['style']](*texels(c, face, w, h), face, zlib.crc32(p.name.encode()) % 97, c); edge = (img[y:y+h, x:x+w, :3] == RAMPS['moss'][4]).all(2) & (c['style'] in ('finleaf', 'streamer')); glow[y:y+h, x:x+w][edge] = (*(RAMPS['moss'][4] * .45).astype(int), 255); continue
                 if p.first(): import oldpaint; tone = oldpaint.paint_face(w, h, c['mat'], c['style'], face, seed, cracks); rgb = oldpaint.shade(c['mat'], tone)
                 else: tone = paint_face(w, h, c['mat'], c['style'], face, seed, cracks); rgb = shade(c['mat'], tone)

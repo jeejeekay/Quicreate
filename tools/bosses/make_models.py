@@ -1,10 +1,10 @@
-"""Every model of the mod. Run: python3 tools/make_models.py  (previews go to tools/preview)"""
+"""Every model of the mod. Run: python3 tools/bosses/make_models.py  (previews go to tools/bosses/preview)"""
 import os, sys
 from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
 from modelkit import Model
 import bestiary
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
 TEX = os.path.join(ROOT, 'src/main/resources/assets/quicreate/textures/entity/boss')
 JAVA = os.path.join(ROOT, 'src/main/java/IGoByJake/quicreate/boss/client/model')
 SIDES = ((1, 'l'), (-1, 'r'))
@@ -52,7 +52,7 @@ def dredge_tail():
 
 def triceratops():
     """The Captive Fossil, in loose pieces, each built round its own joint: -z runs along it, -y is its back. 107 boxes."""
-    m = Model('captive_fossil', (512, 256)); r = m.root
+    m = Model('captive_fossil', (512, 256)); m.seed = 'forlorn_fossil'; r = m.root
     q = r.part('chest'); q.box(-5, -13, -18, 10, 10, 40, 'fold').box(-4, 15, -14, 8, 5, 26, 'fold')
     for i in range(3): q.part(f'ch_fin{i}', (0, -12, -11 + i*12), (-22, 0, 0)).box(-1.5, -11 + abs(i-1)*2, -3, 3, 12, 6, 'fold')
     for s, n in SIDES:
@@ -181,7 +181,7 @@ def sculk_spur():
 
 
 if __name__ == '__main__':
-    prev = os.path.join(ROOT, 'tools/preview')
+    prev = os.path.join(ROOT, 'tools/bosses/preview')
     for d in (TEX, JAVA, prev): os.makedirs(d, exist_ok=True)
     for fn, cls in ((triceratops, 'FossilGeometry'), (face_pieces, 'FacePieceGeometry'), (rib_spike, 'RibSpikeGeometry'),
                     (dredge_head, 'DredgeHeadGeometry'), (dredge_segment, 'DredgeSegmentGeometry'), (dredge_tail, 'DredgeTailGeometry'),
@@ -202,7 +202,7 @@ if __name__ == '__main__':
         if fn is triceratops:
             for c in (1, 2):
                 a, g = m.paint(c); a.save(f'{TEX}/{m.name}_cracked{c}.png'); g.save(f'{TEX}/{m.name}_cracked{c}_glow.png')
-        open(f'{JAVA}/{cls}.java', 'w').write(m.java('IGoByJake.quicreate.client.model', cls))
+        open(f'{JAVA}/{cls}.java', 'w').write(m.java('IGoByJake.quicreate.boss.client.model', cls))
         print(m.name, 'texture rows used', m.used, 'of', m.size[1], 'cubes', sum(1 for _ in m.cubes()))
         if fn in (rat_king, triceratops) or fn in bestiary.ALL: continue                # loose pieces: the game puts them together
         sc, ce = {'dredge_head': (9, (0, 0, -4)), 'dredge_segment': (11, (0, 0, 0)), 'dredge_tail': (10, (0, 0, 6)),
