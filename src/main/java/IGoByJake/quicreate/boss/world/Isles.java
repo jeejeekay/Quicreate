@@ -15,7 +15,6 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
-import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 
 import java.util.Map;
@@ -106,8 +105,8 @@ public final class Isles {
         }
     }
 
-    /** In exactly one chunk of the world: so many chunks from its middle, which way depends on the seed. */
-    public static class NearSpawn extends StructurePlacement {
+    /** In exactly one chunk of the world: so many chunks from its middle, which way depends on the seed. One of these so that /locate finds it. */
+    public static class NearSpawn extends RandomSpreadStructurePlacement {
         public static final Codec<NearSpawn> CODEC = RecordCodecBuilder.create(i -> placementCodec(i).and(i.group(
                 Codec.INT.fieldOf("from").forGetter(p -> p.from), Codec.INT.fieldOf("to").forGetter(p -> p.to))).apply(i, NearSpawn::new));
 
@@ -115,7 +114,7 @@ public final class Isles {
 
         @SuppressWarnings("deprecation")
         public NearSpawn(Vec3i offset, FrequencyReductionMethod method, float frequency, int salt, Optional<ExclusionZone> zone, int from, int to) {
-            super(offset, method, frequency, salt, zone);
+            super(offset, method, frequency, salt, zone, 1024, 512, RandomSpreadType.LINEAR);
             this.from = from;
             this.to = to;
         }
@@ -127,9 +126,13 @@ public final class Isles {
         }
 
         @Override
+        public ChunkPos getPotentialStructureChunk(long seed, int x, int z) {
+            return chunk(seed);
+        }
+
+        @Override
         protected boolean isPlacementChunk(ChunkGeneratorStructureState state, int x, int z) {
-            ChunkPos p = chunk(state.getLevelSeed());
-            return p.x == x && p.z == z;
+            return chunk(state.getLevelSeed()).equals(new ChunkPos(x, z));
         }
 
         @Override

@@ -78,14 +78,19 @@ public class ArenaStructure extends Structure {
         if (Isles.out(c.chunkPos()) < beyond) return Optional.empty();
         for (int[] t : TRIES) {
             int x = c.chunkPos().getMiddleBlockX() + t[0], z = c.chunkPos().getMiddleBlockZ() + t[1];
+            if (where == Where.BELOW && !fits(c, x, at, z)) continue;   // the cheapest question first
             GenerationStub s = switch (where) {
                 case BELOW -> below(c, x, z);
                 case GROUND -> ground(c, x, z);
                 case SEA -> sea(c, x, z);
             };
-            if (s != null && c.validBiome().test(c.biomeSource().getNoiseBiome(s.position().getX() >> 2, s.position().getY() >> 2, s.position().getZ() >> 2, c.randomState().sampler())) && clear(c, x, z)) return Optional.of(s);
+            if (s != null && fits(c, x, s.position().getY(), z) && clear(c, x, z)) return Optional.of(s);
         }
         return Optional.empty();
+    }
+
+    private static boolean fits(GenerationContext c, int x, int y, int z) {
+        return c.validBiome().test(c.biomeSource().getNoiseBiome(x >> 2, y >> 2, z >> 2, c.randomState().sampler()));
     }
 
     /** Lowest and highest ground over it, or under it. */
@@ -117,15 +122,24 @@ public class ArenaStructure extends Structure {
     private static BlockPos cave(GenerationContext c, BlockPos gate) {
         for (int far = 3; far <= 48; far += 3) for (int side = 0; side <= far; side += 6) for (int s = -1; s <= (side == 0 ? -1 : 1); s += 2) {
             int x = gate.getX() + side * s, z = gate.getZ() + far;
-            NoiseColumn column = c.chunkGenerator().getBaseColumn(x, z, c.heightAccessor(), c.randomState());
-            for (int up = 0; up <= Math.min(10, far); up = up <= 0 ? 1 - up : -up) {
-                int y = gate.getY() + up;
-                boolean open = !column.getBlock(y - 1).isAir();
-                for (int k = 0; k < 5 && open; k++) open = column.getBlock(y + k).isAir();
-                if (open) return new BlockPos(x, y, z);
-            }
+            int y = floor(c, x, gate.getY(), z, Math.min(10, far));
+            if (y == Integer.MIN_VALUE) continue;
+            int more = 0;                                          // a hole one can stand in is not yet a cave that leads anywhere
+            for (int[] d : new int[][]{{9, 3}, {-9, 3}, {3, 11}, {-3, 19}}) if (floor(c, x + d[0], y, z + d[1], 6) != Integer.MIN_VALUE) more++;
+            if (more >= 3) return new BlockPos(x, y, z);
         }
         return null;
+    }
+
+    /** Where one can stand in this column, five free blocks high, at most so far above or below this; MIN_VALUE if nowhere. */
+    private static int floor(GenerationContext c, int x, int near, int z, int off) {
+        NoiseColumn column = c.chunkGenerator().getBaseColumn(x, z, c.heightAccessor(), c.randomState());
+        for (int up = 0; Math.abs(up) <= off; up = up <= 0 ? 1 - up : -up) {
+            boolean open = !column.getBlock(near + up - 1).isAir();
+            for (int k = 0; k < 5 && open; k++) open = column.getBlock(near + up + k).isAir();
+            if (open) return near + up;
+        }
+        return Integer.MIN_VALUE;
     }
 
     @Nullable
