@@ -27,7 +27,6 @@ public final class TrinketClient {
         @SubscribeEvent
         public static void models(ModelEvent.RegisterAdditional event) {
             event.register(ChakramRenderer.RING);
-            event.register(Bosses.id("item/crescent_fin_half"));
         }
 
         @SubscribeEvent

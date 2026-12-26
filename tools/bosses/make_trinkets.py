@@ -58,30 +58,32 @@ save(grid([
     '................'], NIGHT), 'crescent_fin')
 
 
-def wing():
-    """Half of it, spread: 32 by 32, the thick middle to the left, the horn out to the right and up. Back edge night, front edge light."""
+def wing(chord=13):
+    """One flat sheet of it, 32 by 32: the thick middle to the left, the horn out to the right. Front edge night, back edge light."""
     im = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
-    ox, oy, r1 = -1.0, 6.0, 25.0                                   # a big disc, and a smaller one cut out of its upper side
-    ix, iy, r2 = -1.0, -4.5, 25.1
-    seed = [(5, 24), (12, 26), (9, 28), (17, 22), (22, 19), (24, 14), (3, 29), (15, 25)]
+    ox, oy, r1, r2 = -1.0, 3.0, 28.0, 26.5                         # a big disc, and a smaller one cut out of its upper side
+    ix, iy = ox, oy + r1 - chord - r2
     for x in range(32):
         for y in range(32):
             d1, d2 = math.hypot(x - ox, y - oy), math.hypot(x - ix, y - iy)
             if d1 > r1 or d2 < r2:
                 continue
             rim, back = d2 - r2, r1 - d1
-            c = 'f' if rim < 1.1 else 'e' if rim < 2.2 else 'd' if rim < 3.3 else 'o' if back < 1.0 else 'a' if back < 2.4 else 'c' if rim < 5 else 'b'
-            if c in 'abc' and (x * 7 + y * 13) % 17 == 3:
+            c = 'f' if rim < 1.1 else 'e' if rim < 2.3 else 'd' if rim < 3.7 else 'o' if back < 1 else 'a' if back < 3 else 'c' if rim < 6 else 'b'
+            if c in 'bc' and (x * 7 + y * 13) % 23 == 3:
                 c = 'v'
             im.putpixel((x, y), rgb(NIGHT[c]))
-    for x, y in seed:
-        if im.getpixel((x, y))[3]:
+    for x in range(21, 32):                                        # no crumbs at the point
+        for y in range(32):
+            if im.getpixel((x, y))[3] and sum(1 for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= x + a < 32 and 0 <= y + b < 32 and im.getpixel((x + a, y + b))[3]) < 2:
+                im.putpixel((x, y), (0, 0, 0, 0))
+    for x, y in [(5, 24), (12, 25), (9, 28), (17, 22), (21, 18), (3, 27), (24, 13), (14, 20), (7, 20)]:
+        if im.getpixel((x, y)) in (rgb(NIGHT['a']), rgb(NIGHT['b']), rgb(NIGHT['c']), rgb(NIGHT['v'])):
             im.putpixel((x, y), rgb(NIGHT['s']))
     return im
 
 
-half = wing()
-save(half, 'crescent_fin_half')
+wing().save(os.path.join(OUT, '../entity/crescent_fin.png'))
 
 # ---------------------------------------------------------------- the Dire Mole: a star of a nose
 
