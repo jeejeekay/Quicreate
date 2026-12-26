@@ -154,7 +154,7 @@ public class SmallIsle extends LairPiece {
             }
             int top = ground(x, z);
             if (kind != Kind.STACKS && kind != Kind.RING && top > 0 && at(x, top, z).is(Blocks.GRASS_BLOCK) && roll(x, 6, z) < 16) put(level, box, x, top + 1, z, (roll(x, 7, z) < 12 ? Blocks.DANDELION : Blocks.GRASS).defaultBlockState());
-            if (kind == Kind.RING && top == 0 && roll(x, 6, z) < 34 && wet(x, z)) for (int k = 1; k <= 1 + roll(x, 8, z) % 3; k++) put(level, box, x, k, z, Blocks.SUGAR_CANE.defaultBlockState());
+            if (kind == Kind.RING && top == 0 && roll(x, 6, z) < 34 && wet(x, z) && level.getBlockState(p.set(at.getX() + x, at.getY(), at.getZ() + z)).is(Blocks.SAND)) for (int k = 1; k <= 1 + roll(x, 8, z) % 3; k++) put(level, box, x, k, z, Blocks.SUGAR_CANE.defaultBlockState());
         }
         RandomSource own = RandomSource.create(seed + 77L);
         switch (kind) {
