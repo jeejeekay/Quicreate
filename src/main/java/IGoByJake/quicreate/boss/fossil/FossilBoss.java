@@ -515,7 +515,7 @@ public class FossilBoss extends BeastBoss {
     }
 
     /** Off the heap and down beside it: that does not hurt either. */
-    public static void lands(net.minecraftforge.event.entity.living.LivingFallEvent event) {
+    public static void softens(net.minecraftforge.event.entity.living.LivingFallEvent event) {
         Long until = SOFT.get(event.getEntity());
         if (until == null || event.getEntity().level().isClientSide) return;
         if (until > event.getEntity().level().getGameTime()) event.setCanceled(true);

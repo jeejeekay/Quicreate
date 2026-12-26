@@ -22,7 +22,7 @@ public class TrinketItem extends Item {
 
     /** Without Curios it is only something to look at, but the game still starts. */
     public static Item make() {
-        return ModList.get().isLoaded("curios") ? Worn.make() : new TrinketItem();
+        return ModList.get().isLoaded("curios") ? Worn.worn() : new TrinketItem();
     }
 
     @Override
@@ -32,7 +32,7 @@ public class TrinketItem extends Item {
 
     /** A click with it in the hand puts it on. A class of its own, so that Curios is only touched when it is there. */
     private static final class Worn extends TrinketItem implements ICurioItem {
-        static Item make() {
+        static Item worn() {
             return new Worn();
         }
 

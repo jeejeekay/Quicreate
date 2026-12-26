@@ -203,7 +203,7 @@ public final class Bosses {
         MinecraftForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new RatTrades()));
         MinecraftForge.EVENT_BUS.addListener(Bosses::placed);
         MinecraftForge.EVENT_BUS.addListener(DireMole::trodden);
-        MinecraftForge.EVENT_BUS.addListener(FossilBoss::lands);
+        MinecraftForge.EVENT_BUS.addListener(FossilBoss::softens);
         MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.boss.earth.Drifting::tick);
         MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.boss.earth.Drifting::slept);
         MinecraftForge.EVENT_BUS.addListener(Bosses::intrudes);
