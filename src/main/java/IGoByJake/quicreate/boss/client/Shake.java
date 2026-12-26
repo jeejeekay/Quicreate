@@ -9,8 +9,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * Screen shake, and the deck that tips. The shake is scaled by the game's own "Distortion Effects" setting. The tilt is not: it is part of
- * what the Driftback does to you, slow and slight, and nothing like the wobble of a portal that people turn off there.
+ * Screen shake, and the deck that tips. Neither goes by the game's "Distortion Effects" setting: they are short and slight, and nothing like
+ * the wobble of a portal that people turn off there.
  */
 @Mod.EventBusSubscriber(modid = Bosses.MODID, value = Dist.CLIENT)
 public final class Shake {
@@ -53,7 +53,7 @@ public final class Shake {
             event.setPitch(event.getPitch() + tip * 0.5F * (float) Math.sin(a));
         }
         if (amount <= 0 && before <= 0 || mc.player == null) return;
-        float a = (before + (amount - before) * (float) event.getPartialTick()) * mc.options.screenEffectScale().get().floatValue();
+        float a = (before + (amount - before) * (float) event.getPartialTick());
         double t = mc.player.tickCount + event.getPartialTick();
         event.setPitch(event.getPitch() + (float) Math.sin(t * 2.3) * a * 1.6F);
         event.setYaw(event.getYaw() + (float) Math.sin(t * 1.9 + 1) * a * 1.3F);
