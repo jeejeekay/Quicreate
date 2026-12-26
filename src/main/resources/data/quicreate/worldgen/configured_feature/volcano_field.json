@@ -6,7 +6,7 @@
       "rim_radius": 82,
       "lake_radius": 58,
       "height": 62,
-      "lava_rise": 18,
+      "lava_rise": 22,
       "lake_depth": 46,
       "blend": 24,
       "profile": 1.6,
@@ -59,7 +59,7 @@
       "chamber_radius": 5.0
     },
     "factory": {
-      "submerge": 6,
+      "submerge": 8,
       "footing": 4,
       "keep_clear": 6,
       "tube_width": 5,

@@ -1,5 +1,7 @@
 package IGoByJake.quicreate.caves;
 
+import IGoByJake.quicreate.boss.dredge.Dredge;
+import IGoByJake.quicreate.boss.world.CrustPlan;
 import IGoByJake.quicreate.worldgen.MoundedStructure;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.SectionPos;
@@ -59,7 +61,7 @@ import java.util.Random;
  * clumps of calorite ore.
  * <p>Every volcano is bent out of round (seeded: oval, lobes, wander), and everything in it follows the same bend.
  * Built in the raw generation step, like the hoodoo field; a cleanup pass at the end ({@link CleanupFeature}) clears
- * what later features put on the slopes or in the tunnels. All numbers: {@link VolcanoSettings}.
+ * what later features put on the slopes or in the tunnels, and lays the Dredge's floor on the lake over the factory. All numbers: {@link VolcanoSettings}.
  */
 public final class VolcanoField {
 
@@ -633,15 +635,33 @@ public final class VolcanoField {
             Level lv = levels.get(k);
             int q = id - offset[k];
             double a = lv.centre(q % lv.sectors), r = lv.lane[q / lv.sectors];
-            double tx = Math.cos(a) * r, tz = Math.sin(a) * r;
-            // undo the bend by a few rounds of correction
+            double[] at = unbend(Math.cos(a) * r, Math.sin(a) * r);
+            return BlockPos.containing(at[0], lv.y, at[1]);
+        }
+
+        /** The world position of a round one: undoes the bend by a few rounds of correction. */
+        private double[] unbend(double tx, double tz) {
             double x = center.x() + tx, z = center.z() + tz;
             for (int it = 0; it < 6; it++) {
                 double[] w = bend(center, set, x, z);
                 x += tx - w[0];
                 z += tz - w[1];
             }
-            return BlockPos.containing(x, lv.y, z);
+            return new double[]{x, z};
+        }
+
+        /** From one of the crater openings just over the lava to the Dredge's floor on the lake; null if there is no such opening. */
+        @Nullable
+        CrustPlan.Causeway causeway() {
+            int lava = center.factory().lava();
+            for (Ledge l : ledges) {
+                if (l.floor != lava + set.tunnels().craterRingAboveLava()) continue;
+                double r = l.face - set.openings().ledgeDepth() - 0.5;
+                double[] at = unbend(Math.cos(l.a) * r, Math.sin(l.a) * r);
+                BlockPos c = CrustPlan.over(center.x(), lava, center.z());
+                return new CrustPlan.Causeway(at[0] - c.getX() - 0.5, at[1] - c.getZ() - 0.5, l.floor - c.getY(), salt);
+            }
+            return null;
         }
 
         /** Breadth-first route to the nearest dug cell on level k (over stairs), or null. */
@@ -1376,8 +1396,32 @@ public final class VolcanoField {
                     }
                 }
                 if (breachRoof(w, chunk, f, center.seedSalt())) any = true;
+                if (crust(w, chunk, f, plan)) any = true;
             }
             w.finish();
+            for (Center center : centers) {                        // and what lives under it
+                BlockPos home = CrustPlan.over(center.x(), center.factory().lava(), center.z());
+                if (new ChunkPos(home).equals(chunk)) Dredge.lay(level, home);
+            }
+            return any;
+        }
+
+        /** The Dredge's floor on the lake, right over the factory, and what is left of the way to it. */
+        private static boolean crust(ChunkWriter w, ChunkPos chunk, FactoryLayout f, Plan plan) {
+            CrustPlan.Causeway way = plan.causeway();
+            BlockPos c = CrustPlan.over(f.cx(), f.lava(), f.cz());
+            boolean any = false;
+            for (int lx = 0; lx < 16; lx++) for (int lz = 0; lz < 16; lz++) {
+                int x = chunk.getMinBlockX() + lx - c.getX(), z = chunk.getMinBlockZ() + lz - c.getZ();
+                boolean floor = Math.sqrt(x * x + z * z) <= CrustPlan.RADIUS;
+                for (int y = -4; y <= 9; y++) {
+                    BlockState s = floor && y < -1 || y < -3 ? null : way == null ? CrustPlan.at(x, y, z) : CrustPlan.at(x, y, z, way.angle);
+                    if (s == null || s.isAir() || !s.getFluidState().isEmpty()) s = way == null || floor ? null : way.at(x, y, z);
+                    if (s == null) continue;
+                    w.set(lx, c.getY() + y, lz, s);
+                    any = true;
+                }
+            }
             return any;
         }
 

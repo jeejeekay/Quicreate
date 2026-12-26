@@ -30,9 +30,11 @@ public abstract class SkyblockIslesMixin {
     @Inject(method = "m_255169_", at = @At("RETURN"), cancellable = true, remap = false, require = 0)
     private void quicreate$isles(HolderLookup<StructureSet> sets, RandomState random, long seed, CallbackInfoReturnable<ChunkGeneratorStructureState> cir) {
         List<Holder<StructureSet>> all = new ArrayList<>(cir.getReturnValue().possibleStructureSets());
+        int before = all.size();
         for (String name : OURS) sets.get(ResourceKey.create(Registries.STRUCTURE_SET, new ResourceLocation(Quicreate.MODID, name))).ifPresent(s -> {
             if (!all.contains(s)) all.add(s);
         });
+        if (all.size() == before) return;
         cir.setReturnValue(ChunkGeneratorStructureState.createForFlat(random, seed, ((ChunkGenerator) (Object) this).getBiomeSource(), all.stream()));
     }
 }

@@ -27,6 +27,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -92,8 +93,8 @@ public class Dredge extends PhasedBoss {
     }
 
     /** Puts it to sleep under this floor (the block just above the crust, in the middle). */
-    public static Dredge lay(ServerLevel level, BlockPos home) {
-        Dredge boss = Bosses.DREDGE.get().create(level);
+    public static Dredge lay(ServerLevelAccessor level, BlockPos home) {
+        Dredge boss = Bosses.DREDGE.get().create(level.getLevel());
         boss.home = home.immutable();
         boss.moveTo(home.getX() + 0.5, home.getY() - DEEPEST - 1, home.getZ() + 0.5, 0, 0);
         level.addFreshEntity(boss);

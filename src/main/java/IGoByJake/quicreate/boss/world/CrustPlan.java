@@ -12,8 +12,9 @@ import net.minecraft.world.phys.AABB;
 import javax.annotation.Nullable;
 
 /**
- * The Dredge's flat test arena, as offsets from the middle of its floor: a basalt crust one block thick over six
- * blocks of lava, a few pillars to hide behind, a low broken lip of a block or two, open to the south. Under open sky.
+ * The Dredge's floor, as offsets from the middle of it: a basalt crust one block thick over at least six blocks of lava, a few
+ * pillars to hide behind, a low broken lip of a block or two, open on one side. In a volcano it lies on the lake over the factory,
+ * with a broken causeway to it from one of the openings in the crater ({@link IGoByJake.quicreate.caves.VolcanoField}).
  */
 public final class CrustPlan {
     public static final int RADIUS = 28, LAVA_TOP = -2, LAVA_BOTTOM = -7, OUT = RADIUS + 4;
@@ -38,8 +39,17 @@ public final class CrustPlan {
         return (roll < 45 ? Blocks.BASALT : roll < 80 ? Blocks.SMOOTH_BASALT : Blocks.BLACKSTONE).defaultBlockState();
     }
 
+    /** The way its lip is open unless somebody says otherwise: south. */
+    private static final double SOUTH = Math.PI / 2;
+
     @Nullable
     public static BlockState at(int x, int y, int z) {
+        return at(x, y, z, SOUTH);
+    }
+
+    /** The same with the lip open this way. */
+    @Nullable
+    public static BlockState at(int x, int y, int z, double open) {
         double r = Math.sqrt(x * x + z * z);
         if (r > OUT) return null;
         if (y < LAVA_BOTTOM) return y == LAVA_BOTTOM - 1 ? rock(x, y, z) : null;
@@ -56,9 +66,45 @@ public final class CrustPlan {
             return Blocks.AIR.defaultBlockState();
         }
         if (y < 0) return rock(x, y, z);
-        boolean gap = z > 0 && Math.abs(x) <= 2;
+        double c = Math.cos(open), s = Math.sin(open);
+        boolean gap = x * c + z * s > 0 && Math.abs(-x * s + z * c) <= 2.5;
         double top = 1.2 + wave(x, z) * 0.6 - Math.max(0, r - RADIUS - 2) * 0.7;
         return !gap && y < top ? Blocks.BASALT.defaultBlockState() : Blocks.AIR.defaultBlockState();
+    }
+
+    /** On a lake whose highest lava is at this height, the middle of the floor. */
+    public static BlockPos over(int x, int lava, int z) {
+        return new BlockPos(x, lava - LAVA_TOP, z);
+    }
+
+    /** What is left of a causeway to it: stumps of basalt standing in the lava, one to three blocks between them. */
+    public static final class Causeway {
+        /** Which way it leaves the arena. */
+        public final double angle;
+        private final double length;
+        private final int rise;
+        private final boolean[] stands;
+
+        /** To this place, measured from the middle of the floor. */
+        public Causeway(double dx, double dz, int rise, long seed) {
+            angle = Math.atan2(dz, dx);
+            length = Math.hypot(dx, dz);
+            this.rise = rise;
+            stands = new boolean[Math.max(1, (int) Math.ceil(length - RADIUS) + 2)];
+            net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create(seed);
+            for (int i = 0; i < stands.length; ) {
+                for (int n = 3 + random.nextInt(4); n > 0 && i < stands.length; n--) stands[i++] = true;
+                if (stands.length - i > 5) i += 1 + random.nextInt(3);          // never a gap right at the end
+            }
+        }
+
+        @Nullable
+        public BlockState at(int x, int y, int z) {
+            double c = Math.cos(angle), s = Math.sin(angle), along = x * c + z * s - RADIUS, across = -x * s + z * c;
+            if (along < 0 || along >= stands.length || !stands[(int) along] || Math.abs(across) > 1.7 + 0.35 * wave(x * 2, z * 2)) return null;
+            int top = -1 + (int) Math.round(rise * along / Math.max(1, length - RADIUS));
+            return y > top || y < -4 ? null : rock(x, y, z);
+        }
     }
 
     /** Builds it round this point and lays the Dredge to sleep in it. */
