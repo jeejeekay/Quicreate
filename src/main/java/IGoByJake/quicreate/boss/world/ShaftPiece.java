@@ -57,7 +57,7 @@ public class ShaftPiece extends LairPiece {
             if (r < HOLE) level.setBlock(p, x == -3 && z == 0 && above ? ladder : Arena.air(), Block.UPDATE_CLIENTS);
             else if (r < WALL && above) {
                 BlockState bed = arena.bed(x, y, z);
-                if (r < HOLE + 1 || !level.getFluidState(p).isEmpty()) level.setBlock(p, bed == null ? Blocks.STONE.defaultBlockState() : bed, Block.UPDATE_CLIENTS);
+                if (r < HOLE + 1 || !level.getFluidState(p).isEmpty()) level.setBlock(p, bed == null ? Blocks.STONE.defaultBlockState() : Arena.firm(level, p, bed), Block.UPDATE_CLIENTS);
             }
         }
     }
