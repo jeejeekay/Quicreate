@@ -331,7 +331,7 @@ public class Shot extends Entity {
         for (LivingEntity e : Harm.foes(owner, level(), getBoundingBox().expandTowards(way).inflate(k == Kind.SLICE ? 3 : k == Kind.GLAIVE ? 1.4 : 0.3))) {
             if (k == Kind.GLAIVE ? hit.contains(e) || !mows(e, from) : k == Kind.STAR ? true : k == Kind.MOON ? hit.contains(e) || e.getBoundingBox().inflate(0.12).clip(from, to).isEmpty() && !e.getBoundingBox().inflate(0.12).contains(from) : k == Kind.SLICE ? hit.contains(e) || !cuts(e, from) : hit.contains(e) || e.getBoundingBox().inflate(0.15 + getBbWidth() / 2).clip(from, to).isEmpty() && !e.getBoundingBox().intersects(getBoundingBox())) continue;
             hit.add(e);
-            if (damage > 0) Harm.hurt(owner, e, damage, way.multiply(0.7, 0, 0.7).add(0, 0.25, 0));
+            if (damage > 0) Harm.hurt(owner, e, damage, (k == Kind.MOON ? way.normalize().scale(0.8) : way).multiply(0.7, 0, 0.7).add(0, 0.25, 0));   // the moon shoves no harder for being fast
             if (!pierces) {
                 end(e);
                 return;

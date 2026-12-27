@@ -268,7 +268,7 @@ public class CrescentRay extends Quarry {
 
     @Override
     protected void settled() {
-        drops();
+        plunges();
         as(-1);
         floats();
     }
@@ -362,7 +362,7 @@ public class CrescentRay extends Quarry {
     @Override
     protected void clear() {
         super.clear();
-        drops();
+        plunges();
         young().forEach(Mob::discard);
     }
 
@@ -379,7 +379,7 @@ public class CrescentRay extends Quarry {
     }
 
     /** It lets go of all of them. */
-    private void drops() {
+    private void plunges() {
         List<Mirage> all = List.copyOf(images);
         images.clear();
         all.forEach(Mirage::shatters);
@@ -407,7 +407,7 @@ public class CrescentRay extends Quarry {
     /** There it is, the real one: down it comes, and none of the others is left. */
     void found() {
         if (dying() || asleep() || doing("daze")) return;
-        drops();
+        plunges();
         burst(new Mote(0xF4F8FF, 4F, 14, Mote.STAR), centre(), 24, 1, 0.4);
         say(SoundEvents.GLASS_BREAK, 5F, 0.5F);
         shake(true);

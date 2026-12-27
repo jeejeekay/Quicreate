@@ -66,6 +66,9 @@ public class Cratershear extends Quarry {
     /** How near is too near, and how long before it does it again. */
     private static final double CLOSE = 5.4;
     private static final int AGAIN = 40;
+    /** Its moon leaves slowly, and is this much faster every tick it flies, up to so much; and it bends after you by this much a tick. */
+    private static final double SETS_OFF = 0.4, GAINS = 0.04, FASTEST = 1.6;
+    private static final double BENDS = 5;
     /** What the crab it eats is made of, light to dark. */
     private static final int[] AMETHYST = {0xE6D2FF, 0xB07CFF, 0x8A5CD0};
 
@@ -343,10 +346,12 @@ public class Cratershear extends Quarry {
             orb = null;
             return;
         }
-        if (orb.owner() == this) {                                 // it hangs a little as it comes to you: time to strike it
-            LivingEntity e = nearest();
+        boolean its = orb.owner() == this;
+        if (its && doing("orb") && stage() == BossMove.Stage.WINDUP) return;
+        quick = Math.min(its ? FASTEST : FASTEST * 1.25, quick + GAINS);
+        if (its) {
             Vec3 v = orb.getDeltaMovement();
-            if (e != null && v.lengthSqr() > 0.01 && !(doing("orb") && stage() == BossMove.Stage.WINDUP)) orb.steer(v.normalize().scale(quick * Mth.clamp(orb.middle().distanceTo(e.getBoundingBox().getCenter()) / 7, 0.78, 1)));
+            if (v.lengthSqr() > 0.01) orb.steer(v.normalize().scale(quick));
             return;
         }
         Vec3 to = body.now.mouth().subtract(orb.middle());
@@ -354,7 +359,7 @@ public class Cratershear extends Quarry {
         if (far > 0.1) orb.steer(to.scale(quick / far));
         if (doing("bat") && !parried) {
             if (far < 3 || stage() == BossMove.Stage.ACTIVE && stageTicks() >= 3) parries();
-        } else if (returns > 0 && !doing("daze") && !under() && far < quick * 6 + 3) {
+        } else if (returns > 0 && !doing("daze") && !under() && far < quick * 7 + 3.5) {
             returns--;
             startMove(bat);
         } else if (far < 1.7) home();
@@ -368,10 +373,10 @@ public class Cratershear extends Quarry {
     /** Off the flat of its jaws, without a stop. */
     private void parries() {
         parried = true;
-        quick = 0.78 + 0.06 * act();
+        quick = SETS_OFF * 1.6 + 0.06 * act();                     // that takes the speed out of it, but not all
         LivingEntity e = nearest();
         orb.turned(this, (e == null ? forward() : e.getBoundingBox().getCenter().subtract(orb.middle()).normalize()).scale(quick));
-        orb.homes(e, 3);
+        orb.homes(e, BENDS);
         burst(new Mote(0xDDEBFF, 1.8F, 10, Mote.BLOOM), orb.middle(), 1, 0, 0);
         say(SoundEvents.SHIELD_BLOCK, 4F, 0.7F);
         say(SoundEvents.AMETHYST_BLOCK_RESONATE, 4F, 1.7F);
@@ -415,7 +420,7 @@ public class Cratershear extends Quarry {
             if (side() > 0 && stageTicks() > 8) chokes(by);
             return true;
         }
-        quick = Math.min(1.25, quick * 1.4);
+        quick = Math.max(0.9, quick * 1.2);                        // with all the speed it came with
         shot.turned(by, body.now.mouth().subtract(shot.middle()).normalize().scale(quick));
         burst(new Mote(0xFFFFFF, 3F, 7), shot.middle(), 14, 0.3, 0.3);
         level().playSound(null, shot.getX(), shot.getY(), shot.getZ(), SoundEvents.PLAYER_ATTACK_CRIT, getSoundSource(), 2F, 0.7F);
@@ -597,7 +602,7 @@ public class Cratershear extends Quarry {
                     if (on == boss) home();
                     else if (off && s.owner() == boss) Field.ring(boss, boss.floor(s.position()), 4, 9, glow, 4);
                 });
-                quick = 0.76 + 0.06 * act();
+                quick = SETS_OFF + 0.04 * act();
                 returns = learned ? 1 : 0;
             }
             if (t % 6 == 4) boss.say(SoundEvents.AMETHYST_BLOCK_CHIME, 4F, 0.5F + t * 0.03F);
@@ -617,7 +622,7 @@ public class Cratershear extends Quarry {
                 Vec3 way = boss.ahead(8).add(0, 1, 0).subtract(orb.middle()).normalize().scale(quick);
                 orb.waits(0);
                 orb.steer(way);
-                orb.homes(boss.nearest(), 2.6);
+                orb.homes(boss.nearest(), BENDS);
                 boss.say(SoundEvents.SHULKER_SHOOT, 4F, 0.5F);
                 boss.say(SoundEvents.AMETHYST_BLOCK_RESONATE, 4F, 0.8F);
             }
