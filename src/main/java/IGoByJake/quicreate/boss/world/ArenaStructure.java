@@ -84,11 +84,12 @@ public class ArenaStructure extends Structure {
         int first = to > at ? at + c.random().nextInt(to - at + 1) : at;
         for (int[] t : TRIES) {
             int x = c.chunkPos().getMiddleBlockX() + t[0], z = c.chunkPos().getMiddleBlockZ() + t[1];
+            java.util.Map<Long, NoiseColumn> seen = new java.util.HashMap<>();      // the same caves lie round it at every height
             for (int k = 0; k < (to > at ? HEIGHTS : 1); k++) {
                 int y = at + Math.floorMod(first - at + k * (to - at) / HEIGHTS, to - at + 1);        // from the height it was given on, and round again from the bottom
                 if (where == Where.BELOW && !fits(c, x, y, z)) continue;   // the cheapest question first
                 GenerationStub s = switch (where) {
-                    case BELOW -> below(c, x, y, z);
+                    case BELOW -> below(c, x, y, z, seen);
                     case GROUND -> ground(c, x, z);
                     case SEA -> sea(c, x, z);
                 };
@@ -114,10 +115,10 @@ public class ArenaStructure extends Structure {
     }
 
     @Nullable
-    private GenerationStub below(GenerationContext c, int x, int y, int z) {
+    private GenerationStub below(GenerationContext c, int x, int y, int z, java.util.Map<Long, NoiseColumn> seen) {
         if (y + arena.deep <= c.heightAccessor().getMinBuildHeight() + 4 || y + arena.top + 5 > lie(c, x, z)[0]) return null;
         BlockPos centre = new BlockPos(x, y, z), gate = centre.south(arena.out);
-        BlockPos end = sinkhole ? gate.south(16) : cave(c, gate);
+        BlockPos end = sinkhole ? gate.south(16) : cave(c, gate, seen);
         if (end == null) return null;
         int sky = sinkhole ? height(c, end.getX(), end.getZ()) - 1 : 0;
         return new GenerationStub(centre, pieces -> {
@@ -128,21 +129,21 @@ public class ArenaStructure extends Structure {
 
     /** The nearest open cave one can stand in before its gate, or null. */
     @Nullable
-    private static BlockPos cave(GenerationContext c, BlockPos gate) {
+    private static BlockPos cave(GenerationContext c, BlockPos gate, java.util.Map<Long, NoiseColumn> seen) {
         for (int far = 3; far <= 48; far += 3) for (int side = 0; side <= far; side += 6) for (int s = -1; s <= (side == 0 ? -1 : 1); s += 2) {
             int x = gate.getX() + side * s, z = gate.getZ() + far;
-            int y = floor(c, x, gate.getY(), z, Math.min(10, far));
+            int y = floor(c, x, gate.getY(), z, Math.min(10, far), seen);
             if (y == Integer.MIN_VALUE) continue;
             int more = 0;                                          // a hole one can stand in is not yet a cave that leads anywhere
-            for (int[] d : new int[][]{{9, 3}, {-9, 3}, {3, 11}, {-3, 19}}) if (floor(c, x + d[0], y, z + d[1], 6) != Integer.MIN_VALUE) more++;
+            for (int[] d : new int[][]{{9, 3}, {-9, 3}, {3, 11}, {-3, 19}}) if (floor(c, x + d[0], y, z + d[1], 6, seen) != Integer.MIN_VALUE) more++;
             if (more >= 3) return new BlockPos(x, y, z);
         }
         return null;
     }
 
     /** Where one can stand in this column, five free blocks high, at most so far above or below this; MIN_VALUE if nowhere. */
-    private static int floor(GenerationContext c, int x, int near, int z, int off) {
-        NoiseColumn column = c.chunkGenerator().getBaseColumn(x, z, c.heightAccessor(), c.randomState());
+    private static int floor(GenerationContext c, int x, int near, int z, int off, java.util.Map<Long, NoiseColumn> seen) {
+        NoiseColumn column = seen.computeIfAbsent(ChunkPos.asLong(x, z), k -> c.chunkGenerator().getBaseColumn(x, z, c.heightAccessor(), c.randomState()));
         for (int up = 0; Math.abs(up) <= off; up = up <= 0 ? 1 - up : -up) {
             boolean open = !column.getBlock(near + up - 1).isAir();
             for (int k = 0; k < 5 && open; k++) open = column.getBlock(near + up + k).isAir();

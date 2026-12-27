@@ -68,6 +68,8 @@ public final class Gait {
         public double stretch;
         /** Off the ground, on its belly: legs laid back along its sides (1), or all four of them out and dragging (-1). */
         public double trail;
+        /** How much of its turning all of it goes round with, its hips and its tail as well, 0 to 1. Left alone they come along behind. */
+        public double swivel;
         /** Sideways lash of the tail, how fast poses are taken, front paw raised (0 left, 1 right). */
         public double lash, snap;
         public final double[] paw = new double[2];
@@ -91,7 +93,7 @@ public final class Gait {
         public void rest() {
             fore = hind = snap = 1;
             head = new Vec3(0, 0.25, 0.95);
-            nod = tilt = glance = stretch = trail = pitch = arch = lash = curl = rear = roll = swing = kick = bound = huddle = 0;
+            nod = tilt = glance = stretch = trail = swivel = pitch = arch = lash = curl = rear = roll = swing = kick = bound = huddle = 0;
             jaw = 0.08;
             heels = Double.NaN;
             air = false;
@@ -287,6 +289,11 @@ public final class Gait {
             for (int i = 0; i <= build.tail; i++) tail[i] = hung != null && hung.length > i && hung[i] != null ? hung[i] : hipSpot.add(forward(face).scale(-build.tailBone * i)).add(0, build.stand, 0);
             hung = null;
         }
+        if (!fresh && cues.swivel > 0) {                             // it does not walk round, it is swung round, tail and all
+            double t = Math.toRadians(Mth.wrapDegrees(face - yaw)) * cues.swivel;
+            hipSpot = swung(hipSpot, at, t);
+            for (int i = 0; i <= build.tail; i++) tail[i] = swung(tail[i], at, t);
+        }
         Vec3 moved = at.subtract(pos);
         going = going.lerp(moved, 0.5);
         turning = Mth.lerp(0.5, turning, Mth.wrapDegrees(face - yaw));
@@ -336,6 +343,11 @@ public final class Gait {
         body(f, chest, hipYaw, speed);
         pose(look, speed);
         if (fresh) before.copy(now);
+    }
+
+    private static Vec3 swung(Vec3 p, Vec3 about, double t) {
+        double x = p.x - about.x, z = p.z - about.z, c = Math.cos(t), s = Math.sin(t);
+        return new Vec3(about.x + x * c - z * s, p.y, about.z + x * s + z * c);
     }
 
     /** How far a foot can be from under its joint, one way, and still reach the ground. */

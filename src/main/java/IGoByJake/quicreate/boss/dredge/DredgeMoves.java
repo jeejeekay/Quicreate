@@ -1012,9 +1012,9 @@ final class DredgeMoves {
                     boss.shake(true);
                     boss.mend();                                   // the floor is whole; what comes now stays
                     if (down != null) down.walls();
+                    on(2);
                     IGoByJake.quicreate.boss.entity.Ray.cast(boss, () -> state != 2 ? null : new Vec3[]{boss.orb(), down == null ? cut : down.cut()}, 1.1, HANGS, BURNS + 30, 0xFF3A14, 0).and(0xFFC24A).through();
                     IGoByJake.quicreate.boss.entity.Field.warn(boss, boss.at(cut, 0), 2.2, HANGS);
-                    on(2);
                 }
                 case 2 -> {
                     hangs();

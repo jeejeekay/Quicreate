@@ -190,12 +190,12 @@ public final class ShearBody {
     /** How many degrees round, that long after it began. */
     public static double sweeps(double t) {
         double p = Mth.clamp(t / (WHIPS - 2), 0, 1);
-        return (0.3 * p + 0.7 * p * p * (3 - 2 * p)) * 700 - 60;
+        return (0.3 * p + 0.7 * p * p * (3 - 2 * p)) * 760 - 60;
     }
 
     /** How high its head is held then. */
     private static double lifts(double t) {
-        return mix(1.1, 7, Gait.ease((t - 5) / 9));
+        return mix(1.1, 7, Gait.ease((t - 4) / 6));
     }
 
     /** When, waking, it has got to its crab under the sand. */

@@ -13,8 +13,8 @@ public final class NewtBody {
     public static final double HALF = 0.74;
 
     /** The flail: how many ticks it takes to go round, and how far out from its shoulders its tail reaches then, whole. */
-    public static final int SPINS = 16;
-    public static final double FLAIL = 6;
+    public static final int SPINS = 18;
+    public static final double FLAIL = 7;
 
     /** How many degrees round it is, so long after it began: quick off the mark, and all of it done a little before the end. */
     public static double spins(double t) {
@@ -76,6 +76,7 @@ public final class NewtBody {
                 c.glance = side * -34 * wound;
                 c.jaw = 0.4 * in;
                 c.snap = stage == 1 ? 2.4 : 1.4;
+                c.swivel = stage == 1 ? 0.93 : 0;
             }
             case "slip" -> {
                 if (stage == 0 || stage == 1 && side == 2) {        // chest on the floor, hind end up and going from side to side: about to let go

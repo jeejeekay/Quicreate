@@ -737,7 +737,7 @@ public class Cratershear extends Quarry {
         private boolean reaches(LivingEntity e) {
             double up = e.getY() - boss.getY(), head = boss.body.now.head().y - boss.getY();
             if (e.position().subtract(boss.position()).horizontalDistance() - e.getBbWidth() / 2 > SWEEPS || up > OVER || up < -3.4) return false;
-            return up < head + 2.2 && up + e.getBbHeight() > head - 3;
+            return up < head + 2.2;                                  // where its head goes over them, its neck comes after it
         }
 
         @Override
