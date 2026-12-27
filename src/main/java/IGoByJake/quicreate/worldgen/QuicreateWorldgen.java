@@ -71,6 +71,9 @@ public final class QuicreateWorldgen {
     /** {@code quicreate:outside_sinkhole}: keep placements off the (seed-placed) sinkhole openings. */
     public static final RegistryObject<PlacementModifierType<OutsideSinkholeFilter>> OUTSIDE_SINKHOLE = PLACEMENTS.register("outside_sinkhole",
             () -> (PlacementModifierType<OutsideSinkholeFilter>) () -> OutsideSinkholeFilter.CODEC);
+    /** {@code quicreate:outside_arena}: nothing grows into a boss's arena. */
+    public static final RegistryObject<PlacementModifierType<OutsideArenaFilter>> OUTSIDE_ARENA = PLACEMENTS.register("outside_arena",
+            () -> (PlacementModifierType<OutsideArenaFilter>) () -> OutsideArenaFilter.CODEC);
 
     private QuicreateWorldgen() {
     }

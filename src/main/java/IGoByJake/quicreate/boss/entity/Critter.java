@@ -162,6 +162,28 @@ public class Critter extends Monster {
         else doHurtTarget(e);
     }
 
+    /** Which way it last went, and for how many ticks yet it sees to it that its body points there. */
+    private float heading;
+    private int turning;
+
+    /**
+     * Its body goes round to the way it really runs or hops, and all the way round, also when it has stopped again meanwhile. Left to itself it
+     * points where its legs last wanted to go, and looks at you out of the corner of its eye.
+     */
+    @Override
+    protected float tickHeadTurn(float to, float run) {
+        double x = getX() - xo, z = getZ() - zo;
+        if (x * x + z * z > 0.0012 && entityData.get(FUSE) <= 0) {
+            heading = (float) (net.minecraft.util.Mth.atan2(z, x) * net.minecraft.util.Mth.RAD_TO_DEG) - 90;
+            turning = 10;
+        }
+        if (turning <= 0) return super.tickHeadTurn(to, run);
+        turning--;
+        yBodyRot = net.minecraft.util.Mth.approachDegrees(yBodyRot, heading, 32);
+        yHeadRot = net.minecraft.util.Mth.rotateIfNecessary(yHeadRot, yBodyRot, 60);
+        return run;
+    }
+
     /** Until when its mouth is open. */
     private int gape;
 

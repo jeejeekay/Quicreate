@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "alexscaves:scarlet_neodymium_pillar",
+      "required": false
+    },
+    {
+      "id": "alexscaves:azure_neodymium_pillar",
+      "required": false
+    },
+    {
+      "id": "alexscaves:scarlet_neodymium_node",
+      "required": false
+    },
+    {
+      "id": "alexscaves:azure_neodymium_node",
+      "required": false
+    },
+    {
+      "id": "alexscaves:block_of_scarlet_neodymium",
+      "required": false
+    },
+    {
+      "id": "alexscaves:block_of_azure_neodymium",
+      "required": false
+    },
+    {
+      "id": "create_new_age:magnetite_block",
+      "required": false
+    }
+  ]
+}

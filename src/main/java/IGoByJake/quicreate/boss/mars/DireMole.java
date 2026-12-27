@@ -186,7 +186,7 @@ public class DireMole extends Quarry {
 
     /** Its eye is struck: the clouds go, and whatever has come out of them, and the one in the star falls shut. The mole itself is none the worse for it. */
     private void clears() {
-        for (int i = 0; i < 3; i++) burst(new Mote(i == 0 ? 0xE81C0C : 0x0A0608, 6F, 30, Mote.PUFF), eye(), 50, 1.4 + i * 0.6, 0.3);
+        for (int i = 0; i < 3; i++) burst(new Mote(i == 0 ? 0xE81C0C : 0x0A0608, 3.6F, 30), eye(), 50, 1.4 + i * 0.6, 0.3);
         say(Pack.sound("alexscaves:forsaken_screech", SoundEvents.WITHER_HURT), 4F, 1.2F);
         parts(false);
         shuts();                                                   // it saw by that dark
@@ -212,15 +212,15 @@ public class DireMole extends Quarry {
     private void looms() {
         if (drift < 0.2 || spied() >= 0 || !(level() instanceof ServerLevel l)) return;
         Vec3 o = eye().add(0, -CLOUDS, 0);
-        int many = (int) (26 * drift);
+        int many = (int) (34 * drift);
         for (int i = 0; i < many; i++) {
             double a = random.nextDouble() * 6.283, d = 1.7 + Math.sqrt(random.nextDouble()) * 5.6, fast = 0.22 + 0.075 * d;
             boolean red = random.nextInt(9) == 0;
-            l.sendParticles(new Mote(red ? 0x8A1208 : random.nextInt(4) == 0 ? 0x1E1216 : 0x0A0608, red ? 4.4F : 7.4F, 17, red ? Mote.EMBER : Mote.PUFF), o.x + Math.cos(a) * d, o.y + random.nextGaussian() * 0.35 + d * 0.09, o.z + Math.sin(a) * d, 0, -Math.sin(a) * fast - Math.cos(a) * 0.03 * d, 0.01, Math.cos(a) * fast - Math.sin(a) * 0.03 * d, 1);
+            l.sendParticles(new Mote(red ? 0x8A1208 : random.nextInt(4) == 0 ? 0x1E1216 : 0x0A0608, red ? 3.2F : 4.8F, 17), o.x + Math.cos(a) * d, o.y + random.nextGaussian() * 0.35 + d * 0.09, o.z + Math.sin(a) * d, 0, -Math.sin(a) * fast - Math.cos(a) * 0.03 * d, 0.01, Math.cos(a) * fast - Math.sin(a) * 0.03 * d, 1);
         }
         if (tickCount % 3 == 0) {                                  // fire round the eye itself
             double a = random.nextDouble() * 6.283;
-            l.sendParticles(new Mote(0xE81C0C, 3.4F, 12, Mote.FLAME), o.x + Math.cos(a) * BIG * 0.75, o.y + CLOUDS + Math.sin(a) * BIG * 0.4, o.z + Math.sin(a) * BIG * 0.75, 0, 0, 0.05, 0, 1);
+            l.sendParticles(new Mote(0xE81C0C, 2.8F, 12), o.x + Math.cos(a) * BIG * 0.75, o.y + CLOUDS + Math.sin(a) * BIG * 0.4, o.z + Math.sin(a) * BIG * 0.75, 0, 0, 0.05, 0, 1);
         }
         if (tickCount % 70 == 0) l.playSound(null, o.x, o.y, o.z, Pack.sound("alexscaves:beholder_idle", SoundEvents.WARDEN_HEARTBEAT), getSoundSource(), 3F, 0.6F);
     }
@@ -922,9 +922,9 @@ public class DireMole extends Quarry {
         storm = 0;
         Vec3 from = eye().add(0, -CLOUDS, 0);
         hunters.add(Shot.fire(this, Shot.Kind.GLOOM, from, Vec3.ZERO, 6).big(1.7F).lives(200).lands((h, on) -> {
-            burst(new Mote(0x0A0608, 6.5F, 26, Mote.PUFF), h.middle(), 34, 0.5, 0.14);
-            burst(new Mote(0x2A0608, 5F, 32, Mote.PUFF), h.middle(), 16, 0.6, 0.06);
-            burst(new Mote(0xE81C0C, 3F, 14, Mote.EMBER), h.middle(), 16, 0.3, 0.25);
+            burst(new Mote(0x0A0608, 3.8F, 26), h.middle(), 34, 0.5, 0.14);
+            burst(new Mote(0x2A0608, 3F, 32), h.middle(), 16, 0.6, 0.06);
+            burst(new Mote(0xE81C0C, 2.4F, 14), h.middle(), 16, 0.3, 0.25);
             level().playSound(null, h.getX(), h.getY(), h.getZ(), Pack.sound("alexscaves:forsaken_screech", SoundEvents.WARDEN_SONIC_BOOM), getSoundSource(), 2F, 1.3F);
             if (on != null) on.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 20, 0, false, false));
         }));
@@ -1027,7 +1027,7 @@ public class DireMole extends Quarry {
         if (--possessedFor > 0 && m.isAlive()) return;
         possessed = null;
         level().playSound(null, m.blockPosition(), Pack.sound("alexscaves:forsaken_screech", SoundEvents.WITHER_HURT), getSoundSource(), 3F, 1.2F);
-        burst(ParticleTypes.LARGE_SMOKE, at.add(0, 0.8, 0), 30, 0.5, 0.1);
+        burst(new Mote(0x0A0608, 2.8F, 22), at.add(0, 0.8, 0), 34, 0.5, 0.12);
         if (m.isAlive()) m.kill();
     }
 
@@ -1122,7 +1122,7 @@ public class DireMole extends Quarry {
                 }
                 if (t > 4 && (t + m.getId()) % 5 == 0) boss.level().broadcastEntityEvent(m, (byte) 61);
             }
-            boss.burst(new Mote(0x0A0608, 6F, 20, Mote.PUFF), over().add(0, -CLOUDS, 0), 3 + t / 3, 0.6 + t * 0.068, 0.04);            // it gathers: that is how long there is
+            boss.burst(new Mote(0x0A0608, 3.8F, 20), over().add(0, -CLOUDS, 0), 3 + t / 3, 0.6 + t * 0.068, 0.04);            // it gathers: that is how long there is
             if (t % 24 == 10) boss.say(Pack.sound("alexscaves:underzealot_chant", SoundEvents.EVOKER_CAST_SPELL), 3F, 0.8F + t * 0.005F);
             if (t % MoleBody.WARDS == MoleBody.WARDED && t < PRAYS - 8) wards();
             if (t != PRAYS - 2) return;

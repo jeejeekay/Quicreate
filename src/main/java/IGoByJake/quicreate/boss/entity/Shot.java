@@ -156,6 +156,15 @@ public class Shot extends Entity {
     }
 
     /** Hangs where it is for so long before it flies. */
+    /** On the players' side: who is making this moon. */
+    @Nullable
+    private IGoByJake.quicreate.boss.moon.Cratershear maker;
+
+    @Override
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
+        if (maker == null || !maker.cradles() || tickCount >= entityData.get(WAIT)) super.lerpTo(x, y, z, yaw, pitch, steps, teleport);
+    }
+
     public Shot waits(int ticks) {
         entityData.set(WAIT, ticks);
         return this;
@@ -270,6 +279,13 @@ public class Shot extends Entity {
         if (v.lengthSqr() > 1.0E-4) aim = aim.lerp(v.normalize(), 0.6).normalize();
         if (level().isClientSide) {
             int wait = entityData.get(WAIT);
+            if (k == Kind.MOON && tickCount < wait) {               // where its maker is seen to hold it, however late that is
+                if (tickCount < 3 || maker == null || maker.isRemoved()) for (IGoByJake.quicreate.boss.moon.Cratershear c : level().getEntitiesOfClass(IGoByJake.quicreate.boss.moon.Cratershear.class, getBoundingBox().inflate(24))) maker = c;
+                if (maker != null && maker.cradles()) {
+                    Vec3 at = maker.cradle();
+                    setPos(at.x, at.y - getBbHeight() / 2, at.z);
+                }
+            }
             if (tickCount < wait && k != Kind.CLOD) {                                // it is being made: light runs together from all round
                 Vec3 m = middle();
                 for (int i = 0; i < 2; i++) {
@@ -280,25 +296,25 @@ public class Shot extends Entity {
                 Vec3 m = middle(), l = aim.cross(new Vec3(0, 1, 0));
                 l = l.lengthSqr() < 0.01 ? new Vec3(1, 0, 0) : l.normalize();
                 Vec3 u = l.cross(aim).normalize();
-                for (int i = 0; i < 9; i++) level().addParticle(new Mote(i % 4 == 0 ? 0x2A0608 : 0x0A0608, 5.6F - i % 3, 5, Mote.PUFF), true, m.x + random.nextGaussian() * 0.2, m.y + random.nextGaussian() * 0.2, m.z + random.nextGaussian() * 0.2, v.x * 0.7, v.y * 0.7, v.z * 0.7);
+                for (int i = 0; i < 9; i++) level().addParticle(new Mote(i % 4 == 0 ? 0x2A0608 : 0x0A0608, 3.4F - i % 3 * 0.6F, 5), true, m.x + random.nextGaussian() * 0.2, m.y + random.nextGaussian() * 0.2, m.z + random.nextGaussian() * 0.2, v.x * 0.7, v.y * 0.7, v.z * 0.7);
                 for (int i = 1; i < 9; i++) {
                     double wag = 0.5 * Math.sin(tickCount * 0.55 - i * 0.7) * Math.min(1, i / 3.0);
                     Vec3 p = m.subtract(aim.scale(0.3 * i)).add(l.scale(wag)).add(u.scale(0.3 * wag));
-                    level().addParticle(new Mote(i % 3 == 0 ? 0x5A0E08 : 0x0A0608, 5.2F - i * 0.42F, 7, Mote.PUFF), true, p.x, p.y, p.z, v.x * 0.4, v.y * 0.4, v.z * 0.4);
+                    level().addParticle(new Mote(i % 3 == 0 ? 0x5A0E08 : 0x0A0608, 3.2F - i * 0.28F, 7), true, p.x, p.y, p.z, v.x * 0.4, v.y * 0.4, v.z * 0.4);
                 }
                 for (int i = -1; i <= 1; i += 2) {
                     Vec3 p = m.add(aim.scale(0.42)).add(l.scale(i * 0.24)).add(u.scale(0.12)).add(v);
                     level().addParticle(new Mote(0xFF2A14, 2.2F, 2), true, p.x, p.y, p.z, v.x, v.y, v.z);
                 }
-                if (tickCount % 2 == 0) level().addParticle(new Mote(0xE81C0C, 2.4F, 16, Mote.EMBER), true, m.x - aim.x * 2, m.y - aim.y * 2, m.z - aim.z * 2, 0, 0.02, 0);
+                if (tickCount % 2 == 0) level().addParticle(new Mote(0xE81C0C, 2.2F, 16), true, m.x - aim.x * 2, m.y - aim.y * 2, m.z - aim.z * 2, 0, 0.02, 0);
             } else if (k == Kind.COMET) {
                 Vec3 m = middle();
-                for (int i = 0; i < 9; i++) level().addParticle(new Mote(i % 3 == 0 ? 0xFFE0A0 : i % 3 == 1 ? 0xFF8A2A : 0xC81E10, 5F - i * 0.35F, 7 + i, i % 2 == 0 ? Mote.FLAME : Mote.EMBER), true, m.x - v.x * i / 9 + random.nextGaussian() * 0.2, m.y - v.y * i / 9 + random.nextGaussian() * 0.2, m.z - v.z * i / 9 + random.nextGaussian() * 0.2, 0, 0.01, 0);
-                level().addParticle(new Mote(0x3A3540, 5F, 26, Mote.PUFF), true, m.x - v.x, m.y - v.y, m.z - v.z, 0, 0.02, 0);
+                for (int i = 0; i < 9; i++) level().addParticle(new Mote(i % 3 == 0 ? 0xFFE0A0 : i % 3 == 1 ? 0xFF8A2A : 0xC81E10, 4.4F - i * 0.3F, 7 + i), true, m.x - v.x * i / 9 + random.nextGaussian() * 0.2, m.y - v.y * i / 9 + random.nextGaussian() * 0.2, m.z - v.z * i / 9 + random.nextGaussian() * 0.2, 0, 0.01, 0);
+                level().addParticle(new Mote(0x3A3540, 2.8F, 26), true, m.x - v.x, m.y - v.y, m.z - v.z, 0, 0.02, 0);
             } else if (k == Kind.FLARE) {
                 Vec3 m = middle();
-                for (int i = 0; i < 3; i++) level().addParticle(new Mote(i == 0 ? 0xFFF0C0 : 0xFF5A2A, 4F - i, 5, i == 0 ? Mote.STAR : Mote.FLAME), true, m.x - v.x * i * 0.3, m.y - v.y * i * 0.3, m.z - v.z * i * 0.3, 0, 0, 0);
-                level().addParticle(new Mote(0x8A8088, 3.4F, 22, Mote.PUFF), true, m.x - v.x, m.y - v.y, m.z - v.z, 0, 0.01, 0);
+                for (int i = 0; i < 3; i++) level().addParticle(new Mote(i == 0 ? 0xFFF0C0 : 0xFF5A2A, 4F - i, 5), true, m.x - v.x * i * 0.3, m.y - v.y * i * 0.3, m.z - v.z * i * 0.3, 0, 0, 0);
+                level().addParticle(new Mote(0xFF8A4A, 1.8F, 20), true, m.x - v.x, m.y - v.y, m.z - v.z, 0, 0.01, 0);
             } else if (k == Kind.CLOD) {                           // it comes to pieces as it flies
                 Vec3 m = middle();
                 level().addParticle(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, stuff()), true, m.x + (random.nextDouble() - 0.5) * getBbWidth(), m.y, m.z + (random.nextDouble() - 0.5) * getBbWidth(), 0, 0, 0);

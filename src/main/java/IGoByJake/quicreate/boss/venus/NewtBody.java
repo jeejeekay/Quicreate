@@ -12,6 +12,16 @@ public final class NewtBody {
     /** One half of it, against the whole. */
     public static final double HALF = 0.74;
 
+    /** The flail: how many ticks it takes to go round, and how far out from its shoulders its tail reaches then, whole. */
+    public static final int SPINS = 16;
+    public static final double FLAIL = 6;
+
+    /** How many degrees round it is, so long after it began: quick off the mark, and all of it done a little before the end. */
+    public static double spins(double t) {
+        double p = Mth.clamp(t / (SPINS - 2), 0, 1);
+        return 360 * (0.55 * p + 0.45 * p * p * (3 - 2 * p));
+    }
+
     private NewtBody() {
     }
 
@@ -57,21 +67,15 @@ public final class NewtBody {
                     c.snap = 2;
                 }
             }
-            case "tail" -> {                                        // drawn round to one side, and then straight out behind it, for the whole of it is going round
-                c.swing = side * (stage == 0 ? 40 * in : stage == 1 ? 40 * (1 - Math.min(1, t / 4)) - 12 : 0);
-                c.lash = side * (stage == 0 ? 4 * in : stage == 1 ? -3 : 0);
-                c.hind = 1 + 0.35 * in;
-                c.fore = 1 - 0.3 * in;
-                c.glance = side * 30 * in;
+            case "tail" -> {                                        // wound up like a spring, its tail drawn round to one side; and then that is out behind it, for the whole of it is going round
+                double wound = stage == 0 ? Gait.ease((p - 0.3) / 0.6) : 0;
+                c.swing = side * (stage == 0 ? 46 * wound : 0);
+                c.lash = side * (stage == 0 ? 5 * wound : stage == 1 ? -1.2 : 0);
+                c.hind = 1 + 0.3 * in;
+                c.fore = 1 - 0.35 * in;
+                c.glance = side * -34 * wound;
                 c.jaw = 0.4 * in;
-                c.snap = stage == 1 ? 2 : 1.2;
-            }
-            case "tongue" -> {
-                c.head = new Vec3(0, 0.22, 0.7).scale(k);
-                c.nod = 6 * in;
-                c.jaw = stage == 1 ? 0.9 : 0.35 * in;
-                c.fore = 1 + 0.15 * in;
-                c.snap = 1.6;
+                c.snap = stage == 1 ? 2.4 : 1.4;
             }
             case "slip" -> {
                 if (stage == 0 || stage == 1 && side == 2) {        // chest on the floor, hind end up and going from side to side: about to let go
@@ -201,10 +205,10 @@ public final class NewtBody {
     /**
      * What is inside it goes first ({@code ~} = solid, {@code !} = solid and bright), then its skin, which hides it above and shows it below.
      *
-     * @param size how big it is; full how full its stomach is; lick how far its tongue is out, in blocks; melt how far it has run out, 0 to 1;
+     * @param size how big it is; full how full its stomach is; melt how far it has run out, 0 to 1;
      *             gulp how far whatever it is about to spit has come up its throat, 0 = nothing on the way
      */
-    public static void place(Gait.Frame f, double size, double age, double glow, double full, double lick, double melt, double gulp, Pieces.Sink all) {
+    public static void place(Gait.Frame f, double size, double age, double glow, double full, double melt, double gulp, Pieces.Sink all) {
         Pieces.Sink out = melt < 0.01 ? all : (n, at, w, u, wide, along, g) -> all.piece(n, at, w, u, wide * (1 + 0.35 * melt), along, g);
         Vec3 w = f.headWay, u = f.headUp;
         // bones: along its back, on into its tail, and the skull
@@ -235,9 +239,5 @@ public final class NewtBody {
             out.piece("!gut;16777215", at, w, u, k, k, 1);
         }
         PIECES.place(f, size, age, glow, out);
-        if (lick <= 0.05) return;
-        Vec3 from = f.head.add(w.scale(0.7 * size)).add(u.scale(-0.12 * size));
-        int k = Math.max(1, (int) Math.round(lick));
-        for (int i = 0; i < k; i++) out.piece(i == k - 1 ? "tongue_tip" : "tongue", from.add(w.scale(lick * i / k)), w, u, size, lick / k, 0.8);
     }
 }

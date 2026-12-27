@@ -11,6 +11,7 @@
   "terrain_adaptation": "none",
   "arena": "lodeyard",
   "where": "below",
-  "at": -23,
+  "at": -52,
+  "to": -16,
   "only_where_there_is": "ad_astra:mercury_deltas"
 }

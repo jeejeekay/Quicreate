@@ -14,15 +14,17 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /** The two things that come out of a boss in a straight line: a twisted rope of light, and a heavy jet of water (or acid). */
-final class Beams {
-    private static final ResourceLocation WHITE = Bosses.id("textures/entity/boss/white.png"), PUFF = Bosses.id("textures/particle/boss/puff.png");
+public final class Beams {
+    private static final ResourceLocation WHITE = Bosses.id("textures/entity/boss/white.png");
+    /** As the master sword's beam has it: one degree either way. */
+    private static final double LEAN = Math.toRadians(1);
     private static final float[] SHADES = {0.8F, 0.8F, 1.05F, 0.6F};
 
     private Beams() {
     }
 
     /**
-     * Two ribbons of squares wound round a thin white core. Both ends are measured from where the pose stands now.
+     * Two ribbons of flat squares wound round a thin white core. Each is two of them, tilted a little against each other, so that it is not gone when it is seen from its edge. Both ends are measured from where the pose stands now.
      *
      * @param tight 0 as it is, 1 drawn together round the core
      */
@@ -39,7 +41,11 @@ final class Beams {
             double at = (i + 0.5) / n * l, turn = at * 1.85 - age * 0.62 + k * Math.PI;
             Vec3 out2 = side.scale(Math.cos(turn)).add(up.scale(Math.sin(turn)));
             Vec3 along = w.add(w.cross(out2).scale(-1.85 * round * 0.55)).normalize();
-            box(out, pose, a.add(w.scale(at)).add(out2.scale(round)), along, out2, along.cross(out2), bit * 0.62, bit, l / n * 0.42, k == 0 ? one : two);
+            Vec3 m = a.add(w.scale(at)).add(out2.scale(round)), flat = along.cross(out2);
+            for (int s = -1; s <= 1; s += 2) {
+                Vec3 across = flat.scale(Math.cos(LEAN)).add(out2.scale(s * Math.sin(LEAN))), on = along.scale(Math.cos(LEAN)).add(out2.scale(s * Math.sin(LEAN)));
+                face(out, pose, m, across.scale(bit * 1.15), on.scale(bit * 1.15), k == 0 ? one : two, 1, 1);
+            }
         }
     }
 
@@ -54,18 +60,49 @@ final class Beams {
         box(buffers.getBuffer(RenderType.entityTranslucent(WHITE)), pose, m, w, side, up, shell, shell, l / 2, colour, 0.5F);
     }
 
+    /** What it is made of: plain squares (0), the game's own splashes (1), or one stream of running water (2). */
+    public static int jets = 0;
+    private static final ResourceLocation[] DROPS = {new ResourceLocation("textures/particle/splash_0.png"), new ResourceLocation("textures/particle/splash_1.png"), new ResourceLocation("textures/particle/splash_2.png"), new ResourceLocation("textures/particle/splash_3.png")};
+    private static final ResourceLocation RUNS = new ResourceLocation("textures/block/water_flow.png");
+
+    /** Two sheets of running water that cross, one inside the other, twice; and squares that fly off the end. */
+    private static void stream(PoseStack pose, MultiBufferSource buffers, Vec3 a, Vec3 b, double wide, int colour, float age) {
+        Vec3 d = b.subtract(a);
+        double l = d.length();
+        Vec3 w = d.scale(1 / l), side = w.cross(Math.abs(w.y) > 0.95 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)).normalize(), up = side.cross(w);
+        VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(RUNS));
+        int n = (int) Mth.clamp(l * 1.5, 3, 40);
+        for (int k = 0; k < 4; k++) {
+            double turn = k * Math.PI / 4 + age * 0.05;
+            Vec3 o = side.scale(Math.cos(turn)).add(up.scale(Math.sin(turn)));
+            int c = k % 2 == 0 ? colour : mix(colour, 0xFFFFFF, 0.45F);
+            for (int i = 0; i < n; i++) {
+                double p = i / (double) n, q = (i + 1) / (double) n, r = (0.14 + 0.42 * p) * wide * (k % 2 == 0 ? 1 : 0.65), s = (0.14 + 0.42 * q) * wide * (k % 2 == 0 ? 1 : 0.65);
+                Vec3 m = a.add(d.scale(p)), e = a.add(d.scale(q));
+                float v = (float) (Mth.frac(p * l * 0.5 - age * 0.35) * 0.5 / 32), t = v + (float) (l / n * 0.5 / 32);
+                Vec3[] all = {m.subtract(o.scale(r)), m.add(o.scale(r)), e.add(o.scale(s)), e.subtract(o.scale(s))};
+                for (int j = 0; j < 4; j++) corner(out, pose, all[j].x, all[j].y, all[j].z, j == 1 || j == 2 ? 1 : 0, j > 1 ? t : v, c, 1, 0.85F);
+            }
+        }
+    }
+
     /** A thick stream that starts narrow and swells; it takes a moment to get there and does not stand still. */
     static void jet(PoseStack pose, MultiBufferSource buffers, Vec3 a, Vec3 b, double wide, int colour, float age) {
         Vec3 d = b.subtract(a);
         double l = d.length();
         if (l < 0.05 || wide < 0.02) return;
-        VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(PUFF));
+        if (jets == 2) {
+            stream(pose, buffers, a, b, wide, colour, age);
+            return;
+        }
+        VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));
         Quaternionf eye = Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation();
         int n = (int) Mth.clamp(l * 6.5, 14, 130);
         for (int i = 0; i < n; i++) {
             double f = Mth.frac(age * 0.95 / l + i / (double) n), r = (0.05 + f * 0.34) * wide;
             Vec3 at = a.add(d.scale(f)).add((rnd(i * 3) - 0.5) * r * 2, (rnd(i * 5) - 0.5) * r * 2, (rnd(i * 7) - 0.5) * r * 2);
-            float s = (float) ((0.2 + f * 0.36) * wide * (0.8 + 0.4 * rnd(i * 11)));
+            float s = (float) ((0.2 + f * 0.36) * wide * (0.8 + 0.4 * rnd(i * 11))) * (jets == 1 ? 1.25F : 0.72F);
+            if (jets == 1) out = buffers.getBuffer(RenderType.entityCutoutNoCull(DROPS[i % DROPS.length]));
             float light = 0.78F + 0.22F * (float) rnd(i * 13);
             int c = i % 6 == 0 ? mix(colour, 0xFFFFFF, 0.75F) : mix(0, colour, light);
             Vector3f[] p = {new Vector3f(-s, -s, 0), new Vector3f(s, -s, 0), new Vector3f(s, s, 0), new Vector3f(-s, s, 0)};

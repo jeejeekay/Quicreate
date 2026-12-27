@@ -29,6 +29,11 @@ public class ArenaPiece extends LairPiece {
         centre = NbtUtils.readBlockPos(tag.getCompound("Centre"));
     }
 
+    /** Is this in it, or no further off than that? */
+    public boolean near(BlockPos p, int by) {
+        return Math.hypot(p.getX() - centre.getX(), p.getZ() - centre.getZ()) < arena.out + by && p.getY() > centre.getY() + arena.deep - by && p.getY() < centre.getY() + arena.top + by;
+    }
+
     @Override
     protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
         tag.putString("Arena", arena.id);

@@ -38,7 +38,7 @@ public class SlagGlob extends ThrowableItemProjectile {
     public void tick() {
         super.tick();
         if (level().isClientSide) {
-            level().addParticle(tickCount % 2 == 0 ? ParticleTypes.FLAME : ParticleTypes.SMOKE, getX(), getY() + 0.3, getZ(), 0, 0, 0);
+            level().addParticle(new IGoByJake.quicreate.boss.entity.Mote(tickCount % 2 == 0 ? 0xFFC05A : 0xFF6A20, 2.2F, 12), getX(), getY() + 0.3, getZ(), 0, 0, 0);
             return;
         }
         // thrown with no drag, so it lands where it was aimed

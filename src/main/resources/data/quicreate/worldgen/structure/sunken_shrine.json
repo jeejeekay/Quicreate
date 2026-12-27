@@ -11,6 +11,7 @@
   "terrain_adaptation": "none",
   "arena": "shrine",
   "where": "below",
-  "at": 0,
+  "at": -52,
+  "to": 12,
   "only_where_there_is": "ad_astra:martian_wastelands"
 }

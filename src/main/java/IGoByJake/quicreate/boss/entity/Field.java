@@ -305,7 +305,7 @@ public class Field extends Entity {
                 double a = Math.PI * 2 * (i + random.nextDouble()) / n, x = getX() + Math.cos(a) * now, z = getZ() + Math.sin(a) * now, out = r / entityData.get(LIFE) * 0.5;
                 puff(new Mote(c, 1.7F, 7), x, y + random.nextDouble() * 0.25, z, Math.cos(a) * out, 0.05 + random.nextDouble() * 0.06, Math.sin(a) * out);
                 if (stuff == SPRAY) puff(ParticleTypes.SPLASH, x, y + 0.5, z, Math.cos(a) * out, 0.2 + random.nextDouble() * 0.2, Math.sin(a) * out);
-                else if (stuff == FIRE && i % 2 == 0) puff(ParticleTypes.FLAME, x, y, z, Math.cos(a) * out * 0.5, 0.06, Math.sin(a) * out * 0.5);
+                else if (stuff == FIRE && i % 2 == 0) puff(new Mote(0xFFA02A, 2F, 12), x, y, z, Math.cos(a) * out * 0.5, 0.06, Math.sin(a) * out * 0.5);
                 else if (stuff == GROUND && i % 2 == 0) {
                     ParticleOptions dirt = ground(x, z);
                     if (dirt != null) puff(dirt, x, y, z, Math.cos(a) * 0.1, 0.3, Math.sin(a) * 0.1);
@@ -325,7 +325,7 @@ public class Field extends Entity {
             for (int i = 0; i < n && !ends; i++) {
                 double a = random.nextDouble() * Math.PI * 2, d = i % 3 == 0 ? r : r * Math.sqrt(random.nextDouble()), x = getX() + Math.cos(a) * d, z = getZ() + Math.sin(a) * d;
                 puff(new Mote(c, i % 3 == 0 ? 1.5F : 2.1F, 16), x, y - 0.04, z, 0, 0.006 + random.nextDouble() * 0.012, 0);
-                if (stuff == FIRE && i % 3 == 0) puff(ParticleTypes.FLAME, x, y, z, 0, 0.02 + random.nextDouble() * 0.03, 0);
+                if (stuff == FIRE && i % 3 == 0) puff(new Mote(0xFFA02A, 1.8F, 14), x, y, z, 0, 0.02 + random.nextDouble() * 0.03, 0);
                 if (stuff == SPRAY && i % 3 == 0) puff(ParticleTypes.SPLASH, x, y, z, 0, 0.1, 0);
             }
         }

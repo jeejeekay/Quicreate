@@ -29,7 +29,7 @@ import javax.annotation.Nullable;
 public class Prop extends Entity {
     public enum Kind {
         /** Light runs from one crystal to the next. A blow or two breaks it. */
-        PRISM("prism", 1.0F, 1.9F, 5, 0x9BF2EA, SoundEvents.AMETHYST_BLOCK_HIT, SoundEvents.AMETHYST_CLUSTER_BREAK);
+        PRISM("prism", 1.0F, 1.9F, 5, 0xC79BF7, SoundEvents.AMETHYST_BLOCK_HIT, SoundEvents.AMETHYST_CLUSTER_BREAK);
 
         public final String piece;
         final float wide, high, tough;

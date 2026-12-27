@@ -207,7 +207,7 @@ public class Ray extends Entity {
         if (!hot() || l < 0.1 || beam()) return;
         for (int i = 0; i < 4; i++) {
             double r = random.nextDouble() * Math.PI * 2, s = 0.1 + random.nextDouble() * 0.2;
-            if (jet()) level().addParticle(new Mote(i == 0 ? 0xF4FDFF : colour(), 3.4F, 14, i == 0 ? Mote.PUFF : Mote.DROP), true, endN.x, endN.y + 0.2, endN.z, Math.cos(r) * s, 0.12 + s, Math.sin(r) * s);
+            if (jet()) level().addParticle(new Mote(i == 0 ? 0xF4FDFF : colour(), 2.4F, 14, i == 0 ? Mote.PLAIN : Mote.CRUMB), true, endN.x, endN.y + 0.2, endN.z, Math.cos(r) * s, 0.12 + s, Math.sin(r) * s);
             else level().addParticle(new Mote(i % 2 == 0 ? colour() : second(), 2F, 12, Mote.CRUMB), true, endN.x, endN.y, endN.z, Math.cos(r) * s, random.nextDouble() * 0.3, Math.sin(r) * s);
         }
     }

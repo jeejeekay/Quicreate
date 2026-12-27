@@ -305,7 +305,7 @@ public class FossilBoss extends BeastBoss {
             else if (d < r + 1 && random.nextInt(3) == 0) mess.set(level(), p.immutable(), Blocks.BONE_BLOCK.defaultBlockState());
         }
         burst(chips, at, 220, 1.7, 0.4);
-        burst(ParticleTypes.CAMPFIRE_COSY_SMOKE, at, 30, 1.3, 0.05);
+        burst(new Mote(0xB8A07A, 2.6F, 22), at, 30, 1.3, 0.1);
         say(SoundEvents.GENERIC_EXPLODE, 3F, 0.55F);
         say(SoundEvents.DEEPSLATE_BREAK, 4F, 0.5F);
         shake(true);
@@ -510,8 +510,8 @@ public class FossilBoss extends BeastBoss {
             if (!player) e.hurtMarked = true;
             level().playSound(level().isClientSide ? (Player) e : null, e.getX(), getY() + 1, e.getZ(), net.minecraft.sounds.SoundEvents.BONE_BLOCK_FALL, net.minecraft.sounds.SoundSource.NEUTRAL, 1.6F, 0.7F);
             level().playSound(level().isClientSide ? (Player) e : null, e.getX(), getY() + 1, e.getZ(), net.minecraft.sounds.SoundEvents.SLIME_BLOCK_FALL, net.minecraft.sounds.SoundSource.NEUTRAL, 1, 0.8F);
-            if (level().isClientSide) for (int i = 0; i < 14; i++) level().addParticle(new Mote(i % 3 == 0 ? 0xE8DCC0 : 0xB8A07A, 3, 16, Mote.PUFF), e.getX() + random.nextGaussian(), getY() + 1.4, e.getZ() + random.nextGaussian(), random.nextGaussian() * 0.08, 0.1, random.nextGaussian() * 0.08);
-            else IGoByJake.quicreate.boss.entity.Harm.burst(level(), new Mote(0xB8A07A, 3, 16, Mote.PUFF), new Vec3(e.getX(), getY() + 1.4, e.getZ()), 14, 0.8, 0.08);
+            if (level().isClientSide) for (int i = 0; i < 14; i++) level().addParticle(new Mote(i % 3 == 0 ? 0xE8DCC0 : 0xB8A07A, 2.4F, 16), e.getX() + random.nextGaussian(), getY() + 1.4, e.getZ() + random.nextGaussian(), random.nextGaussian() * 0.08, 0.1, random.nextGaussian() * 0.08);
+            else IGoByJake.quicreate.boss.entity.Harm.burst(level(), new Mote(0xB8A07A, 2.4F, 16), new Vec3(e.getX(), getY() + 1.4, e.getZ()), 14, 0.8, 0.08);
         }
     }
 

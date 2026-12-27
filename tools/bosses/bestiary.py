@@ -9,6 +9,12 @@ from modelkit import Model, RAMPS
 SIDES = ((1, 'l'), (-1, 'r'))
 
 
+def outward(k, lean):
+    """How to turn something that points along -z so that it leans away from the middle, this way round and that far. About x and y."""
+    a = math.asin(math.cos(k) * math.sin(lean))
+    return a, math.asin(-math.sin(k) * math.sin(lean) / math.cos(a))
+
+
 def things():
     m = Model('things', (256, 256)); r = m.root
     # ---- thrown
@@ -44,8 +50,11 @@ def things():
     r.part('swell').box(-10, -5, -6, 20, 5, 15, 'brine').box(-10, -9, -6, 20, 4.5, 10, 'brine').box(-10, -12, -9, 20, 3.5, 9, 'brine').box(-10, -13.6, -9.6, 20, 2, 6, 'spume').box(-10, -11, -11, 20, 2.6, 2.6, 'spume').box(-10, -1.6, -9, 20, 1.6, 3, 'spume')
     # ---- planted: these point up, so their height is along -z
     r.part('egg').box(-7, -6, -16, 14, 12, 16, 'eggshell').box(-5, -4, -18, 10, 8, 2, 'eggshell')
-    q = r.part('prism'); q.box(-4, -4, -22, 8, 8, 22, 'diamond').part('pr_a', (0, 0, -22), (0, 0, 45)).box(-2.8, -2.8, -8, 5.6, 5.6, 8, 'diamond')     # cut crystal, standing
-    for i in range(3): a = i * 120; q.part(f'pr_{i}', (math.sin(math.radians(a)) * 4, math.cos(math.radians(a)) * 4, 1), (math.cos(math.radians(a)) * -28, math.sin(math.radians(a)) * 28, a)).box(-2.4, -2.4, -11, 4.8, 4.8, 12, 'star')
+    q = r.part('prism'); A = 'amethyst'                          # a cluster of amethyst as it grows in a geode: one long shard, and others leaning away from it, no two alike
+    q.part('pr_m', (0, 0, 0), (3, 2, 12)).box(-3, -3, -21, 6, 6, 21, A).part('pr_mt', (0, 0, -21), (0, 0, 45)).box(-2, -2, -4, 4, 4, 4, A).box(-1, -1, -7, 2, 2, 3, A)
+    for i, (a, lean, L, w) in enumerate(((8, 24, 15, 5), (82, 38, 9, 4), (150, 27, 13, 4), (222, 42, 8, 4), (292, 30, 12, 5))):
+        k = math.radians(a); s = q.part(f'pr_{i}', (math.sin(k) * 2.4, math.cos(k) * 2.4, 0), tuple(math.degrees(v) for v in outward(k, math.radians(lean))) + (0,)); s.box(-w / 2, -w / 2, -L, w, w, L, A)
+        s.part(f'pr_{i}t', (0, 0, -L), (0, 0, 45)).box(-(w - 2) / 2, -(w - 2) / 2, -3, w - 2, w - 2, 3, A)
     q = r.part('fallen')                                         # the same, stuck in the ground
     for i in range(4): a = i * 45; q.part(f'fs_{i}', (0, 0, -9), (0, a, 0)).box(-1.4 if i % 2 else -1.8, -1.4, -(6 if i % 2 else 10), 2.8 if i % 2 else 3.6, 2.8, 12 if i % 2 else 20, 'spot' if i % 2 == 0 else 'starlight')
     # ---- small fry

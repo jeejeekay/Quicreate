@@ -588,7 +588,7 @@ public abstract class PhasedBoss extends Monster {
         net.minecraft.world.level.block.state.BlockState s = level().getBlockState(net.minecraft.core.BlockPos.containing(at.x, at.y - 0.4, at.z));
         if (!s.isAir() && s.getFluidState().isEmpty()) burst(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, s), at.add(0, 0.4, 0), 90, 1.2, 0.4);
         else burst(ParticleTypes.SPLASH, at.add(0, 0.6, 0), 120, 1.4, 0.5);
-        burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFFFFF, 2.8F, 10, IGoByJake.quicreate.boss.entity.Mote.PUFF), at.add(0, 0.5, 0), 16, 0.9, 0.2);
+        burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFFFFF, 2.4F, 10), at.add(0, 0.5, 0), 16, 0.9, 0.2);
         IGoByJake.quicreate.boss.entity.Field.ripple(this, at, 4, 12, 0xFFFFFF, 0);
         level().playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, getSoundSource(), 2F, 1.2F);
     }
@@ -848,6 +848,23 @@ public abstract class PhasedBoss extends Monster {
             swing(turnSpeed);
         }
         turned = false;
+    }
+
+    /**
+     * A message that says only which way it has turned comes with the place where it is drawn just now, on its way to where it really is, and
+     * would leave it there: beside itself, for up to three seconds. It goes on to where it was last said to be.
+     */
+    @Override
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
+        if (x == getX() && y == getY() && z == getZ()) {
+            Vec3 at = getPositionCodec().decode(0, 0, 0);
+            if (at.distanceToSqr(position()) < 64 * 64) {
+                x = at.x;
+                y = at.y;
+                z = at.z;
+            }
+        }
+        super.lerpTo(x, y, z, yaw, pitch, steps, teleport);
     }
 
     @Override

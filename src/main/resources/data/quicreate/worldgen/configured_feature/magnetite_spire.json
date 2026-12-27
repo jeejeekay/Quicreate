@@ -1,0 +1,17 @@
+{
+  "type": "alexscaves:magnetic_node",
+  "config": {
+    "pillar": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "create_new_age:magnetite_block"
+      }
+    },
+    "node": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "create_new_age:magnetite_block"
+      }
+    }
+  }
+}

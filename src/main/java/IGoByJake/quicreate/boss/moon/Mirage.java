@@ -24,11 +24,12 @@ import javax.annotation.Nullable;
  * the stars in it run the wrong way, from its tail to its head, and it throws no shadow.
  */
 public class Mirage extends Entity {
-    /** What it is doing: hangs there; it is its turn, and it shows; it comes; it has been sent back and flies at another; it is being mixed up with the rest; it is just about to come. */
-    public static final int HANGS = 0, LIT = 1, DIVES = 2, FLUNG = 3, VEILED = 4, DRAWS = 5;
-    static final String[] POSES = {"hang", "lit", "dive", "flung", "veil", "draw"};
+    /** What it is doing: hangs there; it is its turn, and it shows; it comes; it has been sent back and flies at another; it spins with the rest of them, round the middle; it is just about to come; all of them fly apart. */
+    public static final int HANGS = 0, LIT = 1, DIVES = 2, FLUNG = 3, SPINS = 4, DRAWS = 5, PARTS = 6;
+    static final String[] POSES = {"hang", "lit", "dive", "flung", "spin", "draw", "part"};
     private static final double MIDDLE = 0.8;
     private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(Mirage.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> ROLL = SynchedEntityData.defineId(Mirage.class, EntityDataSerializers.FLOAT);
     public final RayBody body = new RayBody();
     private final RayBody.Frame frame = new RayBody.Frame();
     @Nullable
@@ -37,6 +38,10 @@ public class Mirage extends Entity {
     @Nullable
     private Entity at;
     private int since;
+    /** On the players' side it comes along as late as the ray itself does, or anybody could see which of them is another kind of thing. */
+    private double toX, toY, toZ;
+    private float toYaw;
+    private int steps;
 
     public Mirage(EntityType<? extends Mirage> type, Level level) {
         super(type, level);
@@ -73,9 +78,26 @@ public class Mirage extends Entity {
         since = 0;
     }
 
-    void faces(Vec3 spot) {
-        Vec3 d = spot.subtract(position());
-        setYRot((float) IGoByJake.quicreate.boss.body.Gait.yawOf(d));
+    void rolls(double by) {
+        entityData.set(ROLL, (float) by);
+    }
+
+    @Override
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
+        if (x != getX() || y != getY() || z != getZ()) {            // the same again: it has only turned
+            toX = x;
+            toY = y;
+            toZ = z;
+        }
+        toYaw = yaw;
+        this.steps = steps;
+    }
+
+    private void comes() {
+        if (steps <= 0) return;
+        setPos(getX() + (toX - getX()) / steps, getY() + (toY - getY()) / steps, getZ() + (toZ - getZ()) / steps);
+        setYRot(getYRot() + net.minecraft.util.Mth.wrapDegrees(toYaw - getYRot()) / steps);
+        steps--;
     }
 
     /** Struck, not shot: it goes back, and into another of them. */
@@ -103,13 +125,15 @@ public class Mirage extends Entity {
     public void tick() {
         super.tick();
         since++;
+        body.roll = entityData.get(ROLL);
         if (level().isClientSide) {
-            body.pose(POSES[Math.min(act(), 5)], 1, Math.min(since, 20), 20, false, RayBody.FULL, 1, tickCount);
-            if (tickCount < 12) body.fades(1 - tickCount / 12.0);
+            comes();
+            body.pose(POSES[Math.min(act(), 6)], 1, Math.min(since, 20), 20, false, RayBody.FULL, 1, tickCount);
+            if (tickCount < 8 && act() != SPINS) body.fades(1 - tickCount / 8.0);
             body.tick(centre(), getYRot());
             return;
         }
-        body.pose(POSES[Math.min(act(), 5)], 1, Math.min(since, 20), 20, false, RayBody.FULL, 1, tickCount);
+        body.pose(POSES[Math.min(act(), 6)], 1, Math.min(since, 20), 20, false, RayBody.FULL, 1, tickCount);
         body.tick(centre(), getYRot());
         if (owner == null || owner.isRemoved() || owner.asleep() || owner.isDeadOrDying()) {
             discard();
@@ -177,6 +201,7 @@ public class Mirage extends Entity {
     @Override
     protected void defineSynchedData() {
         entityData.define(ACT, HANGS);
+        entityData.define(ROLL, 0F);
     }
 
     @Override

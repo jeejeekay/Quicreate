@@ -187,6 +187,13 @@ public class Cratershear extends Quarry {
         return new BlockParticleOption(ParticleTypes.BLOCK, StillCrater.other("ad_astra:moon_sand", Blocks.LIGHT_GRAY_CONCRETE_POWDER));
     }
 
+    /** From one hole to another it goes under the ground: seen it is there at once, and not on its way through the sand to it. */
+    @Override
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
+        super.lerpTo(x, y, z, yaw, pitch, steps, teleport);
+        if (new Vec3(lerpX, lerpY, lerpZ).distanceToSqr(position()) > 2) setPos(lerpX, lerpY, lerpZ);
+    }
+
     @Override
     public AABB getBoundingBoxForCulling() {
         return getBoundingBox().inflate(18);
@@ -261,6 +268,8 @@ public class Cratershear extends Quarry {
         l.addFreshEntity(crab);
     }
 
+    /** How far from the middle it goes: no further than what lives under it can see to. */
+    private static final double STRAYS = 4;
     /** Where that is going, and how long it stands about first. */
     @Nullable
     private Vec3 amble;
@@ -274,7 +283,7 @@ public class Cratershear extends Quarry {
                 if (stands % 34 == 5) crab.yHeadRot = crab.yBodyRot + (random.nextFloat() - 0.5F) * 50;
                 continue;
             }
-            if (amble == null) amble = middle().add(new Vec3(2 + random.nextDouble() * 9, 0, 0).yRot(random.nextFloat() * 6.283F));
+            if (amble == null) amble = middle().add(new Vec3(STRAYS * Math.sqrt(random.nextDouble()), 0, 0).yRot(random.nextFloat() * 6.283F));
             if (scuttles(crab, amble, 0.075, 3.5F) < 0.6) {
                 amble = null;
                 stands = 50 + random.nextInt(110);
@@ -348,6 +357,16 @@ public class Cratershear extends Quarry {
     }
 
     // ------------------------------------------------------------------ the little moon
+
+    /** Where it is held while it is being made: between the points of its jaws, or, if it does not trust anybody any more, right behind them. */
+    public Vec3 cradle() {
+        return side() > 0 ? body.now.tips() : body.now.mouth().lerp(body.now.tips(), 0.4);
+    }
+
+    /** Is there one being made just now? */
+    public boolean cradles() {
+        return doing("orb") && stage() == BossMove.Stage.WINDUP && body.ready();
+    }
 
     /** While it is in the air. */
     private void rally() {
@@ -541,6 +560,7 @@ public class Cratershear extends Quarry {
                 double a = boss.random.nextDouble() * Math.PI * 2, r = t < ShearBody.FINDS ? 1.4 * boss.random.nextDouble() : 1.5 + boss.random.nextDouble() * 2;
                 boss.burst(boss.soil(), at.add(Math.cos(a) * r, 0.1, Math.sin(a) * r), 4, 0.3, 0.05);
             }
+            if (t < ShearBody.FINDS) for (Mob m : boss.meals()) to = boss.floor(m.position());          // it may have been pushed about meanwhile
             if (t == ShearBody.FINDS) {
                 boss.setPos(to.x, to.y, to.z);
                 boss.sand(to, 40);
@@ -548,7 +568,7 @@ public class Cratershear extends Quarry {
             for (Mob m : boss.meals()) {                           // it feels that coming, and does not know where to go
                 if (t == 6 || t == 18) m.yHeadRot = m.yBodyRot + (t == 6 ? 40 : -40);
                 if (t < ShearBody.FINDS - 4) continue;
-                if (t > ShearBody.FINDS) m.setPos(m.getX(), m.getY() - 0.03, m.getZ());
+                if (t >= ShearBody.FINDS) m.setPos(to.x, to.y - 0.03 * (t - ShearBody.FINDS), to.z);         // caught between the points
                 m.setYRot(m.getYRot() + (t % 4 < 2 ? 5 : -5));
                 m.yBodyRot = m.yHeadRot = m.getYRot();
             }
@@ -617,7 +637,7 @@ public class Cratershear extends Quarry {
             }
             if (t % 6 == 4) boss.say(SoundEvents.AMETHYST_BLOCK_CHIME, 4F, 0.5F + t * 0.03F);
             if (orb == null || orb.isRemoved()) return;
-            Vec3 at = boss.side() > 0 ? boss.body.now.tips() : boss.body.now.mouth().lerp(boss.body.now.tips(), 0.4);
+            Vec3 at = boss.cradle();
             orb.setPos(at.x, at.y - orb.getBbHeight() / 2, at.z);
             if (boss.level() instanceof net.minecraft.server.level.ServerLevel l) for (int i = 0; i < 3; i++) {
                 Vec3 o = new Vec3(boss.random.nextGaussian(), boss.random.nextGaussian(), boss.random.nextGaussian()).normalize().scale(1.9);
@@ -717,7 +737,7 @@ public class Cratershear extends Quarry {
         private boolean reaches(LivingEntity e) {
             double up = e.getY() - boss.getY(), head = boss.body.now.head().y - boss.getY();
             if (e.position().subtract(boss.position()).horizontalDistance() - e.getBbWidth() / 2 > SWEEPS || up > OVER || up < -3.4) return false;
-            return ShearBody.whip == 0 || up < head + 2.2 && up + e.getBbHeight() > head - 3;
+            return up < head + 2.2 && up + e.getBbHeight() > head - 3;
         }
 
         @Override
@@ -733,7 +753,7 @@ public class Cratershear extends Quarry {
         public void active(int t) {
             if (t == 0) boss.say(SoundEvents.PLAYER_ATTACK_SWEEP, 4F, 0.4F);
             if (t % 2 == 0) boss.sand(boss.floor(boss.body.now.head()), 16);
-            if (t >= ShearBody.whips()) {
+            if (t >= ShearBody.WHIPS) {
                 boss.nextStage();
                 return;
             }
@@ -1128,7 +1148,7 @@ public class Cratershear extends Quarry {
             last = whom.position();
             from = body.now.tips();
             for (int i = 0; i < all.length; i++) all[i] = Prop.put(Cratershear.this, Prop.Kind.PRISM, from, i * 120).floats();
-            burst(new Mote(0x9BF2EA, 2F, 11, Mote.BLOOM), from, 1, 0, 0);
+            burst(new Mote(0xC79BF7, 2F, 11, Mote.BLOOM), from, 1, 0, 0);
             say(SoundEvents.AMETHYST_CLUSTER_BREAK, 4F, 0.7F);
         }
 
@@ -1170,7 +1190,7 @@ public class Cratershear extends Quarry {
                 Vec3 to = place(i), at = p < 1 ? from.lerp(to, on).add(0, 5 * p * (1 - p), 0) : new Vec3(to.x, Mth.lerp(0.5, all[i].getY(), to.y), to.z);
                 all[i].setPos(at);
                 if (t == FLIES) {
-                    burst(new Mote(0x9BF2EA, 1.4F, 10, Mote.BLOOM), at.add(0, 0.5, 0), 1, 0, 0);
+                    burst(new Mote(0xC79BF7, 1.4F, 10, Mote.BLOOM), at.add(0, 0.5, 0), 1, 0, 0);
                     sand(floor(at), 14);
                 } else if (i < EACH && t > FLIES && t % 5 == 0) sand(floor(at), 3);
             }
@@ -1208,7 +1228,7 @@ public class Cratershear extends Quarry {
     @Override
     public void broken(Prop prop, @Nullable LivingEntity by) {
         if (by == null || cage == null) return;
-        burst(new Mote(0x9BF2EA, 2.6F, 13, Mote.BLOOM), body.now.tips(), 1, 0, 0);
+        burst(new Mote(0xC79BF7, 2.6F, 13, Mote.BLOOM), body.now.tips(), 1, 0, 0);
         burst(ParticleTypes.FLASH, body.now.tips(), 1, 0, 0);
         say(SoundEvents.RAVAGER_HURT, 4F, 0.6F);
         take(getMaxHealth() * 0.025F, by);

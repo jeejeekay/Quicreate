@@ -104,6 +104,7 @@ RAMPS = {  # dark -> light, hue shifted (shadows cooler, lights toward cream)
     'frost':    ['#5a9cc8', '#80bce0', '#a6d6f0', '#c8e9f9', '#e0f5fd', '#f2fbff', '#ffffff'],
     'eggshell': ['#3a3350', '#5a4f74', '#7d6f98', '#a596b8', '#cdbfd4', '#e6dce6', '#faf4f6'],
     'diamond':  ['#0e5a5c', '#1a8f92', '#35c0c0', '#62e0da', '#9bf2ea', '#cffbf6', '#ffffff'],
+    'amethyst': ['#38235c', '#523487', '#7349b0', '#9a6ad8', '#bd8ff2', '#dcb6fb', '#ffe2f6'],   # the colours of the game's own
     'scarlet':  ['#4a0a10', '#7a141a', '#ac2426', '#d43c34', '#ee6452', '#fb9a84', '#ffd4c6'],
     'azure':    ['#0c1a56', '#14307e', '#2050ae', '#3474d8', '#5c9cf0', '#94c4fb', '#d4eaff'],
     'geode':    ['#0e0b16', '#1a1528', '#29213f', '#3c305a', '#524478', '#6d5d98', '#9384bc'],   # rock gone violet round a crystal
@@ -135,8 +136,8 @@ RAMPS = {  # dark -> light, hue shifted (shadows cooler, lights toward cream)
     'eye':   ['#3c1f63', '#57308c', '#7746b5', '#9a66d6', '#bb8cef', '#d9b8ff', '#f3e6ff'],
 }
 RAMPS = {k: np.array([[int(c[i:i+2], 16) for i in (1, 3, 5)] for c in v], float) for k, v in RAMPS.items()}
-EMISSIVE = {'starry', 'starlight', 'soft', 'pearl', 'spot', 'maria', 'evileye', 'diamond', 'moonlit', 'signal', 'storm', 'blood', 'gill', 'toxic', 'sun', 'poleN', 'poleS', 'forge', 'lantern', 'frost', 'glow', 'eye', 'hot', 'star', 'rose', 'ember', 'soul', 'echo', 'amber', 'sard'}
-SHINE = {'soft': .5, 'pearl': .55, 'maria': .42, 'diamond': .4, 'frost': .35, 'moonlit': .7, 'star': .42, 'rose': .8}      # how much of a glowing material's colour the glow layer adds (the rest: all of it)
+EMISSIVE = {'starry', 'starlight', 'soft', 'pearl', 'spot', 'maria', 'evileye', 'diamond', 'amethyst', 'moonlit', 'signal', 'storm', 'blood', 'gill', 'toxic', 'sun', 'poleN', 'poleS', 'forge', 'lantern', 'frost', 'glow', 'eye', 'hot', 'star', 'rose', 'ember', 'soul', 'echo', 'amber', 'sard'}
+SHINE = {'amethyst': .3, 'soft': .5, 'pearl': .55, 'maria': .42, 'diamond': .4, 'frost': .35, 'moonlit': .7, 'star': .42, 'rose': .8}      # how much of a glowing material's colour the glow layer adds (the rest: all of it)
 
 
 class Part:
@@ -339,7 +340,7 @@ FUR = ('fur', 'pelt', 'chalk', 'velvet', 'wool', 'hide', 'filing', 'dustwing', '
 SKIN = ('tentacle', 'skin', 'paw', 'pawpad', 'nose', 'slug', 'slime', 'membrane', 'hornwood')
 METAL = ('gilt', 'inlay', 'harbor', 'brass', 'iron', 'blued', 'verd', 'gunmetal', 'bronzed', 'foil', 'hull', 'plating', 'ferro', 'azur', 'wither')
 ROCK = ('crust', 'moon', 'dusk', 'geode', 'soil', 'mars', 'guano', 'moonlitrock', 'basalt', 'shellrock', 'cairn', 'obsidian', 'strata', 'cream')
-GEM = ('star', 'diamond', 'ice', 'frost')
+GEM = ('star', 'diamond', 'amethyst', 'ice', 'frost')
 BONE = ('fbone', 'fold', 'fmask', 'goldtooth', 'bone', 'old', 'mask', 'ash', 'ivory')
 
 
@@ -482,7 +483,10 @@ def paint_face(w, h, mat, style, face, seed, cracks):
     elif mat in GEM:                                             # cut: broad slanting facets, bright edges, one glint
         a = (x + y * .8 + seed % 7) / max(3.2, min(w, h) / 2); f = np.floor(a); t = 2.7 + rng.random(64)[f.astype(int) % 64] * 1.8 + (1 - y / max(h - 1, 1)) * .8; t[(a - f) < 1 / max(3.2, min(w, h) / 2)] += .9
         if mat == 'star': t -= 1.3                               # amethyst is a deep colour
-        if min(w, h) >= 3: t[edge == 0] += .8
+        if mat == 'amethyst':                                    # long flat faces that catch the light one by one, deep at the root and pale at the tip
+            lv = side is False; a, n, q, m = (x, w, y, h) if lv else (y, h, x, w); up = q / max(1, m - 1); up = up if face in ('minx', 'top') else 1 - up
+            t = (1.5 + 2.7 * up if m > 5 else 4.2 + up) + (rng.random(16)[(a // 2) % 16] - .4) * 1.5; t[(a == n - 1) & (n > 2)] -= .9; t[a == 0] += 1.1; g = q + a; t[g % 11 == seed % 11] += .8
+        elif min(w, h) >= 3: t[edge == 0] += .8
     elif mat in BONE:                                            # grain along its length, a crack or two, stained toward the ends
         lv = h >= w; n = w if lv else h; g = np.repeat(rng.random(n // 2 + 2), 2)[:n] - .5; t += (g[None, :] if lv else g[:, None]) * 1.1
         q = (y if lv else x) / max(1, (h if lv else w) - 1); t -= .9 * np.clip(abs(q - .5) * 2 - .55, 0, 1) * 1.6

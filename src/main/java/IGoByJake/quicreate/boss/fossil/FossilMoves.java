@@ -188,7 +188,7 @@ final class FossilMoves {
             if (t % 5 == 0) boss.say(SoundEvents.BONE_BLOCK_PLACE, 2.5F, 0.45F + t * 0.006F);
             if (t % 12 == 0) boss.shake(false);
             if (t % 3 == 0) dust(boss.position(), 16, 2);
-            boss.burst(ParticleTypes.SMALL_FLAME, boss.position().add(0, 0.6, 0), 3, 1, 0.02);
+            boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFB04A, 1.4F, 12), boss.position().add(0, 0.6, 0), 3, 1, 0.02);
         }
 
         @Override
@@ -425,7 +425,7 @@ final class FossilMoves {
             if (boss.level() instanceof net.minecraft.server.level.ServerLevel l) for (int i = 0; i < 16; i++) {
                 Vec3 v = way.yRot((boss.getRandom().nextFloat() - 0.5F) * 0.42F).add(0, -0.1 + boss.getRandom().nextDouble() * 0.16, 0);
                 if (i % 2 == 0) l.sendParticles(new IGoByJake.quicreate.boss.entity.Mote(i % 4 == 0 ? 0xDACFA3 : 0xB98A3C, 4.5F, 14), mouth.x, mouth.y, mouth.z, 0, v.x, v.y, v.z, 1.1 + boss.getRandom().nextDouble() * 0.4);
-                else l.sendParticles(i % 3 == 0 ? ParticleTypes.CAMPFIRE_COSY_SMOKE : ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, 0, v.x, v.y, v.z, 0.9 + boss.getRandom().nextDouble() * 0.5);
+                else l.sendParticles(new IGoByJake.quicreate.boss.entity.Mote(i % 3 == 0 ? 0xE8DCC0 : 0xCDB98A, 2.6F, 14), mouth.x, mouth.y, mouth.z, 0, v.x, v.y, v.z, 0.9 + boss.getRandom().nextDouble() * 0.5);
             }
             if (t % 3 == 0) {
                 Vec3 at = boss.position().add(way.scale(6 + t / 3 % 3 * 3.6));
@@ -600,7 +600,7 @@ final class FossilMoves {
         public void windup(int t) {
             if (t % 4 == 0) {
                 boss.say(SoundEvents.BONE_BLOCK_BREAK, 2.5F, 0.4F + t * 0.02F);
-                boss.burst(ParticleTypes.SMALL_FLAME, boss.gait.now.head.add(boss.gait.now.headWay), 14, 1, 0.06);
+                boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFB04A, 1.4F, 12), boss.gait.now.head.add(boss.gait.now.headWay), 14, 1, 0.06);
             }
         }
 
@@ -1008,7 +1008,7 @@ final class FossilMoves {
         @Override
         public void windup(int t) {
             if (t == 2) boss.say(SoundEvents.RAVAGER_ROAR, 4F, 0.4F);
-            boss.burst(ParticleTypes.FLAME, boss.throat(), 3, 0.3, 0.04);
+            boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFF9A2A, 2F, 12), boss.throat(), 3, 0.3, 0.04);
             if (t % 6 == 0) boss.darts(Bosses.STREAK.get(), boss.throat(), 14, 0.7 + t * 0.02, 0.9);
         }
 
@@ -1016,7 +1016,7 @@ final class FossilMoves {
         public void active(int t) {
             if (t < FossilPoses.BURSTS) {
                 boss.turnTo(boss.position().add(boss.forward().yRot((t / 16 % 2 == 0 ? 1 : -1) * 1.4F)), 9);
-                boss.burst(ParticleTypes.FLAME, boss.throat(), 5, 0.4, 0.06);
+                boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFF9A2A, 2F, 12), boss.throat(), 5, 0.4, 0.06);
                 if (t % 15 == 6) {                                 // a string goes, and a piece of it with that
                     Vec3 at = t % 30 < 15 ? boss.gait.now.chest : boss.gait.now.hips;
                     boss.burst(ParticleTypes.EXPLOSION, at, 2, 0.6, 0);
@@ -1050,10 +1050,10 @@ final class FossilMoves {
 
         @Override
         public void recover(int t) {
-            boss.burst(ParticleTypes.SMALL_FLAME, boss.position().add(0, 0.6, 0), 2, 0.8, 0.02);
+            boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFB04A, 1.4F, 12), boss.position().add(0, 0.6, 0), 2, 0.8, 0.02);
             if (t != 30) return;
             boss.darts(Bosses.STREAK.get(), boss.position().add(0, 0.8, 0), 50, 1.1, 1);
-            boss.burst(ParticleTypes.LARGE_SMOKE, boss.position().add(0, 0.6, 0), 60, 1.6, 0.03);
+            boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xB8A07A, 2.4F, 24), boss.position().add(0, 0.6, 0), 60, 1.6, 0.03);
             boss.say(SoundEvents.CANDLE_EXTINGUISH, 4F, 0.5F);
             boss.end();
         }

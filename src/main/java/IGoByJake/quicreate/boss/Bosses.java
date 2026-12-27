@@ -167,7 +167,7 @@ public final class Bosses {
     public static final RegistryObject<Item> POLE_RING = ITEMS.register("pole_ring", IGoByJake.quicreate.boss.trinket.TrinketItem::make);
 
     /** One edge of the Cratershear's jaws. Two of them and a little moon make the chakram. */
-    public static final RegistryObject<Item> SHEAR_EDGE = ITEMS.register("shear_edge", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE).fireResistant()));
+    public static final RegistryObject<Item> SHEAR_EDGE = ITEMS.register("shear_edge", IGoByJake.quicreate.boss.item.ShearEdgeItem::new);
     public static final RegistryObject<Item> MOON_CHAKRAM = ITEMS.register("moon_chakram", IGoByJake.quicreate.boss.item.ChakramItem::new);
     public static final RegistryObject<EntityType<IGoByJake.quicreate.boss.entity.Chakram>> CHAKRAM = thing("moon_chakram", IGoByJake.quicreate.boss.entity.Chakram::new, 0.9F, 0.4F, 1);
 

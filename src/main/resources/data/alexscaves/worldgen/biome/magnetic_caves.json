@@ -89,7 +89,8 @@
       "minecraft:spring_water",
       "minecraft:spring_lava",
       "alexscaves:scarlet_magnetic_node",
-      "alexscaves:azure_magnetic_node"
+      "alexscaves:azure_magnetic_node",
+      "quicreate:magnetite_spire"
     ],
     [
       "minecraft:glow_lichen",

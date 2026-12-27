@@ -14,8 +14,8 @@ import net.minecraft.network.FriendlyByteBuf;
  * With a look it is a shape of eight by eight pixels in three flat shades of that colour, as detailed as the game's own are.
  */
 public record Mote(int colour, float size, int life, int look) implements ParticleOptions {
-    /** The looks, in the order of the pictures in particles/mote.json. */
-    public static final int PLAIN = 0, EMBER = 1, FLAME = 2, PUFF = 3, DROP = 4, GRAIN = 5, SHARD = 6, STAR = 7, WISP = 8, BOLT = 9;
+    /** The looks, in the order of the pictures in particles/mote.json. What glows, burns or smokes is made of plain squares: 1 to 3 are not used any more. */
+    public static final int PLAIN = 0, DROP = 4, GRAIN = 5, SHARD = 6, STAR = 7, WISP = 8, BOLT = 9;
     /** Plain squares too: one of exactly this colour, size and life, for whatever is laid out in a pattern; and one that falls. */
     public static final int EXACT = 10, CRUMB = 11;
     /**

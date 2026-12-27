@@ -756,7 +756,7 @@ public class Wreckhermit extends Quarry {
         public void windup(int t) {
             if (t < 8) boss.turnTo(prey(), 12);
             boss.burst(ParticleTypes.SNOWFLAKE, mouth(), 5, 0.5, 0.04);
-            boss.burst(new Mote(0xE6F8FF, 3F, 14, Mote.PUFF), mouth(), 2, 0.3, 0.04);
+            boss.burst(new Mote(0xE6F8FF, 2F, 14), mouth(), 2, 0.3, 0.04);
             if (t % 5 == 0) boss.say(SoundEvents.POWDER_SNOW_BREAK, 4F, 0.4F + t * 0.02F);
             if (t > 8) faces(at[0], at[0], 8);                     // round to where the first stroke begins, before it begins
             if (t != 8) return;
@@ -801,7 +801,7 @@ public class Wreckhermit extends Quarry {
             if (t % 5 == 3 && on.distanceTo(before) > 0.3) lump(boss.floor(on.add((boss.random.nextDouble() - 0.5) * 2.4, 0, (boss.random.nextDouble() - 0.5) * 2.4)));
             before = on;
             boss.burst(ParticleTypes.SNOWFLAKE, on, 16, 0.9, 0.12);
-            boss.burst(new Mote(0xE6F8FF, 5F, 26, Mote.PUFF), on, 4, 0.8, 0.05);
+            boss.burst(new Mote(0xE6F8FF, 2.6F, 24), on, 6, 0.8, 0.05);
             boss.burst(new Mote(0x8FD8FF, 2.2F, 16, Mote.CRUMB), on, 6, 0.6, 0.25);
             if (t % 4 == 0) {
                 boss.say(SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 3F, 0.7F);
@@ -865,7 +865,7 @@ public class Wreckhermit extends Quarry {
         public void windup(int t) {
             sideOn(prey(), 8);
             if (t % 7 == 4) boss.say(SoundEvents.WOODEN_TRAPDOOR_OPEN, 3F, 0.6F);
-            if (t == 26) for (int i = 0; i < 4; i++) boss.burst(ParticleTypes.SMOKE, port(i), 6, 0.1, 0.02);
+            if (t == 26) for (int i = 0; i < 4; i++) boss.burst(new Mote(0xFFB04A, 1.6F, 12), port(i), 5, 0.1, 0.03);
         }
 
         @Override
@@ -888,7 +888,7 @@ public class Wreckhermit extends Quarry {
                     boss.level().playSound(null, where.x, where.y, where.z, SoundEvents.GENERIC_EXPLODE, boss.getSoundSource(), 3F, 1F);
                 });
                 boss.burst(ParticleTypes.CLOUD, from, 10, 0.3, 0.12);
-                boss.burst(ParticleTypes.FLAME, from, 5, 0.15, 0.08);
+                boss.burst(new Mote(0xFF8A2A, 2.4F, 9), from, 8, 0.15, 0.12);
             }
             boss.say(SoundEvents.GENERIC_EXPLODE, 4F, 1.1F);
             boss.shake(false);
@@ -917,7 +917,7 @@ public class Wreckhermit extends Quarry {
                 hit(at(where, 2.5), 9, 0.7, 0.5);
                 boss.burst(boss.soil(), where, 40, 0.8, 0.3);
                 boss.burst(ParticleTypes.EXPLOSION, where.add(0, 0.6, 0), 4, 0.8, 0);
-                boss.burst(ParticleTypes.LARGE_SMOKE, where.add(0, 0.6, 0), 14, 0.8, 0.05);
+                boss.burst(new Mote(0xFF8A2A, 2.8F, 14, Mote.CRUMB), where.add(0, 0.6, 0), 20, 0.5, 0.35);
                 boss.level().playSound(null, where.x, where.y, where.z, SoundEvents.GENERIC_EXPLODE, boss.getSoundSource(), 3F, 0.9F);
                 ripples(where, 5);
             });
@@ -1097,7 +1097,7 @@ public class Wreckhermit extends Quarry {
             boss.say(SoundEvents.GLASS_BREAK, 4F, 0.6F);
             boss.shake(true);
             boss.burst(boss.soil(), end, 70, 1.2, 0.35);
-            boss.burst(new Mote(0xD8FFF0, 3F, 14, Mote.STAR), end.add(0, 1, 0), 24, 0.6, 0.4);
+            boss.burst(new Mote(0xD8FFF0, 2.6F, 14), end.add(0, 1, 0), 24, 0.6, 0.4);
             Vec3 l = Gait.left(boss.getYRot());
             for (LivingEntity e : boss.challengers()) if (Math.abs(e.getY() - boss.getY()) < 3 && off(boss.position().add(f.scale(1.5)), end, new Vec3(e.getX(), end.y, e.getZ())) < 1.7)
                 boss.strike(e, 13, l.scale(e.position().subtract(boss.position()).dot(l) >= 0 ? 1.6 : -1.6).add(f.scale(0.6)).add(0, 0.66, 0));
@@ -1121,8 +1121,8 @@ public class Wreckhermit extends Quarry {
             Field.warn(boss, at, 2, 34);
             Shot.fire(boss, Shot.Kind.FLARE, from, Shot.lob(Shot.Kind.FLARE, from, at, Math.max(0.05, at.subtract(from).horizontalDistance() / 34)), 6).lands((s, on) -> {
                 hit(at(s.position(), 2), 7, 1.2, 0.6);
-                boss.burst(new Mote(0xFF5A2A, 3.4F, 16, Mote.FLAME), s.position(), 26, 0.5, 0.3);
-                boss.burst(new Mote(0xFFF0C0, 3F, 12, Mote.STAR), s.position(), 10, 0.4, 0.35);
+                boss.burst(new Mote(0xFF5A2A, 3F, 16), s.position(), 26, 0.5, 0.3);
+                boss.burst(new Mote(0xFFF0C0, 2.6F, 12), s.position(), 10, 0.4, 0.35);
                 ripples(s.position(), 4.5);
             });
             boss.say(SoundEvents.FIREWORK_ROCKET_LAUNCH, 5F, 0.7F);

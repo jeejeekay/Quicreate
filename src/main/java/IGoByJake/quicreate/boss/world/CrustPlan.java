@@ -17,7 +17,9 @@ import javax.annotation.Nullable;
  * with a broken causeway to it from one of the openings in the crater ({@link IGoByJake.quicreate.caves.VolcanoField}).
  */
 public final class CrustPlan {
-    public static final int RADIUS = 28, LAVA_TOP = -2, LAVA_BOTTOM = -7, OUT = RADIUS + 4;
+    public static final int RADIUS = 28, LAVA_TOP = -2, LAVA_BOTTOM = -7, OUT = RADIUS + 7;
+    /** How far its lip reaches; past that there is only a ledge here and there, level with the lava, to get out on. */
+    private static final int LIP = RADIUS + 4;
     /** Pillars: x, z, height. */
     private static final int[][] PILLARS = {{13, 4, 5}, {-9, 11, 4}, {-15, -5, 6}, {3, -14, 5}, {8, 17, 4}, {17, -12, 5}, {-4, -21, 4}};
 
@@ -56,8 +58,10 @@ public final class CrustPlan {
         if (r <= RADIUS) {
             if (y <= LAVA_TOP) return Blocks.LAVA.defaultBlockState();
             if (y == -1) {
-                double vein = Math.abs(wave(x * 1.7, z * 1.7));            // thin lines where the heat shows through
-                return vein < 0.09 ? Blocks.MAGMA_BLOCK.defaultBlockState() : rock(x, y, z);
+                // lines where the heat shows through: they fray and wander, swell here, run out there, and leave single blocks beside them
+                double vein = Math.abs(wave(x * 1.7, z * 1.7) + 0.12 * wave(x * 3.1 + 7, z * 2.9 - 3)), wide = 0.15 + 0.055 * wave(x * 0.8 - 11, z * 0.9 + 5);
+                int roll = roll(x, 7, z);
+                return (vein < wide ? roll < 95 : vein < wide + 0.22 && roll < 6) ? Blocks.MAGMA_BLOCK.defaultBlockState() : rock(x, y, z);
             }
             for (int[] p : PILLARS) {
                 int d = Math.abs(x - p[0]) + Math.abs(z - p[1]);
@@ -65,10 +69,11 @@ public final class CrustPlan {
             }
             return Blocks.AIR.defaultBlockState();
         }
+        if (r > LIP) return y <= LAVA_TOP && y >= LAVA_TOP - 1 && r < LIP + 0.9 + 1.3 * wave(x * 1.4 + 3, z * 1.4 - 8) ? rock(x, y, z) : null;
         if (y < 0) return rock(x, y, z);
         double c = Math.cos(open), s = Math.sin(open);
         boolean gap = x * c + z * s > 0 && Math.abs(-x * s + z * c) <= 2.5;
-        double top = 1.2 + wave(x, z) * 0.6 - Math.max(0, r - RADIUS - 2) * 0.7;
+        double top = 1.2 + wave(x, z) * 0.6 + 0.45 * wave(x * 3.1 + 2, z * 3.3 - 6) - Math.max(0, r - RADIUS - 2) * 0.7;
         return !gap && y < top ? Blocks.BASALT.defaultBlockState() : Blocks.AIR.defaultBlockState();
     }
 

@@ -22,7 +22,7 @@ public class MoteParticle extends TextureSheetParticle {
         boolean exact = look == Mote.EXACT;
         lifetime = Math.max(1, m.life() + (exact ? 0 : random.nextInt(Math.max(1, m.life() / 3))));
         friction = 0.94F;
-        gravity = look == Mote.DROP || look == Mote.GRAIN || look == Mote.CRUMB ? 0.7F : look == Mote.EMBER || look == Mote.FLAME ? -0.05F : 0;
+        gravity = look == Mote.DROP || look == Mote.GRAIN || look == Mote.CRUMB ? 0.7F : 0;
         hasPhysics = false;
         full = quadSize = 0.075F * m.size() * (exact ? 1 : 0.8F + random.nextFloat() * 0.4F);
         float dim = exact ? 1 : 0.72F + 0.28F * random.nextFloat();

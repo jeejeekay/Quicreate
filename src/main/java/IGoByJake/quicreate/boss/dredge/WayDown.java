@@ -3,50 +3,83 @@ package IGoByJake.quicreate.boss.dredge;
 import IGoByJake.quicreate.caves.VolcanoField;
 import IGoByJake.quicreate.boss.world.Arena;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 
 /**
  * What the Dredge's end does to the factory under it: a hole through the crust, the lava and the roof, walled with basalt, with
  * broken steps going round and down in it, and a heap of rubble in the room below. A second way in, for whoever has earned it.
+ * The last light out of its mouth cuts it, layer by layer.
  */
 final class WayDown {
     /** Round the middle cell of the shaft, one after the other. */
     private static final int[][] STEPS = {{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}};
     private static final int FAR = 20, THICK = 10;
 
-    private WayDown() {
+    private final ServerLevel level;
+    private final BlockPos room;
+    /** The top of it, how far the layers are done, and the floor of the room under it. */
+    private final int top, floor;
+    private int done;
+
+    private WayDown(ServerLevel level, BlockPos home, BlockPos room) {
+        this.level = level;
+        this.room = room;
+        top = done = home.getY() - 1;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int y = room.getY();
+        while (y > room.getY() - 24 && level.getBlockState(p.set(room.getX(), y - 1, room.getZ())).isAir()) y--;
+        floor = y;
     }
 
-    static void tear(Dredge boss) {
-        if (!(boss.level() instanceof ServerLevel level) || VolcanoField.near(level, level, new ChunkPos(boss.blockPosition()), 0).isEmpty()) return;
+    /** Where it can be, or null: there is no factory under this Dredge, or no room in it near enough. */
+    @Nullable
+    static WayDown under(Dredge boss) {
+        if (!(boss.level() instanceof ServerLevel level) || VolcanoField.near(level, level, new ChunkPos(boss.blockPosition()), 0).isEmpty()) return null;
         BlockPos home = BlockPos.containing(boss.middle()), room = room(level, home);
-        if (room == null) return;
+        return room == null ? null : new WayDown(level, home, room);
+    }
+
+    /** Where light falls that cuts it: the middle of the lowest layer that is done. */
+    Vec3 cut() {
+        return new Vec3(room.getX() + 0.5, done + 1, room.getZ() + 0.5);
+    }
+
+    /** How many layers there are. */
+    int deep() {
+        return top - room.getY();
+    }
+
+    /** The rock closes round it first, so that no lava runs in. */
+    void walls() {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        int top = home.getY() - 1, floor = room.getY();
-        while (floor > room.getY() - 24 && level.getBlockState(p.set(room.getX(), floor - 1, room.getZ())).isAir()) floor--;
-        for (int y = room.getY() + 1; y <= top; y++) for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {        // the wall first, so that no lava runs
+        for (int y = room.getY() + 1; y <= top; y++) for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
             if (Math.max(Math.abs(x), Math.abs(z)) == 2 && !level.getFluidState(p.set(room.getX() + x, y, room.getZ() + z)).isEmpty()) level.setBlock(p, rock(x, y, z), 2 | 16);
         }
-        for (int y = top; y > room.getY(); y--) {
-            int[] step = STEPS[(top - y) % STEPS.length];
-            for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) level.setBlock(p.set(room.getX() + x, y, room.getZ() + z), x == step[0] && z == step[1] && y < top ? rock(x, y, z) : Arena.air(), 2 | 16);
-        }
+    }
+
+    /** One layer more. False once it is through; then what has come down lies in a heap in the room below. */
+    boolean cuts() {
+        if (done <= room.getY()) return false;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int y = done--;
+        int[] step = STEPS[(top - y) % STEPS.length];
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) level.setBlock(p.set(room.getX() + x, y, room.getZ() + z), x == step[0] && z == step[1] && y < top ? rock(x, y, z) : Arena.air(), 2 | 16);
+        if (done > room.getY()) return true;
         int high = Math.min(room.getY() - floor - 3, 8);
         for (int x = -7; x <= 7; x++) for (int z = -7; z <= 7; z++) {
             double heap = high - Math.hypot(x, z) * 1.25 + Arena.wave(x, 0, z, 2) * 0.8;
-            for (int y = 0; y < heap; y++) if (level.getBlockState(p.set(room.getX() + x, floor + y, room.getZ() + z)).isAir()) level.setBlock(p, rock(x, y, z), 2 | 16);
+            for (int k = 0; k < heap; k++) if (level.getBlockState(p.set(room.getX() + x, floor + k, room.getZ() + z)).isAir()) level.setBlock(p, rock(x, k, z), 2 | 16);
         }
         level.playSound(null, room.above(4), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 4, 0.4F);
-        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, room.getX() + 0.5, home.getY() + 1, room.getZ() + 0.5, 3, 1, 1, 1, 0);
-        level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, room.getX() + 0.5, home.getY(), room.getZ() + 0.5, 40, 1, 1, 1, 0.05);
+        return true;
     }
 
     /** The highest free block of the nearest room under the lake one can fall into without being walled in. Null: there is none. */

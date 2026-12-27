@@ -57,7 +57,6 @@ public class Toxolotl extends Paired {
     private static final EntityDataAccessor<Integer> GRIP = SynchedEntityData.defineId(Toxolotl.class, EntityDataSerializers.INT);
     public static final int FLOOR = 0, WALL = 1, CEILING = 2, AIR = 3;
     public static final double ARENA = 15.2;
-    private static final double LICK = 8;
 
     public Gait body = new Gait(Gait.Build.NEWT);
     private Gait.Frame frame = new Gait.Frame(Gait.Build.NEWT);
@@ -143,7 +142,7 @@ public class Toxolotl extends Paired {
         String does = air ? "leap" : switch (move) {
             case "mount" -> "leap";
             case "stunned" -> "belly";
-            case "swat" -> "tail";
+            case "swat", "flail" -> "tail";
             default -> move;
         };
         NewtBody.pose(body, does, air ? 1 : stage, t, n, asleep(), side(), tickCount + (second() ? 40 : 0));
@@ -157,7 +156,7 @@ public class Toxolotl extends Paired {
         cling.tick(position(), entityData.get(HELD), level);
         if (anew) cling.snaps();
         double floor = cling.flat.y;
-        body.tick(cling.flat, getYRot(), Mth.wrapDegrees(yHeadRot - getYRot()), level ? this::ground : (x, z, near) -> floor);
+        body.tick(cling.flat, getYRot() + (stage == 1 && (move.equals("tail") || move.equals("flail")) ? (float) (side() * NewtBody.spins(t)) : 0), Mth.wrapDegrees(yHeadRot - getYRot()), level ? this::ground : (x, z, near) -> floor);
         if (level().isClientSide) gills.tick(body.now, size(), does, air ? 1 : stage, t, n, side(), asleep(), 1 - getHealth() / getMaxHealth(), Cling.back(cling.turn, new Vec3(0, -1, 0)), floor, tickCount);
         swellO = swell;
         swell = Mth.lerp(0.14, swell, move.equals("pulse") || move.equals("split") || move.equals("spit") && stage == 0 ? 1 : act() > 1 ? 0.45 : 0.1);
@@ -174,7 +173,7 @@ public class Toxolotl extends Paired {
         if (!body.ready() || small != half()) return;
         frame.between(body.before, body.now, partial);
         Pieces.Sink to = cling.onto(partial, getPosition(partial), out);
-        NewtBody.place(frame, size(), age, asleep() ? 0.25 : 0.8, Mth.lerp(partial, swellO, swell), lick(partial), Mth.lerp(partial, meltO, melt), gills.arrives(partial), to);
+        NewtBody.place(frame, size(), age, asleep() ? 0.25 : 0.8, Mth.lerp(partial, swellO, swell), Mth.lerp(partial, meltO, melt), gills.arrives(partial), to);
         gills.place(frame, size(), partial, to);
     }
 
@@ -182,12 +181,6 @@ public class Toxolotl extends Paired {
     @Override
     public boolean glassy() {
         return true;
-    }
-
-    /** How far its tongue is out just now. */
-    private double lick(float partial) {
-        if (!doing("tongue") || stage() != BossMove.Stage.ACTIVE) return 0;
-        return LICK * size() * Math.sin(Math.PI * Mth.clamp((stageTicks() + partial) / 14, 0, 1));
     }
 
     @Override
@@ -474,10 +467,9 @@ public class Toxolotl extends Paired {
     @Override
     protected List<BossPhase<?>> createPhases() {
         breakers("tail");
-        leads("swat", "slip", "snap", "tongue");
+        leads("swat", "slip", "snap");
         leads("slip", "tail", "snap");
         leads("snap", "tail");
-        leads("tongue", "snap", "slip");
         leads("spit", "slip", "pulse");
         return List.of(new Act<>(this, "whole", loose() ? -1 : 0.8, this::choose, this::slink, () -> { }), new Act<>(this, "halves", 0.5, this::choose, this::slink, () -> {
             if (!second()) startMove(split);
@@ -511,7 +503,6 @@ public class Toxolotl extends Paired {
         boolean behind = Math.abs(gap(prey())) > 80;
         may(tail, behind ? 12 : 6);
         may(snap, far < 8 && !behind ? 8 : 1);
-        may(tongue, far > 4 && far < 9 && !behind ? 4 : 0);
         may(spit, far > 5 ? 4 : 1);
         may(slip, far > 5 ? 7 : 3);
         may(pulse, 4);
@@ -658,76 +649,65 @@ public class Toxolotl extends Paired {
         }
     }.suits(0, 9.5, 0, 75);
 
-    /** In at you, and then all of it goes round, with its tail out behind it like a flail: once, and the other way about, the older it gets the more often. Over it, or a long way off. */
-    private final LairMove<Toxolotl> tail = new LairMove<>(this, "tail", 17, 18, 6, 5) {
-        private static final double FLAIL = 5.6;
-        private int more;
-        private boolean again;
+    /**
+     * In at you, stops there, winds itself up with its tail drawn round to one side; and then all of it goes round once, the tail out behind it like
+     * a flail. And once more, the other way about. It hits where its tail is seen, and nowhere else: be well off, or over it when it comes by.
+     *
+     * Where it looks does not change meanwhile: how far round it is comes from the clock ({@link NewtBody#spins}), the same for whoever sees it.
+     */
+    private final class Flail extends LairMove<Toxolotl> {
+        /** How long its mark is on the floor. The first time it has to come close before that; the second time it stands there already. */
+        private static final int SHOWN = 17, COMES = 13;
+        private final boolean again;
+        private final java.util.Set<LivingEntity> hit = new java.util.HashSet<>();
+
+        Flail(String id, boolean again) {
+            super(Toxolotl.this, id, again ? SHOWN : COMES + SHOWN, NewtBody.SPINS, again ? 6 : 4, again ? 6 : 0);
+            this.again = again;
+        }
 
         @Override
         public void start() {
             super.start();
-            if (!again) {
-                more = 1 + act();
-                boss.side(boss.gap(prey()) > 0 ? 1 : -1);
-            }
-            again = false;
+            hit.clear();
+            boss.side(again ? -boss.side() : boss.gap(prey()) > 0 ? 1 : -1);
         }
 
         @Override
         public void windup(int t) {
-            Vec3 to = ahead(6);
-            double off = to.subtract(boss.position()).horizontalDistance() - 2.6 * size();
-            if (t < 13 && off > 0) boss.dash(to.subtract(boss.position()).multiply(1, 0, 1).normalize().scale(Math.min(0.55, off * 0.22)));       // it wants you well inside of it
-            if (t == 3) boss.say(SoundEvents.AXOLOTL_ATTACK, 3F, 0.5F);
-            if (t == 5) fan(boss.position().add(boss.getDeltaMovement().multiply(1, 0, 1).scale(6)), boss.forward(), 180, FLAIL * size(), 13).turns(boss.side()).breaks();
+            if (!again && t < COMES) {
+                Vec3 to = ahead(8);
+                double off = to.subtract(boss.position()).horizontalDistance() - 2.4 * size();
+                if (off > 0) boss.dash(to.subtract(boss.position()).multiply(1, 0, 1).normalize().scale(Math.min(0.6, off * 0.24)));       // it wants you well inside of it
+                boss.turnTo(prey(), 9);
+            } else boss.dash(Vec3.ZERO);
+            if (t != (again ? 0 : COMES)) return;
+            boss.say(SoundEvents.AXOLOTL_ATTACK, 3F, again ? 0.7F : 0.5F);
+            fan(boss.position(), boss.forward(), 180, NewtBody.FLAIL * size(), SHOWN).turns(boss.side()).breaks();
         }
 
         @Override
         public void active(int t) {
             boss.dash(Vec3.ZERO);
-            boss.face(boss.getYRot() + boss.side() * 21);
-            if (t % 5 == 1) boss.say(SoundEvents.PLAYER_ATTACK_SWEEP, 3F, 0.6F);
-            Vec3 out = boss.forward().scale(-1);
-            boss.burst(net.minecraft.core.particles.ParticleTypes.ITEM_SLIME, boss.position().add(out.scale(FLAIL * 0.8 * size())).add(0, 0.4, 0), 6, 0.4, 0.15);
-            for (LivingEntity e : boss.challengers()) {
-                Vec3 d = e.position().subtract(boss.position());
-                double far = d.horizontalDistance();
-                if (far > FLAIL * size() || d.y > 1.1 || d.y < -1.5 || far > 0.6 && d.multiply(1, 0, 1).normalize().dot(out) < 0.8) continue;
-                if (boss.smashes(e, half() ? 7 : 11, d.multiply(1, 0, 1).normalize().scale(2.1).add(0, 0.62, 0))) taints(e);
+            if (t % 6 == 1) boss.say(SoundEvents.PLAYER_ATTACK_SWEEP, 3F, 0.6F);
+            Vec3[] bones = boss.body.now.tail;
+            boss.burst(net.minecraft.core.particles.ParticleTypes.ITEM_SLIME, bones[bones.length - 1], 5, 0.3, 0.15);
+            for (LivingEntity e : boss.challengers()) if (!hit.contains(e)) for (int i = 1; i < bones.length; i++) {
+                if (!e.getBoundingBox().inflate(0.55 * size()).clip(bones[i - 1], bones[i]).isPresent() && !e.getBoundingBox().inflate(0.55 * size()).contains(bones[i])) continue;
+                hit.add(e);
+                Vec3 d = e.position().subtract(boss.position()).multiply(1, 0, 1), out = d.lengthSqr() < 0.01 ? boss.forward() : d.normalize(), on = new Vec3(-out.z, 0, out.x).scale(boss.side());
+                if (boss.smashes(e, half() ? 7 : 11, out.scale(1.3).add(on.scale(1.3)).add(0, 0.62, 0))) taints(e);         // along with it, and out
+                break;
             }
         }
 
         @Override
         public void recover(int t) {
-            if (t != 1 || --more <= 0) return;
-            again = true;
-            boss.side(-boss.side());
-            boss.startMove(this);
+            if (!again && t == 2) boss.startMove(back);
         }
-    }.suits(0, 8, 0, 180);
+    }
 
-    /** Straight out and back. It stings, and it leaves you glowing. */
-    private final LairMove<Toxolotl> tongue = new LairMove<>(this, "tongue", 22, 15, 8, 10) {
-        private Vec3 way = Vec3.ZERO;
-
-        @Override
-        public void windup(int t) {
-            if (t < 5) boss.turnTo(prey(), 12);
-            if (t == 5) {
-                way = prey().subtract(boss.position()).multiply(1, 0, 1).normalize();
-                lane(boss.position().add(way.scale(1.8)), boss.position().add(way.scale(1.8 + LICK * size())), 1.2, 17, 1.4);
-            }
-            if (t > 5) boss.turnTo(boss.position().add(way.scale(5)), 12);
-        }
-
-        @Override
-        public void active(int t) {
-            if (t == 0) boss.say(SoundEvents.FROG_TONGUE, 3F, 0.6F);
-            Vec3 from = mouth(), tip = from.add(boss.body.now.headWay.scale(LICK * size() * Math.sin(Math.PI * Mth.clamp((t + 1) / 14.0, 0, 1))));
-            if (t < 9) for (LivingEntity e : boss.challengers()) if ((e.getBoundingBox().inflate(0.6).contains(from) || e.getBoundingBox().inflate(0.6).clip(from, tip).isPresent()) && boss.strike(e, 7, way.scale(0.4).add(0, 0.2, 0))) taints(e);
-        }
-    };
+    private final LairMove<Toxolotl> tail = new Flail("tail", false).suits(0, 8, 0, 180), back = new Flail("flail", true);
 
     /**
      * What an axolotl does in the water. It gathers itself with its chest on the floor, folds its legs back along its sides, and is off:
@@ -940,7 +920,7 @@ public class Toxolotl extends Paired {
      * However far you get, it is there again at once, right at your heels: it does not catch you while you run, and it does as soon as you stop. Where it
      * has been the ground stays acid for a while, so you cannot run in a small circle either.
      */
-    private final LairMove<Toxolotl> spray = new LairMove<>(this, "spray", 24, 78, 8, 8) {
+    private final LairMove<Toxolotl> spray = new LairMove<>(this, "spray", 24, 58, 8, 8) {
         private Vec3 at = Vec3.ZERO, goes = Vec3.ZERO;
 
         @Override
@@ -951,7 +931,7 @@ public class Toxolotl extends Paired {
                 at = boss.floor(boss.inside(p.subtract((d.lengthSqr() < 0.1 ? boss.forward() : d.normalize()).scale(5)), 1));       // begins behind you
                 boss.say(SoundEvents.FROG_AMBIENT, 5F, 0.4F);
                 Field.warn(boss, at, 1.9, 24);
-                IGoByJake.quicreate.boss.entity.Ray.cast(boss, () -> !boss.doing("spray") || boss.stage() == BossMove.Stage.RECOVER || boss.grip() != CEILING ? null : new Vec3[]{mouth(), at}, 1.9, 24, 78, glow, 0).wet().through();
+                IGoByJake.quicreate.boss.entity.Ray.cast(boss, () -> !boss.doing("spray") || boss.stage() == BossMove.Stage.RECOVER || boss.grip() != CEILING ? null : new Vec3[]{mouth(), at}, 1.9, 24, 58, glow, 0).wet().through();
             }
             boss.crawl(new Vec3(at.x, boss.middle().y + GlowPit.ROOF, at.z), 0.34);
             if (t % 5 == 0) sounds(SoundEvents.SLIME_SQUISH, 2F, 0.5F + t * 0.03F);

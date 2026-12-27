@@ -61,8 +61,6 @@ public final class ShearBody {
     private double jaw, snap, lit, limp, tilt, wink;
     /** How far it snakes from side to side, and how far it winds round its way through the air. How far on it is with either. */
     private double wave, wind, slide;
-    /** How much of it lies out along the floor before it stands up (0 to 1), and does not go straight up out of its hole. */
-    private double arm;
     /** What hangs behind when the head is thrown about: the body comes after it like the rest of a whip. */
     private Vec3 bow = Vec3.ZERO;
     /** How high the ground stands so far from its hole, against the hole itself. */
@@ -186,26 +184,18 @@ public final class ShearBody {
         return Mth.clamp(t / 13, 0, 1);
     }
 
-    /**
-     * The whip, in three versions to choose from: a hook that stands up from the floor, over your head and back in, once round (0); an arm that
-     * goes round twice, low and then high (1); one that goes round once, tilted (2).
-     */
-    public static int whip = 0;
-
-    /** How many ticks that takes. */
-    public static int whips() {
-        return whip == 1 ? 19 : 12;
-    }
+    /** The whip: an arm that goes round twice, low and then high. How many ticks that takes. */
+    public static final int WHIPS = 19;
 
     /** How many degrees round, that long after it began. */
     public static double sweeps(double t) {
-        double p = Mth.clamp(t / (whips() - 2), 0, 1);
-        return (0.3 * p + 0.7 * p * p * (3 - 2 * p)) * (whip == 1 ? 700 : 350) - 60;
+        double p = Mth.clamp(t / (WHIPS - 2), 0, 1);
+        return (0.3 * p + 0.7 * p * p * (3 - 2 * p)) * 700 - 60;
     }
 
     /** How high its head is held then. */
     private static double lifts(double t) {
-        return whip == 0 ? 6.9 : whip == 1 ? mix(1.1, 7, Gait.ease((t - 5) / 9)) : 4 + 3 * Math.cos(Math.toRadians(sweeps(t)));
+        return mix(1.1, 7, Gait.ease((t - 5) / 9));
     }
 
     /** When, waking, it has got to its crab under the sand. */
@@ -222,7 +212,7 @@ public final class ShearBody {
         double p = Mth.clamp(t / Math.max(1, n), 0, 1), in = stage == 0 ? Gait.ease(p) : stage == 1 ? 1 : 1 - Gait.ease(p);
         jaw = 0.42 + 0.08 * Math.sin(age * 0.09);
         snap = 1;
-        lit = limp = wink = wave = wind = arm = 0;
+        lit = limp = wink = wave = wind = 0;
         tilt = 7 * Math.sin(age * 0.04);
         flown = dived = -1;
         Vec3 way = norm(prey.multiply(1, 0, 1), v(0, 0, 1)), left = v(way.z, 0, -way.x);
@@ -288,14 +278,12 @@ public final class ShearBody {
                 }
             }
             case "fling" -> {                                      // winds itself up the wrong way, and higher than anybody jumps; once round like a whip, all of it after the head; then it shakes the sand off
-                double w = Math.sin(Math.PI * p), last = sweeps(99), a = Math.toRadians(stage == 0 ? -60 - 75 * w : stage == 1 ? sweeps(t) : last + 26 * Math.sin(p * 5) * (1 - p)) * side, r = stage == 0 ? mix(1.6, whip == 0 ? 4.6 : 4.8, p * p) : stage == 1 ? whip == 0 ? 4.8 : 5.4 : mix(2.2, 5, in);
+                double w = Math.sin(Math.PI * p), last = sweeps(99), a = Math.toRadians(stage == 0 ? -60 - 75 * w : stage == 1 ? sweeps(t) : last + 26 * Math.sin(p * 5) * (1 - p)) * side, r = stage == 0 ? mix(1.6, 4.8, p * p) : stage == 1 ? 5.4 : mix(2.2, 5, in);
                 double first = lifts(0), end = lifts(99);
-                want = way.scale(Math.cos(a) * r).add(left.scale(Math.sin(a) * r)).add(0, stage == 0 ? mix(4.4, first, p * p * (whip == 0 ? 1 : p)) + 1.4 * w : stage == 1 ? lifts(t) : mix(4.5, end, in), 0);
+                want = way.scale(Math.cos(a) * r).add(left.scale(Math.sin(a) * r)).add(0, stage == 0 ? mix(4.4, first, p * p * p) + 1.4 * w : stage == 1 ? lifts(t) : mix(4.5, end, in), 0);
                 double on = stage == 0 ? mix(0.3, 1, p) : stage == 1 ? 1 : in;
-                Vec3 round = way.scale(-Math.sin(a) * side).add(left.scale(Math.cos(a) * side)), out = norm(want.multiply(1, 0, 1), way);
-                Vec3 leads = whip == 0 ? out.scale(-4.6).add(round.scale(3.4)).add(0, 1.2, 0) : round.scale(6);
-                arm = whip == 0 ? on * (stage == 0 ? p : 1) : 0;
-                look = want.add(leads.scale(on)).add(way.scale(6 * (1 - on))).add(0, stage == 2 ? 1.6 * Math.sin(p * 14) * (1 - p) : 0, 0);
+                Vec3 round = way.scale(-Math.sin(a) * side).add(left.scale(Math.cos(a) * side));
+                look = want.add(round.scale(6 * on)).add(way.scale(6 * (1 - on))).add(0, stage == 2 ? 1.6 * Math.sin(p * 14) * (1 - p) : 0, 0);
                 jaw = stage == 2 ? 0.5 * Math.abs(Math.sin(p * 9)) * (1 - p) : 0;
                 snap = stage == 1 ? 4 : stage == 0 ? 2.8 : 1.8;
                 wink = stage == 0 ? 1 : 0;
@@ -425,7 +413,7 @@ public final class ShearBody {
         was = c;
         boolean flying = dived >= 0 && dived < GONE || flown >= 0;
         if (flying) falling = 1;
-        else if (falling >= 1 && now.limp + limp > 0 && !fresh) {
+        else if (falling >= 1 && limp > 0 && !fresh) {
             fell = now.spine.clone();
             falling = 0.999;
         } else if (falling >= 1) falling = 0;
@@ -493,7 +481,6 @@ public final class ShearBody {
     private void lie(Vec3 c) {
         double far = headAt.length(), out = Mth.clamp((headAt.y - 0.3) / 1.5, 0, 1);
         Vec3 a = v(0, Math.min(-1.2, headAt.y - 3), 0), b = v(0, mix(headAt.y - 1.5, Math.min(Mth.clamp(far * 0.42, 1, 4), headAt.y + 2), out), 0).add(bow.multiply(0.8, 0, 0.8));
-        if (arm > 0) b = b.lerp(v(headAt.x * 1.05, 0.9, headAt.z * 1.05), arm);
         Vec3 d = headAt.subtract(now.way.scale(Mth.clamp(far * 0.42, 1, 3.6))).add(bow.scale(0.75)), across = norm(v(headAt.z, 0, -headAt.x), v(1, 0, 0));
         Vec3[] line = new Vec3[33];
         for (int i = 0; i <= 32; i++) {

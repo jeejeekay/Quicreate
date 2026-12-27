@@ -83,14 +83,6 @@ public final class Streamers {
                 shake = 0.1;
                 stiff = stage == 1 ? 0.06 : 0.25;
             }
-            case "tongue" -> {                                     // plays with them, first one side and then the other, so that nobody watches the mouth
-                fan = stage == 0 ? 0.65 * in : 0.15;
-                fore = stage == 0 ? -0.1 : -1.2;
-                shake = stage == 0 ? 0.6 : 0.05;
-                quick = 0.32;
-                stiff = 0.35;
-                if (stage == 0) runs = t / 9 % 1;
-            }
             case "slip" -> {                                       // flat along its sides while it swims; as it comes round they burst open, all of them
                 boolean opens = stage == 1 && side < 0 || stage == 2;
                 fan = opens ? stage == 2 ? in : 1 : stage == 0 || side == 2 ? 0.3 * (stage == 0 ? 1 - in : 1) : 0;

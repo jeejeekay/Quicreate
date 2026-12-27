@@ -11,6 +11,7 @@
   "terrain_adaptation": "none",
   "arena": "pit",
   "where": "below",
-  "at": 4,
+  "at": -54,
+  "to": 12,
   "only_where_there_is": "ad_astra:venus_wastelands"
 }

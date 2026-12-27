@@ -218,6 +218,7 @@
   "item.quicreate.pole_ring": "Pole Ring",
   "item.quicreate.pole_ring.desc": "Pulls nearby items to you",
   "item.quicreate.shear_edge": "Shear Edge",
+  "item.quicreate.shear_edge.desc": "Cuts through logs instantly",
   "item.quicreate.moon_chakram": "Moon Chakram",
   "item.quicreate.moon_chakram.desc": "Explodes on hit, then returns",
   "entity.quicreate.moon_chakram": "Moon Chakram",

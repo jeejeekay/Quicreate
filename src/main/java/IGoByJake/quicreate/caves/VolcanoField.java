@@ -386,12 +386,15 @@ public final class VolcanoField {
         if (r <= l.lakeRadius()) {
             double q = r / l.lakeRadius();
             double bed = f.bed() + (lava - 1 - f.bed()) * q * q * q + 1.5 * fbm(salt + 51, x / 9, z / 9);
+            // ledges along the shore, level with the lava: here two blocks deep, there four, and none in some places
+            if (l.lakeRadius() - r < 1.6 + 5.5 * fbm(salt + 53, x / 7, z / 7) + 1.6 * fbm(salt + 57, x / 2.6, z / 2.6)) return lava;
             return Math.min(lava - 1, (int) Math.round(bed));
         }
         double rim = rimBump(salt, set, ang);
         if (r <= l.rimRadius()) {
             double t = (r - l.lakeRadius()) / Math.max(1, l.rimRadius() - l.lakeRadius());
             double wall = lava + t * (l.height() + rim - l.lavaRise()) + 1.5 * fbm(salt + 17, x / 9, z / 9);
+            wall -= Math.max(0, 1 - (r - l.lakeRadius()) / 5) * (1.5 + 3 * fbm(salt + 59, x / 6, z / 6));        // broken down where it meets the lava, more here than there
             return Math.max(lava + 1, (int) Math.round(wall));
         }
         double t = Mth.clamp((r - l.rimRadius()) / Math.max(1, l.radius() - l.rimRadius()), 0, 1);
@@ -420,7 +423,8 @@ public final class VolcanoField {
         boolean skin = r > l.rimRadius() && top - y < 2;
         if (!skin && s.calorite() > 0 && unit(hash(salt + 87, ((long) Mth.floor(x) >> 1) * 73856093L ^ (Mth.floor(z) >> 1), y >> 1)) < s.calorite()) return 3;
         if (!floor && s.magmaWidth() > 0
-                && Math.abs(fbm(salt + 71, (x + y * 0.45) / s.magmaScale(), (z - y * 0.55) / s.magmaScale())) < s.magmaWidth()) return 2;
+                && Math.abs(fbm(salt + 71, (x + y * 0.45) / s.magmaScale(), (z - y * 0.55) / s.magmaScale()) + 0.06 * fbm(salt + 72, (x + y) / 2.3, (z - y) / 2.3))
+                < s.magmaWidth() * (1 + 1.3 * fbm(salt + 73, (x - y) / 11, (z + y) / 11))) return 2;                // frayed, wider here and thinner there, and broken off in places
         if (r <= l.rimRadius() && top - y < s.lining() + 1.5 * fbm(salt + 29, x / 7 + y * 0.1, z / 7)) return 1;
         if (skin) return 0;
         double th = 0.9 - 2.2 * s.spireShare();

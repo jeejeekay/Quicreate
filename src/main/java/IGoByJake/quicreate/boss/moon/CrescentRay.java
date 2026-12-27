@@ -65,7 +65,8 @@ import java.util.Set;
 public class CrescentRay extends Quarry {
     /** What it does among its reflections, in their terms ({@link Mirage#POSES}); FADED = nothing to be seen of it; -1 = as its own move has it. */
     private static final EntityDataAccessor<Integer> AS = SynchedEntityData.defineId(CrescentRay.class, EntityDataSerializers.INT);
-    private static final int FADED = 6;
+    private static final int FADED = 7;
+    private static final EntityDataAccessor<Float> ROLL = SynchedEntityData.defineId(CrescentRay.class, EntityDataSerializers.FLOAT);
     private static final String YOUNG = "quicreate.young";
     /** From the bottom of its box to its middle. */
     private static final double MIDDLE = 0.8;
@@ -153,6 +154,17 @@ public class CrescentRay extends Quarry {
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(AS, -1);
+        entityData.define(ROLL, 0F);
+    }
+
+    private void rolls(double by) {
+        entityData.set(ROLL, (float) by);
+    }
+
+    /** Round to face this, at most so many degrees a tick; without weight, as its reflections do it. */
+    private void heads(Vec3 spot, float most) {
+        Vec3 d = spot.subtract(position());
+        face(Mth.approachDegrees(getYRot(), (float) Gait.yawOf(d), most));
     }
 
     private void as(int what) {
@@ -187,8 +199,9 @@ public class CrescentRay extends Quarry {
     @Override
     protected void live(String move, int stage, double t, double n) {
         int as = as();
+        body.roll = entityData.get(ROLL);
         if (as < 0) body.pose(move, stage, t, n, asleep(), RayBody.FULL, side(), tickCount);
-        else body.pose(as == FADED ? "fades" : Mirage.POSES[Math.min(as, 5)], 1, 20, 20, false, RayBody.FULL, 1, tickCount);
+        else body.pose(as == FADED ? "fades" : Mirage.POSES[Math.min(as, 6)], 1, 20, 20, false, RayBody.FULL, 1, tickCount);
         body.tick(centre(), getYRot());
         if (!level().isClientSide || body.now.gone > 0.6 || random.nextInt(2) == 0) return;
         Vec3 at = body.tip(random.nextInt(2));                      // light comes off the edge of its wings
@@ -550,8 +563,13 @@ public class CrescentRay extends Quarry {
         }
 
         void faces(Vec3 spot, float most) {
-            if (image == null) turnTo(spot, most);
-            else image.faces(spot);
+            if (image == null) heads(spot, most);
+            else image.setYRot(Mth.approachDegrees(image.getYRot(), (float) Gait.yawOf(spot.subtract(image.position())), most));
+        }
+
+        void rolls(double by) {
+            if (image == null) CrescentRay.this.rolls(by);
+            else image.rolls(by);
         }
 
         boolean gone() {
@@ -720,55 +738,33 @@ public class CrescentRay extends Quarry {
         }
     };
 
-    /** When it is gone, and when it stands there again among the others. */
-    private static final int GONE = 12;
-    /** How long they are mixed up at first, and how long once more when half of them have had their turn. */
-    private static final int WHIRLS = 50, AGAIN = 30;
+    /** The ring, in ticks: off it goes, away from you; round, and straight back in over your head, spinning; all of them out again; and they hang there. */
+    private static final int AWAY = 16, COMES = 40, APART = 26;
+    /** On the way in: when it has come about and begins to spin; when there are more of it. */
+    private static final int SPINS = 10, MORE = 17;
+    /** How far from the middle each of them flies while they spin, and how fast they do at last, in degrees a tick. */
+    private static final double WHEEL = 2.1, ROLLS = 27;
     /** How far from you they hang: far enough apart that there is a lot of sky between any two, and time to pick one. */
     private static final double WIDE = 19;
 
     /**
-     * It goes out like a light right over you, and there are four of it, five, six, all in the one place. Then they whirl apart, half of them
-     * the one way round and half the other, in and out and through each other, none of them clearer than the next, and only when each of
-     * them hangs in a place of its own are they plain to see again. Watching it does not tell you which it was; its stars and its shadow do.
+     * It flies off, comes about, and then straight in over your head, rolling round the way it flies; and as it rolls it opens like a flower
+     * and there are four of it, five, six, wing to wing round one middle, every one of them turning like the next. Over you all of them let go at
+     * once, each its own way, and level out where they stay. It is the same every time, but for the way the real one takes. Watching does
+     * not tell you which that is; its stars and its shadow do.
      */
-    private final Flock ring = new Flock("ring", GONE + WHIRLS + 6, 10, 10) {
+    private final Flock ring = new Flock("ring", AWAY + COMES + APART + 6, 10, 10) {
         private final List<Flier> order = new ArrayList<>();
-        private Vec3 mid = Vec3.ZERO;
-        private double turned;
-        private int next, mixed, mixes, dived;
-        /** Where each of them hangs, how far round; where it hung before it was mixed up. */
-        private double[] slot = {}, was = {};
-        private boolean first;
-
-        private void mixes(int ticks) {
-            mixes = ticks;
-            mixed = 0;
-            was = slot.clone();
-            List<Integer> to = new ArrayList<>();
-            for (int i = 0; i < slot.length; i++) to.add(i);
-            Collections.shuffle(to);
-            for (int i = 0; i < slot.length; i++) {
-                int way = i % 2 == 0 ? 1 : -1;
-                double end = Math.PI * 2 * to.get(i) / slot.length, by = Mth.positiveModulo(way * (end - was[i]), Math.PI * 2);
-                slot[i] = was[i] + way * (by + Math.PI * 2 * (first ? 1 : 0));
-            }
-            for (Flier f : all) if (f.image == null || !f.image.isRemoved() && f.image.act() != Mirage.FLUNG) f.act(Mirage.VEILED);
-            boss.say(SoundEvents.ILLUSIONER_MIRROR_MOVE, 6F, first ? 0.9F : 1.2F);
-        }
-
-        private boolean mixing() {
-            return mixed < mixes;
-        }
+        private Vec3 mid = Vec3.ZERO, from = Vec3.ZERO, hub = Vec3.ZERO, along = new Vec3(0, 0, 1);
+        private double turned, rolled, axis;
+        private int next, shift, self;
 
         @Override
         public void start() {
             super.start();
             order.clear();
-            mixed = mixes = dived = 0;
             boss.since = 0;
-            boss.as(FADED);
-            boss.say(SoundEvents.ILLUSIONER_MIRROR_MOVE, 6F, 0.7F);
+            boss.say(SoundEvents.ILLUSIONER_PREPARE_MIRROR, 6F, 0.7F);
         }
 
         @Override
@@ -781,70 +777,141 @@ public class CrescentRay extends Quarry {
             return true;
         }
 
-        private void turns() {
+        private boolean flown(Flier f) {
+            return f.image != null && (f.image.isRemoved() || f.image.act() == Mirage.FLUNG);
+        }
+
+        /** Where the one on this place hangs. */
+        private Vec3 place(int i) {
+            double a = turned + Math.PI * 2 * Math.floorMod(i + shift, all.size()) / all.size();
+            return over(mid.add(Math.cos(a) * WIDE, 0, Math.sin(a) * WIDE), 7.6 + 0.5 * Math.sin(turned * 5 + Math.floorMod(i + shift, all.size()) * 2)).add(0, MIDDLE, 0);
+        }
+
+        /** Out from the middle of the wheel, for this one of them. */
+        private Vec3 spoke(int i) {
+            double a = Math.toRadians(roll(i));
+            return new Vec3(0, Math.cos(a), 0).add(new Vec3(along.z, 0, -along.x).scale(Math.sin(a)));
+        }
+
+        /** How far over it is, its back to the outside; the real one goes on as it was. */
+        private double roll(int i) {
+            return rolled + 360.0 * (i - self) / Math.max(1, all.size());
+        }
+
+        /** They hang there, and go slowly round. */
+        private void hangs() {
             mid = mid.lerp(boss.prey(), 0.1);
             turned += 0.009 + 0.002 * boss.act();
-            boolean mixing = mixing();
-            double q = mixing ? ++mixed / (double) mixes : 1, e = Gait.ease(q);
             for (int i = 0; i < all.size(); i++) {
                 Flier f = all.get(i);
-                if (f.image != null && (f.image.isRemoved() || f.image.act() == Mirage.FLUNG) || f.up && !f.done) continue;
-                double a = turned + Mth.lerp(e, was[i], slot[i]);
-                // out from the middle at first, and in through it and out again on the way; and then far apart
-                double r = !mixing ? WIDE : first ? WIDE * Math.min(1, q * 2.2) * (1 - 0.88 * Math.pow(Math.sin(Math.PI * Mth.clamp((q - 0.3) / 0.7, 0, 1)), 2)) : WIDE * (1 - 0.88 * Math.pow(Math.sin(Math.PI * q), 2));
-                Vec3 to = over(mid.add(Math.cos(a) * r, 0, Math.sin(a) * r), 7.6 + (mixing ? 1.2 : 0.5) * Math.sin(turned * 5 + i * 2 + q * 6)).add(0, MIDDLE, 0);
-                f.puts(f.done && !mixing ? f.centre().lerp(to, 0.2) : to);
-                f.faces(mixing ? to.add(Gait.forward(q * 900 + i * 70).scale(6)) : boss.prey(), mixing ? 60 : 18);
-                if (mixing && !mixing()) f.act(Mirage.HANGS);
-                if (mixing && boss.tickCount % 3 == 0) boss.burst(new Mote(0xDDF4FF, 2.2F, 12, Mote.STAR), to, 2, 0.5, 0.05);
-                if (f.image == null && !mixing && boss.tickCount % 2 == 0) boss.burst(new Mote(0x14141E, 3.4F, 9), new Vec3(to.x, land(to.x, to.z) + 0.1, to.z), 5, 0.7, 0);        // the only shadow there is
+                if (flown(f) || f.up && !f.done) continue;
+                Vec3 to = place(i);
+                f.puts(f.done ? f.centre().lerp(to, 0.2) : to);
+                f.faces(boss.prey(), 18);
+                if (f.image == null && boss.tickCount % 2 == 0) boss.burst(new Mote(0x14141E, 3.4F, 9), new Vec3(to.x, land(to.x, to.z) + 0.1, to.z), 5, 0.7, 0);        // the only shadow there is
+            }
+        }
+
+        private void comes(int t) {
+            if (t == 0) {
+                from = boss.centre();
+                mid = boss.prey();
+            }
+            mid = mid.lerp(boss.prey(), 0.15);
+            hub = over(mid, 8.2).add(0, MIDDLE, 0);
+            Vec3 d = hub.subtract(from).multiply(1, 0, 1);
+            if (d.lengthSqr() > 1) along = d.normalize();
+            double q = (t + 1.0) / COMES, on = 0.3 * q + 0.7 * q * q, wide = WHEEL * Gait.ease((t - MORE) / 13.0);
+            Vec3 at = from.lerp(hub, on);
+            if (t >= SPINS) rolled += ROLLS * Math.min(1, (t - SPINS + 1) / 9.0);
+            if (t == SPINS) {
+                rolled = 0;
+                boss.as(Mirage.SPINS);
+                boss.say(SoundEvents.PHANTOM_SWOOP, 6F, 0.6F);
+            }
+            if (t == MORE) {
+                int n = 4 + boss.act();
+                self = boss.random.nextInt(n);
+                shift = boss.random.nextInt(n);
+                List<Flier> who = new ArrayList<>();
+                for (int i = 0; i < n; i++) who.add(new Flier(i == self ? null : boss.image(at)));
+                sets(who);
+                boss.say(SoundEvents.ILLUSIONER_MIRROR_MOVE, 6F, 0.9F);
+                boss.say(SoundEvents.AMETHYST_BLOCK_RESONATE, 6F, 0.7F);
+            }
+            Vec3 nose = at.add(along.scale(20));
+            if (t < MORE) {
+                boss.puts(at);
+                boss.heads(nose, 24);
+                boss.rolls(rolled);
+                return;
+            }
+            for (int i = 0; i < all.size(); i++) {
+                Flier f = all.get(i);
+                if (flown(f)) continue;
+                f.act(Mirage.SPINS);
+                f.puts(at.add(spoke(i).scale(wide)));
+                f.faces(nose, 30);
+                f.rolls(roll(i));
+                sparkles(f, 2);
+            }
+        }
+
+        private void sparkles(Flier f, int every) {
+            if (boss.tickCount % every == 0) boss.burst(new Mote(0xDDF4FF, 2.2F, 12, Mote.STAR), f.centre(), 2, 0.5, 0.05);
+        }
+
+        private void parts(int t) {
+            if (t == 0) {
+                axis = Math.atan2(along.z, along.x);
+                turned = axis;
+                boss.say(SoundEvents.ILLUSIONER_MIRROR_MOVE, 6F, 1.3F);
+                boss.say(SoundEvents.PHANTOM_FLAP, 6F, 0.5F);
+                boss.shine(hub, 40, 1.4);
+            }
+            mid = mid.lerp(boss.prey(), 0.1);
+            double q = Math.min(1, (t + 1.0) / APART), out = 1 - Math.pow(1 - q, 2.3), in = (1 - q) * (1 - q), level = Gait.ease(t / 8.0);
+            for (int i = 0; i < all.size(); i++) {
+                Flier f = all.get(i);
+                if (flown(f)) continue;
+                Vec3 to = place(i), way = to.subtract(hub).multiply(1, 0, 1).normalize();
+                f.act(q < 1 ? Mirage.PARTS : Mirage.HANGS);
+                f.puts(hub.lerp(to, out).add(spoke(i).scale(WHEEL * in)));
+                f.faces(t < 15 ? f.centre().add(way.scale(20)) : boss.prey(), t < 15 ? 38 : 19);        // away with it, and round at the end of it
+                double r = roll(i);
+                f.rolls(Mth.lerp(level, r, 360.0 * Math.round(r / 360)));
+                if (t < 20) sparkles(f, 1);
             }
         }
 
         @Override
         public void windup(int t) {
-            if (t < GONE) {
-                boss.wing(over(boss.prey(), 9), 0.6, 14, boss.prey());
-                return;
+            if (t < AWAY) {                                        // makes itself room
+                Vec3 d = boss.position().subtract(boss.prey()).multiply(1, 0, 1);
+                boss.wing(over(boss.prey().add((d.lengthSqr() < 1 ? boss.forward() : d.normalize()).scale(23)), 9), 0.95, 16, null);
+            } else if (t < AWAY + COMES) comes(t - AWAY);
+            else if (t < AWAY + COMES + APART) parts(t - AWAY - COMES);
+            else {
+                if (order.isEmpty()) {
+                    order.addAll(all);
+                    do Collections.shuffle(order); while (order.get(0).image == null || order.get(1).image == null);         // not straight away
+                    next = 0;
+                }
+                hangs();
             }
-            if (t == GONE) {
-                mid = boss.prey();
-                turned = boss.random.nextDouble() * 6;
-                int n = 4 + boss.act(), self = boss.random.nextInt(n);
-                List<Flier> who = new ArrayList<>();
-                for (int i = 0; i < n; i++) who.add(new Flier(i == self ? null : boss.image(boss.centre())));
-                sets(who);
-                order.addAll(who);
-                do Collections.shuffle(order); while (order.get(0).image == null || order.get(1).image == null);         // not straight away
-                boss.say(SoundEvents.AMETHYST_BLOCK_RESONATE, 6F, 0.7F);
-                next = 0;
-                slot = new double[n];
-                first = true;
-                mixes(WHIRLS);
-                first = true;
-            }
-            turns();
         }
 
         @Override
         public void active(int t) {
-            turns();
-            if (!mixing()) next--;
-            if (next <= 0 && !mixing()) {
+            hangs();
+            if (--next <= 0) {
                 order.removeIf(Flier::gone);
-                if (first && dived >= all.size() / 2 && order.size() > 1) {      // and once more, those that are left, when nobody is on the way down
-                    if (all.stream().noneMatch(f -> f.up && !f.gone())) {
-                        first = false;
-                        mixes(AGAIN);
-                        return;
-                    }
-                } else if (!order.isEmpty()) {
-                    dived++;
+                if (!order.isEmpty()) {
                     order.remove(0).up = true;
                     next = lit() + 14 - 3 * boss.act();
                 }
             }
-            boolean any = !order.isEmpty() || mixing();
+            boolean any = !order.isEmpty();
             for (Flier f : List.copyOf(all)) {
                 if (f.gone() || !f.up) continue;
                 any = true;

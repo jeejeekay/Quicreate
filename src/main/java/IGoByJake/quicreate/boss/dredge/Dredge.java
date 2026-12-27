@@ -158,7 +158,7 @@ public class Dredge extends PhasedBoss {
             Vec3 c = middle();                                     // turning over in its sleep, now and then a sign of it above
             double a = tickCount * 0.05;
             swim(c.add(Math.cos(a) * 5, -6.5, Math.sin(a) * 5), 0.22, 6, 0.2);
-            if (tickCount % 12 == 0) burst(ParticleTypes.LARGE_SMOKE, at(centre(), 0.1), 2, 0.4, 0.01);
+            if (tickCount % 12 == 0) burst(ParticleTypes.LAVA, at(centre(), 0.1), 1, 0.4, 0);
         }
     }
 
@@ -192,7 +192,7 @@ public class Dredge extends PhasedBoss {
             if (outside > 240 && (under() || outside > 400)) settle();
         }
         super.customServerAiStep();
-        if (!asleep()) spitsOut();
+        if (!asleep() && !dying()) spitsOut();
         cools(false);
         if (!asleep() && !dying() && under() && !doing("breach") && tickCount % 2 == 0) wake(centre(), 1, tickCount % 4 == 0);          // you see where it is, always and only there
         Vec3 want = lookAt != null ? lookAt.subtract(centre()) : heading;
@@ -423,7 +423,7 @@ public class Dredge extends PhasedBoss {
             if (!all && centre().distanceToSqr(Vec3.atCenterOf(p)) < 9) return false;
             level().setBlockAndUpdate(p, was);
             changed.remove(p);
-            if (!all && random.nextInt(3) == 0) burst(new Mote(0x4A4450, 3.4F, 18, Mote.PUFF), Vec3.atCenterOf(p).add(0, 0.7, 0), 1, 0.2, 0.02);
+            if (!all && random.nextInt(3) == 0) burst(new Mote(0x4A4450, 2.2F, 18), Vec3.atCenterOf(p).add(0, 0.7, 0), 1, 0.2, 0.02);
             return true;
         });
     }
@@ -559,7 +559,7 @@ public class Dredge extends PhasedBoss {
         say(SoundEvents.GENERIC_EXPLODE, 5F, 0.6F);
         shake(true);
         burst(ParticleTypes.EXPLOSION, at, 6, 1.2, 0);
-        burst(new Mote(0xFF6A20, 4.4F, 18, Mote.FLAME), at, 60, 1, 0.4);
+        burst(new Mote(0xFF6A20, 3.4F, 18), at, 60, 1, 0.4);
         burst(stone(), on.add(0, 0.5, 0), 120, 1.6, 0.5);
         streaks(on.add(0, 0.4, 0), 30, 1.1, 0.4);
         IGoByJake.quicreate.boss.entity.Field.ripple(this, on, 8, 18, 0xFF7A2A, 0);
@@ -591,11 +591,11 @@ public class Dredge extends PhasedBoss {
     void wake(Vec3 below, int strength, boolean embers) {
         Vec3 at = new Vec3(below.x, floor() + 0.05, below.z);
         if (at.subtract(middle()).horizontalDistance() > ARENA + 1) return;
-        burst(new Mote(0x4A4450, 4F, 16, Mote.PUFF), at.add(0, 0.3, 0), 1 + strength / 2, 0.35, 0.05);
-        burst(new Mote(0xFF7A2A, 3.2F, 14, Mote.FLAME), at.add(0, 0.2, 0), 3 + strength, 0.45, 0.06);
+        burst(new Mote(0x4A4450, 2.4F, 16), at.add(0, 0.3, 0), 1 + strength / 2, 0.35, 0.05);
+        burst(new Mote(0xFF7A2A, 2.6F, 14), at.add(0, 0.2, 0), 3 + strength, 0.45, 0.06);
         burst(stone(), at, 3, 0.4, 0.05);                          // the crust jumps a little as it passes
         if (embers) {
-            burst(new Mote(0xFFC05A, 3F, 18, Mote.EMBER), at.add(0, 0.4, 0), 3 + strength, 0.35, 0.12);
+            burst(new Mote(0xFFC05A, 2F, 18), at.add(0, 0.4, 0), 3 + strength, 0.35, 0.12);
         }
     }
 
@@ -674,8 +674,9 @@ public class Dredge extends PhasedBoss {
         startMove(moves.death);
     }
 
-    void end() {
-        mend();
+    /** That was all of it. What it had in it lies here. */
+    void end(Vec3 leaves) {
+        setPos(leaves.x, leaves.y, leaves.z);
         finish();
     }
 

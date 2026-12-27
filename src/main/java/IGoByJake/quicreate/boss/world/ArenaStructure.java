@@ -27,7 +27,7 @@ import java.util.Optional;
  */
 public class ArenaStructure extends Structure {
     public enum Where implements StringRepresentable {
-        /** at = the height of its floor. A cave has to be near its gate, or else it gets a sinkhole of its own. */
+        /** at = the height of its floor, or the lowest it can be, up to {@code to}. A cave has to be near its gate, or else it gets a sinkhole of its own. */
         BELOW,
         /** at = how far its floor lies above the ground. */
         GROUND,
@@ -46,6 +46,7 @@ public class ArenaStructure extends Structure {
             Codec.STRING.fieldOf("arena").forGetter(s -> s.arena.id),
             Where.CODEC.fieldOf("where").forGetter(s -> s.where),
             Codec.INT.fieldOf("at").forGetter(s -> s.at),
+            Codec.INT.optionalFieldOf("to").forGetter(s -> s.to > s.at ? Optional.of(s.to) : Optional.empty()),
             Codec.BOOL.optionalFieldOf("sinkhole", false).forGetter(s -> s.sinkhole),
             Codec.INT.optionalFieldOf("beyond", 0).forGetter(s -> s.beyond),
             ResourceKey.codec(Registries.BIOME).optionalFieldOf("only_where_there_is").forGetter(s -> s.beside)).apply(i, ArenaStructure::new));
@@ -53,20 +54,24 @@ public class ArenaStructure extends Structure {
     /** How many places it tries round the one it was given, and how far off they are. */
     private static final int[][] TRIES = {{0, 0}, {24, 0}, {0, 24}, {-24, 0}, {0, -24}, {24, 24}, {-24, 24}, {-24, -24}, {24, -24}};
 
+    /** And at how many heights, if it is not told which. */
+    private static final int HEIGHTS = 5;
+
     private final Arena arena;
     private final Where where;
-    private final int at;
+    private final int at, to;
     private final boolean sinkhole;
     /** Not within so many chunks of the middle of the world. */
     private final int beyond;
     /** A biome that this world has to have somewhere. The Deep Dark is under the Overworld too. */
     private final Optional<ResourceKey<Biome>> beside;
 
-    public ArenaStructure(StructureSettings settings, String arena, Where where, int at, boolean sinkhole, int beyond, Optional<ResourceKey<Biome>> beside) {
+    public ArenaStructure(StructureSettings settings, String arena, Where where, int at, Optional<Integer> to, boolean sinkhole, int beyond, Optional<ResourceKey<Biome>> beside) {
         super(settings);
         this.arena = Arenas.get(arena);
         this.where = where;
         this.at = at;
+        this.to = Math.max(at, to.orElse(at));
         this.sinkhole = sinkhole;
         this.beyond = beyond;
         this.beside = beside;
@@ -76,15 +81,19 @@ public class ArenaStructure extends Structure {
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
         if (beside.isPresent() && c.biomeSource().possibleBiomes().stream().noneMatch(b -> b.is(beside.get()))) return Optional.empty();
         if (Isles.out(c.chunkPos()) < beyond) return Optional.empty();
+        int first = to > at ? at + c.random().nextInt(to - at + 1) : at;
         for (int[] t : TRIES) {
             int x = c.chunkPos().getMiddleBlockX() + t[0], z = c.chunkPos().getMiddleBlockZ() + t[1];
-            if (where == Where.BELOW && !fits(c, x, at, z)) continue;   // the cheapest question first
-            GenerationStub s = switch (where) {
-                case BELOW -> below(c, x, z);
-                case GROUND -> ground(c, x, z);
-                case SEA -> sea(c, x, z);
-            };
-            if (s != null && fits(c, x, s.position().getY(), z) && clear(c, x, z)) return Optional.of(s);
+            for (int k = 0; k < (to > at ? HEIGHTS : 1); k++) {
+                int y = at + Math.floorMod(first - at + k * (to - at) / HEIGHTS, to - at + 1);        // from the height it was given on, and round again from the bottom
+                if (where == Where.BELOW && !fits(c, x, y, z)) continue;   // the cheapest question first
+                GenerationStub s = switch (where) {
+                    case BELOW -> below(c, x, y, z);
+                    case GROUND -> ground(c, x, z);
+                    case SEA -> sea(c, x, z);
+                };
+                if (s != null && fits(c, x, s.position().getY(), z) && clear(c, x, z)) return Optional.of(s);
+            }
         }
         return Optional.empty();
     }
@@ -105,9 +114,9 @@ public class ArenaStructure extends Structure {
     }
 
     @Nullable
-    private GenerationStub below(GenerationContext c, int x, int z) {
-        if (at + arena.deep <= c.heightAccessor().getMinBuildHeight() + 4 || at + arena.top + 5 > lie(c, x, z)[0]) return null;
-        BlockPos centre = new BlockPos(x, at, z), gate = centre.south(arena.out);
+    private GenerationStub below(GenerationContext c, int x, int y, int z) {
+        if (y + arena.deep <= c.heightAccessor().getMinBuildHeight() + 4 || y + arena.top + 5 > lie(c, x, z)[0]) return null;
+        BlockPos centre = new BlockPos(x, y, z), gate = centre.south(arena.out);
         BlockPos end = sinkhole ? gate.south(16) : cave(c, gate);
         if (end == null) return null;
         int sky = sinkhole ? height(c, end.getX(), end.getZ()) - 1 : 0;

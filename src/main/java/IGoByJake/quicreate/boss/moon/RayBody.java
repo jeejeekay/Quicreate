@@ -59,6 +59,8 @@ public final class RayBody {
     private double sweep, jaw, sky, gone, firm, eyes, flap, pace, slap, dip, snap;
     /** In degrees; not a number = as it flies. */
     private double bank, pitch;
+    /** While it spins: how far over it is, in degrees, from whoever makes it spin. */
+    public double roll;
     private boolean limp;
 
     public boolean ready() {
@@ -107,12 +109,24 @@ public final class RayBody {
                 gone = in;
                 sky = 0.45 + in;
             }
-            case "veil" -> {                                       // one of several, and none of them clearer than the next
-                flap = 26;
-                pace = 0.5;
-                gone = STARS_ONLY;
-                sky = 0.9;
-                snap = 0.6;
+            case "spin" -> {                                       // round and round the way it flies, its wings held out; and all of them begin the next beat together
+                flap = 3;
+                beat = 0;
+                gone = 0.55;
+                sky = 1.5;
+                sweep = 12;
+                bank = roll;
+                pitch = 0;
+                snap = 0.8;
+            }
+            case "part" -> {                                       // and away with it, level again
+                flap = 20;
+                pace = 0.36;
+                gone = 0.7;
+                sky = 1.3;
+                sweep = 5;
+                bank = roll;
+                snap = 0.55;
             }
             case "hang" -> {
                 flap = 14;
