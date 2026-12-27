@@ -21,6 +21,22 @@
     {
       "id": "minecraft:phantom",
       "required": false
+    },
+    {
+      "id": "alexscaves:nucleeper",
+      "required": false
+    },
+    {
+      "id": "alexscaves:brainiac",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gammaroach",
+      "required": false
+    },
+    {
+      "id": "alexscaves:raycat",
+      "required": false
     }
   ]
 }

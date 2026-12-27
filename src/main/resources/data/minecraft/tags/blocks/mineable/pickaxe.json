@@ -22,6 +22,7 @@
     "quicreate:radrock_diamond_ore",
     "quicreate:radrock_gold_ore",
     "quicreate:circuit_fabricator",
-    "quicreate:bone_gate"
+    "quicreate:bone_gate",
+    "quicreate:galena_platinum_ore"
   ]
 }

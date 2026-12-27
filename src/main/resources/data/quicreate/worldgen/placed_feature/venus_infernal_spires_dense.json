@@ -21,7 +21,7 @@
     },
     {
       "type": "quicreate:outside_volcano",
-      "margin": 8
+      "margin": 14
     },
     {
       "type": "quicreate:outside_sinkhole",

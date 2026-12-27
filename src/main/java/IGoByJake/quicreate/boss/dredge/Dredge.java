@@ -68,7 +68,7 @@ public class Dredge extends PhasedBoss {
     Vec3 heading = new Vec3(0, 1, 0);
     /** Where it is going to come down or up. */
     public Vec3 spot = Vec3.ZERO;
-    private Vec3 looking = new Vec3(0, 0, 1);
+    Vec3 looking = new Vec3(0, 0, 1);
     @Nullable
     Vec3 lookAt;
     private double pace;
@@ -196,7 +196,7 @@ public class Dredge extends PhasedBoss {
         cools(false);
         if (!asleep() && !dying() && under() && !doing("breach") && tickCount % 2 == 0) wake(centre(), 1, tickCount % 4 == 0);          // you see where it is, always and only there
         Vec3 want = lookAt != null ? lookAt.subtract(centre()) : heading;
-        looking = turned(looking, want, 16);
+        looking = turned(looking, want, doing("death") ? 30 : 16);
         setYRot((float) (Mth.atan2(-looking.x, looking.z) * Mth.RAD_TO_DEG));
         setXRot((float) (-Math.asin(Mth.clamp(looking.y, -1, 1)) * Mth.RAD_TO_DEG));
         yBodyRot = yHeadRot = getYRot();
@@ -286,6 +286,15 @@ public class Dredge extends PhasedBoss {
 
     private double floorHere() {
         return home != null ? floor() : getY();
+    }
+
+    /** How long its head is in the air at the very end, on its own. */
+    public static final int FALLS = 36;
+
+    /** How far its head has gone over backwards by then, in degrees: from straight ahead, mouth first up, to thirty off straight down. */
+    public static float flip(float ticks) {
+        float u = Mth.clamp(ticks / FALLS, 0, 1);
+        return 300 * (0.5F * u + 0.5F * u * u * (3 - 2 * u));
     }
 
     /** Below the crust, where nothing reaches it. */

@@ -60,7 +60,9 @@ public class WayPiece extends LairPiece {
 
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox box, ChunkPos chunk, BlockPos pos) {
-        arena.digs(level, gate, end, box);
+        // not into another arena; its own has its gate there
+        var others = IGoByJake.quicreate.worldgen.OutsideArenaFilter.arenas(level, chunk).stream().filter(a -> !a.at(gate.north(arena.out))).toList();
+        arena.digs(level, gate, end, box, p -> others.stream().noneMatch(a -> a.near(p, 1)));
         if (sky == 0) return;
         var wall = arena.bed(0, arena.deep, 0);
         SinkholeFeature.dig(level, hole(end), HOLE, wall == null ? Blocks.STONE.defaultBlockState() : wall, sky, end.getY(), box);

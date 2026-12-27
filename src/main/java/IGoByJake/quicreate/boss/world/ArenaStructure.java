@@ -27,7 +27,7 @@ import java.util.Optional;
  */
 public class ArenaStructure extends Structure {
     public enum Where implements StringRepresentable {
-        /** at = the height of its floor, or the lowest it can be, up to {@code to}. A cave has to be near its gate, or else it gets a sinkhole of its own. */
+        /** at = the height of its floor, or the lowest it can be, up to {@code to}. Caves that lead somewhere have to be near its gate, or else it gets a sinkhole of its own. */
         BELOW,
         /** at = how far its floor lies above the ground. */
         GROUND,
@@ -52,10 +52,10 @@ public class ArenaStructure extends Structure {
             ResourceKey.codec(Registries.BIOME).optionalFieldOf("only_where_there_is").forGetter(s -> s.beside)).apply(i, ArenaStructure::new));
 
     /** How many places it tries round the one it was given, and how far off they are. */
-    private static final int[][] TRIES = {{0, 0}, {24, 0}, {0, 24}, {-24, 0}, {0, -24}, {24, 24}, {-24, 24}, {-24, -24}, {24, -24}};
+    private static final int[][] TRIES = {{0, 0}, {8, 0}, {0, 8}, {-8, 0}, {0, -8}};
 
     /** And at how many heights, if it is not told which. */
-    private static final int HEIGHTS = 5;
+    private static final int HEIGHTS = 9;
 
     private final Arena arena;
     private final Where where;
@@ -82,9 +82,9 @@ public class ArenaStructure extends Structure {
         if (beside.isPresent() && c.biomeSource().possibleBiomes().stream().noneMatch(b -> b.is(beside.get()))) return Optional.empty();
         if (Isles.out(c.chunkPos()) < beyond) return Optional.empty();
         int first = to > at ? at + c.random().nextInt(to - at + 1) : at;
+        java.util.Map<Long, NoiseColumn> seen = new java.util.HashMap<>();          // the same caves lie round every place and height it tries
         for (int[] t : TRIES) {
             int x = c.chunkPos().getMiddleBlockX() + t[0], z = c.chunkPos().getMiddleBlockZ() + t[1];
-            java.util.Map<Long, NoiseColumn> seen = new java.util.HashMap<>();      // the same caves lie round it at every height
             for (int k = 0; k < (to > at ? HEIGHTS : 1); k++) {
                 int y = at + Math.floorMod(first - at + k * (to - at) / HEIGHTS, to - at + 1);        // from the height it was given on, and round again from the bottom
                 if (where == Where.BELOW && !fits(c, x, y, z)) continue;   // the cheapest question first
@@ -118,27 +118,61 @@ public class ArenaStructure extends Structure {
     private GenerationStub below(GenerationContext c, int x, int y, int z, java.util.Map<Long, NoiseColumn> seen) {
         if (y + arena.deep <= c.heightAccessor().getMinBuildHeight() + 4 || y + arena.top + 5 > lie(c, x, z)[0]) return null;
         BlockPos centre = new BlockPos(x, y, z), gate = centre.south(arena.out);
-        BlockPos end = sinkhole ? gate.south(16) : cave(c, gate, seen);
-        if (end == null) return null;
-        int sky = sinkhole ? height(c, end.getX(), end.getZ()) - 1 : 0;
+        if (sinkhole) {
+            BlockPos end = gate.south(16);
+            int sky = height(c, end.getX(), end.getZ()) - 1;
+            return new GenerationStub(centre, pieces -> {
+                pieces.addPiece(new ArenaPiece(arena, centre));
+                pieces.addPiece(new WayPiece(arena, gate, end, sky));
+            });
+        }
+        java.util.List<BlockPos> ends = new java.util.ArrayList<>();
+        for (double way : WAYS) {
+            BlockPos end = cave(c, gate, way, seen);
+            if (end != null) ends.add(end);
+        }
+        if (ends.isEmpty()) return null;
         return new GenerationStub(centre, pieces -> {
             pieces.addPiece(new ArenaPiece(arena, centre));
-            pieces.addPiece(new WayPiece(arena, gate, end, sky));
+            for (BlockPos end : ends) pieces.addPiece(new WayPiece(arena, gate, end, 0));
         });
     }
 
-    /** The nearest open cave one can stand in before its gate, or null. */
+    /** Straight out of its gate, and to either side: from each of those it takes the nearest cave, so there are up to three ways to come upon it. */
+    private static final double[] WAYS = {0, 1.15, -1.15};
+    /** How far off such a cave may be; and how far one has to be able to walk on from there for it to count as one. */
+    private static final int FAR = 40, LEADS = 40;
+
+    /** The nearest cave this way that leads somewhere, or null. */
     @Nullable
-    private static BlockPos cave(GenerationContext c, BlockPos gate, java.util.Map<Long, NoiseColumn> seen) {
-        for (int far = 3; far <= 48; far += 3) for (int side = 0; side <= far; side += 6) for (int s = -1; s <= (side == 0 ? -1 : 1); s += 2) {
-            int x = gate.getX() + side * s, z = gate.getZ() + far;
-            int y = floor(c, x, gate.getY(), z, Math.min(10, far), seen);
-            if (y == Integer.MIN_VALUE) continue;
-            int more = 0;                                          // a hole one can stand in is not yet a cave that leads anywhere
-            for (int[] d : new int[][]{{9, 3}, {-9, 3}, {3, 11}, {-3, 19}}) if (floor(c, x + d[0], y, z + d[1], 6, seen) != Integer.MIN_VALUE) more++;
-            if (more >= 3) return new BlockPos(x, y, z);
+    private static BlockPos cave(GenerationContext c, BlockPos gate, double way, java.util.Map<Long, NoiseColumn> seen) {
+        java.util.Set<Long> been = new java.util.HashSet<>();        // what has turned out to lead nowhere, once is enough
+        for (int far = 4; far <= FAR; far += 3) for (double off : new double[]{0, 0.25, -0.25, 0.5, -0.5}) {
+            // every fourth column only, so that all it looks at is worked out once
+            int x = gate.getX() + (int) Math.round(Math.sin(way + off) * far) & ~3, z = gate.getZ() + Math.max(3, (int) Math.round(Math.cos(way + off) * far)) + 3 & ~3;
+            int y = floor(c, x, gate.getY(), z, Math.min(12, 1 + far / 2), seen);
+            if (y != Integer.MIN_VALUE && leads(c, new BlockPos(x, y, z), gate, seen, been)) return new BlockPos(x, y, z);
         }
         return null;
+    }
+
+    /** Can one walk on from here, in steps of four blocks, until one is far off? A hole one can stand in is not yet a cave. */
+    private static boolean leads(GenerationContext c, BlockPos from, BlockPos gate, java.util.Map<Long, NoiseColumn> seen, java.util.Set<Long> been) {
+        java.util.ArrayDeque<BlockPos> next = new java.util.ArrayDeque<>();
+        if (!been.add(BlockPos.asLong(from.getX() >> 2, from.getY() >> 2, from.getZ() >> 2))) return false;
+        next.add(from);
+        int looked = 0;
+        while (!next.isEmpty() && looked++ < 160) {
+            BlockPos p = next.poll();
+            if (Math.hypot(p.getX() - from.getX(), p.getZ() - from.getZ()) >= LEADS) return true;
+            for (int[] d : new int[][]{{4, 0}, {-4, 0}, {0, 4}, {0, -4}}) {
+                int x = p.getX() + d[0], z = p.getZ() + d[1];
+                if (z < gate.getZ() && Math.abs(x - gate.getX()) < 30) continue;                        // that is where the arena will be
+                int y = floor(c, x, p.getY(), z, 5, seen);
+                if (y != Integer.MIN_VALUE && been.add(BlockPos.asLong(x >> 2, y >> 2, z >> 2))) next.add(new BlockPos(x, y, z));
+            }
+        }
+        return false;
     }
 
     /** Where one can stand in this column, five free blocks high, at most so far above or below this; MIN_VALUE if nowhere. */

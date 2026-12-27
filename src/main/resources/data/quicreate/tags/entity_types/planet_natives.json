@@ -22,6 +22,10 @@
       "required": false
     },
     {
+      "id": "alexscaves:boundroid_winch",
+      "required": false
+    },
+    {
       "id": "alexscaves:brainiac",
       "required": false
     },
@@ -83,6 +87,10 @@
     },
     {
       "id": "alexscaves:gum_worm",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gum_worm_segment",
       "required": false
     },
     {

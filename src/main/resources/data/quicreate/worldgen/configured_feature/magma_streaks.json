@@ -1,0 +1,8 @@
+{
+  "type": "quicreate:magma_streaks",
+  "config": {
+    "rock": "alexscaves:galena",
+    "scale": 15.0,
+    "width": 0.05
+  }
+}

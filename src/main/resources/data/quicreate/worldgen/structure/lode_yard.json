@@ -12,6 +12,6 @@
   "arena": "lodeyard",
   "where": "below",
   "at": -52,
-  "to": -16,
+  "to": -18,
   "only_where_there_is": "ad_astra:mercury_deltas"
 }

@@ -176,7 +176,7 @@ public abstract class Arena {
      * A crooked way on foot from one place to another, two and a half blocks to each side and five high: the part that lies in this
      * box. It goes down or up as evenly as it can; its ends are where it is told.
      */
-    void digs(WorldGenLevel level, BlockPos from, BlockPos to, BoundingBox box) {
+    void digs(WorldGenLevel level, BlockPos from, BlockPos to, BoundingBox box, java.util.function.Predicate<BlockPos> may) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         BlockState litter = litter();
         double dx = to.getX() - from.getX(), dz = to.getZ() - from.getZ(), flat = Math.max(1, Math.hypot(dx, dz)), sx = -dz / flat, sz = dx / flat;
@@ -191,7 +191,7 @@ public abstract class Arena {
                 int n = roll(x, y, z);
                 if (y >= floor ? d * d * 0.85 + up * up >= 6.4 + (n - 50) * 0.02 : d >= 2.4 || litter == null || n >= 30) continue;
                 BlockState s = level.getBlockState(p);
-                if (s.isAir() || s.is(Blocks.BEDROCK)) continue;
+                if (s.isAir() || s.is(Blocks.BEDROCK) || !may.test(p)) continue;
                 level.setBlock(p, y >= floor ? air() : firm(level, p, litter), Block.UPDATE_CLIENTS);
             }
         }

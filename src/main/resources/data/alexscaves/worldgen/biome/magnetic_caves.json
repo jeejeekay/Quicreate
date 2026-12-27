@@ -40,8 +40,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [],
     [
@@ -82,15 +81,18 @@
       "alexscaves:metal_swarf",
       "minecraft:ore_magma",
       "ad_astra:mercury_iron_ore",
-      "cards:platinum_ore"
+      "cards:platinum_ore",
+      "quicreate:magnetite_blob",
+      "quicreate:galena_platinum_ore"
     ],
-    [],
+    [
+      "quicreate:magma_streaks"
+    ],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava",
       "alexscaves:scarlet_magnetic_node",
-      "alexscaves:azure_magnetic_node",
-      "quicreate:magnetite_spire"
+      "alexscaves:azure_magnetic_node"
     ],
     [
       "minecraft:glow_lichen",

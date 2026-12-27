@@ -943,135 +943,192 @@ final class DredgeMoves {
     }
 
     /**
-     * It comes up once more, turns over the room, and then its head falls out of the air over the middle of it and hangs there, slanting down, with
-     * all the rest of it behind and above. One last light out of its mouth cuts the way into the factory below; and then it goes to pieces, from
-     * the tail to the head. What it had in it lies on the floor before the way down.
+     * Circles as ever and goes off piece by piece, from the tail to the head, while the circle winds in over the middle and up. Then there is
+     * only the head: the last blast throws it up a little, it goes slowly over backwards, once, and comes down mouth first, thirty degrees off
+     * straight. It bounces once and sticks. Light leaks out round it, and it burns
+     * a way down into the factory from where it lies. Then that goes off too.
      */
     private final class Death extends Move {
-        private static final int ROUND = 46, FALLS = 16, HANGS = 14, BURNS = 40;
-        private Vec3 at = Vec3.ZERO, from = Vec3.ZERO, bend = Vec3.ZERO, lies = Vec3.ZERO, cut = Vec3.ZERO, way = new Vec3(0, 0, 1);
+        private static final int PIECES = SerpentBody.SEGMENTS * 5 - 4, FALLS = Dredge.FALLS, BOUNCES = FALLS + 10, BURNS = BOUNCES + 14, CUTS = 22, DARK = BURNS + CUTS + 10, ENDS = DARK + 10;
+        private static final double TOSS = 1.9;
+        private Vec3 at = Vec3.ZERO, entry = Vec3.ZERO, way = new Vec3(0, 0, 1), from = Vec3.ZERO, speed = Vec3.ZERO, speedNow = Vec3.ZERO;
+        private double angle, wide, high, turns;
+        private int cut;
         @Nullable
         private WayDown down;
-        private int state, clock, blown;
 
         Death() {
-            super("death", 40, 400, 12);
+            super("death", 40, PIECES, ENDS + 2);
         }
 
         @Override
         public void start() {
             at = boss.inside(boss.position());
-            state = clock = blown = 0;
             down = WayDown.under(boss);
-            cut = down == null ? boss.middle() : down.cut();
-            Vec3 in = boss.middle().subtract(cut).multiply(1, 0, 1);
-            way = in.length() < 2.5 ? new Vec3(0, 0, 1) : in.normalize();                     // toward the middle: there it lies, and there what it leaves lies
-            lies = boss.at(cut.add(way.scale(Mth.clamp(in.length(), 7, 11))), 5.4);
+            entry = down == null ? boss.middle() : down.entry();
+            way = down == null ? new Vec3(0, 0, 1) : down.way;
+            cut = 0;
             boss.roar();
         }
 
-        /** In front of the way down. */
-        private Vec3 leaves() {
-            return boss.at(cut.add(way.scale(3.6)), 0.1);
+        /** So high over where it goes in, on the line of its light. */
+        private Vec3 over(double up) {
+            return boss.at(entry, up).subtract(way.scale(WayDown.LEAN * up));
+        }
+
+        private Vec3 slanting(double k) {
+            return way.scale(Math.sin(Math.PI / 6 * k)).add(0, -Math.cos(Math.PI / 6 * k), 0);
         }
 
         @Override
         public void windup(int t) {
-            boss.swim(boss.at(at.lerp(boss.middle(), t / 40.0), 9).add(Math.sin(t * 0.055) * 7, 0.6 * Math.sin(t * 0.1), Math.cos(t * 0.055) * 7), 0.42, 12, 0);
+            boss.swim(boss.at(at.lerp(entry, ease(t / 40.0)), 9).add(Math.sin(t * 0.055) * 7, 0.6 * Math.sin(t * 0.1), Math.cos(t * 0.055) * 7), 0.42, 12, 0);
             if (t % 6 == 0) boss.streaks(boss.centre(), 10, 0.6, 1);
         }
 
-        private void on(int to) {
-            state = to;
-            clock = 0;
+        private double radius(double u) {
+            return Mth.lerp(ease(u), Math.max(4, wide), 1.6);
+        }
+
+        /** From however it was flying into the spiral, which is as long as it has to be for its last turn to point the way the head falls. */
+        private void winds() {
+            from = boss.centre();
+            speed = boss.heading.scale(0.4);
+            Vec3 off = from.subtract(entry).multiply(1, 0, 1);
+            wide = off.length();
+            high = Mth.clamp(from.y - boss.floor(), 6, 11);
+            angle = Math.atan2(off.z, off.x);
+            int sense = boss.heading.z * Math.cos(angle) - boss.heading.x * Math.sin(angle) >= 0 ? 1 : -1;
+            double all = 0, last = sense > 0 ? Math.atan2(-way.x, way.z) : Math.atan2(way.x, -way.z);
+            for (int i = 0; i < PIECES; i++) all += Mth.lerp(i / (PIECES - 1.0), 0.385, 0.58) / radius(i / (PIECES - 1.0));
+            double wrong = angle + sense * all - last;
+            wrong -= Math.PI * 2 * Math.round(wrong / (Math.PI * 2));
+            turns = sense - wrong / all;
         }
 
         @Override
         public void active(int t) {
-            clock++;
-            switch (state) {
-                case 0 -> {                                        // to where it can come down from, right behind where it will lie
-                    Vec3 over = boss.at(lies.add(way.scale(9)), 11);
-                    double left = boss.swim(over, 0.6, 13, 0);
-                    if (clock % 6 == 0) boss.streaks(boss.centre(), 10, 0.6, 1);
-                    if (left > 2.4 && clock < ROUND + 60) return;
-                    from = boss.centre();
-                    bend = lies.add(way.scale(3)).add(0, 6.5, 0);
-                    boss.say(SoundEvents.ENDER_DRAGON_GROWL, 3.5F, 0.4F);
-                    on(1);
-                }
-                case 1 -> {                                        // and its head falls
-                    double q = clock / (double) FALLS, e = q * q * (1.6 - 0.6 * q), r = 1 - e;
-                    Vec3 to = from.scale(r * r).add(bend.scale(2 * r * e)).add(lies.scale(e * e));
-                    boss.heading = Dredge.turned(boss.heading, to.subtract(boss.centre()), 24);
-                    boss.lookAt = cut;
-                    boss.glide(to);
-                    if (clock < FALLS) return;
-                    boss.say(SoundEvents.CHAIN_FALL, 4F, 0.4F);
-                    boss.say(SoundEvents.ANVIL_LAND, 3F, 0.4F);
-                    boss.shake(true);
-                    boss.mend();                                   // the floor is whole; what comes now stays
-                    if (down != null) down.walls();
-                    on(2);
-                    IGoByJake.quicreate.boss.entity.Ray.cast(boss, () -> state != 2 ? null : new Vec3[]{boss.orb(), down == null ? cut : down.cut()}, 1.1, HANGS, BURNS + 30, 0xFF3A14, 0).and(0xFFC24A).through();
-                    IGoByJake.quicreate.boss.entity.Field.warn(boss, boss.at(cut, 0), 2.2, HANGS);
-                }
-                case 2 -> {
-                    hangs();
-                    if (clock < HANGS) return;
-                    if (clock == HANGS) {
-                        boss.say(SoundEvents.BEACON_DEACTIVATE, 5F, 0.5F);
-                        boss.say(SoundEvents.BLAZE_SHOOT, 5F, 0.4F);
-                    }
-                    int layers = down == null ? 0 : (int) Math.ceil(down.deep() / (double) BURNS);
-                    boolean goes = down == null && clock < HANGS + BURNS;
-                    for (int i = 0; i < layers; i++) goes |= down.cuts();
-                    if (clock % 3 == 0) {
-                        boss.burst(Dredge.stone(), boss.at(cut, 0.3), 30, 0.9, 0.4);
-                        boss.burst(ParticleTypes.LAVA, boss.at(cut, 0.4), 6, 0.7, 0);
-                        boss.say(SoundEvents.LAVA_EXTINGUISH, 2F, 0.5F);
-                    }
-                    if (clock % 8 == 0) boss.shake(false);
-                    if (goes) return;
-                    boss.say(SoundEvents.WARDEN_DEATH, 4F, 0.5F);
-                    on(3);
-                }
-                default -> {                                       // from the tail to the head
-                    hangs();
-                    if (clock % 2 != 0) return;
-                    if (blown >= SerpentBody.SEGMENTS) {
-                        boss.nextStage();
-                        return;
-                    }
-                    Vec3 p = boss.body.at(SerpentBody.SEGMENTS - 1 - blown++);
-                    boss.burst(ParticleTypes.EXPLOSION, p, 2, 0.4, 0);
-                    boss.burst(ParticleTypes.LAVA, p, 8, 0.4, 0);
-                    boss.streaks(p, 9, 0.8, 0.8);
-                    boss.say(SoundEvents.GENERIC_EXPLODE, 1.5F, 1.2F - blown * 0.03F);
-                    boss.shake(false);
-                }
-            }
+            if (t == 0) winds();
+            double u = Math.min(1, t / (PIECES - 1.0)), r = radius(u);
+            angle += Mth.lerp(u, 0.385, 0.58) * turns / r;
+            Vec3 to = boss.at(entry, Mth.lerp(ease(u), high, 14.2) + 0.6 * Math.sin(angle * 1.8) * (1 - u)).add(Math.cos(angle) * r, 0, Math.sin(angle) * r);
+            to = from.add(speed.scale(t + 1)).lerp(to, ease((t + 1) / 16.0));
+            goes(to, Mth.lerp(u, 14, 26));
+            if (t % 5 != 0) return;
+            Vec3 p = boss.body.at(Math.max(0, SerpentBody.SEGMENTS - 1 - t / 5));
+            boss.burst(ParticleTypes.EXPLOSION, p, 2, 0.4, 0);
+            boss.burst(ParticleTypes.LAVA, p, 10, 0.4, 0);
+            boss.streaks(p, 9, 0.8, 0.8);
+            boss.say(SoundEvents.GENERIC_EXPLODE, 1.5F, 1.2F - t * 0.006F);
+            boss.shake(false);
         }
 
-        /** Its head stays where it has fallen, and shakes a little. */
-        private void hangs() {
-            boss.lookAt = cut;
-            boss.glide(lies.add(0.06 * Math.sin(clock * 1.7), 0.08 * Math.sin(clock * 0.9), 0.06 * Math.cos(clock * 1.3)));
+        private void goes(Vec3 to, double turn) {
+            Vec3 v = to.subtract(boss.centre());
+            speedNow = v;
+            boss.heading = Dredge.turned(boss.heading, v, turn);
+            boss.glide(to);
         }
 
         @Override
         public void recover(int t) {
-            hangs();
-            if (t != 10) return;
-            boss.lookAt = null;
-            Vec3 c = boss.centre();
-            boss.streaks(c, 60, 1.6, 0.8);
-            boss.burst(ParticleTypes.EXPLOSION_EMITTER, c, 2, 0.5, 0);
-            boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFF7A2A, 3F, 30, IGoByJake.quicreate.boss.entity.Mote.CRUMB), c, 90, 0.8, 0.5);
-            boss.burst(Dredge.stone(), c, 90, 1, 0.4);
-            boss.say(SoundEvents.GENERIC_EXPLODE, 5F, 0.5F);
+            Vec3 lies = over(1.75);
+            if (t == 0) {
+                from = boss.centre();
+                speed = speedNow;
+                boss.looking = slanting(1);                        // so it ends; how it turns until then is for drawing (Dredge.flip)
+                boss.mend();                                       // the floor is whole; what comes now stays
+                boss.say(SoundEvents.ENDER_DRAGON_GROWL, 3.5F, 0.4F);
+            }
+            if (t < FALLS) {
+                // thrown: as high as TOSS over where it was, and down from there under one and the same pull
+                double n = t + 1, q = n / FALLS, drop = Math.max(0, from.y - lies.y), s = (Math.sqrt(2 * TOSS) + Math.sqrt(2 * TOSS + 2 * drop)) / FALLS;
+                Vec3 to = from.scale(2 * q * q * q - 3 * q * q + 1).add(speed.scale(FALLS * (q * q * q - 2 * q * q + q))).add(lies.scale(3 * q * q - 2 * q * q * q));
+                boss.heading = slanting(1);
+                boss.glide(new Vec3(to.x, t == FALLS - 1 ? lies.y : from.y + s * Math.sqrt(2 * TOSS) * n - s * s * n * n / 2, to.z));
+                if (t == FALLS - 1) lands();
+            } else if (t < BOUNCES) {
+                double q = (t - FALLS) / (double) (BOUNCES - FALLS);
+                boss.heading = Dredge.turned(boss.heading, slanting(Mth.lerp(q, 1.7, 1)), 10);
+                boss.glide(lies.add(way.scale(-0.25 * Math.sin(q * Math.PI))).add(0, 4.2 * q * (1 - q), 0));
+                if (t == BOUNCES - 1) {
+                    boss.say(SoundEvents.ANVIL_LAND, 1.5F, 0.6F);
+                    boss.burst(Dredge.stone(), boss.at(entry, 0.3), 40, 0.8, 0.2);
+                    if (down != null) down.walls();
+                }
+            } else if (t < BURNS) {
+                boss.heading = Dredge.turned(boss.heading, slanting(1), 8);
+                boss.glide(lies.add(way.scale(0.03 * Math.sin(t * 4))).add(0, 0.02 * Math.sin(t * 5), 0));
+                if (t == BOUNCES + 4) boss.say(SoundEvents.BEACON_ACTIVATE, 4F, 0.6F);
+                if (t > BOUNCES + 5 && t % 2 == 0) leaks((t - BOUNCES - 5) / 2 + 1);
+                if (t == BURNS - 1) {
+                    from = lies;
+                    speed = Vec3.ZERO;
+                    IGoByJake.quicreate.boss.entity.Ray.cast(boss, () -> boss.stage() != Stage.RECOVER || boss.stageTicks() >= DARK ? null : new Vec3[]{boss.orb(), light()}, 1.1, 1, DARK, 0xFF3A14, 0).and(0xFFC24A).through();
+                }
+            } else {
+                burns(t, t - BURNS, lies);
+            }
+        }
+
+        /** Where its light ends: on the lowest layer that is left, or on the floor of the room. */
+        private Vec3 light() {
+            double deep = down == null ? 1 : down.light();
+            return boss.at(entry, -deep).add(way.scale(WayDown.LEAN * deep));
+        }
+
+        private void lands() {
+            Vec3 on = boss.at(entry, 0.3);
+            boss.say(SoundEvents.ANVIL_LAND, 4F, 0.4F);
+            boss.say(SoundEvents.GENERIC_EXPLODE, 3F, 0.7F);
             boss.shake(true);
-            boss.end(leaves());
+            boss.burst(Dredge.stone(), on, 110, 1.4, 0.35);
+            for (LivingEntity e : boss.challengers()) if (e.position().distanceTo(on) < 4) boss.shove(e, 0.4);
+        }
+
+        /** Light out from under it, all round. */
+        private void leaks(int count) {
+            Vec3 on = boss.at(entry, 0.15);
+            boss.streaks(on, 3 + count, 0.7, 0.25);
+            boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFC24A, 2.2F, 9), on, 4 + count, 0.8, 0.12);
+        }
+
+        private void burns(int t, int c, Vec3 lies) {
+            if (c == 0) {
+                boss.say(SoundEvents.BEACON_DEACTIVATE, 5F, 0.5F);
+                boss.say(SoundEvents.BLAZE_SHOOT, 5F, 0.4F);
+                boss.shake(true);
+            }
+            if (t < DARK) {
+                Vec3 to = lies.add(way.scale(-0.45 * Math.exp(-c * 0.25) + 0.05 * Math.sin(t * 3))).add(0, 0.8 * Math.exp(-c * 0.22) + 0.06 * Math.sin(t * 2.1), 0);
+                speed = speed.add(to.subtract(boss.centre()).scale(0.3)).scale(0.55);          // it kicks, and holds
+                boss.glide(boss.centre().add(speed));
+                int want = down == null ? 0 : Mth.ceil(down.deep() * Math.min(1, (c + 1.0) / CUTS));
+                while (cut < want) {
+                    down.cuts();
+                    cut++;
+                }
+                if (c % 3 == 0 && c < CUTS) {
+                    boss.burst(Dredge.stone(), light().add(0, 0.5, 0), 24, 0.7, 0.3);
+                    boss.burst(ParticleTypes.LAVA, light().add(0, 0.5, 0), 5, 0.5, 0);
+                    boss.say(SoundEvents.LAVA_EXTINGUISH, 2F, 0.5F);
+                }
+                if (c % 2 == 0) leaks(7);
+                if (c % 8 == 0) boss.shake(false);
+            } else if (t == DARK) {
+                boss.say(SoundEvents.WARDEN_DEATH, 4F, 0.5F);
+            } else if (t == ENDS) {
+                boss.streaks(boss.centre(), 60, 1.6, 0.8);
+                boss.burst(ParticleTypes.EXPLOSION_EMITTER, boss.centre(), 1, 0, 0);
+                boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFB040, 4F, 18), boss.centre(), 90, 0.8, 0.5);
+                boss.say(SoundEvents.GENERIC_EXPLODE, 4F, 0.5F);
+                boss.end(boss.at(entry.subtract(way.scale(3.6)), 0.1));                       // what it had in it lies behind it, not down the hole
+            }
+        }
+
+        private static double ease(double t) {
+            t = Mth.clamp(t, 0, 1);
+            return t * t * (3 - 2 * t);
         }
     }
 }

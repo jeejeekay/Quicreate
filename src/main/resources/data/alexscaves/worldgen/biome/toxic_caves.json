@@ -110,7 +110,16 @@
     ]
   ],
   "precipitation": "rain",
-  "spawn_costs": {},
+  "spawn_costs": {
+    "alexscaves:brainiac": {
+      "charge": 1.0,
+      "energy_budget": 0.1
+    },
+    "alexscaves:nucleeper": {
+      "charge": 1.0,
+      "energy_budget": 0.05
+    }
+  },
   "creature_spawn_probability": 0.01,
   "spawners": {
     "ambient": [
@@ -135,15 +144,15 @@
     "monster": [
       {
         "type": "alexscaves:brainiac",
-        "maxCount": 2,
+        "maxCount": 1,
         "minCount": 1,
-        "weight": 160
+        "weight": 100
       },
       {
         "type": "alexscaves:nucleeper",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 45
+        "weight": 20
       }
     ],
     "underground_water_creature": [],

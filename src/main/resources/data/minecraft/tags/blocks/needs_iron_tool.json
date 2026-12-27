@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "quicreate:radrock_diamond_ore",
-    "quicreate:radrock_gold_ore"
+    "quicreate:radrock_gold_ore",
+    "quicreate:galena_platinum_ore"
   ]
 }

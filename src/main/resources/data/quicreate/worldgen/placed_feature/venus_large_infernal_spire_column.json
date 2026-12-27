@@ -9,6 +9,10 @@
       "type": "minecraft:biome"
     },
     {
+      "type": "quicreate:outside_volcano",
+      "margin": 14
+    },
+    {
       "type": "quicreate:outside_sinkhole",
       "margin": 3
     }

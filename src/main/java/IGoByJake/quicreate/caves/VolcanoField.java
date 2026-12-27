@@ -167,9 +167,19 @@ public final class VolcanoField {
 
     // ---- finding volcanoes ---------------------------------------------------------------------------------
 
-    /** A volcano: its centre, its seed, its factory and how far from the centre it can reach. */
-    public record Center(int x, int z, int seedSalt, FactoryLayout factory, double reach) {
+    /**
+     * A volcano: its centre, its seed, its factory, how far from the centre it can reach, and how high the land lies all round its
+     * foot (the first free block, at so many places one after the other), for the ways in.
+     */
+    public record Center(int x, int z, int seedSalt, FactoryLayout factory, double reach, int[] foot) {
+        /** How high the land lies at the foot, this way from the centre (in round coordinates). */
+        int foot(double angle) {
+            return foot[Math.floorMod((int) Math.round(angle / (Math.PI * 2) * foot.length), foot.length)];
+        }
     }
+
+    /** How many places round the foot that is; and how far past the foot a way in may still climb. */
+    private static final int FOOT = 96, PAST = 14;
 
     /** The volcano's base height: the ground round its centre, from the terrain noise (the same before and after). */
     public static int baseHeight(ChunkGenerator gen, LevelHeightAccessor heights, RandomState random, VolcanoSettings set, int x, int z) {
@@ -246,7 +256,13 @@ public final class VolcanoField {
                                         reach = Math.max(reach, Math.sqrt((bx - f.cx()) * (bx - f.cx()) + (bz - f.cz()) * (bz - f.cz())) + 4);
                                     }
                                 }
-                                known = new Center(f.cx(), f.cz(), (int) (seed ^ (p.x * 341873128712L) ^ (p.z * 132897987541L)), f, reach);
+                                Center c = new Center(f.cx(), f.cz(), (int) (seed ^ (p.x * 341873128712L) ^ (p.z * 132897987541L)), f, reach + PAST, new int[FOOT]);
+                                for (int i = 0; i < FOOT; i++) {
+                                    double a = i * Math.PI * 2 / FOOT, r = vs.layout().radius();
+                                    double[] at = unbend(c, vs, Math.cos(a) * r, Math.sin(a) * r);
+                                    c.foot()[i] = gen.getFirstFreeHeight(Mth.floor(at[0]), Mth.floor(at[1]), Heightmap.Types.WORLD_SURFACE_WG, level, rs);
+                                }
+                                known = c;
                             }
                         }
                     }
@@ -350,6 +366,35 @@ public final class VolcanoField {
         return new double[]{dx / k, dz / k};
     }
 
+    /** The world position of a round one: undoes the bend by a few rounds of correction. */
+    private static double[] unbend(Center center, VolcanoSettings set, double tx, double tz) {
+        double x = center.x() + tx, z = center.z() + tz;
+        for (int it = 0; it < 6; it++) {
+            double[] w = bend(center, set, x, z);
+            x += tx - w[0];
+            z += tz - w[1];
+        }
+        return new double[]{x, z};
+    }
+
+    /** A way in at the foot: the angle it lies at, where its stairs begin (on the halls' level) and where they come out on the land. */
+    record WayIn(double a, double from, double to, int y0, int y1) {
+    }
+
+    /** How long the level bit at the head of those stairs is, and how many blocks they go for each one up. */
+    private static final double LANDING = 4, STEP = 1.25;
+
+    /** For the tests: of each way in to the nearest volcano, where one steps onto its stairs from the land, and the hall it leads to. */
+    public static List<BlockPos[]> waysIn(ServerLevel server, BlockPos near) {
+        List<BlockPos[]> out = new ArrayList<>();
+        VolcanoSettings set = settings(server.registryAccess());
+        for (Center c : near(server, server, new ChunkPos(near), 0)) for (WayIn w : plan(c, set).waysIn) {
+            double[] a = unbend(c, set, Math.cos(w.a) * (w.to + 2), Math.sin(w.a) * (w.to + 2)), b = unbend(c, set, Math.cos(w.a) * (w.from - 1), Math.sin(w.a) * (w.from - 1));
+            out.add(new BlockPos[]{BlockPos.containing(a[0], w.y1, a[1]), BlockPos.containing(b[0], w.y0, b[1])});
+        }
+        return out;
+    }
+
     /** Crater radius at a height above the base (the lake radius at and below the lava). */
     static double craterRadius(VolcanoSettings set, double up) {
         var l = set.layout();
@@ -433,7 +478,7 @@ public final class VolcanoField {
      * A vein of magma: a line that wanders, swells into patches, runs thin, breaks off and goes on, with holes in it and
      * a few loose blocks beside it. About as much magma in all as an even line of this width, so the tunnels stay lit.
      */
-    private static boolean magma(int salt, double scale, double width, double x, int y, double z) {
+    static boolean magma(int salt, double scale, double width, double x, int y, double z) {
         double ax = x + y * 0.45 + 5 * fbm(salt + 74, (x - y * 0.5) / 9, (z + y * 0.5) / 9);
         double az = z - y * 0.55 + 5 * fbm(salt + 75, (x + y * 0.5) / 9, (z - y * 0.5) / 9);
         double line = fbm(salt + 71, ax / scale, az / scale);
@@ -552,9 +597,11 @@ public final class VolcanoField {
         final int[] offset;            // first cell id of each level (ids run lane * sectors + sector within a level)
         final List<int[]> stairs;      // {cell id at the bottom, cell id at the top}
         final List<Integer> posts;     // the chambers' cells, where guards start
+        final List<WayIn> waysIn;
 
         Plan(List<Level> levels, List<Piece> pieces, List<Ledge> ledges, Tube tube, Center center, VolcanoSettings set,
-             int[] offset, List<int[]> stairs, List<Integer> posts) {
+             int[] offset, List<int[]> stairs, List<Integer> posts, List<WayIn> waysIn) {
+            this.waysIn = waysIn;
             this.posts = posts;
             this.levels = levels;
             this.offset = offset;
@@ -656,15 +703,21 @@ public final class VolcanoField {
             return BlockPos.containing(at[0], lv.y, at[1]);
         }
 
-        /** The world position of a round one: undoes the bend by a few rounds of correction. */
+        /** The world position of a round one. */
         private double[] unbend(double tx, double tz) {
-            double x = center.x() + tx, z = center.z() + tz;
-            for (int it = 0; it < 6; it++) {
-                double[] w = bend(center, set, x, z);
-                x += tx - w[0];
-                z += tz - w[1];
+            return VolcanoField.unbend(center, set, tx, tz);
+        }
+
+        /** The floor of the open part of a way in at this place (round coordinates), its stairs and the landing; or MIN_VALUE. */
+        int stair(double rx, double rz) {
+            double r = Math.sqrt(rx * rx + rz * rz), ang = Math.atan2(rz, rx);
+            for (WayIn w : waysIn) {
+                double da = wrap(ang - w.a), along = r * Math.cos(da), perp = Math.abs(r * Math.sin(da));
+                if (Math.abs(da) > 1 || along < w.from || along > w.to + LANDING) continue;
+                double t = Mth.clamp((along - w.from) / Math.max(1, w.to - w.from), 0, 1);
+                if (perp < hw + 1.6 * t) return (int) Math.round(Mth.lerp(t, w.y0, w.y1));       // it widens toward its end
             }
-            return new double[]{x, z};
+            return Integer.MIN_VALUE;
         }
 
         /** From one of the crater openings just over the lava to the Dredge's floor on the lake; null if there is no such opening. */
@@ -937,6 +990,7 @@ public final class VolcanoField {
         List<int[]> forced = new ArrayList<>();   // {cell a, cell b, kind 0 around / 1 radial / 2 stair, level, lane, sector}
         List<Piece> pieces = new ArrayList<>();
         List<Ledge> ledges = new ArrayList<>();
+        List<Integer> enter = new ArrayList<>();      // the cells the ways in open onto
         // The entrance tube: straight out from the factory door to the inner lane of the mouth level.
         Tube tube = null;
         if (mouth >= 0) {
@@ -963,7 +1017,10 @@ public final class VolcanoField {
             reserved[offset[mouth] + pa] = reserved[offset[mouth] + pb] = true;
             forced.add(new int[]{offset[mouth] + pa, offset[mouth] + pb, 0, mouth, 0, pa});
         }
-        // Ways in round the foot: straight out from the outer lane of the lowest level, down to the ground.
+        // Ways in round the foot: straight out from the outer lane of the lowest level, and then stairs, up or down, to where the
+        // land really is there, so that every one of them comes out in the open. Of a few places next to each other it takes the one
+        // with the fewest steps.
+        List<WayIn> waysIn = new ArrayList<>();
         if (entry >= 0) {
             Level lv = levels.get(entry);
             int outerLane = lv.lane.length - 1;
@@ -971,8 +1028,22 @@ public final class VolcanoField {
             for (int e = 0; e < o.entrances(); e++) {
                 double a = from + (e + (rnd.nextDouble() - 0.5) * 0.5) * Math.PI * 2 / o.entrances();
                 int s = lv.sectorOf(a);
-                reserved[offset[entry] + outerLane * lv.sectors + s] = true;
-                pieces.add(new Piece(RADIAL, lv.centre(s), 0, lv.lane[outerLane] - hw, l.radius() - 2, lv.y, base, hw, t.height()));
+                for (int d : new int[]{1, -1}) {
+                    int other = Math.floorMod(lv.sectorOf(a) + d, lv.sectors);
+                    if (Math.abs(c.foot(lv.centre(other)) - lv.y) < Math.abs(c.foot(lv.centre(s)) - lv.y)) s = other;
+                }
+                int way = offset[entry] + outerLane * lv.sectors + s;
+                if (reserved[way]) continue;
+                reserved[way] = true;
+                double at = lv.centre(s), out = lv.lane[outerLane] + 1, most = l.radius() + PAST - LANDING;
+                int land = c.foot(at), rise = (int) Mth.clamp(land - lv.y, -(most - out) / STEP, (most - out) / STEP);
+                double from1 = Math.max(out, l.radius() - LANDING - Math.abs(rise) * STEP), to = from1 + Math.max(1, Math.abs(rise) * STEP);
+                WayIn w = new WayIn(at, from1, to, lv.y, lv.y + rise);
+                waysIn.add(w);
+                pieces.add(new Piece(RADIAL, at, 0, lv.lane[outerLane] - hw, from1, lv.y, lv.y, hw, t.height()));
+                pieces.add(new Piece(RADIAL, at, 0, from1, to, lv.y, lv.y + rise, hw, t.height()));
+                pieces.add(new Piece(RADIAL, at, 0, to, to + LANDING, lv.y + rise, lv.y + rise, hw + 1.6, t.height()));
+                enter.add(way);
             }
         }
         // Stairs: from each level up to the next, along a lane, over the cells it passes (which are left as rock).
@@ -1042,12 +1113,7 @@ public final class VolcanoField {
             if (k + 1 > mouth && rootCell[k + 1] < 0) rootCell[k + 1] = e[1];
             if (k < mouth && rootCell[k] < 0) rootCell[k] = e[0];
         }
-        if (entry >= 0) {
-            Level lv = levels.get(entry);
-            for (Piece p : pieces) {
-                if (p.type == RADIAL && p.y1 == base) targets.get(entry).add(offset[entry] + (lv.lane.length - 1) * lv.sectors + lv.sectorOf(p.a0));
-            }
-        }
+        if (entry >= 0) targets.get(entry).addAll(enter);
         // Crater openings from the crater ring's inner lane, and windows from the upper levels, each with a ledge.
         for (int k = 0; k < levels.size(); k++) {
             Level lv = levels.get(k);
@@ -1146,7 +1212,7 @@ public final class VolcanoField {
         }
         List<int[]> stairs = new ArrayList<>();
         for (int[] e : forced) if (e[2] == 2) stairs.add(new int[]{e[0], e[1]});
-        return new Plan(levels, pieces, ledges, tube, c, set, offset, stairs, posts);
+        return new Plan(levels, pieces, ledges, tube, c, set, offset, stairs, posts, waysIn);
     }
 
     /**
@@ -1242,7 +1308,16 @@ public final class VolcanoField {
                         double[] rw = bend(center, set, cx, cz);
                         double r = Math.sqrt(rw[0] * rw[0] + rw[1] * rw[1]);
                         double[] tb = plan.tube == null ? null : plan.tube.at(cx, cz);
-                        if (r > l.radius() && tb == null) continue;
+                        int stair = r < l.radius() - 40 ? Integer.MIN_VALUE : plan.stair(rw[0], rw[1]);
+                        if (r > l.radius() && tb == null) {
+                            if (stair != Integer.MIN_VALUE) {                      // the head of a way in, out in the land
+                                int up = Math.max(c.getHeight(Heightmap.Types.WORLD_SURFACE_WG, lx, lz), stair + set.tunnels().height());
+                                for (int y = stair; y <= up; y++) w.set(lx, y, lz, air);
+                                if (!w.get(lx, stair - 1, lz).isAir()) w.set(lx, stair - 1, lz, rock[1]);
+                                any = true;
+                            }
+                            continue;
+                        }
                         int natural = c.getHeight(Heightmap.Types.WORLD_SURFACE_WG, lx, lz);
                         int top = top(center, set, rw[0], rw[1], cx, cz, natural);
                         boolean lake = r <= l.lakeRadius();
@@ -1276,8 +1351,11 @@ public final class VolcanoField {
                                 if (y >= iv[i] && y <= iv[i + 1]) carved = true;
                                 if (y + 1 == iv[i]) floor = true;
                             }
+                            // The stairs of a way in lie open to the sky once there is little left over them, and are of another rock.
+                            boolean step = stair != Integer.MIN_VALUE && y == stair - 1;
+                            if (stair != Integer.MIN_VALUE && y >= stair && top - stair <= set.tunnels().height() + 2) carved = true;
                             BlockState s;
-                            boolean solid = r <= l.radius() && (y <= top || (ledge != Integer.MIN_VALUE && (y == ledge - 1 || y == ledge - 2)));
+                            boolean solid = r <= l.radius() && (y <= top || step && y <= top + 3 || (ledge != Integer.MIN_VALUE && (y == ledge - 1 || y == ledge - 2)));
                             if (carved) {
                                 s = air;
                             } else if (tb != null && isTubeShell(tb, y, fs)) {
@@ -1290,8 +1368,8 @@ public final class VolcanoField {
                                 else s = inLava && windowRow && y > fl && y < fl + fs.tubeHeight() - 1 ? glass : tubeWall;
                             } else if (solid) {
                                 int kind = rockKind(center.seedSalt(), set, r, cx, y, cz, top, floor || y == top);
-                                s = rock[kind];
-                                if (creep > 0 && kind <= 1) {
+                                s = rock[step ? 1 : kind];
+                                if (!step && creep > 0 && kind <= 1) {
                                     boolean ceiling = false, wall = false;
                                     for (int i = 0; i < n; i += 2) if (y - 1 == iv[i + 1]) ceiling = true;
                                     for (int k = 0; k < 4 && !wall; k++) {
@@ -1388,6 +1466,13 @@ public final class VolcanoField {
                                     w.set(lx, y, lz, air);
                                     any = true;
                                 }
+                            }
+                        }
+                        int stair = r < l.radius() - 40 || r > l.radius() + PAST + 2 ? Integer.MIN_VALUE : plan.stair(rw[0], rw[1]);
+                        if (stair != Integer.MIN_VALUE && top(center, set, rw[0], rw[1], cx, cz, f.base()) - stair <= set.tunnels().height() + 2) {
+                            for (int y = stair; y <= stair + 24; y++) if (!w.get(lx, y, lz).isAir()) {
+                                w.set(lx, y, lz, air);
+                                any = true;
                             }
                         }
                         if (r > l.radius() - l.blend() || r <= l.lakeRadius()) continue;

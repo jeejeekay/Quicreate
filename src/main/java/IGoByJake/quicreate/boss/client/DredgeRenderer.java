@@ -49,7 +49,7 @@ public class DredgeRenderer extends EntityRenderer<Dredge> {
 
     @Override
     public void render(Dredge e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
-        if (!e.body.ready()) return;
+        if (!e.body.ready() || e.getHealth() <= 0) return;              // gone: or all of it would be there again for a blink, red
         Vec3 origin = e.getPosition(partial), centre = origin.add(0, 1, 0);
         int overlay = OverlayTexture.pack(OverlayTexture.u(0), OverlayTexture.v(e.hurtTime > 0));
         int shown = SerpentBody.SEGMENTS;                               // dying: it goes off from the tail
@@ -70,8 +70,10 @@ public class DredgeRenderer extends EntityRenderer<Dredge> {
         for (int i = 0; i < 3; i++) petals[i].xRot = petals[i].getInitialPose().xRot - jaw * 1.15F;
         for (int i = 0; i < 2; i++) fins[i].zRot = fins[i].getInitialPose().zRot + (i == 0 ? 1 : -1) * (jaw * 0.25F + Mth.sin(age * 0.2F) * 0.06F);
         head.getChild("head").zRot = drilling(e) ? age * 0.9F : e.doing("constrict") && e.stage() != Stage.RECOVER ? age * 0.65F : 0;
+        float pitch = Mth.lerp(partial, e.xRotO, e.getXRot());
+        if (e.doing("death") && e.stage() == Stage.RECOVER && e.stageTicks() < Dredge.FALLS) pitch = -Dredge.flip(e.stageTicks() + partial);       // right over itself: no pitch of an entity's can say that
         piece(e, head, HEAD, HEAD_GLOW, pose, buffers, centre.subtract(origin), centre,
-                Mth.rotLerp(partial, e.yRotO, e.getYRot()), Mth.lerp(partial, e.xRotO, e.getXRot()) * Mth.DEG_TO_RAD, 1.3F, overlay, 0.8F + 0.2F * Mth.sin(age * 0.5F));
+                Mth.rotLerp(partial, e.yRotO, e.getYRot()), pitch * Mth.DEG_TO_RAD, 1.3F, overlay, 0.8F + 0.2F * Mth.sin(age * 0.5F));
     }
 
     /** The petals close to a point and spin when it is going through something. */
@@ -88,6 +90,11 @@ public class DredgeRenderer extends EntityRenderer<Dredge> {
         if (e.beam() != Dredge.NO_BEAM) return e.beam() == Dredge.AIMING ? 0.45F : 0.8F + Mth.sin(age * 3) * 0.05F;
         float p = e.stageProgress(partial);
         if (e.doing("rise") && e.stage() == Stage.RECOVER) return p > 0.2F && p < 0.75F ? 1 + Mth.sin(age * 2.2F) * 0.08F : 0.2F;
+        if (e.doing("death") && e.stage() == Stage.RECOVER) {      // falls with it half shut, bites the ground, lies there, and opens wide to burn
+            float t = e.stageTicks() + partial - Dredge.FALLS;
+            return t < 0 ? Mth.lerp(1 + t / Dredge.FALLS, 0.9F, 0.35F) : t < 10 ? Mth.lerp(t / 10, 1.25F, 0.6F) : t < 24 ? Mth.lerp(Math.min(1, (t - 10) / 5), 0.6F, 0.2F)
+                    : t < 56 ? Math.min(1.2F, 0.2F + (t - 24) * 0.4F) + Mth.sin(age * 3) * 0.05F : Math.max(0.1F, 1.2F - (t - 56) * 0.18F);
+        }
         if (e.doing("overheat") || e.doing("death")) return 0.9F + Mth.sin(age * 2.2F) * 0.1F;
         if (e.doing("snap")) return e.stage() == Stage.WINDUP ? p * 1.1F : e.stage() == Stage.ACTIVE ? Math.max(0, 1.1F - p * 2.2F) : 0;
         if (e.doing("thrash")) return 0.35F + Mth.sin(age * 0.8F) * 0.3F;

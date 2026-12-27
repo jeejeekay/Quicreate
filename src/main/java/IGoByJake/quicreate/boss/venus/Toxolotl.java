@@ -343,6 +343,7 @@ public class Toxolotl extends Paired {
         }
         since++;
         if (shed > 0) shed--;
+        if (!loose() && asleep() && tickCount % 60 == 0) litter();
         if (loose()) {                                             // its arena is wherever it is
             showBar(false);
             if (tickCount % 10 == 0 && onGround() || home == null) home = blockPosition();
@@ -364,6 +365,28 @@ public class Toxolotl extends Paired {
             Critter.spawn(this, Critter.Kind.NEWT, at, forward().scale(-0.35).add(0, 0.25, 0));
             burst(new Mote(glow, 2, 14), at, 24, 0.5, 0.15);
             say(SoundEvents.SLIME_BLOCK_BREAK, 2F, 1.4F);
+        }
+    }
+
+    /** How many of its young are about in the caves round its pit while it sleeps, and how near to it and how far off they turn up. */
+    private static final int YOUNG = 5, NEAR = 26, OFF = 76;
+
+    /** Its young: where they run about, it is not far. The only ones there are; none come up anywhere else by themselves. */
+    private void litter() {
+        if (!(level() instanceof net.minecraft.server.level.ServerLevel l) || l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
+        Vec3 m = middle();
+        if (l.getNearestPlayer(m.x, m.y, m.z, 128, p -> !p.isSpectator()) == null) return;
+        if (l.getEntitiesOfClass(Toxolotl.class, new net.minecraft.world.phys.AABB(m, m).inflate(OFF + 20, 50, OFF + 20), t -> t.loose() && t.isAlive()).size() >= YOUNG) return;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < 24; i++) {
+            double a = random.nextDouble() * Math.PI * 2, off = NEAR + random.nextDouble() * (OFF - NEAR);
+            p.set(m.x + Math.cos(a) * off, m.y + random.nextInt(41) - 16, m.z + Math.sin(a) * off);
+            if (!l.isLoaded(p) || !l.getBlockState(p).isAir()) continue;
+            for (int k = 0; k < 16 && l.getBlockState(p.below()).isAir(); k++) p.move(0, -1, 0);
+            if (!l.getBlockState(p.below()).isFaceSturdy(l, p.below(), net.minecraft.core.Direction.UP) || l.canSeeSky(p) || l.getNearestPlayer(p.getX(), p.getY(), p.getZ(), 20, false) != null) continue;
+            if (!l.noCollision(Bosses.YOUNG_TOXOLOTL.get().getAABB(p.getX() + 0.5, p.getY(), p.getZ() + 0.5))) continue;
+            Bosses.YOUNG_TOXOLOTL.get().spawn(l, p, net.minecraft.world.entity.MobSpawnType.EVENT);
+            return;
         }
     }
 

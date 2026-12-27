@@ -30,6 +30,9 @@ public final class PlanetOres {
     public static final RegistryObject<Block> RADROCK_DIAMOND = xpBlock("radrock_diamond_ore", 3, 7);
     public static final RegistryObject<Block> RADROCK_GOLD = xpBlock("radrock_gold_ore", 0, 0);
 
+    /** The Cards mod's platinum in the Magnetic Caves' galena (Mercury); drops what that ore drops. */
+    public static final RegistryObject<Block> GALENA_PLATINUM = block("galena_platinum_ore", MapColor.COLOR_PURPLE);
+
     private PlanetOres() {
     }
 
@@ -52,6 +55,7 @@ public final class PlanetOres {
             if (e.getTabKey() != CreativeModeTabs.NATURAL_BLOCKS) return;
             e.accept(RADROCK_CALORITE.get());
             e.accept(GUANOSTONE_OSTRUM.get());
+            e.accept(GALENA_PLATINUM.get());
             e.accept(RADROCK_COAL.get());
             e.accept(RADROCK_DIAMOND.get());
             e.accept(RADROCK_GOLD.get());

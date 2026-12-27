@@ -65,6 +65,8 @@ public final class CaveContent {
             () -> new VolcanoField.FieldFeature(VolcanoSettings.CODEC));
     public static final RegistryObject<VolcanoField.CleanupFeature> VOLCANO_CLEANUP = FEATURES.register("volcano_cleanup",
             () -> new VolcanoField.CleanupFeature(net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
+    /** Veins of magma in the walls of caves (the Magnetic Caves under Mercury). */
+    public static final RegistryObject<MagmaStreaksFeature> MAGMA_STREAKS = FEATURES.register("magma_streaks", MagmaStreaksFeature::new);
     public static final RegistryObject<VolcanoHillFeature> VOLCANO_HILL = FEATURES.register("volcano_hill",
             () -> new VolcanoHillFeature(VolcanoHillFeature.Config.CODEC));
     /** Carved abyssal chasms on planets with no oceans (Glacio). */

@@ -25,12 +25,18 @@ public class OutsideArenaFilter extends PlacementFilter {
 
     @Override
     protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
-        if (!(context.getLevel() instanceof WorldGenRegion region)) return true;
-        StructureManager all = region.getLevel().structureManager().forWorldGenRegion(region);
         ChunkPos here = new ChunkPos(pos);
-        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) for (StructureStart s : all.startsForStructure(new ChunkPos(here.x + x, here.z + z), t -> t.type() == IGoByJake.quicreate.boss.Bosses.ARENA.get()))
-            for (StructurePiece p : s.getPieces()) if (p instanceof ArenaPiece a && a.near(pos, REACH)) return false;
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) for (ArenaPiece a : arenas(context.getLevel(), new ChunkPos(here.x + x, here.z + z))) if (a.near(pos, REACH)) return false;
         return true;
+    }
+
+    /** Every arena that reaches into this chunk, while it is being made. */
+    public static java.util.List<ArenaPiece> arenas(net.minecraft.world.level.LevelAccessor level, ChunkPos chunk) {
+        java.util.List<ArenaPiece> out = new java.util.ArrayList<>();
+        if (!(level instanceof WorldGenRegion region)) return out;
+        StructureManager all = region.getLevel().structureManager().forWorldGenRegion(region);
+        for (StructureStart s : all.startsForStructure(chunk, t -> t.type() == IGoByJake.quicreate.boss.Bosses.ARENA.get())) for (StructurePiece p : s.getPieces()) if (p instanceof ArenaPiece a) out.add(a);
+        return out;
     }
 
     @Override
