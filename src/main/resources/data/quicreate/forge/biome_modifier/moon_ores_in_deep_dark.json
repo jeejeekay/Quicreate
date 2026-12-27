@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": "minecraft:deep_dark",
+  "features": [
+    "quicreate:deep_moon_cheese_ore",
+    "quicreate:deep_moon_desh_ore",
+    "quicreate:deep_moon_ice_shard_ore",
+    "quicreate:deep_moon_iron_ore"
+  ],
+  "step": "underground_ores"
+}

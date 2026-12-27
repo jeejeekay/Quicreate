@@ -350,6 +350,29 @@ public class SculkRat extends Monster {
         if (p >= 1) boss.take(this);
     }
 
+    /** Which way it last went, and for how many ticks yet it sees to it that its body points there. */
+    private float heading;
+    private int turning;
+
+    /**
+     * Its body goes round to the way it really runs, leaps or slides, and all the way round, also when it has stopped again meanwhile. Left to
+     * itself it points where its legs last wanted to go, and in a leap or a bend that is not where it is going.
+     */
+    @Override
+    protected float tickHeadTurn(float to, float run) {
+        double x = getX() - xo, z = getZ() - zo;
+        boolean back = state() == CIRCLING && !onGround() && since < 20;       // off whoever it has bitten, with its eyes on them
+        if (x * x + z * z > 0.0012 && !back && state() != STARTLED) {
+            heading = (float) (Mth.atan2(z, x) * Mth.RAD_TO_DEG) - 90;
+            turning = 10;
+        }
+        if (turning <= 0) return super.tickHeadTurn(to, run);
+        turning--;
+        yBodyRot = Mth.approachDegrees(yBodyRot, heading, 26);
+        yHeadRot = Mth.rotateIfNecessary(yHeadRot, yBodyRot, 70);
+        return run;
+    }
+
     @Override
     public void tick() {
         super.tick();

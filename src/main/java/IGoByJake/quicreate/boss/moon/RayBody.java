@@ -28,7 +28,7 @@ public final class RayBody {
         /** How bright the light along each span is. */
         public final double[][] lit = new double[2][SPANS];
         /** Swept back; mouth; how bright the stars on its belly are; how much of it cannot be seen; its eyes. */
-        public double sweep, jaw, sky, gone, eyes = 1;
+        public double sweep, jaw, sky, gone, firm, eyes = 1;
         public final Vec3[] tail = new Vec3[TAIL];
 
         public void between(Frame a, Frame b, double t) {
@@ -43,6 +43,7 @@ public final class RayBody {
             jaw = Mth.lerp(t, a.jaw, b.jaw);
             sky = Mth.lerp(t, a.sky, b.sky);
             gone = Mth.lerp(t, a.gone, b.gone);
+            firm = Mth.lerp(t, a.firm, b.firm);
             eyes = Mth.lerp(t, a.eyes, b.eyes);
             for (int i = 0; i < TAIL; i++) tail[i] = a.tail[i].lerp(b.tail[i], t);
         }
@@ -53,7 +54,9 @@ public final class RayBody {
     private Vec3 was;
     private double yawed, climb, lean, beat;
     // what the move wants
-    private double sweep, jaw, sky, gone, eyes, flap, pace, slap, dip, snap;
+    /** This much of it is nothing but its stars, most of the time; it is all there only when it comes at somebody. */
+    private static final double STARS_ONLY = 0.88;
+    private double sweep, jaw, sky, gone, firm, eyes, flap, pace, slap, dip, snap;
     /** In degrees; not a number = as it flies. */
     private double bank, pitch;
     private boolean limp;
@@ -74,6 +77,7 @@ public final class RayBody {
         jaw = slap = dip = sweep = 0;
         sky = 0.45;
         gone = moon == NEW ? 0.75 : 0;
+        firm = 0;
         eyes = 1;
         flap = 15;
         pace = 0.15;
@@ -85,7 +89,10 @@ public final class RayBody {
             pace = 0.1;
             gone = Mth.clamp(0.55 + 0.75 * Math.sin(age * 0.021), 0, 1);
             sky = 0.6;
-        } else if (move.isEmpty()) gone = Math.max(0, 0.6 * Math.sin(age * 0.05));
+        } else if (move.isEmpty() || move.equals("swoop") || move.equals("hunt")) {
+            gone = STARS_ONLY + 0.03 * Math.sin(age * 0.05);
+            sky = 0.7;
+        }
         switch (move) {
             case "wake" -> {                                       // all of it at once, wings wide
                 flap = stage == 0 ? 8 : 30;
@@ -103,17 +110,19 @@ public final class RayBody {
             case "veil" -> {                                       // one of several, and none of them clearer than the next
                 flap = 26;
                 pace = 0.5;
-                gone = 0.6;
+                gone = STARS_ONLY;
                 sky = 0.9;
                 snap = 0.6;
             }
             case "hang" -> {
                 flap = 14;
                 pace = 0.17;
-                gone = 0.12 + 0.12 * Math.sin(age * 0.09);
-                sky = 0.5;
+                gone = STARS_ONLY + 0.03 * Math.sin(age * 0.09);
+                sky = 0.7;
             }
-            case "lit" -> {                                        // its turn: the stars in it blaze, and it draws its wings in
+            case "lit", "draw" -> {                                // its turn: the stars in it blaze, it draws its wings in, and then the rest of it is there as well
+                gone = move.equals("lit") ? STARS_ONLY : 0;
+                firm = move.equals("lit") ? 0 : 1;
                 flap = 20;
                 pace = 0.3;
                 sweep = 10;
@@ -123,6 +132,7 @@ public final class RayBody {
                 snap = 0.35;
             }
             case "dive" -> {
+                firm = 1;
                 sweep = 26;
                 flap = 3;
                 jaw = 0.9;
@@ -138,7 +148,7 @@ public final class RayBody {
             case "ring" -> {                                       // round and round, nose to tail
                 flap = 24;
                 pace = 0.34;
-                gone = 0.1;
+                gone = STARS_ONLY;
                 sky = 0.9;
                 sweep = 8;
             }
@@ -147,7 +157,7 @@ public final class RayBody {
                 flap = 26;
                 pace = 0.5;
                 jaw = stage == 1 ? 1 : 0;
-                gone = 0.3;
+                gone = STARS_ONLY;
             }
             case "buffet" -> {
                 slap = stage == 0 ? 58 * in : stage == 1 ? -44 : 0;
@@ -199,10 +209,10 @@ public final class RayBody {
         gone = Math.max(gone, by);
     }
 
-    /** How much of it is there to be seen: never all of it. */
+    /** How much of it is there to be seen: never all of it, but when it comes. */
     public float solid(float partial, double age) {
         double g = Mth.lerp(partial, before.gone, now.gone);
-        return (float) Mth.clamp((1 - g) * (0.56 + 0.14 * Math.sin((age + partial) * 0.07)), 0, 1);
+        return (float) Mth.clamp((1 - g) * Mth.lerp(Mth.lerp(partial, before.firm, now.firm), 0.56 + 0.14 * Math.sin((age + partial) * 0.07), 1), 0, 1);
     }
 
     /** One tick: c = where its middle is, yaw as the entity has it. */
@@ -223,7 +233,8 @@ public final class RayBody {
         now.sweep = Mth.lerp(q, now.sweep, sweep);
         now.jaw = Mth.lerp(fresh ? 1 : 0.3, now.jaw, jaw);
         now.sky = Mth.lerp(fresh ? 1 : 0.2, now.sky, sky);
-        now.gone = Mth.lerp(fresh ? 1 : 0.14, now.gone, gone);
+        now.gone = Mth.lerp(fresh ? 1 : firm > 0 ? 0.22 : 0.14, now.gone, gone);
+        now.firm = Mth.lerp(fresh ? 1 : 0.22, now.firm, firm);
         now.eyes = Mth.lerp(fresh ? 1 : 0.35, now.eyes, eyes);
         // which way it points: heading, nose up or down, and over to one side
         double a = Math.toRadians(yaw), e = Math.toRadians(toPitch);
@@ -321,7 +332,7 @@ public final class RayBody {
         Vec3 w = f.way, u = f.up, l = u.cross(w).normalize(), c = f.at;
         Vec3 h = c.add(w.scale(12 * PX));
         // first the stars: solid, and always on their way through it
-        double big = (0.55 + 0.6 * f.sky) * Math.sqrt(Math.max(0, there)), run = mirrored ? -1 : 1;
+        double big = (0.55 + 0.6 * f.sky) * Math.sqrt(Mth.clamp(there / (1 - STARS_ONLY - 0.03), 0, 1)), run = mirrored ? -1 : 1;
         if (big > 0.05) {
             for (int i = 0; i < 16; i++) {
                 double along = Mth.frac(rnd(i * 5 + 3) + run * age * 0.0045 * (0.7 + rnd(i))), tw = 0.7 + 0.45 * Math.sin(age * 0.14 + i * 2.3);

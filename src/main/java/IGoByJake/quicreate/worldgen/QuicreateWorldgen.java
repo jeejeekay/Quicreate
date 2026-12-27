@@ -34,6 +34,10 @@ public final class QuicreateWorldgen {
     /** {@code quicreate:wedge}: earthquake slabs pushed up at an angle, with overhanging tips (Mars). */
     public static final RegistryObject<WedgeFeature> WEDGE = FEATURES.register("wedge", () -> new WedgeFeature(WedgeConfiguration.CODEC));
 
+    public static final DeferredRegister<com.mojang.serialization.Codec<? extends net.minecraftforge.common.world.BiomeModifier>> BIOME_MODIFIERS = DeferredRegister.create(ForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, Quicreate.MODID);
+    /** {@code quicreate:no_rain}: no rain and no snow in these biomes (the caves under planets without air). */
+    public static final RegistryObject<com.mojang.serialization.Codec<NoRainModifier>> NO_RAIN = BIOME_MODIFIERS.register("no_rain", () -> NoRainModifier.CODEC);
+
     public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES = DeferredRegister.create(Registries.STRUCTURE_TYPE, Quicreate.MODID);
     public static final DeferredRegister<StructurePieceType> STRUCTURE_PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, Quicreate.MODID);
 
@@ -76,5 +80,6 @@ public final class QuicreateWorldgen {
         STRUCTURE_TYPES.register(modBus);
         STRUCTURE_PIECES.register(modBus);
         PLACEMENTS.register(modBus);
+        BIOME_MODIFIERS.register(modBus);
     }
 }

@@ -65,7 +65,7 @@ import java.util.Set;
 public class CrescentRay extends Quarry {
     /** What it does among its reflections, in their terms ({@link Mirage#POSES}); FADED = nothing to be seen of it; -1 = as its own move has it. */
     private static final EntityDataAccessor<Integer> AS = SynchedEntityData.defineId(CrescentRay.class, EntityDataSerializers.INT);
-    private static final int FADED = 5;
+    private static final int FADED = 6;
     private static final String YOUNG = "quicreate.young";
     /** From the bottom of its box to its middle. */
     private static final double MIDDLE = 0.8;
@@ -186,7 +186,7 @@ public class CrescentRay extends Quarry {
     protected void live(String move, int stage, double t, double n) {
         int as = as();
         if (as < 0) body.pose(move, stage, t, n, asleep(), RayBody.FULL, side(), tickCount);
-        else body.pose(as == FADED ? "fades" : Mirage.POSES[Math.min(as, 4)], 1, 20, 20, false, RayBody.FULL, 1, tickCount);
+        else body.pose(as == FADED ? "fades" : Mirage.POSES[Math.min(as, 5)], 1, 20, 20, false, RayBody.FULL, 1, tickCount);
         body.tick(centre(), getYRot());
         if (!level().isClientSide || body.now.gone > 0.6 || random.nextInt(2) == 0) return;
         Vec3 at = body.tip(random.nextInt(2));                      // light comes off the edge of its wings
@@ -280,10 +280,11 @@ public class CrescentRay extends Quarry {
 
     // ------------------------------------------------------------------ ticking
 
-    /** How high the ground is here. Under a roof, or beside a cliff, as high as where it all goes on. */
+    /** How high the ground is here. Under a roof, or over a pit, as high as where it all goes on; a hill in the open is flown over, not into. */
     private double land(double x, double z) {
         int h = level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
-        return asleep() || Math.abs(h - middle().y) < 5 ? h : middle().y;
+        double off = h - middle().y;
+        return asleep() || Math.abs(off) < 5 || off > 0 && off < 20 && level().canSeeSky(home.above(2)) ? h : middle().y;
     }
 
     /** All of it goes on round whoever it is after, wherever they go. */
@@ -430,7 +431,7 @@ public class CrescentRay extends Quarry {
             found();
             return amount * 1.5F;
         }
-        if (doing("hunt") && as() == Mirage.LIT && shot(source)) {
+        if (doing("hunt") && (as() == Mirage.LIT || as() == Mirage.DRAWS) && shot(source)) {
             burst(new Mote(0xC9FF6A, 3F, 10), body.now.at, 20, 0.5, 0.3);        // right between the eyes, before it set off
             say(SoundEvents.PHANTOM_HURT, 4F, 0.5F);
             endMove();
@@ -519,6 +520,9 @@ public class CrescentRay extends Quarry {
         /** Ticks since its turn came; less than 0 = not yet. */
         int clock = -1;
         boolean done, up;
+        /** Ticks until it is where they will be; and how high the ground is under it. */
+        int there = 9;
+        double low;
         Vec3 from = Vec3.ZERO, way = new Vec3(0, 0, 1);
         final Set<LivingEntity> hit = new HashSet<>();
 
@@ -555,8 +559,7 @@ public class CrescentRay extends Quarry {
      * down through where you will be and up again on the far side. A reflection hurts less and that is the end of it.
      */
     private abstract class Flock extends LairMove<CrescentRay> {
-        private static final double FAST = 1.15;
-        private static final int GOES = 22, SHOWN = 14;
+        private static final int SHOWN = 14;
         protected final List<Flier> all = new ArrayList<>();
         private int broken, were;
 
@@ -564,8 +567,13 @@ public class CrescentRay extends Quarry {
             super(CrescentRay.this, id, windup, 420, recover, rest);
         }
 
-        /** Do its reflections come back up when they have missed, as it does itself? */
-        protected boolean stays() {
+        /** How fast they come, in blocks a tick. */
+        protected double fast() {
+            return 1.15;
+        }
+
+        /** Is one that has missed as good as broken? */
+        protected boolean lessens() {
             return false;
         }
 
@@ -612,9 +620,11 @@ public class CrescentRay extends Quarry {
                 f.from = f.centre();
                 Vec3 d = boss.ahead(SHOWN + 5).subtract(f.from).multiply(1, 0, 1);
                 f.way = d.lengthSqr() < 0.1 ? boss.forward() : d.normalize();
+                f.there = (int) Math.max(9, d.length() / fast());
                 Vec3 a = new Vec3(f.from.x, boss.middle().y, f.from.z);
-                lane(a, a.add(f.way.scale(d.length() + 9)), 3.2, SHOWN, FAST);
+                lane(a, a.add(f.way.scale(d.length() + 9)), 3.2, SHOWN, fast());
             }
+            if (t == lit - 9) f.act(Mirage.DRAWS);                    // until now it was hardly more than its stars
             if (t < lit) {
                 f.puts(f.centre());
                 f.faces(t < lit - SHOWN ? boss.prey() : f.centre().add(f.way.scale(9)), 24);
@@ -625,22 +635,25 @@ public class CrescentRay extends Quarry {
                 f.act(Mirage.DIVES);
                 boss.level().playSound(null, BlockPos.containing(f.centre()), SoundEvents.PHANTOM_SWOOP, boss.getSoundSource(), 4F, f.image == null ? 0.5F : 0.8F);
             }
-            if (q >= GOES) {
+            if (q >= f.there + 13) {
                 f.done = true;
                 f.act(Mirage.HANGS);
                 if (f.image == null) boss.wind(f.way.scale(0.5));
-                else if (!stays()) {
+                else {                                               // it has missed, and that is the end of it
                     boss.images.remove(f.image);
                     f.image.shatters();
+                    if (lessens()) were--;
                 }
                 return false;
             }
-            Vec3 e = f.from.add(f.way.scale((q + 1) * FAST));
-            double low = land(e.x, e.z) + 1.35, down = Mth.clamp((q + 1) / 8.0, 0, 1), up = Mth.clamp((q - 13) / 9.0, 0, 1);
+            Vec3 e = f.from.add(f.way.scale((q + 1) * fast()));
+            double now = land(e.x, e.z), soon = land(e.x + f.way.x * 4, e.z + f.way.z * 4);
+            f.low = q == 0 ? now : f.low + Mth.clamp(Math.max(now, soon) - f.low, -0.5, 1.3);          // up a slope before it is in it
+            double low = f.low + 1.35, down = Mth.clamp((q + 1.0) / (f.there - 1), 0, 1), up = Mth.clamp((q - f.there - 4) / 9.0, 0, 1);
             f.puts(new Vec3(e.x, Mth.lerp(up * up, Mth.lerp(down * (2 - down), f.from.y, low), low + 6.5), e.z));
             f.faces(f.centre().add(f.way.scale(9)), 30);
             Vec3 nose = f.centre().add(f.way.scale(0.8));
-            for (LivingEntity p : boss.challengers()) if (p.getBoundingBox().distanceToSqr(shown(p, nose, f.way.scale(FAST))) < 1.9 * 1.9 && f.hit.add(p)) {
+            for (LivingEntity p : boss.challengers()) if (p.getBoundingBox().distanceToSqr(shown(p, nose, f.way.scale(fast()))) < 1.9 * 1.9 && f.hit.add(p)) {
                 if (guards(p, f.centre().subtract(f.way))) {
                     boss.level().playSound(null, p.blockPosition(), SoundEvents.SHIELD_BLOCK, boss.getSoundSource(), 4F, 0.7F);
                     boss.burst(ParticleTypes.CRIT, p.getEyePosition(), 24, 0.4, 0.4);
@@ -666,14 +679,14 @@ public class CrescentRay extends Quarry {
     }
 
     /** From wherever it is, and later on from two and from three sides at once: only one of them is real. */
-    private final Flock swoop = new Flock("swoop", 10, 8, 5) {
+    private final Flock swoop = new Flock("swoop", 14, 8, 5) {
         @Override
         public void windup(int t) {
             if (t == 0 && boss.shies()) {
                 boss.endMove();
                 return;
             }
-            boss.wing(over(boss.prey().add(boss.position().subtract(boss.prey()).multiply(1, 0, 1).normalize().scale(11)), FLIES), 0.5, 14, boss.prey());
+            boss.wing(over(boss.prey().add(boss.position().subtract(boss.prey()).multiply(1, 0, 1).normalize().scale(15)), FLIES), 0.7, 14, boss.prey());
         }
 
         @Override
@@ -705,7 +718,9 @@ public class CrescentRay extends Quarry {
     /** When it is gone, and when it stands there again among the others. */
     private static final int GONE = 12;
     /** How long they are mixed up at first, and how long once more when half of them have had their turn. */
-    private static final int WHIRLS = 46, AGAIN = 26;
+    private static final int WHIRLS = 50, AGAIN = 30;
+    /** How far from you they hang: far enough apart that there is a lot of sky between any two, and time to pick one. */
+    private static final double WIDE = 19;
 
     /**
      * It goes out like a light right over you, and there are four of it, five, six, all in the one place. Then they whirl apart, half of them
@@ -752,21 +767,26 @@ public class CrescentRay extends Quarry {
         }
 
         @Override
-        protected boolean stays() {
+        protected double fast() {
+            return 1.5;
+        }
+
+        @Override
+        protected boolean lessens() {
             return true;
         }
 
         private void turns() {
             mid = mid.lerp(boss.prey(), 0.1);
-            turned += 0.016 + 0.004 * boss.act();
+            turned += 0.009 + 0.002 * boss.act();
             boolean mixing = mixing();
             double q = mixing ? ++mixed / (double) mixes : 1, e = Gait.ease(q);
             for (int i = 0; i < all.size(); i++) {
                 Flier f = all.get(i);
                 if (f.image != null && (f.image.isRemoved() || f.image.act() == Mirage.FLUNG) || f.up && !f.done) continue;
                 double a = turned + Mth.lerp(e, was[i], slot[i]);
-                // out from the middle at first, and in through it and out again on the way
-                double r = !mixing ? 10 : first ? 10 * Math.min(1, q * 2.2) * (1 - 0.85 * Math.pow(Math.sin(Math.PI * Mth.clamp((q - 0.35) / 0.6, 0, 1)), 2)) : 10 * (1 - 0.85 * Math.pow(Math.sin(Math.PI * q), 2));
+                // out from the middle at first, and in through it and out again on the way; and then far apart
+                double r = !mixing ? WIDE : first ? WIDE * Math.min(1, q * 2.2) * (1 - 0.88 * Math.pow(Math.sin(Math.PI * Mth.clamp((q - 0.3) / 0.7, 0, 1)), 2)) : WIDE * (1 - 0.88 * Math.pow(Math.sin(Math.PI * q), 2));
                 Vec3 to = over(mid.add(Math.cos(a) * r, 0, Math.sin(a) * r), 7.6 + (mixing ? 1.2 : 0.5) * Math.sin(turned * 5 + i * 2 + q * 6)).add(0, MIDDLE, 0);
                 f.puts(f.done && !mixing ? f.centre().lerp(to, 0.2) : to);
                 f.faces(mixing ? to.add(Gait.forward(q * 900 + i * 70).scale(6)) : boss.prey(), mixing ? 60 : 18);
@@ -807,13 +827,13 @@ public class CrescentRay extends Quarry {
             if (!mixing()) next--;
             if (next <= 0 && !mixing()) {
                 order.removeIf(Flier::gone);
-                if (first && dived >= all.size() / 2 && order.size() > 1) {      // and once more, when all of them hang there again
-                    if (all.stream().anyMatch(f -> f.up && !f.gone())) return;
-                    first = false;
-                    mixes(AGAIN);
-                    return;
-                }
-                if (!order.isEmpty()) {
+                if (first && dived >= all.size() / 2 && order.size() > 1) {      // and once more, those that are left, when nobody is on the way down
+                    if (all.stream().noneMatch(f -> f.up && !f.gone())) {
+                        first = false;
+                        mixes(AGAIN);
+                        return;
+                    }
+                } else if (!order.isEmpty()) {
                     dived++;
                     order.remove(0).up = true;
                     next = lit() + 14 - 3 * boss.act();

@@ -186,8 +186,9 @@ public class Chakram extends Entity {
         discard();
     }
 
-    /** Anything that lives, or a part of it, and is not the thrower's own. */
+    /** Anything that lives, or a part of it, and is not the thrower's own; and a reflection of the ray, which does not. */
     private boolean may(Entity e) {
+        if (e instanceof IGoByJake.quicreate.boss.moon.Mirage) return !e.isRemoved();
         return root(e) instanceof LivingEntity l && owner != null && !l.isSpectator() && GroundSpike.foe(owner, l) && !(l instanceof Player p && !owner.canHarmPlayer(p));
     }
 

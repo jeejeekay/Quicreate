@@ -24,9 +24,9 @@ import javax.annotation.Nullable;
  * the stars in it run the wrong way, from its tail to its head, and it throws no shadow.
  */
 public class Mirage extends Entity {
-    /** What it is doing: hangs there; it is its turn, and it shows; it comes; it has been sent back and flies at another; it is being mixed up with the rest. */
-    public static final int HANGS = 0, LIT = 1, DIVES = 2, FLUNG = 3, VEILED = 4;
-    static final String[] POSES = {"hang", "lit", "dive", "flung", "veil"};
+    /** What it is doing: hangs there; it is its turn, and it shows; it comes; it has been sent back and flies at another; it is being mixed up with the rest; it is just about to come. */
+    public static final int HANGS = 0, LIT = 1, DIVES = 2, FLUNG = 3, VEILED = 4, DRAWS = 5;
+    static final String[] POSES = {"hang", "lit", "dive", "flung", "veil", "draw"};
     private static final double MIDDLE = 0.8;
     private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(Mirage.class, EntityDataSerializers.INT);
     public final RayBody body = new RayBody();
@@ -104,12 +104,12 @@ public class Mirage extends Entity {
         super.tick();
         since++;
         if (level().isClientSide) {
-            body.pose(POSES[Math.min(act(), 4)], 1, Math.min(since, 20), 20, false, RayBody.FULL, 1, tickCount);
+            body.pose(POSES[Math.min(act(), 5)], 1, Math.min(since, 20), 20, false, RayBody.FULL, 1, tickCount);
             if (tickCount < 12) body.fades(1 - tickCount / 12.0);
             body.tick(centre(), getYRot());
             return;
         }
-        body.pose(POSES[Math.min(act(), 4)], 1, Math.min(since, 20), 20, false, RayBody.FULL, 1, tickCount);
+        body.pose(POSES[Math.min(act(), 5)], 1, Math.min(since, 20), 20, false, RayBody.FULL, 1, tickCount);
         body.tick(centre(), getYRot());
         if (owner == null || owner.isRemoved() || owner.asleep() || owner.isDeadOrDying()) {
             discard();

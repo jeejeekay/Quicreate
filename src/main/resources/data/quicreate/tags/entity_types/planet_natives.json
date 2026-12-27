@@ -6,6 +6,10 @@
       "required": false
     },
     {
+      "id": "minecraft:phantom",
+      "required": false
+    },
+    {
       "id": "minecraft:sniffer",
       "required": false
     },
