@@ -422,13 +422,26 @@ public final class VolcanoField {
         var l = set.layout();
         boolean skin = r > l.rimRadius() && top - y < 2;
         if (!skin && s.calorite() > 0 && unit(hash(salt + 87, ((long) Mth.floor(x) >> 1) * 73856093L ^ (Mth.floor(z) >> 1), y >> 1)) < s.calorite()) return 3;
-        if (!floor && s.magmaWidth() > 0
-                && Math.abs(fbm(salt + 71, (x + y * 0.45) / s.magmaScale(), (z - y * 0.55) / s.magmaScale()) + 0.06 * fbm(salt + 72, (x + y) / 2.3, (z - y) / 2.3))
-                < s.magmaWidth() * (1 + 1.3 * fbm(salt + 73, (x - y) / 11, (z + y) / 11))) return 2;                // frayed, wider here and thinner there, and broken off in places
+        if (!floor && s.magmaWidth() > 0 && magma(salt, s.magmaScale(), s.magmaWidth(), x, y, z)) return 2;
         if (r <= l.rimRadius() && top - y < s.lining() + 1.5 * fbm(salt + 29, x / 7 + y * 0.1, z / 7)) return 1;
         if (skin) return 0;
         double th = 0.9 - 2.2 * s.spireShare();
         return fbm(salt + 31, (x + y * 0.6) / s.spireScale(), (z + y * 0.8) / s.spireScale()) > th ? 1 : 0;
+    }
+
+    /**
+     * A vein of magma: a line that wanders, swells into patches, runs thin, breaks off and goes on, with holes in it and
+     * a few loose blocks beside it. About as much magma in all as an even line of this width, so the tunnels stay lit.
+     */
+    private static boolean magma(int salt, double scale, double width, double x, int y, double z) {
+        double ax = x + y * 0.45 + 5 * fbm(salt + 74, (x - y * 0.5) / 9, (z + y * 0.5) / 9);
+        double az = z - y * 0.55 + 5 * fbm(salt + 75, (x + y * 0.5) / 9, (z - y * 0.5) / 9);
+        double line = fbm(salt + 71, ax / scale, az / scale);
+        if (Math.abs(line) > width * 5.7 + 0.1) return false;                // too far from any
+        double off = Math.abs(line + 0.1 * fbm(salt + 72, (x + y) / 2.3, (z - y) / 2.3));
+        double wide = width * (1.1 + 1.9 * fbm(salt + 73, (x - y) / 10, (z + y) / 10));
+        double roll = unit(hash(salt + 76, Mth.floor(x) * 73856093L ^ Mth.floor(z) * 19349663L, y));
+        return off < wide ? roll < 0.9 : wide > width * 0.4 && off < wide + width * 2.7 && roll < 0.04;
     }
 
     // ---- the tunnels -----------------------------------------------------------------------------------------

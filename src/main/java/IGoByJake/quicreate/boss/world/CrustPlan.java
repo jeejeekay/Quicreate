@@ -58,10 +58,8 @@ public final class CrustPlan {
         if (r <= RADIUS) {
             if (y <= LAVA_TOP) return Blocks.LAVA.defaultBlockState();
             if (y == -1) {
-                // lines where the heat shows through: they fray and wander, swell here, run out there, and leave single blocks beside them
-                double vein = Math.abs(wave(x * 1.7, z * 1.7) + 0.12 * wave(x * 3.1 + 7, z * 2.9 - 3)), wide = 0.15 + 0.055 * wave(x * 0.8 - 11, z * 0.9 + 5);
-                int roll = roll(x, 7, z);
-                return (vein < wide ? roll < 95 : vein < wide + 0.22 && roll < 6) ? Blocks.MAGMA_BLOCK.defaultBlockState() : rock(x, y, z);
+                double vein = Math.abs(wave(x * 1.7, z * 1.7));            // thin lines where the heat shows through
+                return vein < 0.09 ? Blocks.MAGMA_BLOCK.defaultBlockState() : rock(x, y, z);
             }
             for (int[] p : PILLARS) {
                 int d = Math.abs(x - p[0]) + Math.abs(z - p[1]);
@@ -73,7 +71,7 @@ public final class CrustPlan {
         if (y < 0) return rock(x, y, z);
         double c = Math.cos(open), s = Math.sin(open);
         boolean gap = x * c + z * s > 0 && Math.abs(-x * s + z * c) <= 2.5;
-        double top = 1.2 + wave(x, z) * 0.6 + 0.45 * wave(x * 3.1 + 2, z * 3.3 - 6) - Math.max(0, r - RADIUS - 2) * 0.7;
+        double top = 1.2 + wave(x, z) * 0.6 - Math.max(0, r - RADIUS - 2) * 0.7;
         return !gap && y < top ? Blocks.BASALT.defaultBlockState() : Blocks.AIR.defaultBlockState();
     }
 
