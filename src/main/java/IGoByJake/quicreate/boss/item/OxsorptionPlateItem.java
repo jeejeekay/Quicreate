@@ -21,7 +21,7 @@ import net.minecraft.world.level.Level;
 public class OxsorptionPlateItem extends GasTankItem {
     /** What it holds to begin with, and how much it gives a tick, in millibuckets. */
     private static final long HOLDS = 1000, GIVES = 10;
-    /** It takes in a millibucket a tick, so many at a time: every change is a message to the wearer. */
+    /** It takes in one millibucket every so many ticks. */
     private static final int EVERY = 5;
     private static final String MORE = "MoreOxygen";
 
@@ -51,7 +51,7 @@ public class OxsorptionPlateItem extends GasTankItem {
         if (level.isClientSide || who.tickCount % EVERY != 0 || who.isUnderWater() || !OxygenApi.API.hasOxygen(who)) return;
         // through the one tank this stack keeps, the one its use drains and its bar shows: a second one beside it would be forgotten
         var tank = FluidContainer.of(new ItemStackHolder(stack));
-        if (tank != null) tank.insertFluid(FluidHolder.ofMillibuckets(ModFluids.OXYGEN.get(), EVERY), false);
+        if (tank != null) tank.insertFluid(FluidHolder.ofMillibuckets(ModFluids.OXYGEN.get(), 1), false);
     }
 
     /** Not at every breath. */
