@@ -12,7 +12,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -29,7 +28,7 @@ import java.util.List;
 /**
  * The Moon Chakram, made of two edges of the Moonshear's jaws with its little moon between them. Thrown, it is {@link Chakram}.
  * It never leaves the slot it was thrown from: the stack only says that it is out, until it is back or that has taken too long,
- * so it cannot be lost.
+ * so it cannot be lost. It does not wear out and takes no enchantments: what it can do is what it does.
  */
 public class ChakramItem extends Item {
     /** In the stack while it is out: until when at the latest, and which one it is. */
@@ -41,7 +40,7 @@ public class ChakramItem extends Item {
             Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", -2.2, AttributeModifier.Operation.ADDITION));
 
     public ChakramItem() {
-        super(new Item.Properties().durability(2400).rarity(Rarity.EPIC).fireResistant());
+        super(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     }
 
     @Override
@@ -63,7 +62,6 @@ public class ChakramItem extends Item {
             Chakram thrown = Chakram.fly(player);
             stack.getOrCreateTag().putLong(OUT, level.getGameTime() + AWAY);
             stack.getOrCreateTag().putInt(WHICH, thrown.getId());
-            stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
         }
         player.awardStat(Stats.ITEM_USED.get(this));
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
@@ -89,19 +87,23 @@ public class ChakramItem extends Item {
     }
 
     @Override
-    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity by) {
-        stack.hurtAndBreak(1, by, e -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
-        return true;
+    public boolean isEnchantable(ItemStack stack) {
+        return false;
+    }
+
+    @Override
+    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
+        return false;
+    }
+
+    @Override
+    public boolean canApplyAtEnchantingTable(ItemStack stack, net.minecraft.world.item.enchantment.Enchantment enchantment) {
+        return false;
     }
 
     @Override
     public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
         return slot == EquipmentSlot.MAINHAND && !out(stack) ? inHand : super.getAttributeModifiers(slot, stack);
-    }
-
-    @Override
-    public boolean isValidRepairItem(ItemStack stack, ItemStack with) {
-        return with.is(IGoByJake.quicreate.boss.Bosses.SHEAR_EDGE.get());
     }
 
     @Override
