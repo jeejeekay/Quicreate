@@ -966,7 +966,7 @@ final class DredgeMoves {
             cut = down == null ? boss.middle() : down.cut();
             Vec3 in = boss.middle().subtract(cut).multiply(1, 0, 1);
             way = in.length() < 2.5 ? new Vec3(0, 0, 1) : in.normalize();                     // toward the middle: there it lies, and there what it leaves lies
-            lies = boss.at(cut.add(way.scale(Mth.clamp(in.length(), 6, 11))), 4.2);
+            lies = boss.at(cut.add(way.scale(Mth.clamp(in.length(), 7, 11))), 5.4);
             boss.roar();
         }
 

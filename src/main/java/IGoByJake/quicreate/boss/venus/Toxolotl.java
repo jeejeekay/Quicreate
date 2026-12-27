@@ -466,7 +466,7 @@ public class Toxolotl extends Paired {
 
     @Override
     protected List<BossPhase<?>> createPhases() {
-        breakers("tail");
+        breakers("tail", "flail");
         leads("swat", "slip", "snap");
         leads("slip", "tail", "snap");
         leads("snap", "tail");
@@ -651,7 +651,7 @@ public class Toxolotl extends Paired {
 
     /**
      * In at you, stops there, winds itself up with its tail drawn round to one side; and then all of it goes round once, the tail out behind it like
-     * a flail. And once more, the other way about. It hits where its tail is seen, and nowhere else: be well off, or over it when it comes by.
+     * a flail. And once more, the other way about. It hits where its tail is seen, which is a moment after it was there, and nowhere else: be well off, or over it when it comes by.
      *
      * Where it looks does not change meanwhile: how far round it is comes from the clock ({@link NewtBody#spins}), the same for whoever sees it.
      */
@@ -660,6 +660,8 @@ public class Toxolotl extends Paired {
         private static final int SHOWN = 17, COMES = 13;
         private final boolean again;
         private final java.util.Set<LivingEntity> hit = new java.util.HashSet<>();
+        /** Its tail in the last few ticks, the oldest first. */
+        private final List<Vec3[]> was = new java.util.ArrayList<>();
 
         Flail(String id, boolean again) {
             super(Toxolotl.this, id, again ? SHOWN : COMES + SHOWN, NewtBody.SPINS, again ? 6 : 4, again ? 6 : 0);
@@ -670,6 +672,7 @@ public class Toxolotl extends Paired {
         public void start() {
             super.start();
             hit.clear();
+            was.clear();
             boss.side(again ? -boss.side() : boss.gap(prey()) > 0 ? 1 : -1);
         }
 
@@ -690,9 +693,12 @@ public class Toxolotl extends Paired {
         public void active(int t) {
             boss.dash(Vec3.ZERO);
             if (t % 6 == 1) boss.say(SoundEvents.PLAYER_ATTACK_SWEEP, 3F, 0.6F);
+            was.add(boss.body.now.tail.clone());
+            if (was.size() > 3) was.remove(0);
             Vec3[] bones = boss.body.now.tail;
             boss.burst(net.minecraft.core.particles.ParticleTypes.ITEM_SLIME, bones[bones.length - 1], 5, 0.3, 0.15);
-            for (LivingEntity e : boss.challengers()) if (!hit.contains(e)) for (int i = 1; i < bones.length; i++) {
+            for (LivingEntity e : boss.challengers()) if (!hit.contains(e)) for (int k = 0; k < Math.max(1, was.size() - 1) && !hit.contains(e); k++) for (int i = 1; i < bones.length; i++) {
+                bones = was.get(k);
                 if (!e.getBoundingBox().inflate(0.55 * size()).clip(bones[i - 1], bones[i]).isPresent() && !e.getBoundingBox().inflate(0.55 * size()).contains(bones[i])) continue;
                 hit.add(e);
                 Vec3 d = e.position().subtract(boss.position()).multiply(1, 0, 1), out = d.lengthSqr() < 0.01 ? boss.forward() : d.normalize(), on = new Vec3(-out.z, 0, out.x).scale(boss.side());

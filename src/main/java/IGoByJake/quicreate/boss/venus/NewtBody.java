@@ -14,7 +14,7 @@ public final class NewtBody {
 
     /** The flail: how many ticks it takes to go round, and how far out from its shoulders its tail reaches then, whole. */
     public static final int SPINS = 18;
-    public static final double FLAIL = 7;
+    public static final double FLAIL = 6.7;
 
     /** How many degrees round it is, so long after it began: quick off the mark, and all of it done a little before the end. */
     public static double spins(double t) {
@@ -68,7 +68,7 @@ public final class NewtBody {
                 }
             }
             case "tail" -> {                                        // wound up like a spring, its tail drawn round to one side; and then that is out behind it, for the whole of it is going round
-                double wound = stage == 0 ? Gait.ease((p - 0.3) / 0.6) : 0;
+                double wound = stage == 0 ? n < 20 ? Gait.ease(p / 0.6) : Gait.ease((p - 0.3) / 0.6) : 0;
                 c.swing = side * (stage == 0 ? 46 * wound : 0);
                 c.lash = side * (stage == 0 ? 5 * wound : stage == 1 ? -1.2 : 0);
                 c.hind = 1 + 0.3 * in;
