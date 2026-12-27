@@ -17,7 +17,7 @@ import IGoByJake.quicreate.boss.mars.DireMole;
 import IGoByJake.quicreate.boss.venus.Toxolotl;
 import IGoByJake.quicreate.boss.mercury.Ram;
 import IGoByJake.quicreate.boss.moon.CrescentRay;
-import IGoByJake.quicreate.boss.moon.Moonshear;
+import IGoByJake.quicreate.boss.moon.Cratershear;
 import IGoByJake.quicreate.boss.earth.Driftback;
 import IGoByJake.quicreate.boss.earth.Wreckhermit;
 import IGoByJake.quicreate.boss.rat.RatKing;
@@ -131,7 +131,7 @@ public final class Bosses {
     /** The same thing, half the size, loose in the caves of Venus. */
     public static final RegistryObject<EntityType<Toxolotl>> YOUNG_TOXOLOTL = ENTITIES.register("young_toxolotl", () -> EntityType.Builder.<Toxolotl>of(Toxolotl::new, MobCategory.MONSTER).sized(1.6F, 1.0F).clientTrackingRange(8).updateInterval(1).fireImmune().build("young_toxolotl"));
     public static final RegistryObject<EntityType<Ram>> FERROX_AZUR = boss("ferrox_azur", Ram::new, 1.0F, 1.4F);
-    public static final RegistryObject<EntityType<Moonshear>> MOONSHEAR = boss("moonshear", Moonshear::new, 1.8F, 2.0F);
+    public static final RegistryObject<EntityType<Cratershear>> CRATERSHEAR = boss("cratershear", Cratershear::new, 1.8F, 2.0F);
     public static final RegistryObject<EntityType<CrescentRay>> CRESCENT_RAY = boss("crescent_ray", CrescentRay::new, 2.4F, 1.6F);
     /** A reflection of that. */
     public static final RegistryObject<EntityType<IGoByJake.quicreate.boss.moon.Mirage>> MIRAGE = thing("crescent_reflection", IGoByJake.quicreate.boss.moon.Mirage::new, 3.0F, 1.5F, 1);
@@ -150,7 +150,7 @@ public final class Bosses {
     public static final RegistryObject<Item> TOXOLOTL_EGG = egg("toxolotl", TOXOLOTL, 0x17241D, 0x9CFF3A);
     public static final RegistryObject<Item> YOUNG_TOXOLOTL_EGG = egg("young_toxolotl", YOUNG_TOXOLOTL, 0x21332A, 0xC2FF78);
     public static final RegistryObject<Item> FERROX_AZUR_EGG = egg("ferrox_azur", FERROX_AZUR, 0x6E2026, 0x1C387A);
-    public static final RegistryObject<Item> MOONSHEAR_EGG = egg("moonshear", MOONSHEAR, 0xD9D6EC, 0xE05CC8);
+    public static final RegistryObject<Item> CRATERSHEAR_EGG = egg("cratershear", CRATERSHEAR, 0xD9D6EC, 0xE05CC8);
     public static final RegistryObject<Item> CRESCENT_RAY_EGG = egg("crescent_ray", CRESCENT_RAY, 0x232A4E, 0xEAF2FF);
     public static final RegistryObject<Item> DRIFTBACK_EGG = egg("driftback", DRIFTBACK, 0x3E4446, 0xD0C9B0);
     public static final RegistryObject<Item> WRECKHERMIT_EGG = egg("wreckhermit", WRECKHERMIT, 0x54202A, 0x657A96);
@@ -166,7 +166,7 @@ public final class Bosses {
     public static final RegistryObject<Item> STREAMER_GILL = ITEMS.register("streamer_gill", IGoByJake.quicreate.boss.trinket.TrinketItem::make);
     public static final RegistryObject<Item> POLE_RING = ITEMS.register("pole_ring", IGoByJake.quicreate.boss.trinket.TrinketItem::make);
 
-    /** One edge of the Moonshear's jaws. Two of them and a little moon make the chakram. */
+    /** One edge of the Cratershear's jaws. Two of them and a little moon make the chakram. */
     public static final RegistryObject<Item> SHEAR_EDGE = ITEMS.register("shear_edge", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE).fireResistant()));
     public static final RegistryObject<Item> MOON_CHAKRAM = ITEMS.register("moon_chakram", IGoByJake.quicreate.boss.item.ChakramItem::new);
     public static final RegistryObject<EntityType<IGoByJake.quicreate.boss.entity.Chakram>> CHAKRAM = thing("moon_chakram", IGoByJake.quicreate.boss.entity.Chakram::new, 0.9F, 0.4F, 1);
@@ -223,7 +223,7 @@ public final class Bosses {
         event.put(TOXOLOTL.get(), Toxolotl.attributes().build());
         event.put(YOUNG_TOXOLOTL.get(), Toxolotl.looseAttributes().build());
         event.put(FERROX_AZUR.get(), Ram.attributes().build());
-        event.put(MOONSHEAR.get(), Moonshear.attributes().build());
+        event.put(CRATERSHEAR.get(), Cratershear.attributes().build());
         event.put(CRESCENT_RAY.get(), CrescentRay.attributes().build());
         event.put(DRIFTBACK.get(), Driftback.attributes().build());
         event.put(WRECKHERMIT.get(), Wreckhermit.attributes().build());

@@ -106,7 +106,7 @@ save(grid([
     '.odo...ocdo...oo',
     '..o.....oo......'], NOSE), 'star_nose')
 
-# ---------------------------------------------------------------- the Moonshear: an edge of its jaws, and what is made of two
+# ---------------------------------------------------------------- the Cratershear: an edge of its jaws, and what is made of two
 
 SHEAR = {'o': 0x2B2740, 'a': 0x6E6A8C, 'b': 0xA9A5C4, 'c': 0xD9D6EC, 'd': 0xF7F5FF, 'p': 0xE7B8E0, 'x': 0x2E8FA0, 'y': 0x57D6DE, 'z': 0xB8FBFF, 'w': 0xFFFFFF, 'h': 0x17616E}
 save(grid([

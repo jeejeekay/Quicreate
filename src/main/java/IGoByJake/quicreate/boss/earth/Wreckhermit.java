@@ -1061,7 +1061,7 @@ public class Wreckhermit extends Quarry {
                 Vec3 p = out(i);
                 for (int k = 0; k < 7; k++) {
                     double a = t * 0.5 + k * Math.PI * 2 / 7;
-                    boss.burst(new Mote(k % 2 == 0 ? 0xFFF3B0 : glow, 3F, 5, Mote.EMBER), p.add(Math.cos(a) * WIDE, 0, Math.sin(a) * WIDE), 1, 0.05, 0.01);
+                    boss.burst(new Mote(k % 2 == 0 ? 0xFFF3B0 : glow, 2.4F, 6, Mote.EXACT), p.add(Math.cos(a) * WIDE, 0, Math.sin(a) * WIDE), 1, 0.05, 0.01);
                 }
                 if (t % 3 == 0) boss.burst(ParticleTypes.CLOUD, p, 1, 0.6, 0.02);
                 if (t > 0 && t % 10 == 0) hit(at(p.add(0, 0.8, 0), WIDE), 7, 0.4, 0.3);

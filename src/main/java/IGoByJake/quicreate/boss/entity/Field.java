@@ -181,6 +181,10 @@ public class Field extends Entity {
         return entityData.get(STUFF) == BREAKS;
     }
 
+    public boolean by(Entity who) {
+        return owner == who;
+    }
+
     public Field follows(Entity who) {
         follows = who;
         return this;

@@ -46,7 +46,7 @@ public final class ClientSetup {
         lair("toxolotl", Bosses.TOXOLOTL, ToxolotlGeometry::create, 1.4);
         lair("toxolotl", Bosses.YOUNG_TOXOLOTL, ToxolotlGeometry::create, 0.9);
         lair("ferrox_azur", Bosses.FERROX_AZUR, FerroxAzurGeometry::create, 1.0);
-        lair("moonshear", Bosses.MOONSHEAR, MoonshearGeometry::create, 0.0);
+        lair("cratershear", Bosses.CRATERSHEAR, CratershearGeometry::create, 0.0);
         lair("crescent_ray", Bosses.CRESCENT_RAY, CrescentRayGeometry::create, 2.4);
         lair("driftback", Bosses.DRIFTBACK, DriftbackGeometry::create, 0.0);
         lair("wreckhermit", Bosses.WRECKHERMIT, WreckhermitGeometry::create, 2.0);

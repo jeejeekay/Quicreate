@@ -26,7 +26,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * The Moon Chakram, made of two edges of the Moonshear's jaws with its little moon between them. Thrown, it is {@link Chakram}.
+ * The Moon Chakram, made of two edges of the Cratershear's jaws with its little moon between them. Thrown, it is {@link Chakram}.
  * It never leaves the slot it was thrown from: the stack only says that it is out, until it is back or that has taken too long,
  * so it cannot be lost. It does not wear out and takes no enchantments: what it can do is what it does.
  */

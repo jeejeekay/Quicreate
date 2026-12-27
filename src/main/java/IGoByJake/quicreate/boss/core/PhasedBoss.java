@@ -42,6 +42,8 @@ public abstract class PhasedBoss extends Monster {
     private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(PhasedBoss.class, EntityDataSerializers.INT);
     /** serial << 12 | stage << 8 | move index + 1; the serial makes the same move twice in a row look new. */
     private static final EntityDataAccessor<Integer> MOVE = SynchedEntityData.defineId(PhasedBoss.class, EntityDataSerializers.INT);
+    /** How far into the stage the server is: see {@link #AHEAD}. */
+    private static final EntityDataAccessor<Integer> CLOCK = SynchedEntityData.defineId(PhasedBoss.class, EntityDataSerializers.INT);
 
     private List<BossPhase<?>> phases;
     private List<BossMove<?>> moves;
@@ -203,12 +205,38 @@ public abstract class PhasedBoss extends Monster {
     /** Client: how far through the current stage it is, 0 to 1. */
     public final float stageProgress(float partial) {
         BossMove<?> m = move();
-        return m == null ? 0 : Mth.clamp((tickCount - seenAt + partial) / Math.max(1, m.length(stage())), 0, 1);
+        return m == null ? 0 : Mth.clamp(Math.min(tickCount - seenAt + partial, latest()) / Math.max(1, m.length(stage())), 0, 1);
     }
 
     /** Ticks into the current stage, on either side. */
     public final int stageTicks() {
-        return level().isClientSide ? tickCount - seenAt : Math.max(0, stageTick - 1);
+        return level().isClientSide ? Math.min(tickCount - seenAt, latest()) : Math.max(0, stageTick - 1);
+    }
+
+    /**
+     * A client is told when a stage begins, and counts on by itself. When the server is held up for a moment it must not run ahead: it would
+     * show a blow that has not been dealt yet, from where the boss no longer is by the time it is dealt. So it is told the time every other
+     * tick, goes no further than this many ticks past what it has heard, and puts its own count right if that is off.
+     */
+    private static final int AHEAD = 3;
+    /** Off only in a check, to see what it is good for. */
+    private static boolean keepsTime = true;
+    private int heard;
+
+    private void tellsTime() {
+        if (move != null && stageTick % 2 == 1) entityData.set(CLOCK, (serial & 0x3FF) << 20 | stage.ordinal() << 18 | Math.max(0, stageTick - 1) & 0x3FFFF);
+    }
+
+    private int latest() {
+        return keepsTime ? heard + AHEAD : Integer.MAX_VALUE;
+    }
+
+    private void hearsTime() {
+        if (!keepsTime) return;
+        int c = entityData.get(CLOCK), m = entityData.get(MOVE), t = c & 0x3FFFF, mine = tickCount - seenAt;
+        if ((c >> 20 & 0x3FF) != (m >> 12 & 0x3FF) || (c >> 18 & 3) != (m >> 8 & 3)) return;           // of a stage that is over
+        heard = t;
+        if (mine < t - 1 || mine > t + 2) seenAt = tickCount - t;
     }
 
     /** The scene it dies in. Once that has begun nothing else does, whatever was still under way. */
@@ -311,7 +339,10 @@ public abstract class PhasedBoss extends Monster {
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (MOVE.equals(key)) seenAt = tickCount;
+        if (MOVE.equals(key)) {
+            seenAt = tickCount;
+            heard = 0;
+        } else if (CLOCK.equals(key) && level().isClientSide) hearsTime();
     }
 
     /** Jumps to a phase (also used by /quicreate phase). */
@@ -327,7 +358,9 @@ public abstract class PhasedBoss extends Monster {
     @Override
     protected void customServerAiStep() {
         think();
-        if (!isRemoved()) settleTurn();
+        if (isRemoved()) return;
+        settleTurn();
+        tellsTime();
     }
 
     private void think() {
@@ -1010,6 +1043,7 @@ public abstract class PhasedBoss extends Monster {
         super.defineSynchedData();
         entityData.define(PHASE, 0);
         entityData.define(MOVE, 0);
+        entityData.define(CLOCK, 0);
     }
 
     @Override

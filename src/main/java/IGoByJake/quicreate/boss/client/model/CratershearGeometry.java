@@ -4,8 +4,8 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
 /** Written by tools/make_models.py; change the model there, not here. */
-public final class MoonshearGeometry {
-    private MoonshearGeometry() {}
+public final class CratershearGeometry {
+    private CratershearGeometry() {}
 
     public static LayerDefinition create() {
         MeshDefinition mesh = new MeshDefinition();

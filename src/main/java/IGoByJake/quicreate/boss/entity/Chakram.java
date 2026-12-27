@@ -58,6 +58,7 @@ public class Chakram extends Entity {
     public static Chakram fly(Player owner) {
         Chakram c = Bosses.CHAKRAM.get().create(owner.level());
         c.owner = owner;
+        c.entityData.set(WHOSE, owner.getId());
         c.way = owner.getLookAngle().scale(SPEED);
         Vec3 at = owner.getEyePosition().add(0, -0.25, 0);
         c.setPos(at.x, at.y - c.getBbHeight() / 2, at.z);
@@ -86,7 +87,7 @@ public class Chakram extends Entity {
         super.tick();
         if (level().isClientSide) {
             Vec3 v = getDeltaMovement(), m = middle();
-            if (moon()) winds(m, v);
+            if (moon()) trails(m, v);
             else level().addParticle(new Mote(0xD6F6FF, 1.5F, 6, Mote.EXACT), true, m.x, m.y, m.z, 0, 0, 0);
             return;
         }
@@ -98,17 +99,25 @@ public class Chakram extends Entity {
         else back();
     }
 
-    /** Two threads of small squares wound round its way: whoever has thrown it looks along that way, and sees it in the middle of them. */
-    private void winds(Vec3 m, Vec3 v) {
-        if (tickCount < 3 || v.lengthSqr() < 0.01) return;
-        Vec3 f = v.normalize(), l = new Vec3(f.z, 0, -f.x);
-        l = l.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : l.normalize();
-        Vec3 u = f.cross(l);
-        for (int i = 0; i < 10; i++) {
-            double t = tickCount - i / 10.0, a = t * 0.9 + i % 2 * Math.PI;
-            Vec3 p = m.subtract(v.scale(i / 10.0)).add(l.scale(Math.cos(a) * 0.75)).add(u.scale(Math.sin(a) * 0.75));
-            level().addParticle(new Mote(rainbow(t * 2.6), 1.25F, 10, Mote.EXACT), true, p.x, p.y, p.z, 0, 0, 0);
+    /** The same as behind the Cratershear's own little moon; as big as this one is just there. */
+    private void trails(Vec3 m, Vec3 v) {
+        for (int i = 0; i < 3; i++) {
+            Vec3 p = m.subtract(v.scale(i / 3.0));
+            double big = grown(p);
+            if (big > 0.2) level().addParticle(new Mote(rainbow(tickCount - i / 3.0), (float) (2.4 * big), 14, Mote.EXACT), true, p.x, p.y, p.z, 0, 0, 0);
         }
+    }
+
+    private static final EntityDataAccessor<Integer> WHOSE = SynchedEntityData.defineId(Chakram.class, EntityDataSerializers.INT);
+    /** How near to the thrower's eyes the little moon is next to nothing, and from how far on it is all there, in blocks. */
+    private static final double TINY = 2, WHOLE = 13;
+
+    /** How big the little moon is here: small by whoever threw it, so that it is not in their eyes, not when it comes back past them off a floor either. */
+    private double grown(Vec3 at) {
+        Entity who = level().getEntity(entityData.get(WHOSE));
+        if (who == null) return 1;
+        double p = net.minecraft.util.Mth.clamp((who.getEyePosition().distanceTo(at) - TINY) / (WHOLE - TINY), 0, 1);
+        return 0.1 + 0.9 * p * (2 - p);
     }
 
     /** One colour after another along the way of something that flies: once round in a good second. */
@@ -217,8 +226,9 @@ public class Chakram extends Entity {
     public void draw(float partial, float age, Pieces.Sink out) {
         if (!moon()) return;
         double a = age * 0.3;
-        Vec3 f = new Vec3(Math.cos(a), 0, Math.sin(a));
-        out.piece("moonorb", getPosition(partial).add(0, getBbHeight() / 2, 0), f, Pieces.square(f, new Vec3(0.2 * Math.sin(age * 0.2), 1, 0)), 0.36, 0.36, 1);
+        Vec3 f = new Vec3(Math.cos(a), 0, Math.sin(a)), at = getPosition(partial).add(0, getBbHeight() / 2, 0);
+        double big = 0.36 * grown(at);
+        out.piece("moonorb", at, f, Pieces.square(f, new Vec3(0.2 * Math.sin(age * 0.2), 1, 0)), big, big, 1);
     }
 
     @Override
@@ -229,6 +239,7 @@ public class Chakram extends Entity {
     @Override
     protected void defineSynchedData() {
         entityData.define(MOON, true);
+        entityData.define(WHOSE, -1);
     }
 
     @Override

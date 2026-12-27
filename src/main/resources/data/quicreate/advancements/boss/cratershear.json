@@ -2,13 +2,13 @@
   "parent": "quicreate:boss/root",
   "display": {
     "icon": {
-      "item": "quicreate:moonshear_spawn_egg"
+      "item": "quicreate:cratershear_spawn_egg"
     },
     "title": {
-      "translate": "advancements.quicreate.boss.moonshear.title"
+      "translate": "advancements.quicreate.boss.cratershear.title"
     },
     "description": {
-      "translate": "advancements.quicreate.boss.moonshear.description"
+      "translate": "advancements.quicreate.boss.cratershear.description"
     },
     "frame": "challenge",
     "show_toast": false,
@@ -19,7 +19,7 @@
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
         "entity": {
-          "type": "quicreate:moonshear"
+          "type": "quicreate:cratershear"
         }
       }
     }

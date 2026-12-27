@@ -122,12 +122,14 @@ public class Quicreate {
   private static void remapMoved(net.minecraftforge.registries.MissingMappingsEvent event) {
     for (var m : event.getMappings(net.minecraftforge.registries.ForgeRegistries.Keys.ITEMS, MODID)) {
       if (m.getKey().getPath().equals("obsidian_fishing_rod")) m.ignore();
+      if (m.getKey().getPath().equals("moonshear_spawn_egg")) m.remap(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(MODID, "cratershear_spawn_egg")));
       if (m.getKey().getPath().equals("air_shell")) m.remap(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(MODID, "oxsorption_plate")));
       // Quicreate's own brass/desh/ostrum rods were removed (2026-12-20); Ore Fish Farm's tackle takes their place.
       if (m.getKey().getPath().endsWith("_fishing_rod")) m.ignore();
     }
     for (var m : event.getMappings(net.minecraftforge.registries.ForgeRegistries.Keys.ENTITY_TYPES, MODID)) {
       if (m.getKey().getPath().equals("lava_fishing_hook")) m.ignore();
+      if (m.getKey().getPath().equals("moonshear")) m.remap(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation(MODID, "cratershear")));
     }
   }
 }

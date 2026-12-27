@@ -249,6 +249,11 @@ public abstract class Quarry extends LairBoss {
         for (Entity e : level().getEntitiesOfClass(Entity.class, room(), e -> e instanceof Prop || e instanceof Critter || e instanceof IGoByJake.quicreate.boss.entity.Shot || e instanceof IGoByJake.quicreate.boss.entity.Field || e instanceof IGoByJake.quicreate.boss.entity.Ray)) e.discard();
     }
 
+    /** Everything it has under way ends with it: marks for blows that will not come now, light that still burns, whatever is in the air. For when it is struck down in the middle of something. */
+    protected void drops() {
+        for (Entity e : level().getEntitiesOfClass(Entity.class, room(), e -> e instanceof IGoByJake.quicreate.boss.entity.Field f && f.by(this) || e instanceof IGoByJake.quicreate.boss.entity.Ray r && r.by(this) || e instanceof IGoByJake.quicreate.boss.entity.Shot s && s.owner() == this)) e.discard();
+    }
+
     @Override
     protected void settle() {
         clear();

@@ -311,7 +311,7 @@ final class DredgeMoves {
             if (t % 7 == 0 && t > 6) boss.say(SoundEvents.BEACON_POWER_SELECT, 2.4F, (float) (0.6 + big));
             if (big < 1 && boss.level() instanceof net.minecraft.server.level.ServerLevel l) for (int i = 0; i < 4; i++) {
                 Vec3 o = new Vec3(boss.getRandom().nextGaussian(), boss.getRandom().nextGaussian(), boss.getRandom().nextGaussian()).normalize().scale(3);
-                l.sendParticles(new IGoByJake.quicreate.boss.entity.Mote(0xFF9A40, 2.8F, 10, IGoByJake.quicreate.boss.entity.Mote.EMBER), at.x + o.x, at.y + o.y, at.z + o.z, 0, -o.x, -o.y, -o.z, 0.11);
+                l.sendParticles(new IGoByJake.quicreate.boss.entity.Mote(0xFF9A40, 2.2F, 10), at.x + o.x, at.y + o.y, at.z + o.z, 0, -o.x, -o.y, -o.z, 0.11);
             }
             if (t >= AIMS) {
                 if (t <= LOCKS) aim = aheadOrMiddle(length(Stage.WINDUP) - t + 6);
@@ -335,7 +335,7 @@ final class DredgeMoves {
             IGoByJake.quicreate.boss.entity.Shot.fire(boss, IGoByJake.quicreate.boss.entity.Shot.Kind.COMET, from, d.scale(1 / Math.max(5, d.length() / 2.6)), 6).lives(40).lands((s, on) -> boss.crater(s.middle()));
             boss.say(SoundEvents.WARDEN_SONIC_BOOM, 5F, 0.8F);
             boss.say(SoundEvents.FIRECHARGE_USE, 5F, 0.5F);
-            boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFE0A0, 4F, 8, IGoByJake.quicreate.boss.entity.Mote.FLAME), from, 30, 0.5, 0.3);
+            boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFC05A, 1.8F, 9, IGoByJake.quicreate.boss.entity.Mote.BLOOM), from, 1, 0, 0);
             boss.shake(false);
             boss.glide(boss.centre().subtract(d.normalize().scale(0.9)));          // it kicks
         }
@@ -683,7 +683,7 @@ final class DredgeMoves {
                 boss.say(SoundEvents.WARDEN_SONIC_CHARGE, 4F, 1.5F);
                 IGoByJake.quicreate.boss.entity.Ray.cast(boss, () -> !boss.doing("spin") || boss.stage() == Stage.RECOVER ? null : new Vec3[]{boss.orb(), end()}, 0.6, length(Stage.WINDUP) - AWAY + 6, TAKES * (back() ? 2 : 1) + (back() ? 8 : 0), 0xFF3A14, 10).and(0xFFC24A);
             }
-            if (t > AWAY - 6) boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFC05A, 3F, 8, IGoByJake.quicreate.boss.entity.Mote.EMBER), boss.orb(), 3, 0.2, 0.05);
+            if (t > AWAY - 6) boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFC05A, 2.4F, 8), boss.orb(), 3, 0.2, 0.05);
             stands(t);
         }
 
@@ -699,7 +699,7 @@ final class DredgeMoves {
             double now = Mth.clamp(preyOrMiddle().subtract(boss.spot).horizontalDistance() + PAST, 6.5, 26);
             far += Mth.clamp(now - far, -0.3, 0.3);                 // it reaches after you, as fast as you run
             stands(t + 37);
-            boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFC05A, 3F, 14, IGoByJake.quicreate.boss.entity.Mote.EMBER), end(), 4, 0.25, 0.08);
+            boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFC05A, 2.4F, 14, IGoByJake.quicreate.boss.entity.Mote.CRUMB), end(), 4, 0.25, 0.08);
             boss.burst(Dredge.stone(), end(), 5, 0.25, 0.2);
             if (t >= (back() ? TAKES * 2 + 8 : TAKES)) boss.nextStage();
         }

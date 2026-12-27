@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
 
-/** The Moonshear's crater: a flat bed of moon sand, terraces up to a broken rim, amethyst growing round the edge. Under open sky. */
+/** The Cratershear's crater: a flat bed of moon sand, terraces up to a broken rim, amethyst growing round the edge. Under open sky. */
 public final class StillCrater extends Arena {
     /** How far the flat part goes. */
     public static final double FLAT = 16;
@@ -49,7 +49,7 @@ public final class StillCrater extends Arena {
 
     @Override
     public PhasedBoss lay(ServerLevelAccessor level, BlockPos centre) {
-        Moonshear boss = Quarry.lay(Bosses.MOONSHEAR.get(), level, centre);
+        Cratershear boss = Quarry.lay(Bosses.CRATERSHEAR.get(), level, centre);
         boss.serve();
         return boss;
     }

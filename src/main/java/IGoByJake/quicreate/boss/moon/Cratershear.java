@@ -44,7 +44,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * The Moonshear: an antlion as long as a dune worm, in a crater on the Moon, that has been living on crabs. It never leaves the
+ * The Cratershear: an antlion as long as a dune worm, in a crater on the Moon, that has been living on crabs. It never leaves the
  * ground altogether: it is wherever its hole is. Close by it throws you off, again and again, and steel does little to it, so you
  * keep your distance: arrows, and the little moon it makes between the points of its jaws. The first time it leaves them open: an
  * arrow into it and it goes off in its face, and down it comes. After that it keeps them shut over it. Strike the moon when it
@@ -53,11 +53,11 @@ import java.util.Set;
  * It is pearl, whatever it does. The small lights along it are what to watch: before anything big every colour there is runs down
  * them, faster and faster; before anything small they flash.
  */
-public class Moonshear extends Quarry {
-    /** Where the move under way is aimed, from its hole. */
-    private static final EntityDataAccessor<Vector3f> SPOT = SynchedEntityData.defineId(Moonshear.class, EntityDataSerializers.VECTOR3);
+public class Cratershear extends Quarry {
+    /** Where the move under way is aimed, from the middle of the crater. */
+    private static final EntityDataAccessor<Vector3f> SPOT = SynchedEntityData.defineId(Cratershear.class, EntityDataSerializers.VECTOR3);
     /** Where its hole is, and how high above that whoever it is after stands. */
-    private static final EntityDataAccessor<Float> HIGH = SynchedEntityData.defineId(Moonshear.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> HIGH = SynchedEntityData.defineId(Cratershear.class, EntityDataSerializers.FLOAT);
     /** The whole crater, up to the rim. */
     public static final double ARENA = 20;
     /** What it is fed on. The crab is Cataclysm's own; where that is not there, there is none. */
@@ -82,7 +82,7 @@ public class Moonshear extends Quarry {
     private boolean wary, parried;
     private int returns, since, flung = -99;
 
-    public Moonshear(EntityType<? extends Moonshear> type, Level level) {
+    public Cratershear(EntityType<? extends Cratershear> type, Level level) {
         super(type, level, 0xDDEBFF);
         barColour(BossEvent.BossBarColor.WHITE);
         noPhysics = true;
@@ -102,13 +102,14 @@ public class Moonshear extends Quarry {
         entityData.define(HIGH, 0F);
     }
 
+    /** Where it aims, from its hole. Told from the middle of the crater, not from the hole: that is somewhere else at once when it comes out of another. */
     public final Vec3 spot() {
-        return new Vec3(entityData.get(SPOT));
+        return new Vec3(entityData.get(SPOT)).add(middle()).subtract(position());
     }
 
     /** Aims at this place, on the ground there. */
     private void spot(Vec3 at) {
-        entityData.set(SPOT, floor(at).subtract(position()).toVector3f());
+        entityData.set(SPOT, floor(at).subtract(middle()).toVector3f());
     }
 
     /** The floor and the slope round it. The spires that stand on them are not ground. */
@@ -293,6 +294,7 @@ public class Moonshear extends Quarry {
         orb = null;
         if (cage != null) cage.over();
         caged = -999;
+        amble = null;
         serve();
     }
 
@@ -320,7 +322,7 @@ public class Moonshear extends Quarry {
     /** Somebody has come too close, and it is doing nothing that matters: off with them. */
     private void crowds() {
         if (tickCount < flung + AGAIN || !(move() == null || doing("watch") || doing("spray") || doing("orb") && stage() != BossMove.Stage.WINDUP || stage() == BossMove.Stage.RECOVER && !doing("daze") && !move().whole() && !doing("fling"))) return;
-        for (LivingEntity e : rivals()) if (e.position().subtract(position()).horizontalDistance() < CLOSE && Math.abs(e.getY() - getY()) < 4) {
+        for (LivingEntity e : rivals()) if (e.position().subtract(position()).horizontalDistance() < CLOSE && e.getY() > getY() - 4 && e.getY() < getY() + OVER - 0.4) {
             startMove(fling);
             return;
         }
@@ -352,10 +354,15 @@ public class Moonshear extends Quarry {
         if (far > 0.1) orb.steer(to.scale(quick / far));
         if (doing("bat") && !parried) {
             if (far < 3 || stage() == BossMove.Stage.ACTIVE && stageTicks() >= 3) parries();
-        } else if (returns > 0 && !doing("daze") && far < quick * 6 + 3) {
+        } else if (returns > 0 && !doing("daze") && !under() && far < quick * 6 + 3) {
             returns--;
             startMove(bat);
         } else if (far < 1.7) home();
+    }
+
+    /** Is it on its way from one hole to another? It cannot parry anything then. */
+    private boolean under() {
+        return (doing("leap") || doing("erupt")) && stage() == BossMove.Stage.ACTIVE;
     }
 
     /** Off the flat of its jaws, without a stop. */
@@ -390,6 +397,13 @@ public class Moonshear extends Quarry {
         if (dying()) return;
         take(getMaxHealth() * 0.05F, by);
         if (!dying() && !isRemoved()) startMove(daze);
+    }
+
+    /** It lies there: its crystals go dark, and no blow comes any more where there is a mark for one. */
+    @Override
+    protected void drops() {
+        super.drops();
+        if (cage != null) cage.over();
     }
 
     /** Someone has struck it: back it goes. */
@@ -464,7 +478,7 @@ public class Moonshear extends Quarry {
     private BossMove<?> choose() {
         boolean clear = rivals().stream().noneMatch(e -> e.position().subtract(position()).horizontalDistance() < CLOSE);
         if (!clear && tickCount >= flung + AGAIN) return fling;
-        if (since >= (act() == 0 ? 2 : 3) && clear) {
+        if (since >= (act() == 0 ? 2 : 3) && clear && orb == null) {
             since = 0;
             return ball;
         }
@@ -482,12 +496,20 @@ public class Moonshear extends Quarry {
         burst(soil(), at.add(0, 0.2, 0), much, 0.8, 0.25);
     }
 
-    private final LairMove<Moonshear> wake = new LairMove<>(this, "wake", 40, 66, 12, 6) {
+    /** It wakes, hungry: the sand heaps up over it all the way from the middle of the crater to its crab, two points come up on either side of that, and shut. */
+    private final LairMove<Cratershear> wake = new LairMove<>(this, "wake", ShearBody.FINDS + 20, 66, 12, 6) {
+        private Vec3 from = Vec3.ZERO, to = Vec3.ZERO;
+        @Nullable
+        private Field heap;
+
         @Override
         public void start() {
             super.start();
             learned = wary = false;
             since = 9;                                             // the orb is the first thing you see
+            from = to = boss.position();
+            heap = null;
+            for (Mob m : boss.meals()) to = boss.floor(m.position());
         }
 
         @Override
@@ -496,23 +518,38 @@ public class Moonshear extends Quarry {
                 boss.say(SoundEvents.SAND_BREAK, 2.4F, 0.5F);
                 boss.shake(false);
             }
+            Vec3 at = boss.floor(from.lerp(to, IGoByJake.quicreate.boss.body.Gait.ease(Mth.clamp((t - 7.0) / (ShearBody.FINDS - 7), 0, 1))));
+            if (t == 4) heap = Field.heap(boss, at, 2.2, ShearBody.FINDS - 2);
+            if (heap != null && !heap.isRemoved()) heap.setPos(at.x, at.y, at.z);
+            if (t % 4 == 0) boss.level().playSound(null, at.x, at.y, at.z, SoundEvents.SNIFFER_DIGGING, boss.getSoundSource(), 2.6F, 0.45F);
             for (int i = 0; i < 3; i++) {
-                double a = boss.random.nextDouble() * Math.PI * 2, r = 1.5 + boss.random.nextDouble() * 3.5;
-                boss.burst(boss.soil(), boss.middle().add(Math.cos(a) * r, 0.1, Math.sin(a) * r), 4, 0.3, 0.05);
+                double a = boss.random.nextDouble() * Math.PI * 2, r = t < ShearBody.FINDS ? 1.4 * boss.random.nextDouble() : 1.5 + boss.random.nextDouble() * 2;
+                boss.burst(boss.soil(), at.add(Math.cos(a) * r, 0.1, Math.sin(a) * r), 4, 0.3, 0.05);
             }
-            for (Mob m : boss.meals()) {                           // it runs from you, to the worst place there is, and finds that out
-                if (t < 26 && boss.scuttles(m, boss.middle(), 0.36, 24) > 0.4) continue;
-                m.setPos(m.getX(), m.getY() - 0.02, m.getZ());
+            if (t == ShearBody.FINDS) {
+                boss.setPos(to.x, to.y, to.z);
+                boss.sand(to, 40);
+            }
+            for (Mob m : boss.meals()) {                           // it feels that coming, and does not know where to go
+                if (t == 6 || t == 18) m.yHeadRot = m.yBodyRot + (t == 6 ? 40 : -40);
+                if (t < ShearBody.FINDS - 4) continue;
+                if (t > ShearBody.FINDS) m.setPos(m.getX(), m.getY() - 0.03, m.getZ());
                 m.setYRot(m.getYRot() + (t % 4 < 2 ? 5 : -5));
                 m.yBodyRot = m.yHeadRot = m.getYRot();
             }
         }
 
         @Override
+        public void stop() {
+            if (heap != null) heap.discard();
+            boss.setPos(to.x, to.y, to.z);
+        }
+
+        @Override
         public void active(int t) {
             if (t == 3) boss.say(SoundEvents.SHEEP_SHEAR, 5F, 0.4F);
             if (t == 5) {
-                Vec3 at = boss.middle().add(0, 1, 0);
+                Vec3 at = boss.position().add(0, 1, 0);
                 List<Mob> all = boss.meals();
                 all.forEach(Mob::discard);
                 if (!all.isEmpty()) {
@@ -521,9 +558,9 @@ public class Moonshear extends Quarry {
                     boss.say(SoundEvents.TURTLE_EGG_CRACK, 4F, 0.4F);
                     boss.say(SoundEvents.GENERIC_EXPLODE, 2F, 1.6F);
                 }
-                boss.sand(boss.middle(), 80);
+                boss.sand(boss.position(), 80);
                 boss.shake(true);
-                for (LivingEntity e : near(boss.middle(), 4, -1)) boss.shove(e, 0.5);
+                for (LivingEntity e : near(boss.position(), 4, -1)) boss.shove(e, 0.5);
             }
             if (t > 14 && t < 34 && t % 7 == 0) {                  // and down it goes
                 boss.say(SoundEvents.GENERIC_EAT, 4F, 0.4F);
@@ -542,7 +579,7 @@ public class Moonshear extends Quarry {
     };
 
     /** The one that matters: a little moon between the points of its jaws, and then at you. */
-    private final LairMove<Moonshear> ball = new LairMove<>(this, "orb", 46, 100, 8, 6) {
+    private final LairMove<Cratershear> ball = new LairMove<>(this, "orb", 46, 100, 8, 6) {
         private boolean off;
 
         @Override
@@ -597,7 +634,7 @@ public class Moonshear extends Quarry {
     };
 
     /** Keeps its eyes on it, after it has sent it back. */
-    private final LairMove<Moonshear> watch = new LairMove<>(this, "watch", 1, 90, 6, 6) {
+    private final LairMove<Cratershear> watch = new LairMove<>(this, "watch", 1, 90, 6, 6) {
         @Override
         public void active(int t) {
             if (orb == null) boss.nextStage();
@@ -605,7 +642,7 @@ public class Moonshear extends Quarry {
     };
 
     /** It has seen that before. */
-    private final LairMove<Moonshear> bat = new LairMove<>(this, "bat", 4, 6, 1, 0) {
+    private final LairMove<Cratershear> bat = new LairMove<>(this, "bat", 4, 6, 1, 0) {
         @Override
         public void start() {
             super.start();
@@ -624,10 +661,11 @@ public class Moonshear extends Quarry {
         }
     };
 
-    private final LairMove<Moonshear> daze = new LairMove<>(this, "daze", 9, STUN - 20, 12, 4) {
+    private final LairMove<Cratershear> daze = new LairMove<>(this, "daze", 9, STUN - 20, 12, 4) {
         @Override
         public void start() {
             super.start();
+            boss.drops();
             boss.side(boss.random.nextBoolean() ? 1 : -1);
             boss.say(SoundEvents.RAVAGER_STUNNED, 4F, 0.5F);
         }
@@ -643,9 +681,29 @@ public class Moonshear extends Quarry {
         }
     };
 
-    /** Once round itself, flat along the floor: it hurts nobody, and nobody is left standing there. Its crystals go with them. */
-    private final LairMove<Moonshear> fling = new LairMove<>(this, "fling", 9, 11, 11, 3) {
+    /** How far from its hole that reaches, and how high: nobody jumps over it, not even here. */
+    public static final double SWEEPS = 7, OVER = 8.4;
+
+    /**
+     * Once round itself, from the floor to well over anybody's head: it hurts nobody, and nobody is left there, on the ground or off it. Its
+     * crystals go with them. Whoever its head has gone past is thrown, just as it goes past.
+     */
+    private final LairMove<Cratershear> fling = new LairMove<>(this, "fling", 9, 20, 11, 3) {
         private final Set<LivingEntity> gone = new HashSet<>();
+        /** Which way its head was a tick ago, in degrees. */
+        private double was;
+
+        /** Seen from its hole, in degrees, the way it goes round. */
+        private double angle(Vec3 at) {
+            Vec3 d = at.subtract(boss.position()), f = boss.forward();
+            return Math.toDegrees(Math.atan2(d.x * f.z - d.z * f.x, d.x * f.x + d.z * f.z)) * boss.side();
+        }
+
+        private boolean reaches(LivingEntity e) {
+            double up = e.getY() - boss.getY(), head = boss.body.now.head().y - boss.getY();
+            if (e.position().subtract(boss.position()).horizontalDistance() - e.getBbWidth() / 2 > SWEEPS || up > OVER || up < -3.4) return false;
+            return ShearBody.whip == 0 || up < head + 2.2 && up + e.getBbHeight() > head - 3;
+        }
 
         @Override
         public void start() {
@@ -660,11 +718,15 @@ public class Moonshear extends Quarry {
         public void active(int t) {
             if (t == 0) boss.say(SoundEvents.PLAYER_ATTACK_SWEEP, 4F, 0.4F);
             if (t % 2 == 0) boss.sand(boss.floor(boss.body.now.head()), 16);
-            for (LivingEntity e : near(boss.position().add(0, 1.2, 0), 7, -1)) {
-                Vec3 d = e.position().subtract(boss.position());
-                double at = Math.toDegrees(Math.atan2(d.x * boss.forward().z - d.z * boss.forward().x, d.x * boss.forward().x + d.z * boss.forward().z)) * boss.side();
-                double head = ShearBody.sweeps(t + 1), past = head - Mth.positiveModulo(at + 60, 360) + 60;
-                if (past < 0 || !gone.add(e)) continue;
+            if (t >= ShearBody.whips()) {
+                boss.nextStage();
+                return;
+            }
+            double now = angle(boss.body.now.head()), step = t == 0 ? 0 : Math.max(0, Mth.wrapDegrees(now - was));
+            was = now;
+            for (LivingEntity e : boss.challengers()) {
+                double past = Mth.positiveModulo(now + 12 - angle(e.position()), 360);          // how far it has gone past them, or is just about to
+                if (!reaches(e) || past > step + 24 || !gone.add(e)) continue;
                 Vec3 lands = boss.landing(e, 17, 5.6);             // flat and hard, right across the crater
                 boss.hurls(e, lands, 0.36);
                 if (cage == null && boss.tickCount > caged + 160) {      // and they do not go alone
@@ -686,10 +748,10 @@ public class Moonshear extends Quarry {
     };
 
     /** Darts out and closes on where you were going. */
-    private final LairMove<Moonshear> snip = snips();
+    private final LairMove<Cratershear> snip = snips();
 
-    private LairMove<Moonshear> snips() {
-        LairMove<Moonshear> m = new LairMove<>(this, "snip", 14, 9, 9, 7) {
+    private LairMove<Cratershear> snips() {
+        LairMove<Cratershear> m = new LairMove<>(this, "snip", 14, 9, 9, 7) {
             private boolean bitten;
 
             @Override
@@ -733,10 +795,10 @@ public class Moonshear extends Quarry {
     }
 
     /** Down on the floor with its jaws spread as wide as they go, and across the room. Over it, or out of its way. */
-    private final LairMove<Moonshear> gate = gates();
+    private final LairMove<Cratershear> gate = gates();
 
-    private LairMove<Moonshear> gates() {
-        LairMove<Moonshear> m = new LairMove<>(this, "gate", 20, 20, 11, 8) {
+    private LairMove<Cratershear> gates() {
+        LairMove<Cratershear> m = new LairMove<>(this, "gate", 20, 20, 11, 8) {
             private final Set<LivingEntity> cut = new HashSet<>();
 
             @Override
@@ -796,10 +858,10 @@ public class Moonshear extends Quarry {
     }
 
     /** Goes under, and the sand heaps up over it on its way to you. Then its two points show; and then the rest. An arrow down there stops it. */
-    private final LairMove<Moonshear> erupt = erupts();
+    private final LairMove<Cratershear> erupt = erupts();
 
-    private LairMove<Moonshear> erupts() {
-        LairMove<Moonshear> m = new LairMove<>(this, "erupt", 20, 38, 10, 7) {
+    private LairMove<Cratershear> erupts() {
+        LairMove<Cratershear> m = new LairMove<>(this, "erupt", 20, 38, 10, 7) {
             @Nullable
             private Field heap;
             private Vec3 at = Vec3.ZERO, goes = Vec3.ZERO;
@@ -864,10 +926,10 @@ public class Moonshear extends Quarry {
      * Straight at you out of the air, head first, and all the rest of it after that into the hole it makes. The sand boils somewhere else;
      * there it comes out, high over the crater, and down on you once more. Two marks, one after the other.
      */
-    private final LairMove<Moonshear> leap = leaps();
+    private final LairMove<Cratershear> leap = leaps();
 
-    private LairMove<Moonshear> leaps() {
-        LairMove<Moonshear> m = new LairMove<>(this, "leap", 22, ShearBody.LEAPS, 10, 8) {
+    private LairMove<Cratershear> leaps() {
+        LairMove<Cratershear> m = new LairMove<>(this, "leap", 22, ShearBody.LEAPS, 10, 8) {
             private Vec3 to = Vec3.ZERO, out = Vec3.ZERO;
             private boolean landed;
 
@@ -968,10 +1030,10 @@ public class Moonshear extends Quarry {
      * Its jaws go into the ground like a shovel, and what comes up it throws at you all at once: sand and crystals in one wide blast over the
      * floor. The slice shows how wide. Out of it to the side, or be a long way off. It throws you as far as it throws the sand.
      */
-    private final LairMove<Moonshear> spray = sprays();
+    private final LairMove<Cratershear> spray = sprays();
 
-    private LairMove<Moonshear> sprays() {
-        LairMove<Moonshear> m = new LairMove<>(this, "spray", 30, 15, 12, 8) {
+    private LairMove<Cratershear> sprays() {
+        LairMove<Cratershear> m = new LairMove<>(this, "spray", 30, 15, 12, 8) {
             private static final int LOCKS = 11;
             private static final double WIDE = 27, FAR = 18, FAST = 1.35;
             private final Set<LivingEntity> hit = new HashSet<>();
@@ -1028,13 +1090,16 @@ public class Moonshear extends Quarry {
     }
 
     /**
-     * Three crystals that go with whoever it throws, all the way, and are round them when they come down. Then light reaches out from each to
-     * the next, and they go round and round the middle of that. The light hurts, and it throws you back in. Over it, or break a crystal.
+     * Six crystals that go with whoever it throws, all the way, and are round them when they come down: three just over the ground, and three
+     * more higher up, between those, that rise and sink. Then light reaches out from each to the next of its three, and they go round and
+     * round the middle of that. The light hurts, and it throws you back in. The lower three keep you from walking out, the upper three from
+     * simply jumping over that, as one can where so little pulls one down: wait for the right moment, or break a crystal.
      */
     private final class Cage {
         private static final int FLIES = 10, LIT = 20, SHUT = 106;
-        private static final double WIDE = 5.2;
-        private final Prop[] all = new Prop[3];
+        private static final double WIDE = 5.2, TURNS = 3.7;
+        private static final int EACH = 3;
+        private final Prop[] all = new Prop[EACH * 2];
         private final LivingEntity whom;
         private final Vec3 from, lands;
         private final double first = random.nextDouble() * Math.PI * 2, way = random.nextBoolean() ? 1 : -1;
@@ -1047,7 +1112,7 @@ public class Moonshear extends Quarry {
             this.lands = mid = inside(lands, WIDE + 0.4);
             last = whom.position();
             from = body.now.tips();
-            for (int i = 0; i < 3; i++) all[i] = Prop.put(Moonshear.this, Prop.Kind.PRISM, from, i * 120).floats();
+            for (int i = 0; i < all.length; i++) all[i] = Prop.put(Cratershear.this, Prop.Kind.PRISM, from, i * 120).floats();
             burst(new Mote(0x9BF2EA, 2F, 11, Mote.BLOOM), from, 1, 0, 0);
             say(SoundEvents.AMETHYST_CLUSTER_BREAK, 4F, 0.7F);
         }
@@ -1063,8 +1128,9 @@ public class Moonshear extends Quarry {
 
         /** Where this one stands, or bobs, now. */
         private Vec3 place(int i) {
-            double a = first + round + i * Math.PI * 2 / 3, x = mid.x + Math.cos(a) * WIDE, z = mid.z + Math.sin(a) * WIDE;
-            return new Vec3(x, ground(x, z, mid.y) + 0.55 + 0.45 * Math.sin(t * 0.17 + i * 2.1), z);
+            boolean upper = i >= EACH;
+            double a = first + round + (i + (upper ? 0.5 : 0)) * Math.PI * 2 / EACH, x = mid.x + Math.cos(a) * WIDE, z = mid.z + Math.sin(a) * WIDE;
+            return new Vec3(x, ground(x, z, mid.y) + (upper ? 3.9 + 1.6 * Math.sin(t * 0.13 + i * 2.1) : 0.55 + 0.45 * Math.sin(t * 0.17 + i * 2.1)), z);
         }
 
         /** Until its light is on it goes where they go: they do not always come down where they were meant to. */
@@ -1083,21 +1149,21 @@ public class Moonshear extends Quarry {
                 return;
             }
             follows();
-            if (t > FLIES) round += way * Math.toRadians(2.6) * Mth.clamp((t - LIT) / 14.0, 0, 1);
+            if (t > FLIES) round += way * Math.toRadians(TURNS) * Mth.clamp((t - LIT) / 14.0, 0, 1);
             double p = Math.min(1, t / (double) FLIES), on = 1 - (1 - p) * (1 - p);
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < all.length; i++) {
                 Vec3 to = place(i), at = p < 1 ? from.lerp(to, on).add(0, 5 * p * (1 - p), 0) : new Vec3(to.x, Mth.lerp(0.5, all[i].getY(), to.y), to.z);
                 all[i].setPos(at);
                 if (t == FLIES) {
                     burst(new Mote(0x9BF2EA, 1.4F, 10, Mote.BLOOM), at.add(0, 0.5, 0), 1, 0, 0);
                     sand(floor(at), 14);
-                } else if (t > FLIES && t % 5 == 0) sand(floor(at), 3);
+                } else if (i < EACH && t > FLIES && t % 5 == 0) sand(floor(at), 3);
             }
             if (t == FLIES) {
                 say(SoundEvents.BEACON_ACTIVATE, 3F, 1.6F);
-                for (int i = 0; i < 3; i++) {
-                    int a = i, b = (i + 1) % 3;
-                    IGoByJake.quicreate.boss.entity.Ray.cast(Moonshear.this, () -> !stands() ? null : new Vec3[]{lamp(a), lamp(b)}, 0.4, LIT - FLIES, SHUT - LIT, new int[]{0x46D8FF, 0xFF6ACB, 0xFFD24A}[i], 5).plain().through().touches(e -> sends(e, mid, 0.4));
+                for (int i = 0; i < all.length; i++) {
+                    int a = i, b = i / EACH * EACH + (i + 1) % EACH;
+                    IGoByJake.quicreate.boss.entity.Ray.cast(Cratershear.this, () -> !stands() ? null : new Vec3[]{lamp(a), lamp(b)}, 0.4, LIT - FLIES, SHUT - LIT, new int[]{0x46D8FF, 0xFF6ACB, 0xFFD24A}[i % EACH], 5).plain().through().touches(e -> sends(e, mid, 0.4));
                 }
             }
             if (t % 8 == 0) level().playSound(null, mid.x, mid.y, mid.z, SoundEvents.AMETHYST_BLOCK_RESONATE, getSoundSource(), 2F, 0.7F + t * 0.008F);
@@ -1119,6 +1185,11 @@ public class Moonshear extends Quarry {
         return cage != null;
     }
 
+    /** For checks: its crystals, the lower three first; none if they are not out. */
+    public Prop[] crystals() {
+        return cage == null ? new Prop[0] : cage.all;
+    }
+
     @Override
     public void broken(Prop prop, @Nullable LivingEntity by) {
         if (by == null || cage == null) return;
@@ -1128,7 +1199,7 @@ public class Moonshear extends Quarry {
         take(getMaxHealth() * 0.025F, by);
     }
 
-    private final LairMove<Moonshear> death = new LairMove<>(this, "death", 64, 54, 1, 0) {
+    private final LairMove<Cratershear> death = new LairMove<>(this, "death", 64, 54, 1, 0) {
         @Override
         public void windup(int t) {
             if (t % 12 == 0) {
