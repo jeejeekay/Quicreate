@@ -73,6 +73,8 @@ public class CrescentRay extends Quarry {
     public final RayBody body = new RayBody();
     private final RayBody.Frame frame = new RayBody.Frame();
     private final List<Mirage> images = new ArrayList<>();
+    /** Every one of its young, however far it has flown. */
+    private final List<Mob> brooded = new ArrayList<>();
     /** What brought it down was no more than a shield: it does not take so long over it. */
     private boolean brief;
     /** Moves since it last stood among its reflections. */
@@ -301,6 +303,7 @@ public class CrescentRay extends Quarry {
         super.customServerAiStep();
         if (isRemoved()) return;
         if (asleep()) {
+            if (tickCount % 20 == 0) young().forEach(Mob::discard);      // one that comes back after all is over
             roams();
             return;
         }
@@ -365,6 +368,8 @@ public class CrescentRay extends Quarry {
         super.clear();
         plunges();
         young().forEach(Mob::discard);
+        brooded.forEach(Mob::discard);
+        brooded.clear();
     }
 
     // ------------------------------------------------------------------ its reflections
@@ -915,6 +920,7 @@ public class CrescentRay extends Quarry {
             m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 12000, 0, false, false));
             m.setTarget(boss.nearest());
             l.addFreshEntity(m);
+            brooded.add(m);
             boss.burst(new Mote(0x2A3266, 3F, 16), at, 24, 0.5, 0.08);
             boss.say(SoundEvents.PHANTOM_FLAP, 3F, 1.2F);
         }

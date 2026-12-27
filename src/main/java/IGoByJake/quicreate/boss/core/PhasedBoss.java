@@ -379,7 +379,7 @@ public abstract class PhasedBoss extends Monster {
         if (move == null) {
             phase.idle();
             if (pressed()) rest = Math.min(rest, 2);
-            if (!dying && --rest <= 0 && !rivals().isEmpty()) pick(phase);
+            if (!dying && --rest <= 0 && !rivals().isEmpty() && !(oneThing() && !marks.isEmpty())) pick(phase);
             return;
         }
         BossMove<?> now = move;
@@ -539,9 +539,9 @@ public abstract class PhasedBoss extends Monster {
         return dizzy() != null;
     }
 
-    /** May it begin with that now? Not while it is at something else that marks the ground: one would wait for it to come down in the wrong place. */
-    protected boolean minds() {
-        return true;
+    /** Does it do that only between two attacks, and no attack until it is done? For one that marks the ground itself: one would wait for it to come down in the wrong place. */
+    protected boolean oneThing() {
+        return false;
     }
 
     /** Whoever stays on the rim: the ground there is marked, heaves, and throws them back in. It does not hurt. */
@@ -574,13 +574,12 @@ public abstract class PhasedBoss extends Monster {
             n = perched(e) ? n + 1 : Math.max(0, n - 3);
             perches.put(e, n);
             if (n < PATIENCE) continue;
-            if (!minds()) {
+            if (oneThing() && move() != null) {
                 perches.put(e, PATIENCE - 1);
                 continue;
             }
             thrown.put(e, e.position());
             marks.put(e, IGoByJake.quicreate.boss.entity.Field.warn(this, e.position(), 2.4, TELLS));
-            waits(TELLS + 4);
         }
     }
 

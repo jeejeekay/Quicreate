@@ -368,7 +368,7 @@ public class SculkRat extends Monster {
         }
         if (turning <= 0) return super.tickHeadTurn(to, run);
         turning--;
-        yBodyRot = Mth.approachDegrees(yBodyRot, heading, 26);
+        yBodyRot = Mth.approachDegrees(yBodyRot, heading, 32);
         yHeadRot = Mth.rotateIfNecessary(yHeadRot, yBodyRot, 70);
         return run;
     }
