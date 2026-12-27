@@ -530,11 +530,30 @@ public abstract class PhasedBoss extends Monster {
 
     private final java.util.Map<LivingEntity, Integer> perches = new java.util.WeakHashMap<>();
     private final java.util.Map<LivingEntity, Vec3> thrown = new java.util.WeakHashMap<>();
+    /** The marks of that which are on the ground now. */
+    private final java.util.Map<LivingEntity, IGoByJake.quicreate.boss.entity.Field> marks = new java.util.WeakHashMap<>();
     private static final int PATIENCE = 55, TELLS = 20;
+
+    /** Stunned: it does nothing at all then, not to those on the rim either. */
+    protected boolean helpless() {
+        return dizzy() != null;
+    }
+
+    /** May it begin with that now? Not while it is at something else that marks the ground: one would wait for it to come down in the wrong place. */
+    protected boolean minds() {
+        return true;
+    }
 
     /** Whoever stays on the rim: the ground there is marked, heaves, and throws them back in. It does not hurt. */
     private void rims() {
         if (rim() <= 0 || dying || sheltered() && !doing("stalk")) return;
+        if (helpless()) {
+            marks.values().forEach(Entity::discard);
+            marks.clear();
+            thrown.clear();
+            perches.clear();
+            return;
+        }
         for (LivingEntity e : rivals()) {
             if (e instanceof Player p && p.getAbilities().flying) continue;
             int n = perches.getOrDefault(e, 0);
@@ -546,6 +565,7 @@ public abstract class PhasedBoss extends Monster {
                         sends(e, mid.add(out.lengthSqr() < 0.1 ? Vec3.ZERO : out.normalize().scale(rim() * 0.4)), 0.95);
                     }
                     if (at != null) heaves(at);
+                    marks.remove(e);
                     n = PATIENCE / 2;
                 }
                 perches.put(e, n + 1);
@@ -554,8 +574,13 @@ public abstract class PhasedBoss extends Monster {
             n = perched(e) ? n + 1 : Math.max(0, n - 3);
             perches.put(e, n);
             if (n < PATIENCE) continue;
+            if (!minds()) {
+                perches.put(e, PATIENCE - 1);
+                continue;
+            }
             thrown.put(e, e.position());
-            IGoByJake.quicreate.boss.entity.Field.warn(this, e.position(), 2.4, TELLS);
+            marks.put(e, IGoByJake.quicreate.boss.entity.Field.warn(this, e.position(), 2.4, TELLS));
+            waits(TELLS + 4);
         }
     }
 

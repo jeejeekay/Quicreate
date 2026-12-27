@@ -222,6 +222,11 @@ public class Wreckhermit extends Quarry {
 
     /** Out in the sea, or up on something, nobody is left alone for long. */
     @Override
+    protected boolean helpless() {
+        return doing("tipped");
+    }
+
+    @Override
     protected double rim() {
         return ARENA + 1;
     }

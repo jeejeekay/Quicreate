@@ -266,6 +266,11 @@ public class Dredge extends PhasedBoss {
     }
 
     @Override
+    protected boolean helpless() {
+        return doing("thrash");
+    }
+
+    @Override
     protected double rim() {
         return ARENA - 0.5;
     }

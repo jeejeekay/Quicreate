@@ -208,6 +208,16 @@ public class Cratershear extends Quarry {
     }
 
     @Override
+    protected boolean helpless() {
+        return doing("daze");
+    }
+
+    @Override
+    protected boolean minds() {
+        return move() == null || stage() == BossMove.Stage.RECOVER;
+    }
+
+    @Override
     protected double wakesAt() {
         return 9;
     }
