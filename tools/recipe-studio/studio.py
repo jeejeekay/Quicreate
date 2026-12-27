@@ -1168,6 +1168,11 @@ class Models:
         start = f"{ns}:item/{p}"
         if self.load(start) is None:
             start = f"{ns}:block/{p}"
+        return self.model_from(start)
+
+    def model_from(self, start):
+        """The same for a model id (ns:block/name). None when it has no cuboids (OBJ and other loaders)."""
+        p = start.partition(":")[2].rpartition("/")[2]
         tex, elements, gui, seen, cur = {}, None, None, set(), self.norm(start)
         while cur and cur not in seen and len(seen) < 25:
             seen.add(cur)
@@ -1902,6 +1907,75 @@ class Index:
         ns, _, p = tid.partition(":")
         return self.sources[si].read(f"assets/{ns}/textures/{p}.png")
 
+    def blockstate_json(self, bid):
+        """The block's blockstates file from the latest source that has it, or None."""
+        ns, _, path = (bid or "").partition(":")
+        if not ns or not path:
+            return None
+        for src in reversed(getattr(self, "sources", [])):
+            raw = src.read(f"assets/{ns}/blockstates/{path}.json")
+            if raw is not None:
+                try:
+                    return loads_lenient(decode(raw))
+                except Exception:
+                    return None
+        return None
+
+    def state_model(self, state):
+        """What a block state looks like, for the build preview: {"parts": [{"elements", "x", "y", "tint"}], "props"}.
+        "props" is the state used: properties left out get the usual default (facing north, axis y, false...), since
+        the blockstates file doesn't say what the block's real default is. No parts = nothing the studio can draw."""
+        m = re.match(r"^([^\[]+)(?:\[(.*)\])?$", (state or "").strip())
+        if not m or not self.models:
+            return None
+        bid = m.group(1).strip()
+        if ":" not in bid:
+            bid = "minecraft:" + bid
+        given = dict(x.split("=", 1) for x in (m.group(2) or "").replace(" ", "").split(",") if "=" in x)
+        if bid in ("minecraft:water", "minecraft:lava"):
+            t = f"minecraft:block/{bid.partition(':')[2]}_still"
+            faces = {f: {"t": t, "tintindex": 0} for f in Models.FACES}
+            return {"parts": [{"elements": [{"from": [0, 0, 0], "to": [16, 14, 16], "faces": faces}], "x": 0, "y": 0,
+                               "tint": "#3f76e4" if bid.endswith("water") else None}], "props": given}
+        info, d = self.blockstate(bid), self.blockstate_json(bid)
+        if not info or not d:
+            return None
+        usual = {"facing": "north", "axis": "y", "half": "lower", "type": "bottom", "face": "floor", "shape": "straight"}
+        props = {}
+        for k, vals in info["props"].items():
+            u = usual.get(k)
+            props[k] = u if u in vals else "bottom" if "bottom" in vals else "false" if "false" in vals else "none" \
+                if "none" in vals else vals[0]
+        props.update(given)
+
+        def first(a):
+            return a[0] if isinstance(a, list) and a else a
+
+        def ok(w):
+            if "OR" in w:
+                return any(ok(x) for x in w["OR"])
+            if "AND" in w:
+                return all(ok(x) for x in w["AND"])
+            return all(props.get(k) in str(v).lower().split("|") if isinstance(v, bool)
+                       else props.get(k) in str(v).split("|") for k, v in w.items())
+
+        picks = []
+        for key, a in (d.get("variants") or {}).items():
+            if all(props.get(x.split("=", 1)[0].strip()) == x.split("=", 1)[1].strip() for x in key.split(",") if "=" in x):
+                picks = [first(a)]
+                break
+        for part in d.get("multipart") or []:
+            if ok(part.get("when") or {}):
+                picks.append(first(part.get("apply")))
+        parts = []
+        for a in picks:
+            mid = a.get("model") if isinstance(a, dict) else None
+            mod = self.models.model_from(Models.norm(mid)) if mid else None
+            if mod:
+                parts.append({"elements": mod["elements"], "x": a.get("x", 0), "y": a.get("y", 0),
+                              "tint": "#7fb238" if mod["tint"] else None})
+        return {"parts": parts, "props": props}
+
     def blockstate(self, bid):
         """A block's state properties and their values, read from its blockstates JSON (variants keys and multipart
         "when" conditions) in the latest source that has it. {} for a block without properties."""
@@ -2202,6 +2276,13 @@ def make_handler(index):
                     return self.jsend({"error": str(e), "conflict": True}, 409)
                 except book_mod.BookError as e:
                     return self.jsend({"error": str(e)}, 400)
+                except Exception as e:
+                    traceback.print_exc()
+                    return self.jsend({"error": str(e)}, 500)
+            if u.path == "/api/blockmodels":
+                try:
+                    ids = json.loads(self.body() or b"[]")[:200]
+                    return self.jsend({i: index.state_model(i) for i in ids if isinstance(i, str)})
                 except Exception as e:
                     traceback.print_exc()
                     return self.jsend({"error": str(e)}, 500)

@@ -745,6 +745,7 @@ $("#reindex").addEventListener("click", async () => {
   cubeCache.clear(); imgCache.clear();
   TEXV = Date.now();
   if (window.ModelIcons && ModelIcons.clear) ModelIcons.clear();
+  if (window.Build3D) Build3D.clear();
   await load();
 });
 wireGrid();

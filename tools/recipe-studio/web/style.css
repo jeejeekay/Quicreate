@@ -424,7 +424,9 @@ body.bookmode .sheet, body.bookmode .split { display: none; }
 .bkpage canvas { width: 116px; height: 156px; position: absolute; left: 0; top: 0; image-rendering: pixelated; }
 .bkslot { position: absolute; width: 16px; height: 16px; }
 .bkslot .ic { width: 16px; height: 16px; font-size: 4px; }
-.bkimg { position: absolute; left: 8px; top: 14px; width: 100px; height: 100px; object-fit: contain; image-rendering: pixelated; }
+/* the game shows the top left 200/256 of a picture */
+.bkimg { position: absolute; left: 8px; top: 10px; width: 100px; height: 100px; overflow: hidden; }
+.bkimg img { width: 128px; height: 128px; }
 .bkover { position: absolute; left: 0; right: 0; bottom: 0; background: #a3271bdd; color: #fff; font-size: 10px; text-align: center; padding: 1px; }
 .bknav { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 8px 0 14px; }
 .bklistbox { background: #e8dcc0; color: #3b2f22; border-radius: 3px; padding: 6px 10px; font: 12px/1.6 Consolas, monospace; max-height: 300px; overflow-y: auto; }
@@ -441,3 +443,11 @@ body.bookmode .sheet, body.bookmode .split { display: none; }
 .seqstep { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 4px 6px; border: 1px solid var(--line, #3a3a3a); border-radius: 4px; }
 .seqn { min-width: 18px; text-align: right; }
 .seqstep .eslot .role { white-space: nowrap; }
+
+/* build preview: 3D view */
+.bkbuildbox { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; margin: 6px 0; }
+.bk3d { width: 340px; height: 340px; background: #e8dcc0; border-radius: 4px; cursor: grab; touch-action: none; }
+.bk3d:active { cursor: grabbing; }
+.bkbuildside { flex: 1 1 170px; min-width: 170px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.bkbuildside .btn.on { background: var(--brass); color: #1c1a16; border-color: var(--brass); }
+.bkpage canvas.bkbuild { width: 100px; height: 90px; position: absolute; left: 8px; top: 18px; }

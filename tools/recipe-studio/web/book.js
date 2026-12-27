@@ -255,10 +255,12 @@ const Book = (() => {
     } else if (t === "image") {
       title(p.title);
       const src = (p.images || [])[0];
-      if (src) box.append(h("img", { class: "bkimg", src: "/tex/" + src.replace(":", "/").replace(/^([^/]+)\/textures\//, "$1/").replace(/\.png$/, "") + ".png" + (typeof texV === "function" ? texV() : ""), alt: "" }));
+      if (src) box.append(h("div", { class: "bkimg" }, h("img", { src: "/tex/" + src.replace(":", "/").replace(/^([^/]+)\/textures\//, "$1/").replace(/\.png$/, "") + ".png" + (typeof texV === "function" ? texV() : ""), alt: "" })));
       body(120, p.text);
     } else if (t === "multiblock") {
-      title(p.name); g.strokeStyle = "#00000044"; g.strokeRect(8.5, 18.5, 99, 89); centered(g, "(shown in game)", 58, "#777"); body(115, p.text);
+      title(p.name); g.strokeStyle = "#00000044"; g.strokeRect(8.5, 18.5, 99, 89); body(115, p.text);
+      const cv = h("canvas", { width: 200, height: 180, class: "bkbuild" }); box.append(cv);
+      preparedBuild(p.multiblock).then(sc => Build3D.draw(cv, sc, 0)).catch(() => {});
     } else if (t === "relations") {
       title(p.title, "Related Chapters");
       (p.entries || []).slice(0, 12).forEach((e, i) => {
@@ -346,7 +348,7 @@ const Book = (() => {
       return;
     }
     if (!B.tab || !tabOf(B.tab)) B.tab = (B.d.tabs.find(t => !t.parent) || B.d.tabs[0] || {}).id;
-    page.append(barEl(), B.histOpen ? historyEl() : null, h("div", { class: "bkcols" + (readOnly() ? " ro" : "") }, tabsCol(), secsCol(), detailCol(), previewCol()));
+    page.append(barEl(), B.histOpen ? historyEl() : "", h("div", { class: "bkcols" + (readOnly() ? " ro" : "") }, tabsCol(), secsCol(), detailCol(), previewCol()));
     drawPreview();
   }
   function barEl() {
@@ -879,6 +881,48 @@ const Book = (() => {
     return box;
   }
 
+  // The last few builds read for drawing, so typing in another field doesn't read them again.
+  const BUILDS = new Map();
+  function preparedBuild(mb) {
+    const k = JSON.stringify(mb || null);
+    if (!BUILDS.has(k)) { if (BUILDS.size > 12) BUILDS.clear(); BUILDS.set(k, Build3D.prepare(clone(mb || {}))); }
+    return BUILDS.get(k);
+  }
+  /** The 3D view in a build preview's form. changed() is called after the turn button rewrote p.multiblock. */
+  function buildViewEl(p, changed) {
+    const cv = h("canvas", { width: 340, height: 340, class: "bk3d", title: "Drag to look around" });
+    const notes = h("small", { class: "bknote warn", style: "white-space:pre-line" });
+    let spin = 0, sc = null, playing = false, last = 0, seq = 0;
+    const paint = () => Build3D.draw(cv, sc, spin, { compass: true });
+    const tick = now => {
+      if (!playing || !cv.isConnected) { playing = false; play.classList.remove("on"); return; }
+      spin += (now - last) / 100; last = now; paint(); requestAnimationFrame(tick);   // 10 degrees a second, like the book
+    };
+    const play = h("button", { class: "btn sm", type: "button", title: "Turn at the book's speed", onclick: () => {
+      playing = !playing; play.classList.toggle("on", playing); if (playing) { last = performance.now(); requestAnimationFrame(tick); }
+    } }, "Spin");
+    cv.addEventListener("pointerdown", e => {
+      e.preventDefault(); playing = false; play.classList.remove("on"); cv.setPointerCapture(e.pointerId);
+      const x0 = e.clientX, s0 = spin, mv = ev => { spin = s0 - (ev.clientX - x0) * .6; paint(); };
+      cv.addEventListener("pointermove", mv);
+      cv.addEventListener("pointerup", () => cv.removeEventListener("pointermove", mv), { once: true });
+    });
+    const refresh = async () => {
+      const n = ++seq, mb = clone(p.multiblock || {});
+      const [a, b] = await Promise.all([preparedBuild(mb), Build3D.notes(mb)]).catch(() => [null, []]);
+      if (n !== seq) return;
+      sc = a; notes.textContent = b.map(x => "• " + x).join("\n"); paint();
+    };
+    const el = h("div", { class: "bkbuildbox" }, cv, h("div", { class: "bkbuildside" },
+      h("div", null, h("button", { class: "btn sm", type: "button", onclick: () => { playing = false; play.classList.remove("on"); spin = 0; paint(); } }, "As it opens"), " ", play),
+      h("button", { class: "btn sm", type: "button", title: "Turns the whole build a quarter turn clockwise (seen from above), block states included", onclick: () => {
+        if (mbProblems(p.multiblock).some(x => /pattern|same length|no blocks/.test(x))) { flash("Fix the pattern first.", true); return; }
+        p.multiblock = Build3D.turn(p.multiblock); changed();
+      } }, "Turn build 90°"),
+      h("small", { class: "muted" }, "The page opens on the east and north sides, so put the front on the east. In the pattern: layers top to bottom, each row one step east, each letter one step south."), notes));
+    return { el, refresh };
+  }
+
   // Must match book.py multiblock_problems (Patchouli 1.20.1-85 DenseMultiblock rules).
   function mbProblems(mb) {
     if (!mb || typeof mb !== "object") return ["The build preview has no blocks"];
@@ -941,14 +985,15 @@ const Book = (() => {
     if (t === "multiblock") {
       const ta = h("textarea", { class: "tsel bkta mono", rows: 6 }, JSON.stringify(p.multiblock || {}, null, 1));
       const err = h("small", { class: "bad", style: "white-space:pre-line" });
-      const showMb = () => { const m = mbProblems(p.multiblock); err.textContent = m.length ? m.map(x => "• " + x).join("\n") : ""; };
+      const view = buildViewEl(p, () => { ta.value = JSON.stringify(p.multiblock || {}, null, 1); showMb(); touch(); drawStates(); });
+      const showMb = () => { const m = mbProblems(p.multiblock); err.textContent = m.length ? m.map(x => "• " + x).join("\n") : ""; view.refresh(); };
       ta.addEventListener("input", () => { try { p.multiblock = JSON.parse(ta.value); showMb(); touch(); } catch (e) { err.textContent = "Not valid JSON yet"; } });
       showMb();
       const states = h("div", { class: "bkstates" });
       const drawStates = () => { states.innerHTML = ""; states.append(mbStatesEl(p, () => { ta.value = JSON.stringify(p.multiblock || {}, null, 1); showMb(); touch(); })); };
       ta.addEventListener("change", drawStates);
       drawStates();
-      f.append(field("Blocks (Patchouli multiblock: pattern + mapping)", ta), err,
+      f.append(view.el, field("Blocks (Patchouli multiblock: pattern + mapping)", ta), err,
         h("details", { open: B.statesOpen ? "" : null, ontoggle: e => { B.statesOpen = e.target.open; } }, h("summary", null, "Block states (facing, lit, half…)"), states),
         h("label", { class: "bkf chk" }, h("input", { type: "checkbox", checked: p.enable_visualize !== false, onchange: e => { p.enable_visualize = e.target.checked; touch(); } }), " Show the Visualize button"));
     }

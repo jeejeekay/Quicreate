@@ -126,7 +126,11 @@ Edits `quicreate:skyblock` in the Quicreate source: `book.py` (server), `web/boo
   only at start-up, so the first save (which switches it to keys) needs one mod rebuild.
 - **Build previews (multiblocks):** checked as you type and on the Problems tab, with Patchouli's own rules: layers
   top to bottom, every layer the same rows, every row the same length, exactly one `0` (the centre), every other
-  character mapped (`_` = anything, space = air).
+  character mapped (`_` = anything, space = air). A 3D view shows the build as the page opens it, with a compass: drag
+  to look around, **Spin** turns it at the book's speed, **Turn build 90°** rewrites the pattern and the block states
+  together. Rows run west to east and letters north to south, and the page opens on the east and north sides, so the
+  front goes on the east. It also lists pipe sides that join nothing and blocks the book can't draw (Create parts that
+  only exist as an animation, such as crushing wheels: use a Picture page for those).
 - **Tabs column:** drag to reorder, pick one for its settings (name, icon, parent, the step it opens after).
 - **Sections column:** drag to reorder; drop a section on another to fold it in as a step; drop it on a tab to move it.
 - **Section details:** icon (drop an item), name, Open / Locked / Hidden with "unlocks after" chips, when it counts as

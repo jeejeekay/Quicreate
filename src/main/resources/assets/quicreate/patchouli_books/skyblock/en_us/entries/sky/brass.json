@@ -147,20 +147,13 @@
       "trigger": "quicreate:skyblock/crushing_wheels"
     },
     {
-      "type": "patchouli:multiblock",
-      "multiblock": {
-        "pattern": [
-          [
-            "0 X"
-          ]
-        ],
-        "mapping": {
-          "0": "create:crushing_wheel",
-          "X": "create:crushing_wheel"
-        }
-      },
-      "text": "",
-      "name": "Don't Fall in"
+      "type": "patchouli:image",
+      "title": "Don't Fall in",
+      "images": [
+        "quicreate:textures/gui/book/build/crushing_wheels.png"
+      ],
+      "border": true,
+      "text": ""
     }
   ]
 }
