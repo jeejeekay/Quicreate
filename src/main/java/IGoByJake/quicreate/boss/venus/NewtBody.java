@@ -69,11 +69,11 @@ public final class NewtBody {
             }
             case "tail" -> {                                        // wound up like a spring, its tail drawn round to one side; and then that is out behind it, for the whole of it is going round
                 double wound = stage == 0 ? n < 20 ? Gait.ease(p / 0.6) : Gait.ease((p - 0.3) / 0.6) : 0;
-                c.swing = side * (stage == 0 ? 46 * wound : 0);
-                c.lash = side * (stage == 0 ? 5 * wound : stage == 1 ? -1.2 : 0);
+                c.swing = side * (stage == 0 ? -46 * wound : 0);          // against the way it is about to go
+                c.lash = side * (stage == 0 ? -5 * wound : stage == 1 ? -1.2 : 0);
                 c.hind = 1 + 0.3 * in;
                 c.fore = 1 - 0.35 * in;
-                c.glance = side * -34 * wound;
+                c.glance = side * 34 * wound;
                 c.jaw = 0.4 * in;
                 c.snap = stage == 1 ? 2.4 : 1.4;
                 c.swivel = stage == 1 ? 0.93 : 0;
