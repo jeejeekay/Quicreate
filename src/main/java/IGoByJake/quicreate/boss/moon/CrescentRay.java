@@ -584,7 +584,7 @@ public class CrescentRay extends Quarry {
         @Override
         public void start() {
             super.start();
-            boss.drops();
+            boss.plunges();
             all.clear();
             broken = were = 0;
         }
@@ -592,7 +592,7 @@ public class CrescentRay extends Quarry {
         @Override
         public void stop() {
             boss.as(-1);
-            boss.drops();
+            boss.plunges();
         }
 
         /** Every last one of them broken: there is nobody left for it to hide behind. */
@@ -830,7 +830,7 @@ public class CrescentRay extends Quarry {
 
         @Override
         public void recover(int t) {
-            if (t == 0) boss.drops();
+            if (t == 0) boss.plunges();
             boss.as(-1);
             boss.wing(over(boss.position().add(boss.forward().scale(5)), FLIES), 0.4, 9, null);
         }
@@ -905,7 +905,7 @@ public class CrescentRay extends Quarry {
         public void start() {
             super.start();
             boss.as(-1);
-            boss.drops();
+            boss.plunges();
             boss.side(boss.random.nextBoolean() ? 1 : -1);
             boss.say(SoundEvents.PHANTOM_HURT, 6F, 0.4F);
             boss.shine(boss.centre(), 60, 1.6);
@@ -963,7 +963,7 @@ public class CrescentRay extends Quarry {
             super.start();
             c = boss.centre();
             boss.as(-1);
-            boss.drops();
+            boss.plunges();
             boss.young().forEach(Mob::discard);
             boss.say(SoundEvents.PHANTOM_DEATH, 6F, 0.4F);
         }
