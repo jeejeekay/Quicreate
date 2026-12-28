@@ -307,7 +307,7 @@ public class DireMole extends Quarry {
         else if (drift > 0) round += 0.0125 * drift;
         body.tick(position(), getYRot(), asleep() ? 0 : Mth.wrapDegrees(yHeadRot - getYRot()), this::ground);
         for (int i = 0; i < 2; i++) if ((body.dug >> i & 1) != 0) foot(i, body.now.blade(i), 0.6);
-        if (caught() >= 0 && doing("grab") && level().getEntity(caught()) instanceof LivingEntity e) carries(e, body.now.hand[0].add(body.now.hand[1]).scale(0.5).add(body.now.chestWay.scale(0.75)));
+        if (caught() >= 0 && doing("grab") && level().getEntity(caught()) instanceof LivingEntity e) carries(e, body.now.hand[0].add(body.now.hand[1]).scale(0.5).add(body.now.chestWay).add(0, -0.3, 0));
     }
 
     @Override
