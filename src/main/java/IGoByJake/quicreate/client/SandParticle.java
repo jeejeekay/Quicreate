@@ -42,7 +42,7 @@ public class SandParticle extends TextureSheetParticle {
         switch (kind) {
             case GUST -> {
                 lifetime = 10 + random.nextInt(10);
-                quadSize = 0.12F + random.nextFloat() * 0.1F;
+                quadSize = 0.05F + random.nextFloat() * 0.06F;
                 peakAlpha = 0.9F;
             }
             case GRIT -> {
@@ -74,6 +74,18 @@ public class SandParticle extends TextureSheetParticle {
             roll += 0.004F;
             quadSize *= 1.004F;
         }
+    }
+
+    /**
+     * As large as it looks good from where one stands: billows far off, much smaller ones close by. A billow never gets smaller than a
+     * quarter of a block and never thins out, so one that blows into a face does fill the view; the grit stays fine sand between them.
+     */
+    @Override
+    public float getQuadSize(float partial) {
+        if (kind == Kind.GUST) return quadSize;
+        net.minecraft.world.phys.Vec3 eye = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        double far = Math.sqrt(eye.distanceToSqr(Mth.lerp(partial, xo, x), Mth.lerp(partial, yo, y), Mth.lerp(partial, zo, z)));
+        return Math.max(kind == Kind.PUFF ? 0.125F : 0.05F, quadSize * (float) Math.min(1, far / 26));      // half of what it measures across
     }
 
     @Override

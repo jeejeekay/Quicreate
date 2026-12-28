@@ -60,7 +60,10 @@ public class Quicreate {
     // tackle: old rods in worlds just disappear.
     MinecraftForge.EVENT_BUS.addListener(Quicreate::remapMoved);
     ConfigManager.register();
-    if (ModList.get().isLoaded("createutilities")) MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.planet.VoidFlow::tick);
+    if (ModList.get().isLoaded("createutilities")) {
+        MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.planet.VoidFlow::tick);
+        MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.planet.VoidSpin::tick);
+    }
     modEventBus.addListener(this::addCreative);
     FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
     FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setupClient);

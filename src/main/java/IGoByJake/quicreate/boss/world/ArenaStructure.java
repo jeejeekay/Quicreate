@@ -10,9 +10,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.LevelHeightAccessor;
+import IGoByJake.quicreate.worldgen.Hollows;
 import IGoByJake.quicreate.worldgen.Land;
-import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -84,7 +83,7 @@ public class ArenaStructure extends Structure {
         if (beside.isPresent() && c.biomeSource().possibleBiomes().stream().noneMatch(b -> b.is(beside.get()))) return Optional.empty();
         if (Isles.out(c.chunkPos()) < beyond) return Optional.empty();
         int first = to > at ? at + c.random().nextInt(to - at + 1) : at;
-        java.util.Map<Long, NoiseColumn> seen = new java.util.HashMap<>();          // the same caves lie round every place and height it tries
+        Hollows seen = where == Where.BELOW && !sinkhole ? Hollows.of(c.chunkGenerator(), c.randomState()) : null;          // the same caves lie round every place and height it tries
         java.util.Map<Long, Integer> tops = new java.util.HashMap<>();              // and the same ground over every height
         for (int[] t : TRIES) {
             int x = c.chunkPos().getMiddleBlockX() + t[0], z = c.chunkPos().getMiddleBlockZ() + t[1];
@@ -118,7 +117,7 @@ public class ArenaStructure extends Structure {
     }
 
     @Nullable
-    private GenerationStub below(GenerationContext c, int x, int y, int z, java.util.Map<Long, NoiseColumn> seen, java.util.Map<Long, Integer> tops) {
+    private GenerationStub below(GenerationContext c, int x, int y, int z, Hollows seen, java.util.Map<Long, Integer> tops) {
         if (y + arena.deep <= c.heightAccessor().getMinBuildHeight() + 4 || y + arena.top + 5 > tops.computeIfAbsent(ChunkPos.asLong(x, z), k -> lie(c, x, z)[0])) return null;
         BlockPos centre = new BlockPos(x, y, z), gate = centre.south(arena.out);
         if (sinkhole) {
@@ -129,9 +128,10 @@ public class ArenaStructure extends Structure {
                 pieces.addPiece(new WayPiece(arena, gate, end, sky));
             });
         }
+        if (seen == null) return null;
         java.util.List<BlockPos> ends = new java.util.ArrayList<>();
         for (double way : WAYS) {
-            BlockPos end = cave(c, gate, way, seen);
+            BlockPos end = cave(gate, way, seen);
             if (end != null) ends.add(end);
         }
         if (ends.isEmpty()) return null;
@@ -148,19 +148,19 @@ public class ArenaStructure extends Structure {
 
     /** The nearest cave this way that leads somewhere, or null. */
     @Nullable
-    private static BlockPos cave(GenerationContext c, BlockPos gate, double way, java.util.Map<Long, NoiseColumn> seen) {
+    private static BlockPos cave(BlockPos gate, double way, Hollows seen) {
         java.util.Set<Long> been = new java.util.HashSet<>();        // what has turned out to lead nowhere, once is enough
         for (int far = 4; far <= FAR; far += 3) for (double off : new double[]{0, 0.25, -0.25, 0.5, -0.5}) {
             // every fourth column only, so that all it looks at is worked out once
             int x = gate.getX() + (int) Math.round(Math.sin(way + off) * far) & ~3, z = gate.getZ() + Math.max(3, (int) Math.round(Math.cos(way + off) * far)) + 3 & ~3;
-            int y = floor(c, x, gate.getY(), z, Math.min(12, 1 + far / 2), seen);
-            if (y != Integer.MIN_VALUE && leads(c, new BlockPos(x, y, z), gate, seen, been)) return new BlockPos(x, y, z);
+            int y = floor(x, gate.getY(), z, Math.min(12, 1 + far / 2), seen);
+            if (y != Integer.MIN_VALUE && leads(new BlockPos(x, y, z), gate, seen, been)) return new BlockPos(x, y, z);
         }
         return null;
     }
 
     /** Can one walk on from here, in steps of four blocks, until one is far off? A hole one can stand in is not yet a cave. */
-    private static boolean leads(GenerationContext c, BlockPos from, BlockPos gate, java.util.Map<Long, NoiseColumn> seen, java.util.Set<Long> been) {
+    private static boolean leads(BlockPos from, BlockPos gate, Hollows seen, java.util.Set<Long> been) {
         java.util.ArrayDeque<BlockPos> next = new java.util.ArrayDeque<>();
         if (!been.add(BlockPos.asLong(from.getX() >> 2, from.getY() >> 2, from.getZ() >> 2))) return false;
         next.add(from);
@@ -171,7 +171,7 @@ public class ArenaStructure extends Structure {
             for (int[] d : new int[][]{{4, 0}, {-4, 0}, {0, 4}, {0, -4}}) {
                 int x = p.getX() + d[0], z = p.getZ() + d[1];
                 if (z < gate.getZ() && Math.abs(x - gate.getX()) < 30) continue;                        // that is where the arena will be
-                int y = floor(c, x, p.getY(), z, 5, seen);
+                int y = floor(x, p.getY(), z, 5, seen);
                 if (y != Integer.MIN_VALUE && been.add(BlockPos.asLong(x >> 2, y >> 2, z >> 2))) next.add(new BlockPos(x, y, z));
             }
         }
@@ -179,22 +179,13 @@ public class ArenaStructure extends Structure {
     }
 
     /** Where one can stand in this column, five free blocks high, at most so far above or below this; MIN_VALUE if nowhere. */
-    private static int floor(GenerationContext c, int x, int near, int z, int off, java.util.Map<Long, NoiseColumn> seen) {
+    private static int floor(int x, int near, int z, int off, Hollows seen) {
         for (int up = 0; Math.abs(up) <= off; up = up <= 0 ? 1 - up : -up) {
-            boolean open = !air(c, x, near + up - 1, z, seen);
-            for (int k = 0; k < 5 && open; k++) open = air(c, x, near + up + k, z, seen);
+            boolean open = !seen.air(x, near + up - 1, z);
+            for (int k = 0; k < 5 && open; k++) open = seen.air(x, near + up + k, z);
             if (open) return near + up;
         }
         return Integer.MIN_VALUE;
-    }
-
-    /** Working out a whole column of the land takes long, and hardly any of it is ever asked for: so it is done 32 blocks at a time. */
-    private static boolean air(GenerationContext c, int x, int y, int z, java.util.Map<Long, NoiseColumn> seen) {
-        int part = Math.floorDiv(y, 32);
-        return seen.computeIfAbsent(BlockPos.asLong(x, part, z), k -> {
-            NoiseColumn column = c.chunkGenerator().getBaseColumn(x, z, LevelHeightAccessor.create(part * 32, 32), c.randomState());
-            return column == null ? new NoiseColumn(part * 32, new net.minecraft.world.level.block.state.BlockState[0]) : column;       // over or under all land there is nothing, not even a column
-        }).getBlock(y).isAir();
     }
 
     @Nullable

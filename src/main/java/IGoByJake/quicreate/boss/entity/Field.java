@@ -248,6 +248,12 @@ public class Field extends Entity {
             show();
             return;
         }
+        try (var raised = IGoByJake.quicreate.boss.core.Sunk.raise(owner)) {
+            meets();
+        }
+    }
+
+    private void meets() {
         if (owner == null || owner.isRemoved() || owner instanceof LairBoss b && b.asleep()) {
             discard();
             return;

@@ -263,7 +263,9 @@ public abstract class LairBoss extends PhasedBoss {
 
     @Override
     public void tick() {
-        super.tick();
+        try (Sunk raised = Sunk.raise(this)) {
+            super.tick();
+        }
         if (isRemoved()) return;
         if (!level().isClientSide && home != null && !home.equals(entityData.get(HOME).orElse(null))) entityData.set(HOME, java.util.Optional.of(home));
         BossMove<?> m = move();

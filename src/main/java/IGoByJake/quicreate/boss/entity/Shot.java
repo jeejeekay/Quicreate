@@ -325,6 +325,12 @@ public class Shot extends Entity {
             else if (tickCount % 2 == 0) level().addParticle(trail(), getX(), getY() + getBbHeight() / 2, getZ(), -v.x * 0.1, -v.y * 0.1 + 0.01, -v.z * 0.1);
             return;
         }
+        try (var raised = IGoByJake.quicreate.boss.core.Sunk.raise(owner)) {
+            meets(k);
+        }
+    }
+
+    private void meets(Kind k) {
         if (owner == null || owner.isRemoved() || owner instanceof LairBoss b && b.asleep() || tickCount > life + entityData.get(WAIT)) {
             end(null);
             return;

@@ -88,7 +88,9 @@ public class GroundSpike extends Entity {
             AABB box = getBoundingBox().inflate(0.15);
             Vec3 push = way.scale(0.35).add(0, 0.6, 0);
             if (owner instanceof LairBoss boss) {
-                if (boss.isAlive()) for (LivingEntity e : boss.challengers()) if (e.getBoundingBox().intersects(box)) boss.strike(e, 7, push);
+                if (boss.isAlive()) try (var raised = IGoByJake.quicreate.boss.core.Sunk.raise(boss)) {
+                    for (LivingEntity e : boss.challengers()) if (e.getBoundingBox().intersects(box)) boss.strike(e, 7, push);
+                }
             } else if (owner instanceof Player player) for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, box, e -> foe(player, e))) {
                 if (e.hurt(damageSources().playerAttack(player), 7)) e.push(push.x, push.y * 0.7, push.z);
             }

@@ -7,7 +7,7 @@ import net.minecraftforge.fml.config.ModConfig;
 /** Settings: config/quicreate-client.toml for what the player sees, config/quicreate-common.toml for the world. Both are read again as soon as they are saved. */
 public final class ConfigManager {
     public static final ForgeConfigSpec.IntValue NOSE_RANGE, NOSE_MOBS, NOSE_LINES;
-    public static final ForgeConfigSpec.BooleanValue WATER_BOILS, PLANET_HEAT, VOID_TANKS_FILL;
+    public static final ForgeConfigSpec.BooleanValue WATER_BOILS, PLANET_HEAT, VOID_TANKS_FILL, VOID_MOTORS_CROSS;
     private static final ForgeConfigSpec CLIENT, COMMON;
 
     static {
@@ -22,6 +22,7 @@ public final class ConfigManager {
         WATER_BOILS = b.comment("Water put down on Venus and Mercury boils away at once, unless a temperature regulator keeps the place cool.").define("water_boils_on_hot_planets", true);
         PLANET_HEAT = b.comment("Create's steam engines on Venus and Mercury are always at full heat, without burners.").define("hot_planets_heat_boilers", true);
         VOID_TANKS_FILL = b.comment("Void Tanks go on filling at their last rate while the place they are pumped into is not loaded.").define("void_tanks_fill_unloaded", true);
+        VOID_MOTORS_CROSS = b.comment("Void Motors turn each other from one dimension to another as well, and keep the speed and stress they last had while the place of the one that is driven is not loaded.").define("void_motors_across_dimensions", true);
         COMMON = b.build();
     }
 

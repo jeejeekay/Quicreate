@@ -183,6 +183,12 @@ public class Ray extends Entity {
             show();
             return;
         }
+        try (var raised = IGoByJake.quicreate.boss.core.Sunk.raise(owner)) {
+            meets();
+        }
+    }
+
+    private void meets() {
         if (owner == null || owner.isRemoved() || owner instanceof LairBoss b && b.asleep() || tickCount > entityData.get(LIFE)) {
             discard();
             return;
