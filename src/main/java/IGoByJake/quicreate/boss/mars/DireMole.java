@@ -953,31 +953,93 @@ public class DireMole extends Quarry {
     }
 
     /**
-     * And up to fight for it. Now and then one of them comes up with something else looking out of it: faster, burning red, and
-     * when its time is up, or it is killed, what was in it gets out.
+     * And up to fight for it: it pulls them out of the ground under its fingers, limp as puppets, and lets them all loose on you at once. One of
+     * them has something else looking out of it: faster, burning red, and when its time is up, or it is killed, what was in it gets out.
      */
-    private final LairMove<DireMole> call = new LairMove<>(this, "call", 14, 34, 8, 4) {
+    private final LairMove<DireMole> call = new LairMove<>(this, "call", 12, 32, 8, 4) {
+        /** Those that hang there, each in its place: under the one hand, under the other, and one more outside of each. */
+        private final List<Mob> hung = new ArrayList<>();
+        private static final double[][] PLACES = {{1.7, 5.3}, {-1.7, 5.3}, {3.4, 4.9}, {-3.4, 4.9}};
+
+        @Override
+        public void start() {
+            super.start();
+            hung.clear();
+        }
+
         @Override
         public void windup(int t) {
             boss.turnTo(prey(), 6);
             if (t == 2) boss.say(Pack.sound("alexscaves:underzealot_chant", SoundEvents.EVOKER_PREPARE_SUMMON), 4F, 0.9F);
         }
 
+        private Vec3 place(int i) {
+            float yaw = boss.getYRot();
+            return boss.floor(boss.inside(boss.position().add(Gait.left(yaw).scale(PLACES[i][0])).add(Gait.forward(yaw).scale(PLACES[i][1])), 1));
+        }
+
         @Override
         public void active(int t) {
-            boss.turnTo(prey(), 4);
-            int n = 2 + Math.min(2, boss.phaseIndex());
-            if (t % 7 != 0 || t / 7 >= n) return;
-            called = boss.tickCount;
-            Vec3 at = boss.floor(boss.inside(prey().add(Gait.forward(boss.random.nextInt(360)).scale(5 + boss.random.nextDouble() * 3)), 1));
-            boss.kneels(at);
-            if (flock.isEmpty()) return;
-            Mob m = flock.get(flock.size() - 1);
+            if (t < MoleBody.LOOSE) boss.turnTo(prey(), 1.5F);
+            if (t == 0) {
+                called = boss.tickCount;
+                for (int i = 0; i < 2 + Math.min(2, boss.phaseIndex()); i++) {
+                    int before = flock.size();
+                    boss.kneels(place(i).add(0, -1.7, 0));
+                    if (flock.size() == before) return;            // there is nobody
+                    Mob m = flock.get(before);
+                    m.setNoAi(true);
+                    m.noPhysics = true;                            // nobody chokes on the way up
+                    hung.add(m);
+                }
+            }
+            if (t < MoleBody.LOOSE) {
+                boolean pulls = t == 1 || t == 8 || t == 15;
+                if (pulls) boss.say(SoundEvents.ROOTED_DIRT_BREAK, 4F, 0.6F + t * 0.02F);
+                double up = -1.7 + 2.5 * MoleBody.strung(t);
+                for (int i = 0; i < hung.size(); i++) {
+                    Mob m = hung.get(i);
+                    if (!m.isAlive()) continue;
+                    Vec3 at = place(i), d = prey().subtract(at);
+                    m.setPos(at.x + 0.12 * Math.sin(t * 0.45 + i * 1.7), at.y + up, at.z);
+                    m.setDeltaMovement(Vec3.ZERO);
+                    m.setYRot((float) Gait.yawOf(d));
+                    m.setYBodyRot(m.getYRot());
+                    m.setYHeadRot(m.getYRot());
+                    if (pulls) boss.spray(at.add(0, 0.2, 0), 10 + t, 0.4, 0.12 + t * 0.006);
+                }
+            } else if (t == MoleBody.LOOSE) {
+                boss.say(SoundEvents.PLAYER_ATTACK_SWEEP, 4F, 0.5F);
+                boss.say(SoundEvents.RAVAGER_AMBIENT, 3F, 1.2F);
+                List<Mob> go = hung.stream().filter(Mob::isAlive).toList();
+                loose();
+                for (Mob m : go) {                                 // all at once, and down just short of you
+                    Vec3 d = prey().subtract(m.position()).multiply(1, 0, 1);
+                    double far = d.length();
+                    m.setDeltaMovement(IGoByJake.quicreate.boss.core.Toss.here(m, d.scale(net.minecraft.util.Mth.clamp((far - 2) / 7, 0.15, 1) / Math.max(0.1, far)).add(0, 0.42, 0)));
+                }
+                if (!go.isEmpty()) boss.possesses(go.get(0));
+            }
+        }
+
+        /** Nobody stays hanging there, whatever becomes of it. */
+        private void loose() {
             LivingEntity e = boss.nearest();
-            if (e != null) m.setTarget(e);
-            Vec3 d = prey().subtract(at).multiply(1, 0, 1).normalize();
-            m.setDeltaMovement(IGoByJake.quicreate.boss.core.Toss.here(m, new Vec3(d.x * 0.3, 0.45, d.z * 0.3)));
-            if (t == 0) boss.possesses(m);
+            for (Mob m : hung) if (m.isAlive()) {
+                if (m.noPhysics) {
+                    Vec3 floor = boss.floor(m.position().add(0, 2, 0));
+                    if (m.getY() < floor.y) m.setPos(m.getX(), floor.y, m.getZ());
+                }
+                m.noPhysics = false;
+                m.setNoAi(false);
+                if (e != null) m.setTarget(e);
+            }
+            hung.clear();
+        }
+
+        @Override
+        public void stop() {
+            loose();
         }
     };
 

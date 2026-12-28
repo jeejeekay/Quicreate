@@ -563,6 +563,14 @@ public final class MoleBody {
         return 0.86 * (1 - Math.pow(1 - Math.min(1, p * 1.7), 3)) + 0.14 * p;
     }
 
+    /** When it lets go of those it has pulled up. */
+    static final int LOOSE = 26;
+
+    /** How far up they are on its fingers: a pull, a harder one, and all the way. */
+    static double strung(double t) {
+        return 0.27 * Gait.ease((t - 1) / 4) + 0.27 * Gait.ease((t - 8) / 4) + 0.46 * Gait.ease((t - 15) / 5);
+    }
+
     /**
      * One hand's swing. The arm stays in front of its own shoulder all the way, so that it never goes through the face: it is the trunk that carries
      * it across. Drawn back over that hip (wind), then the trunk whips round (body) and the arm trails after it and is thrown past, low (hit).
@@ -744,15 +752,20 @@ public final class MoleBody {
                     arm(c, i, round, up, 0.95, to(round - 14 * Math.sin(a), up + 34), to(round + 180, 40));
                 }
             }
-            case "call" -> {                                       // come here, says one long finger after the other
-                double w = age * 0.3;
-                c.lean = 6 * k;
-                c.sway = side * (8 + 3 * Math.sin(w)) * k;
-                c.nod = (14 + 6 * Math.sin(w)) * k;
-                c.tilt = side * 12 * k;
-                c.itch = 0.9 * k;
-                c.jaw = k * (0.3 + 0.25 * Math.abs(Math.sin(age * 0.2)));
-                if (stage < 2 || p < 0.5) arm(c, h, 34 + 6 * Math.sin(w), 4 + 12 * Math.sin(w), 0.86 - 0.12 * Math.cos(w), to(16, 34 + 16 * Math.sin(w + 0.7)), to(10, -62));
+            case "call" -> {                                    // fingers hanging over the ground, and up they come on them; then it lets them loose on you
+                double up = stage == 0 ? 0 : stage == 1 ? strung(t) : 1, loose = stage == 0 ? 0 : stage == 1 ? Gait.ease((t - LOOSE + 1) / 3.5) : 1, w = stage == 0 ? creep(p) : 1, strain = stage == 1 && t < LOOSE - 2 ? Math.sin(age * 2.3) * up * (1 - up) * 4 : 0;
+                c.snap = loose > 0 ? 2.4 : 1.5;
+                c.lean = (Mth.lerp(loose, Mth.lerp(up, 30 * w, -20), 27) + 0.8 * strain) * (stage == 2 ? out : 1);
+                c.rise = 1 + (Mth.lerp(loose, Mth.lerp(up, -0.14 * w, 0.32), -0.03)) * (stage == 2 ? out : 1);
+                c.nod = Mth.lerp(loose, Mth.lerp(up, -8 * w, 24), 0) * k;
+                c.jaw = Mth.lerp(loose, 0.15 + 0.45 * up, 1) * k;
+                c.sway = 5 * Math.sin(age * 0.45) * (1 - loose) * k;
+                c.itch = (1 - 0.35 * up) * (1 - loose) * k;
+                c.sniff = Math.max(c.sniff, 0.6 * up * (1 - loose));
+                if (stage < 2 || p < 0.4) for (int i = 0; i < 2; i++) {
+                    double bob = 3 * Math.sin(age * 0.9 + i * 2.6) * (1 - loose), round = Mth.lerp(loose, Mth.lerp(up, 14, 30), 12), high = Mth.lerp(loose, Mth.lerp(up, Mth.lerp(w, -40, -14), 72), 6) + bob;
+                    arm(c, i, round, high, 0.96, to(6, Mth.lerp(loose, Mth.lerp(up, -40, -28), 16)), to(4, Mth.lerp(loose, Mth.lerp(up, 50, 62), 106)));
+                }
             }
             case "stunned" -> {                                    // over on its hands, its head going round
                 double s = stage == 0 ? in : stage == 1 ? 1 : out;
