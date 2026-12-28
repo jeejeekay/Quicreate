@@ -496,13 +496,19 @@ public class SandstormEntity extends Entity {
         double ground = getY() - 2;
         // The body: puffs packed toward the middle so its shape reads clearly, thinning out to the edge,
         // plus small flecks of grit through all of it.
-        for (int i = 0; i < 26; i++) {
+        // Its middle is a dark column that stands higher than the walls and widens upward: that is what one sees coming.
+        for (int i = 0; i < 22; i++) {
             if (random.nextFloat() > fade) continue;
-            double[] p = pointIn(0.75 * Math.pow(random.nextDouble(), 1.6), -0.05);  // puffs stay in the core
+            double up = Math.pow(random.nextDouble(), 1.3), a = random.nextDouble() * Math.PI * 2, r = Math.sqrt(random.nextDouble()) * (10 + 16 * up);
+            whirl(CaveContent.SAND_BILLOW.get(), getX() + Math.cos(a) * r, ground + 1 + up * height() * 2.4, getZ() + Math.sin(a) * r, 0.5);
+        }
+        for (int i = 0; i < 34; i++) {
+            if (random.nextFloat() > fade) continue;
+            double[] p = pointIn(0.6 * Math.pow(random.nextDouble(), 1.5), -0.05);  // puffs stay in the core
             if (p[1] < ground) continue;
             puff(p[0], p[1], p[2], 0.35);
         }
-        for (int i = 0; i < 75; i++) {
+        for (int i = 0; i < 95; i++) {
             if (random.nextFloat() > fade) continue;
             double[] p = pointIn(Math.pow(random.nextDouble(), 1.1), -0.05);         // grit fills the whole cloud
             if (p[1] < ground) continue;
@@ -514,16 +520,18 @@ public class SandstormEntity extends Entity {
         double nx = (px - getX()) / radius(), ny = (py - getY()) / height(), nz = (pz - getZ()) / radius();
         double inside = Math.sqrt(nx * nx + ny * ny + nz * nz);
         if (inside > 1.3) return;
-        for (int i = 0; i < 24; i++) {
+        // The closer to the middle, the more of them, the closer round one, and the more of them large.
+        double core = Mth.clamp(1 - inside / 0.42, 0, 1), wide = Mth.lerp(Math.min(1, core * 1.4), 48, 15);
+        for (int i = 0, n = (int) (24 + 90 * core); i < n; i++) {
             if (random.nextFloat() > fade) continue;
-            double x = px + (random.nextDouble() - 0.5) * 48, y = py + (random.nextDouble() - 0.3) * 16, z = pz + (random.nextDouble() - 0.5) * 48;
+            double x = px + (random.nextDouble() - 0.5) * wide, y = py + (random.nextDouble() - 0.3) * wide / 3, z = pz + (random.nextDouble() - 0.5) * wide;
             double ex = (x - getX()) / radius(), ey = (y - getY()) / height(), ez = (z - getZ()) / radius();
             if (ex * ex + ey * ey + ez * ez > 1 || y < ground) continue;
             int kind = i % 6;
-            if (kind == 0) {
+            if (kind == 0 || kind < 5 && random.nextFloat() < core * 0.6) {
                 puff(x, y, z, 0.4);
             } else if (kind == 5) {
-                level().addParticle(new BlockParticleOption(ParticleTypes.FALLING_DUST, marsSand), x, y, z, 0, 0, 0);
+                level().addParticle(CaveContent.SAND_GRIT.get(), x, y, z, -(z - getZ()) * 0.01, 0.01, (x - getX()) * 0.01);
             } else {
                 double dx = x - getX(), dz = z - getZ(), d = Math.sqrt(dx * dx + dz * dz) + 1e-3;
                 level().addParticle(CaveContent.SAND_GUST.get(), x, y, z, -dz / d * 1.4, 0.02, dx / d * 1.4);
@@ -556,10 +564,14 @@ public class SandstormEntity extends Entity {
     }
 
     private void puff(double x, double y, double z, double speed) {
+        whirl(CaveContent.SAND_PUFF.get(), x, y, z, speed);
+    }
+
+    private void whirl(net.minecraft.core.particles.SimpleParticleType kind, double x, double y, double z, double speed) {
         double dx = x - getX(), dz = z - getZ(), d = Math.sqrt(dx * dx + dz * dz) + 1e-3;
         // Mostly sideways round the middle, with a little outward push so the edge billows.
         double s = speed * (0.6 + 0.8 * random.nextDouble());
-        level().addParticle(CaveContent.SAND_PUFF.get(), x, y, z, (-dz / d + dx / d * 0.25) * s, 0.005, (dx / d + dz / d * 0.25) * s);
+        level().addParticle(kind, x, y, z, (-dz / d + dx / d * 0.25) * s, 0.005, (dx / d + dz / d * 0.25) * s);
     }
 
     // ---- making and clearing storms ------------------------------------------------------------------------

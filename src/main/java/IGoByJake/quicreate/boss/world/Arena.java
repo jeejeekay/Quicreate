@@ -198,6 +198,62 @@ public abstract class Arena {
     }
 
     /**
+     * A cavern before its gate, as rough as any other: about fifty wide, forty deep and sixteen high, with a pillar or two. Caves it cuts
+     * into stay open, above, beside and below; what would run into it out of the rock is walled up.
+     */
+    void hollows(WorldGenLevel level, BlockPos gate, BlockPos middle, BoundingBox box, java.util.function.Predicate<BlockPos> may) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int floor = middle.getY();
+        for (int x = Math.max(box.minX(), middle.getX() - 32); x <= Math.min(box.maxX(), middle.getX() + 32); x++)
+            for (int z = Math.max(box.minZ(), gate.getZ() + 1); z <= Math.min(box.maxZ(), middle.getZ() + 28); z++) {
+                double dx = (x - middle.getX()) / 25.0, dz = (z - middle.getZ()) / 21.0, round = dx * dx + dz * dz, by = Math.hypot(x - gate.getX(), z - gate.getZ());
+                double ground = by < 11 ? 0 : 1.3 * wave(x, 3, z, 9) + Math.max(0, round - 0.55) * 4, post = wave(x + 40, 0, z, 6.5);
+                boolean pillar = by > 15 && post > 0.72;
+                for (int y = Math.max(box.minY(), floor - 3); y <= Math.min(box.maxY(), floor + 21); y++) {
+                    double up = (y - floor) / 16.0, in = round + up * Math.abs(up) + 0.22 * wave(x, y, z, 7) + 0.1 * wave(x, y, z, 2.7);
+                    if (in > 1.25 || !may.test(p.set(x, y, z))) continue;
+                    BlockState s = level.getBlockState(p);
+                    if (s.is(Blocks.BEDROCK)) continue;
+                    boolean open = in < 1 && y >= floor + ground && !pillar;
+                    if (open) {
+                        if (!s.isAir()) level.setBlock(p, air(), Block.UPDATE_CLIENTS);
+                    } else if (!s.getFluidState().isEmpty()) {
+                        BlockState bed = bed(x - gate.getX(), y - floor, z - gate.getZ());
+                        if (bed != null) level.setBlock(p, firm(level, p, bed), Block.UPDATE_CLIENTS);
+                    }
+                }
+            }
+    }
+
+    /**
+     * Straight from its gate out into a cavern: wider and higher the farther out, with the light of the hall in it, so that one sees it from
+     * the other side. What stands before it goes, and there is a sill under it where the floor of the cavern falls away.
+     */
+    void gapes(WorldGenLevel level, BlockPos gate, BlockPos end, BoundingBox box, java.util.function.Predicate<BlockPos> may) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        BlockState litter = litter();
+        int floor = gate.getY(), far = end.getZ() - gate.getZ();
+        for (int k = -2; k <= far + 8; k++) {
+            double t = Mth.clamp(k / (double) far, 0, 1.6), wide = 3.2 + 4.6 * t, high = 5.4 + 4 * t;
+            for (int y = floor - 3; y <= floor + 12; y++) for (int i = -10; i <= 10; i++) {
+                if (!box.isInside(p.set(gate.getX() + i, y, gate.getZ() + k)) || !may.test(p)) continue;
+                BlockState s = level.getBlockState(p);
+                if (s.is(Blocks.BEDROCK)) continue;
+                double lump = 0.7 * wave(p.getX(), y, p.getZ(), 4), at = Math.abs(i) + lump, up = y - floor;
+                if (up < 0) {
+                    if (k > far + 1 || at > wide + 1 + up) continue;
+                    BlockState bed = up == -1 && litter != null && roll(p.getX(), y, p.getZ()) < 25 ? litter : s.isAir() || !s.getFluidState().isEmpty() ? bed(i, y, k) : null;
+                    if (bed != null) level.setBlock(p, firm(level, p, bed), Block.UPDATE_CLIENTS);
+                } else if (at * at / (wide * wide) + up * up / (high * high) < 1) {
+                    boolean lamp = k <= far + 2 && Math.floorMod(k, 4) == 2 && Math.floorMod(i, 4) == 0 && up % 4 == 2;
+                    if (lamp) level.setBlock(p, lit(0, 1, 0, 2, 15), Block.UPDATE_CLIENTS);
+                    else if (!s.isAir()) level.setBlock(p, air(), Block.UPDATE_CLIENTS);
+                }
+            }
+        }
+    }
+
+    /**
      * For what is about to be put here: sand and gravel need something under them to lie on, or the first tick of the chunk lets them go,
      * and under an island there is nothing for a long way. So a block of stone goes under them (of the same mod, for another mod's sand);
      * they stay what they are. Everything has to be put down from below upward.

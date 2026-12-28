@@ -66,6 +66,11 @@ public class VolcanoHillFeature extends Feature<VolcanoHillFeature.Config> {
         int height = Mth.nextInt(rnd, Math.min(cfg.heightMin(), cfg.heightMax()), Math.max(cfg.heightMin(), cfg.heightMax()));
         int ground = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, cx, cz) - 1;
         if (VolcanoField.inField(level, new BlockPos(cx, ground, cz), radius + 8)) return false;
+        // Not across a canyon: the cone would fill it from top to bottom, with a wall at either end.
+        for (int x = cx - radius; x < cx + radius; x++) for (int z = cz - radius; z < cz + radius; z++) {
+            int g = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
+            if (Math.abs(level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x + 1, z) - g) > 6 || Math.abs(level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z + 1) - g) > 6) return false;
+        }
         SimplexNoise noise = new SimplexNoise(rnd);
         BlockState stone = block("ad_astra", "venus_stone");
         BlockState spire = block("ad_astra", "infernal_spire_block");

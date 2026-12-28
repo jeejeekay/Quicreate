@@ -19,6 +19,10 @@
       "type": "quicreate:outside_sinkhole",
       "margin": 8,
       "sinkhole": "quicreate:glacio_sinkhole"
+    },
+    {
+      "type": "quicreate:avoid_structures",
+      "radius": 10
     }
   ]
 }

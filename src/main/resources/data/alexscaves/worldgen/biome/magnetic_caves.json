@@ -73,21 +73,17 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper_large",
-      "minecraft:underwater_magma",
       "minecraft:disk_sand",
       "minecraft:disk_clay",
       "minecraft:disk_gravel",
       "alexscaves:galena_iron_ore",
       "alexscaves:metal_swarf",
-      "minecraft:ore_magma",
       "ad_astra:mercury_iron_ore",
       "cards:platinum_ore",
       "quicreate:magnetite_blob",
       "quicreate:galena_platinum_ore"
     ],
-    [
-      "quicreate:magma_streaks"
-    ],
+    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava",

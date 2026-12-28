@@ -1,6 +1,8 @@
 package IGoByJake.quicreate.worldgen;
 
 import IGoByJake.quicreate.Quicreate;
+import IGoByJake.quicreate.caves.SinkholeConfiguration;
+import IGoByJake.quicreate.caves.SinkholeField;
 import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.Registry;
@@ -20,13 +22,16 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Predicate;
 
 /**
@@ -46,6 +51,8 @@ public abstract class ShapedFeature<C extends FeatureConfiguration> extends Feat
     /** Structures shapes keep clear of (data tag), with this many blocks of space around them. */
     public static final TagKey<Structure> AVOIDED = TagKey.create(Registries.STRUCTURE, new ResourceLocation(Quicreate.MODID, "avoided_by_shapes"));
     private static final int STRUCTURE_MARGIN = 6;
+    /** The land itself never drops further than this from one block to the next; a canyon does. */
+    protected static final int CLIFF = 6;
 
     private final Codec<C> configCodec;
 
@@ -102,6 +109,9 @@ public abstract class ShapedFeature<C extends FeatureConfiguration> extends Feat
         }
         if (bounds != null && nearAvoidedStructure(level, shape, origin)) {
             return false; // e.g. no giant mushrooms growing through Umvuthi's throne
+        }
+        if (bounds != null && digs() && nearSinkhole(level, shape, origin)) {
+            return false;
         }
         return write(shape, level, origin, bounds, random);
     }
@@ -182,8 +192,12 @@ public abstract class ShapedFeature<C extends FeatureConfiguration> extends Feat
     /** Writes the shape's blocks that pass {@code allowed} (null = all), using the FORCE/BUILD rules. */
     public static boolean writeFiltered(Shape shape, WorldGenLevel level, BlockPos origin, Predicate<BlockPos> allowed, RandomSource random) {
         boolean placed = false;
+        Set<Long> hanging = hanging(shape, level, origin, allowed);
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (Map.Entry<BlockPos, Shape.Put> entry : shape.blocks().entrySet()) {
+            if (entry.getValue().mode() == Shape.Mode.RESTING && hanging.contains(ChunkPos.asLong(entry.getKey().getX(), entry.getKey().getZ()))) {
+                continue;
+            }
             pos.setWithOffset(origin, entry.getKey());
             if (pos.getY() <= level.getMinBuildHeight() || pos.getY() >= level.getMaxBuildHeight()) {
                 continue;
@@ -203,33 +217,68 @@ public abstract class ShapedFeature<C extends FeatureConfiguration> extends Feat
                 level.setBlock(pos, state, Block.UPDATE_CLIENTS);
                 placed = true;
             }
-            if (entry.getValue().mode() == Shape.Mode.FOUNDATION) {
-                placed |= fillUnder(shape, level, origin, pos.immutable(), entry.getValue(), random);
-            }
         }
         return placed;
     }
 
-    /** Fills air (or plants, water...) under a FOUNDATION block down to solid ground, at most 48 blocks. */
-    private static boolean fillUnder(Shape shape, WorldGenLevel level, BlockPos origin, BlockPos from, Shape.Put put, RandomSource random) {
-        boolean placed = false;
-        BlockPos.MutableBlockPos below = from.mutable();
-        for (int i = 0; i < 48; i++) {
-            below.move(0, -1, 0);
-            if (below.getY() <= level.getMinBuildHeight() || !level.ensureCanWrite(below)) {
-                break;
+    /** The columns whose RESTING blocks have nothing to rest on: neither where the lowest of them goes nor in the two blocks below it. */
+    private static Set<Long> hanging(Shape shape, WorldGenLevel level, BlockPos origin, Predicate<BlockPos> allowed) {
+        Map<Long, Integer> feet = new HashMap<>();
+        for (Map.Entry<BlockPos, Shape.Put> entry : shape.blocks().entrySet()) {
+            if (entry.getValue().mode() == Shape.Mode.RESTING) {
+                feet.merge(ChunkPos.asLong(entry.getKey().getX(), entry.getKey().getZ()), entry.getKey().getY(), Math::min);
             }
-            if (shape.has(below.getX() - origin.getX(), below.getY() - origin.getY(), below.getZ() - origin.getZ())) {
-                break; // the shape has its own plans for this block
-            }
-            BlockState existing = level.getBlockState(below);
-            if (!existing.isAir() && !existing.canBeReplaced()) {
-                break;
-            }
-            level.setBlock(below, put.block().getState(random, below), Block.UPDATE_CLIENTS);
-            placed = true;
         }
-        return placed;
+        Set<Long> out = new HashSet<>();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (Map.Entry<Long, Integer> foot : feet.entrySet()) {
+            pos.setWithOffset(origin, ChunkPos.getX(foot.getKey()), foot.getValue(), ChunkPos.getZ(foot.getKey()));
+            if (allowed != null && !allowed.test(pos) || !level.ensureCanWrite(pos)) {
+                continue;
+            }
+            boolean land = false;
+            for (int i = 0; i < 3 && !land && pos.getY() > level.getMinBuildHeight(); i++) {
+                land = solid(level, pos);
+                pos.move(0, -1, 0);
+            }
+            if (!land) {
+                out.add(foot.getKey());
+            }
+        }
+        return out;
+    }
+
+    /** Is there a cliff in this ground, this far round: a drop of more than {@link #CLIFF} from one block to the next? The edge of a canyon is one. */
+    protected static boolean broken(Ground ground, int reach) {
+        for (int x = -reach; x <= reach; x++) {
+            for (int z = -reach; z <= reach; z++) {
+                if (x * x + z * z > reach * reach) {
+                    continue;
+                }
+                int g = ground.at(x, z);
+                if (Math.abs(ground.at(x + 1, z) - g) > CLIFF || Math.abs(ground.at(x, z + 1) - g) > CLIFF) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** True for shapes that are holes in the ground: they keep off the openings of sinkholes with all of their width. */
+    protected boolean digs() {
+        return false;
+    }
+
+    /** Would any of it reach a sinkhole of this planet? Whichever is dug first, the other would be left hanging in it. */
+    private static boolean nearSinkhole(WorldGenLevel level, Shape shape, BlockPos origin) {
+        BlockPos middle = origin.offset((shape.minX() + shape.maxX()) / 2, 0, (shape.minZ() + shape.maxZ()) / 2);
+        int half = (Math.max(shape.maxX() - shape.minX(), shape.maxZ() - shape.minZ()) + 1) / 2;
+        for (ConfiguredFeature<?, ?> feature : level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)) {
+            if (feature.config() instanceof SinkholeConfiguration sinkhole && SinkholeField.near(level, middle, sinkhole, half)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** The writable area during world generation, or null when placing in a live world (the command). */

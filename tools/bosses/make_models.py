@@ -128,11 +128,11 @@ def rib_spike():
 def rat_king():
     """Loose pieces like the fossil's. A fat old rat gone over to the sculk: it grows through the pelt and stands up as a crown."""
     m = Model('rat_king', (256, 256)); r = m.root
-    q = r.part('chest'); q.box(-11, -8, -13, 22, 17, 25, 'pelt').part('ch_round', (0, 1, -1), (0, 0, 45)).box(-10, -10, -11, 20, 20, 21, 'pelt'); q.box(-8, 8, -10, 16, 5, 20, 'skin')
+    q = r.part('chest'); q.box(-11, -8, -13, 22, 17, 25, 'pelt'); q.box(-7, 8, -11, 14, 3, 22, 'skin')
     q.part('ch_moss', (0, -8, 0), (0, 0, 0)).box(-6, -2, -10, 12, 4, 20, 'sculk'); q.box(-4, -1, -15, 8, 7, 4, 'echo')
     for i in range(3): q.part(f'ch_spine{i}', (0, -9, -7 + i*8), (-28, 0, 0)).box(-1.5, -8 + i, -1.5, 3, 9, 3, 'ash')
-    q = r.part('vertebra'); q.box(-12, -7, -5, 24, 18, 11, 'pelt').part('vt_round', (0, 2, 0), (0, 0, 45)).box(-11, -11, -4.6, 22, 22, 10, 'pelt'); q.box(-9, 10, -5, 18, 6, 11, 'skin'); q.box(-4, -9, -3, 8, 3, 6, 'sculk').part('vt_spine', (0, -8, 0), (-24, 0, 0)).box(-1, -6, -1, 2, 7, 2, 'ash')
-    q = r.part('hips'); q.box(-13, -9, -11, 26, 20, 24, 'pelt').part('hp_round', (0, 0, 1), (0, 0, 45)).box(-11.5, -11.5, -9, 23, 23, 20, 'pelt'); q.box(-9, 9, -10, 18, 5, 19, 'skin'); q.box(-6, -12, -8, 12, 4, 15, 'sculk')
+    q = r.part('vertebra'); q.box(-12, -7, -5, 24, 18, 11, 'pelt'); q.box(-7, 10, -6.5, 14, 2, 14, 'skin'); q.box(-4, -9, -3, 8, 3, 6, 'sculk').part('vt_spine', (0, -8, 0), (-24, 0, 0)).box(-1, -6, -1, 2, 7, 2, 'ash')
+    q = r.part('hips'); q.box(-13, -9, -11, 26, 20, 24, 'pelt'); q.box(-7, 10, -10, 14, 2, 21, 'skin'); q.box(-6, -12, -8, 12, 4, 15, 'sculk')
     for s, n in SIDES: q.part(f'hp_bloom_{n}', (s*11, -8, 3), (0, 0, s*38)).box(-3, -2, -4, 6, 3, 8, 'sculk').box(-2, -3, -2, 4, 2, 4, 'echo')
     q = r.part('neck'); q.box(-5.5, -5.5, -13, 11, 11, 15, 'pelt')
     q = r.part('ruff'); q.part('rf', rot=(0, 0, 45)).box(-7, -7, -7, 14, 14, 8, 'pelt'); q.part('rf_b').box(-7.5, -7.5, -5, 15, 15, 6, 'pelt')

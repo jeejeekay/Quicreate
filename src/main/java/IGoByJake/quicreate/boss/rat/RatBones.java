@@ -47,7 +47,13 @@ public final class RatBones {
             if (!front) Pieces.bone("hock", f.ankle[i], f.foot[i].add(0, 0.1, 0), f.front(i, 2), 0.72, 1, glow, out);
             double lift = Mth.clamp((f.foot[i].y - Math.min(f.foot[i ^ 1].y, f.foot[(i + 2) % 4].y)) * 1.2, 0, 0.8);
             Vec3 toe = flat.scale(Math.cos(lift)).add(0, -Math.sin(lift), 0);
-            out.piece(front ? "hand" : "foot", f.foot[i], toe, Pieces.square(toe, new Vec3(0, 1, 0)), 1, 1, glow);
+            Vec3 back = new Vec3(0, 1, 0);
+            if (front && f.point[i] != null && f.raised[i] > 0.02) {   // a raised hand is turned the way the move wants it; on the ground it lies flat
+                double k = Gait.ease(f.raised[i] * 3);
+                toe = toe.lerp(f.point[i], k).normalize();
+                back = back.lerp(f.backs[i], k);
+            }
+            out.piece(front ? "hand" : "foot", f.foot[i], toe, Pieces.square(toe, back), 1, 1, glow);
         }
         int n = f.tail.length - 1;
         for (int i = 0; i < n; i++) {

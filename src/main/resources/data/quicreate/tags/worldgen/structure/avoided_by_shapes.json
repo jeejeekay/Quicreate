@@ -83,6 +83,58 @@
     {
       "id": "quicreate:lode_yard",
       "required": false
+    },
+    {
+      "id": "cataclysm:burning_arena",
+      "required": false
+    },
+    {
+      "id": "cataclysm:soul_black_smith",
+      "required": false
+    },
+    {
+      "id": "cataclysm:sunken_city",
+      "required": false
+    },
+    {
+      "id": "cataclysm:abandoned_village",
+      "required": false
+    },
+    {
+      "id": "cataclysm:abandoned_temple",
+      "required": false
+    },
+    {
+      "id": "cataclysm:abandoned_spire",
+      "required": false
+    },
+    {
+      "id": "wan_ancient_beasts:desert_ruins",
+      "required": false
+    },
+    {
+      "id": "wan_ancient_beasts:desert_ruins_small",
+      "required": false
+    },
+    {
+      "id": "wan_ancient_beasts:mesa_temple",
+      "required": false
+    },
+    {
+      "id": "wan_ancient_beasts:mesa_temple_small",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:frostmaw_spawn",
+      "required": false
+    },
+    {
+      "id": "quicreate:mars_fossil",
+      "required": false
+    },
+    {
+      "id": "quicreate:glacian_giant_tree",
+      "required": false
     }
   ]
 }

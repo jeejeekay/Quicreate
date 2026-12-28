@@ -31,6 +31,11 @@ public class FissureFeature extends ShapedFeature<FissureConfiguration> {
     }
 
     @Override
+    protected boolean digs() {
+        return true;
+    }
+
+    @Override
     protected void build(FissureConfiguration config, RandomSource random, Ground ground, Shape shape) {
         int length = config.length().sample(random);
         double maxWidth = config.width().sample(random);
@@ -80,6 +85,16 @@ public class FissureFeature extends ShapedFeature<FissureConfiguration> {
                 double sz = Math.cos(heading[i]);
                 for (double t = -half - 1; t <= half + 1; t += 0.3) {
                     bridges.add(key((int) Math.round(cx + sx * t), (int) Math.round(cz + sz * t)));
+                }
+            }
+        }
+
+        // Across the edge of a canyon its pool would stick out of the wall like a trough: none there.
+        for (long column : columns.keySet()) {
+            int cx = (int) (column >> 32), cz = (int) column, g = ground.at(cx, cz);
+            for (int[] side : WALL_SIDES) {
+                if (Math.abs(ground.at(cx + side[0], cz + side[2]) - g) > CLIFF) {
+                    return;
                 }
             }
         }

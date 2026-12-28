@@ -49,8 +49,17 @@ public class ArenaStructure extends Structure {
             Codec.INT.fieldOf("at").forGetter(s -> s.at),
             Codec.INT.optionalFieldOf("to").forGetter(s -> s.to > s.at ? Optional.of(s.to) : Optional.empty()),
             Codec.BOOL.optionalFieldOf("sinkhole", false).forGetter(s -> s.sinkhole),
+            Codec.intRange(1, 100).optionalFieldOf("sinkhole_one_in", 1).forGetter(s -> s.oneIn),
+            Outside.CODEC.optionalFieldOf("rarer_outside").forGetter(s -> s.outside),
             Codec.INT.optionalFieldOf("beyond", 0).forGetter(s -> s.beyond),
-            ResourceKey.codec(Registries.BIOME).optionalFieldOf("only_where_there_is").forGetter(s -> s.beside)).apply(i, ArenaStructure::new));
+            ResourceKey.codec(Registries.BIOME).optionalFieldOf("only_where_there_is").forGetter(s -> s.beside),
+            net.minecraft.resources.ResourceLocation.CODEC.optionalFieldOf("opens_into").forGetter(s -> s.cavern)).apply(i, ArenaStructure::new));
+
+    /** Outside this biome only one in so many of them comes to anything. */
+    public record Outside(ResourceKey<Biome> biome, int oneIn) {
+        static final Codec<Outside> CODEC = RecordCodecBuilder.create(i -> i.group(ResourceKey.codec(Registries.BIOME).fieldOf("biome").forGetter(Outside::biome),
+                Codec.intRange(1, 100).fieldOf("one_in").forGetter(Outside::oneIn)).apply(i, Outside::new));
+    }
 
     /** How many places it tries round the one it was given, and how far off they are. */
     private static final int[][] TRIES = {{0, 0}, {8, 0}, {0, 8}, {-8, 0}, {0, -8}};
@@ -61,21 +70,29 @@ public class ArenaStructure extends Structure {
     private final Arena arena;
     private final Where where;
     private final int at, to;
+    /** Is it reached by a sinkhole, and by how many of them: one in so many. The others have ways to caves, like every other lair. */
     private final boolean sinkhole;
+    private final int oneIn;
+    private final Optional<Outside> outside;
     /** Not within so many chunks of the middle of the world. */
     private final int beyond;
     /** A biome that this world has to have somewhere. The Deep Dark is under the Overworld too. */
     private final Optional<ResourceKey<Biome>> beside;
+    /** The set of the huge caverns its gate stands in the wall of, wherever there is one. */
+    private final Optional<net.minecraft.resources.ResourceLocation> cavern;
 
-    public ArenaStructure(StructureSettings settings, String arena, Where where, int at, Optional<Integer> to, boolean sinkhole, int beyond, Optional<ResourceKey<Biome>> beside) {
+    public ArenaStructure(StructureSettings settings, String arena, Where where, int at, Optional<Integer> to, boolean sinkhole, int oneIn, Optional<Outside> outside, int beyond, Optional<ResourceKey<Biome>> beside, Optional<net.minecraft.resources.ResourceLocation> cavern) {
         super(settings);
         this.arena = Arenas.get(arena);
         this.where = where;
         this.at = at;
         this.to = Math.max(at, to.orElse(at));
         this.sinkhole = sinkhole;
+        this.oneIn = oneIn;
+        this.outside = outside;
         this.beyond = beyond;
         this.beside = beside;
+        this.cavern = cavern;
     }
 
     @Override
@@ -83,7 +100,13 @@ public class ArenaStructure extends Structure {
         if (beside.isPresent() && c.biomeSource().possibleBiomes().stream().noneMatch(b -> b.is(beside.get()))) return Optional.empty();
         if (Isles.out(c.chunkPos()) < beyond) return Optional.empty();
         int first = to > at ? at + c.random().nextInt(to - at + 1) : at;
-        Hollows seen = where == Where.BELOW && !sinkhole ? Hollows.of(c.chunkGenerator(), c.randomState()) : null;          // the same caves lie round every place and height it tries
+        boolean hole = sinkhole && (oneIn == 1 || c.random().nextInt(oneIn) == 0) && !built(c);
+        boolean rare = outside.isPresent() && c.random().nextInt(outside.get().oneIn) != 0;
+        Hollows seen = where == Where.BELOW && !hole ? Hollows.of(c.chunkGenerator(), c.randomState()) : null;          // the same caves lie round every place and height it tries
+        if (cavern.isPresent() && where == Where.BELOW) {
+            GenerationStub s = beside(c, seen);
+            if (s != null) return Optional.of(s);
+        }
         java.util.Map<Long, Integer> tops = new java.util.HashMap<>();              // and the same ground over every height
         for (int[] t : TRIES) {
             int x = c.chunkPos().getMiddleBlockX() + t[0], z = c.chunkPos().getMiddleBlockZ() + t[1];
@@ -95,14 +118,35 @@ public class ArenaStructure extends Structure {
                     case GROUND -> ground(c, x, z);
                     case SEA -> sea(c, x, z);
                 };
-                if (s != null && fits(c, x, s.position().getY(), z) && clear(c, x, z)) return Optional.of(s);
+                if (s != null && fits(c, x, s.position().getY(), z) && clear(c, x, z) && !(rare && !biome(c, x, s.position().getY(), z).is(outside.get().biome))) return Optional.of(s);
             }
         }
         return Optional.empty();
     }
 
     private static boolean fits(GenerationContext c, int x, int y, int z) {
-        return c.validBiome().test(c.biomeSource().getNoiseBiome(x >> 2, y >> 2, z >> 2, c.randomState().sampler()));
+        return c.validBiome().test(biome(c, x, y, z));
+    }
+
+    private static net.minecraft.core.Holder<Biome> biome(GenerationContext c, int x, int y, int z) {
+        return c.biomeSource().getNoiseBiome(x >> 2, y >> 2, z >> 2, c.randomState().sampler());
+    }
+
+    /** What stands on the ground and is not to be dug through by a sinkhole. */
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.level.levelgen.structure.StructureSet> UNDUG = net.minecraft.tags.TagKey.create(Registries.STRUCTURE_SET, Bosses.id("no_sinkhole_warren"));
+
+    /** Is there a spot for one of those round where the hole would be? Asked of where they can begin, for the structures themselves are not known yet. */
+    private boolean built(GenerationContext c) {
+        int x = c.chunkPos().getMiddleBlockX(), z = c.chunkPos().getMiddleBlockZ() + arena.out + 16;
+        for (var set : c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).getTagOrEmpty(UNDUG)) {
+            if (!(set.value().placement() instanceof net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement p)) continue;
+            boolean ours = set.value().structures().stream().allMatch(s -> s.structure().value() instanceof ArenaStructure);
+            for (int i = -1; i <= 1; i++) for (int k = -1; k <= 1; k++) {
+                ChunkPos at = p.getPotentialStructureChunk(c.seed(), (x >> 4) + i * p.spacing(), (z >> 4) + k * p.spacing());
+                if (Math.hypot(at.getMiddleBlockX() - x, at.getMiddleBlockZ() - z) < (ours ? 54 : 100)) return true;      // an arena is as large as it is; villages sprawl
+            }
+        }
+        return false;
     }
 
     /** Lowest and highest ground over it, or under it. */
@@ -116,11 +160,33 @@ public class ArenaStructure extends Structure {
         return new int[]{low, high};
     }
 
+    /** How far its gate is set back into the wall of a cavern, and how far off its own chunk its middle may lie at most. */
+    private static final int BACK = 7, STRAY = 100;
+
+    /** In the northern wall of the cavern next to it, at the foot of that, its gate wide open to all of it. */
+    @Nullable
+    private GenerationStub beside(GenerationContext c, @Nullable Hollows seen) {
+        var big = IGoByJake.quicreate.worldgen.BigCave.of(c, cavern.get());
+        if (big == null) return null;
+        for (var ledge : big.ledges(arena.out, arena.deep, arena.top, BACK, seen)) {
+            BlockPos end = ledge.at(), gate = end.north(BACK), centre = gate.north(arena.out);
+            if (Math.abs(centre.getX() - c.chunkPos().getMiddleBlockX()) > STRAY || Math.abs(centre.getZ() - c.chunkPos().getMiddleBlockZ()) > STRAY) continue;
+            if (centre.getY() + arena.deep <= c.heightAccessor().getMinBuildHeight() + 4 || !fits(c, end.getX(), end.getY(), end.getZ()) || centre.getY() + arena.top + 5 > lie(c, centre.getX(), centre.getZ())[0]) continue;
+            if (!clear(c, centre.getX(), centre.getZ())) return null;
+            return new GenerationStub(end, pieces -> {
+                pieces.addPiece(new ArenaPiece(arena, centre));
+                pieces.addPiece(new WayPiece(arena, gate, end, WayPiece.MOUTH));
+            });
+        }
+        return null;
+    }
+
     @Nullable
     private GenerationStub below(GenerationContext c, int x, int y, int z, Hollows seen, java.util.Map<Long, Integer> tops) {
         if (y + arena.deep <= c.heightAccessor().getMinBuildHeight() + 4 || y + arena.top + 5 > tops.computeIfAbsent(ChunkPos.asLong(x, z), k -> lie(c, x, z)[0])) return null;
         BlockPos centre = new BlockPos(x, y, z), gate = centre.south(arena.out);
-        if (sinkhole) {
+        if (seen == null) {
+            if (!sinkhole) return null;
             BlockPos end = gate.south(16);
             int sky = height(c, end.getX(), end.getZ()) - 1;
             return new GenerationStub(centre, pieces -> {
@@ -128,7 +194,6 @@ public class ArenaStructure extends Structure {
                 pieces.addPiece(new WayPiece(arena, gate, end, sky));
             });
         }
-        if (seen == null) return null;
         java.util.List<BlockPos> ends = new java.util.ArrayList<>();
         for (double way : WAYS) {
             BlockPos end = cave(gate, way, seen);
@@ -137,7 +202,12 @@ public class ArenaStructure extends Structure {
         if (ends.isEmpty()) return null;
         return new GenerationStub(centre, pieces -> {
             pieces.addPiece(new ArenaPiece(arena, centre));
-            for (BlockPos end : ends) pieces.addPiece(new WayPiece(arena, gate, end, 0));
+            pieces.addPiece(new WayPiece(arena, gate, gate.south(WayPiece.DEEP), WayPiece.HALL));
+            for (BlockPos end : ends) {                             // on from in there, not from the gate: it would be a ditch through its floor
+                double dx = end.getX() - gate.getX(), dz = end.getZ() - gate.getZ(), far = Math.hypot(dx, dz), by = Math.min(20, far / 2) / Math.max(1, far);
+                pieces.addPiece(new WayPiece(arena, gate.offset((int) (dx * by), 0, (int) (dz * by)), end, WayPiece.PLAIN));
+            }
+            pieces.addPiece(new WayPiece(arena, gate, gate.south(BACK), WayPiece.MOUTH));
         });
     }
 

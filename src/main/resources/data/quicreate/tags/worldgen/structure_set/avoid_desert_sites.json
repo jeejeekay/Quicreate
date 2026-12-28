@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:cursed_pyramid",
+      "required": false
+    },
+    {
+      "id": "cataclysm:desert_structures",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:monasteries",
+      "required": false
+    },
+    {
+      "id": "ad_astra:mars_temple",
+      "required": false
+    },
+    {
+      "id": "quicreate:mars_quake_wedges",
+      "required": false
+    },
+    {
+      "id": "wan_ancient_beasts:desert_ruins",
+      "required": false
+    }
+  ]
+}

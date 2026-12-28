@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ad_astra:lunarian_village",
+      "required": false
+    },
+    {
+      "id": "ad_astra:lunar_tower",
+      "required": false
+    },
+    {
+      "id": "ad_astra:moon_dungeon",
+      "required": false
+    },
+    {
+      "id": "quicreate:still_crater",
+      "required": false
+    }
+  ]
+}

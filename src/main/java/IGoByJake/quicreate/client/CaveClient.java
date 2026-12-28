@@ -46,6 +46,7 @@ public final class CaveClient {
 
     private static void particles(net.minecraftforge.client.event.RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(CaveContent.SAND_PUFF.get(), sprites -> new SandParticle.Provider(sprites, SandParticle.Kind.PUFF));
+        event.registerSpriteSet(CaveContent.SAND_BILLOW.get(), sprites -> new SandParticle.Provider(sprites, SandParticle.Kind.BILLOW));
         event.registerSpriteSet(CaveContent.SAND_GRIT.get(), sprites -> new SandParticle.Provider(sprites, SandParticle.Kind.GRIT));
         event.registerSpriteSet(CaveContent.SAND_GUST.get(), sprites -> new SandParticle.Provider(sprites, SandParticle.Kind.GUST));
         event.registerSpriteSet(CaveContent.SAND_CORE_FLAME.get(), net.minecraft.client.particle.FlameParticle.Provider::new);

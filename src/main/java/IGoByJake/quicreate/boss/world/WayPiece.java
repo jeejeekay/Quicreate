@@ -27,13 +27,19 @@ public class WayPiece extends LairPiece {
     private static final int LEAN = 4, WIDE = 16;
     private static final SinkholeConfiguration HOLE = new SinkholeConfiguration(net.minecraft.world.level.biome.Biomes.DEEP_DARK, 4, 5, 1.3F, 0, 1.5F, 9, 3, LEAN, 1.2F, 1, new net.minecraft.resources.ResourceLocation("stone"));
 
+    /** In place of a height: it is no way at all but a wide mouth, right in the wall of a cavern. */
+    static final int MOUTH = -9999;
+    /** Where there is no cavern: one of its own before the gate, that cuts into every cave near it. Its end is the middle of that. */
+    static final int HALL = -9998, DEEP = 21;
+    /** A way like any other, but nothing grows along it. */
+    static final int PLAIN = -9997;
     private final Arena arena;
     private final BlockPos gate, end;
     /** Height of the ground over its end if a sinkhole goes up from there; 0 if not. */
     private final int sky;
 
     public WayPiece(Arena arena, BlockPos gate, BlockPos end, int sky) {
-        super(Bosses.WAY_PIECE.get(), 0, sky == 0 && arena.roots() != null ? around(gate).encapsulate(new BoundingBox(end).inflatedBy(Roots.FAR)) : sky == 0
+        super(Bosses.WAY_PIECE.get(), 0, sky == HALL ? new BoundingBox(end.getX() - 32, end.getY() - 4, gate.getZ() + 1, end.getX() + 32, end.getY() + 22, end.getZ() + 28) : sky == MOUTH ? new BoundingBox(gate.getX() - 11, gate.getY() - 3, gate.getZ() - 2, gate.getX() + 11, gate.getY() + 12, end.getZ() + 9).encapsulate(arena.roots() == null ? new BoundingBox(end) : new BoundingBox(end).inflatedBy(Roots.FAR)) : sky == 0 && arena.roots() != null ? around(gate).encapsulate(new BoundingBox(end).inflatedBy(Roots.FAR)) : sky == 0 || sky == PLAIN
                 ? new BoundingBox(Math.min(gate.getX(), end.getX()) - 8, Math.min(gate.getY(), end.getY()) - 2, Math.min(gate.getZ(), end.getZ()) - 8, Math.max(gate.getX(), end.getX()) + 8, Math.max(gate.getY(), end.getY()) + 6, Math.max(gate.getZ(), end.getZ()) + 8)
                 : new BoundingBox(end.getX() - WIDE, end.getY() - 2, gate.getZ() - 4, end.getX() + WIDE, sky + 40, end.getZ() + WIDE));
         this.arena = arena;
@@ -66,9 +72,15 @@ public class WayPiece extends LairPiece {
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random, BoundingBox box, ChunkPos chunk, BlockPos pos) {
         // not into another arena; its own has its gate there
         var others = IGoByJake.quicreate.worldgen.OutsideArenaFilter.arenas(level, chunk).stream().filter(a -> !a.at(gate.north(arena.out))).toList();
-        arena.digs(level, gate, end, box, p -> others.stream().noneMatch(a -> a.near(p, 1)));
-        if (sky == 0 && arena.roots() != null) Roots.grow(level, gate, end, box, arena.roots(), p -> !arena.within(gate.north(arena.out), p) && others.stream().noneMatch(a -> a.near(p, 1)));
-        if (sky == 0) return;
+        if (sky == HALL) {
+            arena.hollows(level, gate, end, box, p -> others.stream().noneMatch(a -> a.near(p, 3)));
+            return;
+        }
+        if (sky == MOUTH) {
+            arena.gapes(level, gate, end, box, p -> others.stream().noneMatch(a -> a.near(p, 1)));
+        } else arena.digs(level, gate, end, box, p -> others.stream().noneMatch(a -> a.near(p, 1)));
+        if ((sky == 0 || sky == MOUTH) && arena.roots() != null) Roots.grow(level, gate, end, box, arena.roots(), p -> !arena.within(gate.north(arena.out), p) && others.stream().noneMatch(a -> a.near(p, 1)));
+        if (sky == 0 || sky == MOUTH || sky == PLAIN) return;
         var wall = arena.bed(0, arena.deep, 0);
         SinkholeFeature.dig(level, hole(end), HOLE, wall == null ? Blocks.STONE.defaultBlockState() : wall, sky, end.getY(), box);
         BlockPos post = SculkRat.post(end, sky);

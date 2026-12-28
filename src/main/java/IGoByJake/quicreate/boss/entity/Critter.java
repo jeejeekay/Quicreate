@@ -61,6 +61,9 @@ public class Critter extends Monster {
     /** How long one that has been beaten bounces about before it goes off. */
     private static final int BOUNCES = 28;
     private int wait = 20, life = Integer.MAX_VALUE;
+    /** Where it plays about while its boss sleeps; null: it is one of those that belong to a fight. */
+    @Nullable
+    private Vec3 home;
 
     public Critter(EntityType<? extends Critter> type, Level level) {
         super(type, level);
@@ -97,6 +100,17 @@ public class Critter extends Monster {
         return this;
     }
 
+    /** One that is about while the boss is asleep, round this place, and does not go off after people farther than a stone's throw. */
+    public Critter roams(Vec3 round) {
+        home = round;
+        setTarget(null);
+        return this;
+    }
+
+    public boolean roams() {
+        return home != null;
+    }
+
     public Kind kind() {
         return Kind.values()[Mth.clamp(entityData.get(KIND), 0, Kind.values().length - 1)];
     }
@@ -122,7 +136,7 @@ public class Critter extends Monster {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (boss == null && entityData.get(BOSS) >= 0 || boss != null && (boss.isRemoved() || boss.asleep() || boss.dying()) || tickCount > life) {
+        if (boss == null && entityData.get(BOSS) >= 0 || boss != null && (boss.isRemoved() || boss.asleep() && home == null || boss.dying()) || tickCount > life) {
             Harm.burst(level(), new Hue(kind().colour), position().add(0, 0.4, 0), 8, 0.3, 0.1);
             discard();
             return;
@@ -138,7 +152,7 @@ public class Critter extends Monster {
             discard();
             return;
         }
-        LivingEntity e = boss instanceof IGoByJake.quicreate.boss.core.Quarry q ? q.mark() : boss != null ? boss.nearest() : level().getNearestPlayer(this, 24);
+        LivingEntity e = home != null ? strolls() : boss instanceof IGoByJake.quicreate.boss.core.Quarry q ? q.mark() : boss != null ? boss.nearest() : level().getNearestPlayer(this, 24);
         setTarget(e);
         if (e == null || isNoAi()) return;
         if (wait > 0) wait--;
@@ -160,6 +174,18 @@ public class Critter extends Monster {
         playSound(kind().cry, 1, 1.4F);
         if (boss != null) boss.strike(e, (float) kind().bite, d.multiply(1, 0, 1).normalize().scale(0.3).add(0, 0.15, 0));
         else doHurtTarget(e);
+    }
+
+    /** Somebody close to its place, or nobody: then it runs about there. */
+    @Nullable
+    private LivingEntity strolls() {
+        var p = level().getNearestPlayer(home.x, home.y, home.z, 18, q -> q instanceof LivingEntity l && l.isAlive() && !q.isSpectator() && !(q instanceof net.minecraft.world.entity.player.Player one && one.isCreative()));
+        if (p != null && p.distanceToSqr(this) < 14 * 14) return p;
+        if (tickCount % 50 == getId() % 50) {
+            double a = random.nextDouble() * Math.PI * 2, r = random.nextDouble() * 6;
+            getNavigation().moveTo(home.x + Math.cos(a) * r, home.y, home.z + Math.sin(a) * r, 0.7);
+        }
+        return null;
     }
 
     /** Which way it last went, and for how many ticks yet it sees to it that its body points there. */

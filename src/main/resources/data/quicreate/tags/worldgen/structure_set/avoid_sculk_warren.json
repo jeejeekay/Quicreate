@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ad_astra:moon_dungeon",
+      "required": false
+    },
+    {
+      "id": "minecraft:strongholds",
+      "required": false
+    },
+    {
+      "id": "minecraft:ancient_cities",
+      "required": false
+    }
+  ]
+}

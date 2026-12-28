@@ -66,7 +66,6 @@ public final class CaveContent {
     public static final RegistryObject<VolcanoField.CleanupFeature> VOLCANO_CLEANUP = FEATURES.register("volcano_cleanup",
             () -> new VolcanoField.CleanupFeature(net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
     /** Veins of magma in the walls of caves (the Magnetic Caves under Mercury). */
-    public static final RegistryObject<MagmaStreaksFeature> MAGMA_STREAKS = FEATURES.register("magma_streaks", MagmaStreaksFeature::new);
     public static final RegistryObject<VolcanoHillFeature> VOLCANO_HILL = FEATURES.register("volcano_hill",
             () -> new VolcanoHillFeature(VolcanoHillFeature.Config.CODEC));
     /** Carved abyssal chasms on planets with no oceans (Glacio). */
@@ -79,6 +78,8 @@ public final class CaveContent {
     public static final DeferredRegister<net.minecraft.core.particles.ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, Quicreate.MODID);
     /** The sandstorm's body: big slow sand-coloured puffs (drawn with vanilla's campfire smoke sprites). */
     public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> SAND_PUFF = PARTICLES.register("sand_puff",
+            () -> new net.minecraft.core.particles.SimpleParticleType(true));
+    public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> SAND_BILLOW = PARTICLES.register("sand_billow",
             () -> new net.minecraft.core.particles.SimpleParticleType(true));
     /** The sandstorm's grit: small flecks filling out its body, seen from afar. */
     public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> SAND_GRIT = PARTICLES.register("sand_grit",
@@ -129,6 +130,7 @@ public final class CaveContent {
     }
 
     private static void setup(FMLCommonSetupEvent event) {
+        event.enqueueWork(GalenaLight::brightens);
         if (ModList.get().isLoaded("create") && ModList.get().isLoaded("alexscaves")) {
             event.enqueueWork(CaveHeat::register);
         }

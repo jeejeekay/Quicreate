@@ -21,6 +21,11 @@ public class CraterFeature extends ShapedFeature<CraterConfiguration> {
     }
 
     @Override
+    protected boolean digs() {
+        return true;
+    }
+
+    @Override
     protected void build(CraterConfiguration config, RandomSource random, Ground ground, Shape shape) {
         double radius = config.radius().sample(random);
         double depth = config.depth().sample(random);
@@ -28,6 +33,9 @@ public class CraterFeature extends ShapedFeature<CraterConfiguration> {
         double rimWidth = Math.max(1.5, radius * config.rimWidth());
         int centre = ground.at(0, 0);
         int reach = (int) Math.ceil(radius + rimWidth);
+        if (reach <= MAX_SPAN / 2 && broken(ground, reach)) {
+            return; // half of it would hang over a canyon
+        }
 
         for (int dx = -reach; dx <= reach; dx++) {
             for (int dz = -reach; dz <= reach; dz++) {
@@ -49,14 +57,14 @@ public class CraterFeature extends ShapedFeature<CraterConfiguration> {
                         if (config.core().isPresent() && f < config.coreRadius() && random.nextFloat() < config.coreChance()) {
                             block = config.core().get();
                         }
-                        shape.set(dx, y, dz, block, Shape.Mode.FORCE);
+                        shape.set(dx, y, dz, block, Shape.Mode.RESTING);
                     }
                 } else if (r < radius + rimWidth) {
                     double bump = Math.sin(Math.PI * (r - radius) / rimWidth);
                     int height = (int) Math.round(rimHeight * bump);
-                    shape.set(dx, g, dz, config.rim(), Shape.Mode.FOUNDATION); // never a ring floating over a dip
+                    shape.set(dx, g, dz, config.rim(), Shape.Mode.RESTING); // never a ring floating over a dip
                     for (int y = g + 1; y <= g + height; y++) {
-                        shape.set(dx, y, dz, config.rim(), Shape.Mode.BUILD);
+                        shape.set(dx, y, dz, config.rim(), Shape.Mode.RESTING);
                     }
                 }
             }

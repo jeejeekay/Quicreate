@@ -206,7 +206,7 @@ public class SculkRat extends Monster {
                 hops(new Vec3(in.x * 0.5, 0.36, in.z * 0.5));
                 playSound(SoundEvents.SCULK_CLICKING, 2, 1.8F);
             } else setDeltaMovement(getDeltaMovement().multiply(0.9, 1, 0.9).add(in.scale(Math.min(0.05, off * 0.02))));
-            if (since > 600) away();
+            if (since > (onGround() && off <= 8.5 ? 160 : 600)) away();                       // on a ledge half way down: from there it knows a way of its own
             return;
         }
         if (since % 10 == 0) getNavigation().moveTo(hole.getX() + 0.5, hole.getY(), hole.getZ() - GATE - 8, 1.6);

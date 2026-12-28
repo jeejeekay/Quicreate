@@ -13,5 +13,6 @@
   "where": "below",
   "at": -54,
   "to": 12,
-  "only_where_there_is": "ad_astra:venus_wastelands"
+  "only_where_there_is": "ad_astra:venus_wastelands",
+  "opens_into": "alexscaves:acid_pit"
 }

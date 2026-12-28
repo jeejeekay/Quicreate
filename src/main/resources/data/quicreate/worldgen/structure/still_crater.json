@@ -14,5 +14,9 @@
   "terrain_adaptation": "none",
   "arena": "crater",
   "where": "ground",
-  "at": 0
+  "at": 0,
+  "rarer_outside": {
+    "biome": "quicreate:lunar_cratered_maria",
+    "one_in": 5
+  }
 }

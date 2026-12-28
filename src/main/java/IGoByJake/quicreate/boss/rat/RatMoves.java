@@ -245,7 +245,7 @@ final class RatMoves {
     /** Both hands, one way and then the other. */
     private final class Rake extends Move {
         Rake() {
-            super("rake", 44, 24, 14);
+            super("rake", 44, RatPoses.RAKE, 14);
         }
 
         /** Runs up to them first; the cut starts once they are in reach, or not at all. */
@@ -519,6 +519,11 @@ final class RatMoves {
             hit.clear();
         }
 
+        /** Somewhere halfway between where he is going and where you are. */
+        private Vec3 half(Vec3 way) {
+            return boss.position().add(way.multiply(1, 0, 1).normalize().add(prey().subtract(boss.position()).multiply(1, 0, 1).normalize()).scale(5));
+        }
+
         /** The two corners: so far on the way to you, and off to the side. */
         private void lays() {
             Vec3 d = prey().subtract(boss.position()).multiply(1, 0, 1), f = d.lengthSqr() < 1 ? boss.forward() : d.normalize(), l = new Vec3(f.z, 0, -f.x);
@@ -535,8 +540,8 @@ final class RatMoves {
 
         @Override
         public void windup(int t) {
-            if (t < 9) boss.turnTo(prey(), 12);
-            else boss.turnTo(boss.position().add(at[1].subtract(at[0]).multiply(1, 0, 1).normalize().scale(5)).add(prey().subtract(boss.position()).multiply(1, 0, 1).normalize().scale(3)), 14);
+            if (t < 7) boss.turnTo(prey(), 12);
+            else boss.turnTo(half(at[1].subtract(at[0])), 9);
             boss.lookAt = prey();
             if (t == 1) boss.say(SoundEvents.WARDEN_TENDRIL_CLICKS, 3F, 1.5F);
             if (t != 5) return;
@@ -554,10 +559,9 @@ final class RatMoves {
             }
             int k = t < RatPoses.ZIG[2] ? 0 : t < RatPoses.ZIG[4] ? 1 : 2, begins = RatPoses.ZIG[k * 2], ends = RatPoses.ZIG[k * 2 + 1];
             if (k == 2) boss.turnTo(at[3], 24);
-            else {                                                 // he goes where he looks, and he is round for the next one before his feet are down; only his eyes stay on you
-                boolean next = t > begins + 3;
-                Vec3 way = next ? k == 0 ? at[2].subtract(at[1]) : prey().subtract(at[2]) : at[k + 1].subtract(at[k]), eyes = prey().subtract(boss.position());
-                boss.turnTo(boss.position().add(way.multiply(1, 0, 1).normalize().scale(5)).add(eyes.multiply(1, 0, 1).normalize().scale(1.6)), 26);
+            else {                                                 // his nose goes half the way he does, and is round for the next one before he jumps
+                boolean next = t > begins + 4;
+                boss.turnTo(!next && k == 0 ? half(at[1].subtract(at[0])) : !next || k == 0 ? half(at[2].subtract(at[1])) : prey(), 13);
                 boss.lookAt = prey();
             }
             if (t == RatPoses.ZIG[3]) {                            // both feet down, and there you are
@@ -574,7 +578,7 @@ final class RatMoves {
                 return;
             }
             double q = (t + 1.0 - begins) / (ends - begins);
-            Vec3 next = at[k].lerp(at[k + 1], q).add(0, Math.sin(q * Math.PI) * (k == 2 ? 1.5 : 1.15), 0), going = next.subtract(boss.position());
+            Vec3 next = at[k].lerp(at[k + 1], q).add(0, Math.sin(q * Math.PI) * (k == 2 ? 1.5 : 1), 0), going = next.subtract(boss.position());
             boss.setDeltaMovement(going);
             if (t % 2 == 0) boss.echo(boss.gait.now.back, 3, 0.2, 0.2);
             if (k < 2) {

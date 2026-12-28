@@ -359,7 +359,7 @@ public class Toxolotl extends Paired {
             if (tickCount % 6 == 0) sounds(SoundEvents.SLIME_SQUISH, 1.6F, 0.6F);                 // you can hear where it is
             if (tickCount % 47 == 0) sounds(SoundEvents.FROG_AMBIENT, 3.5F, 0.4F);
         }
-        if (!loose() && act() > 1 && !dying() && shed <= 0 && grip() == FLOOR && !second() && critters(Critter.Kind.NEWT).size() < 4) {           // it leaves them behind as it goes
+        if (!loose() && act() > 1 && !dying() && shed <= 0 && grip() == FLOOR && !second() && critters(Critter.Kind.NEWT).stream().filter(c -> !c.roams()).count() < 4) {           // it leaves them behind as it goes
             shed = 320;
             Vec3 at = cling.place(body.now.hips);
             Critter.spawn(this, Critter.Kind.NEWT, at, forward().scale(-0.35).add(0, 0.25, 0));
@@ -368,26 +368,37 @@ public class Toxolotl extends Paired {
         }
     }
 
-    /** How many of its young are about in the caves round its pit while it sleeps, and how near to it and how far off they turn up. */
-    private static final int YOUNG = 5, NEAR = 26, OFF = 76;
+    /** How many of the little ones that burst play about before its gate while it sleeps, and how far from it. */
+    private static final int LITTER = 5, NEAR = 4, OFF = 20;
+    private int bare = 60;
 
-    /** Its young: where they run about, it is not far. The only ones there are; none come up anywhere else by themselves. */
+    /** Little ones before its gate, so that one knows whose it is. When they are gone it takes a good while until there are more. */
     private void litter() {
         if (!(level() instanceof net.minecraft.server.level.ServerLevel l) || l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
         Vec3 m = middle();
-        if (l.getNearestPlayer(m.x, m.y, m.z, 128, p -> !p.isSpectator()) == null) return;
-        if (l.getEntitiesOfClass(Toxolotl.class, new net.minecraft.world.phys.AABB(m, m).inflate(OFF + 20, 50, OFF + 20), t -> t.loose() && t.isAlive()).size() >= YOUNG) return;
+        if (l.getNearestPlayer(m.x, m.y, m.z, 96, p -> !p.isSpectator()) == null) return;
+        int there = l.getEntitiesOfClass(Critter.class, new net.minecraft.world.phys.AABB(m, m).inflate(60, 40, 60), c -> c.of(this, Critter.Kind.NEWT)).size();
+        if (there == 0) bare++;
+        if (there >= LITTER || bare < 60) return;                  // it looks every three seconds
+        if (scatters(l, LITTER - there) > 0) bare = 0;
+    }
+
+    /** So many of them, on the ground before its gate; how many found a place. */
+    public int scatters(net.minecraft.server.level.ServerLevel l, int many) {
+        Vec3 m = middle();
+        int there = 0;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int i = 0; i < 24; i++) {
-            double a = random.nextDouble() * Math.PI * 2, off = NEAR + random.nextDouble() * (OFF - NEAR);
-            p.set(m.x + Math.cos(a) * off, m.y + random.nextInt(41) - 16, m.z + Math.sin(a) * off);
-            if (!l.isLoaded(p) || !l.getBlockState(p).isAir()) continue;
-            for (int k = 0; k < 16 && l.getBlockState(p.below()).isAir(); k++) p.move(0, -1, 0);
-            if (!l.getBlockState(p.below()).isFaceSturdy(l, p.below(), net.minecraft.core.Direction.UP) || l.canSeeSky(p) || l.getNearestPlayer(p.getX(), p.getY(), p.getZ(), 20, false) != null) continue;
-            if (!l.noCollision(Bosses.YOUNG_TOXOLOTL.get().getAABB(p.getX() + 0.5, p.getY(), p.getZ() + 0.5))) continue;
-            Bosses.YOUNG_TOXOLOTL.get().spawn(l, p, net.minecraft.world.entity.MobSpawnType.EVENT);
-            return;
+        for (int i = 0; i < 40 && there < many; i++) {
+            double off = NEAR + random.nextDouble() * (OFF - NEAR);
+            p.set(m.x + (random.nextDouble() - 0.5) * (4 + off), m.y + 6, m.z + 22 + off);
+            if (!l.isLoaded(p)) continue;
+            for (int k = 0; k < 14 && !(l.getBlockState(p).isAir() && l.getBlockState(p.below()).isFaceSturdy(l, p.below(), net.minecraft.core.Direction.UP)); k++) p.move(0, -1, 0);
+            if (!l.getBlockState(p).isAir() || !l.getBlockState(p.below()).isFaceSturdy(l, p.below(), net.minecraft.core.Direction.UP) || l.getNearestPlayer(p.getX(), p.getY(), p.getZ(), 9, false) != null) continue;
+            Vec3 at = Vec3.atBottomCenterOf(p);
+            Critter.spawn(this, Critter.Kind.NEWT, at, Vec3.ZERO).roams(at);
+            there++;
         }
+        return there;
     }
 
     /** Heard from wherever it hangs. */
@@ -414,10 +425,13 @@ public class Toxolotl extends Paired {
         burst(net.minecraft.core.particles.ParticleTypes.ITEM_SLIME, at, (int) (r * 20), r * 0.35, 0.3);
         burst(net.minecraft.core.particles.ParticleTypes.EXPLOSION, at, (int) r, r * 0.4, 0);
         level().playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, getSoundSource(), 2.5F, r > 4 ? 0.7F : 1.3F);
-        for (LivingEntity e : challengers()) {
+        // while it sleeps this is one of the little ones before its gate, and whoever is there is not in its room
+        List<? extends LivingEntity> near = asleep() ? level().getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, new net.minecraft.world.phys.AABB(at, at).inflate(r + 1), p -> !p.isSpectator() && !p.isCreative()) : challengers();
+        for (LivingEntity e : near) {
             Vec3 d = e.position().subtract(at);
             if (d.length() < r + 0.4 && strike(e, damage, d.multiply(1, 0, 1).normalize().scale(0.7).add(0, 0.45, 0))) taints(e);
         }
+        if (asleep()) return;
         if (r < 4) pool(at, r * 0.6, 60);
         for (Toxolotl h : mate() == null ? List.of(this) : List.of(this, mate())) if (h.touches(new net.minecraft.world.phys.AABB(at, at).inflate(r))) h.upset(r > 4 ? 0.05F : 0.02F);
         if (loose()) return;

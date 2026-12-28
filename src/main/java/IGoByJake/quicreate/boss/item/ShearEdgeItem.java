@@ -62,7 +62,13 @@ public class ShearEdgeItem extends AxeItem {
     };
 
     public ShearEdgeItem() {
-        super(EDGE, 5, -3, new Properties().rarity(Rarity.RARE).fireResistant().stacksTo(1));
+        super(EDGE, 5, -3, new Properties().rarity(Rarity.RARE).fireResistant());
+    }
+
+    /** Tools do not stack unless told to; this one is a material too, and the Cratershear drops two. */
+    @Override
+    public int getMaxStackSize(ItemStack stack) {
+        return 16;
     }
 
     @Override

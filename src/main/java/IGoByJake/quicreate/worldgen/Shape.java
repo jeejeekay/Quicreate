@@ -10,8 +10,8 @@ import java.util.Map;
 /**
  * The blocks one {@link ShapedFeature} wants to place, as offsets from the feature's origin.
  * FORCE blocks replace terrain (carving, rock that sinks into the ground); BUILD blocks only fill
- * air and replaceable blocks (caps, rims, anything that should sit on top of the world). FOUNDATION blocks
- * are FORCE blocks that also fill any gap underneath them.
+ * air and replaceable blocks (caps, rims, anything that should sit on top of the world). RESTING blocks are
+ * FORCE blocks that need land under them: a column of them over a canyon or a cave is left out.
  */
 public final class Shape {
 
@@ -20,8 +20,8 @@ public final class Shape {
     public enum Mode {
         FORCE,
         BUILD,
-        /** Like FORCE, then fills down to the first solid block below, so it never floats (crater rims). */
-        FOUNDATION
+        /** Like FORCE, but only where the lowest of them in their column has land right under it (crater rims and floors). */
+        RESTING
     }
 
     public record Put(BlockStateProvider block, Mode mode) {

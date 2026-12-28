@@ -47,6 +47,12 @@ public final class StillCrater extends Arena {
         return other("ad_astra:moon_stone", Blocks.ANDESITE);
     }
 
+    /** Over a canyon it is a bridge of rock with a bulging underside, not a slab. */
+    @Override
+    protected BlockState bed(int x, int y, int z) {
+        return other("ad_astra:moon_stone", Blocks.ANDESITE);
+    }
+
     @Override
     public PhasedBoss lay(ServerLevelAccessor level, BlockPos centre) {
         Cratershear boss = Quarry.lay(Bosses.CRATERSHEAR.get(), level, centre);

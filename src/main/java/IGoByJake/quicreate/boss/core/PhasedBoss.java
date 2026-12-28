@@ -714,8 +714,13 @@ public abstract class PhasedBoss extends Monster {
         bar.setName(getDisplayName());
     }
 
+    /** Is it the one with the life in it, where there are two of them? */
+    public boolean leads() {
+        return true;
+    }
+
     protected final void showBar(boolean shown) {
-        bar.setVisible(shown);
+        bar.setVisible(shown && leads());                         // two bodies, one life: one bar
     }
 
     /** Ends it for real: drops, experience, advancements. */

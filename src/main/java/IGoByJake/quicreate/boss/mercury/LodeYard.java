@@ -65,7 +65,7 @@ public final class LodeYard extends Arena {
         from = from.multiply(1, 0, 1);
         double along = -from.dot(way), near = from.lengthSqr() - along * along, foot = SPIRE + 0.6;
         if (along > 0 && near < foot * foot) return from.add(way.scale(Math.max(0, along - Math.sqrt(foot * foot - near))));
-        return from.add(way.scale(along + Math.sqrt(Math.max(0, (WALL - 1.4) * (WALL - 1.4) - near))));
+        return from.add(way.scale(along + Math.sqrt(Math.max(0, (WALL - 0.2) * (WALL - 0.2) - near))));
     }
 
     /** The nearest place to this that is not in the spire. */

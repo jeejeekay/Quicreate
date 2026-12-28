@@ -21,8 +21,8 @@ public class SandParticle extends TextureSheetParticle {
     /** Ad Astra's Mars sand, from its lighter to darker grains. */
     private static final float[][] SHADES = {{0.84F, 0.60F, 0.40F}, {0.80F, 0.56F, 0.37F}, {0.76F, 0.51F, 0.32F}, {0.72F, 0.45F, 0.31F}};
 
-    /** Kinds: a big billow, a small fleck of grit (seen from afar), or a quick wind streak (close by). */
-    public enum Kind { PUFF, GRIT, GUST }
+    /** Kinds: a puff, a small fleck of grit (seen from afar), a quick wind streak (close by), or one of the huge dark billows its middle is made of. */
+    public enum Kind { PUFF, GRIT, GUST, BILLOW }
 
     private final Kind kind;
     private final float peakAlpha;
@@ -38,6 +38,7 @@ public class SandParticle extends TextureSheetParticle {
         this.gravity = 0;
         float[] c = SHADES[random.nextInt(SHADES.length)];
         float v = 0.94F + random.nextFloat() * 0.08F;
+        if (kind == Kind.BILLOW) v *= 0.5F + random.nextFloat() * 0.25F;
         setColor(c[0] * v, c[1] * v, c[2] * v);
         switch (kind) {
             case GUST -> {
@@ -49,6 +50,12 @@ public class SandParticle extends TextureSheetParticle {
                 lifetime = 14 + random.nextInt(12);
                 quadSize = 0.4F + random.nextFloat() * 0.6F;
                 peakAlpha = 0.9F;
+            }
+            case BILLOW -> {
+                lifetime = 34 + random.nextInt(20);
+                quadSize = 3 + random.nextFloat() * 2.5F;
+                peakAlpha = 0.85F;
+                roll = oRoll = random.nextFloat() * Mth.TWO_PI;
             }
             default -> {
                 lifetime = 22 + random.nextInt(22);
@@ -69,7 +76,7 @@ public class SandParticle extends TextureSheetParticle {
         float life = (float) age / lifetime;
         // Snappy fades: in over the first 6% of its life, out over the last fifth.
         alpha = peakAlpha * Math.min(1, Math.min(life * 16, (1 - life) * 5));
-        if (kind == Kind.PUFF) {
+        if (kind == Kind.PUFF || kind == Kind.BILLOW) {
             oRoll = roll;
             roll += 0.004F;
             quadSize *= 1.004F;
@@ -77,15 +84,18 @@ public class SandParticle extends TextureSheetParticle {
     }
 
     /**
-     * As large as it looks good from where one stands: billows far off, much smaller ones close by. A billow never gets smaller than a
-     * quarter of a block and never thins out, so one that blows into a face does fill the view; the grit stays fine sand between them.
+     * As large as it looks good from where one stands: large far off, much smaller close by, but never under a quarter of a block. The closer
+     * one is to the middle of the storm, the less of that: there they are huge again and shut out everything. None ever covers more of the
+     * view than about half, however close it comes, so that a hundred of them can be drawn.
      */
     @Override
     public float getQuadSize(float partial) {
         if (kind == Kind.GUST) return quadSize;
         net.minecraft.world.phys.Vec3 eye = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         double far = Math.sqrt(eye.distanceToSqr(Mth.lerp(partial, xo, x), Mth.lerp(partial, yo, y), Mth.lerp(partial, zo, z)));
-        return Math.max(kind == Kind.PUFF ? 0.125F : 0.05F, quadSize * (float) Math.min(1, far / 26));      // half of what it measures across
+        float small = (float) Math.min(1, far / 22), close = SandstormFog.close();
+        if (kind == Kind.GRIT) return Math.max(0.05F, quadSize * small);
+        return Math.max(0.125F, Math.min(quadSize * Mth.lerp(Math.min(1, close * 1.6F), small, 1), (float) far * 0.5F));      // half of what it measures across
     }
 
     @Override

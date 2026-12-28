@@ -6,9 +6,13 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
-    "spacing": 24,
-    "separation": 10,
-    "salt": 390117742
+    "type": "cataclysm:cataclysm_random_spread",
+    "spacing": 9,
+    "separation": 5,
+    "salt": 390117742,
+    "super_exclusion_zone": {
+      "chunk_count": 5,
+      "other_set": "#quicreate:avoid_still_crater"
+    }
   }
 }

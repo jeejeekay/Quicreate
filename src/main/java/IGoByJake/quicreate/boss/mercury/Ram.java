@@ -594,8 +594,10 @@ public class Ram extends Paired {
             }
         }
         if (tickCount % 2 == 0) burst(new Mote(colour(), 2F, 12), position().add(0, 0.5, 0), 4, 0.4, 0.02);
-        Vec3 ahead = position().add(way.scale(wide + speed * 0.5)).subtract(middle());
-        return LodeYard.pole(ahead) != 0 && way.dot(LodeYard.off(ahead)) < 0 ? Met.WALL : Met.NOTHING;
+        // it is thrown back when its rim, or its horns, are at the magnet: seen from outside there is no gap between the two
+        Vec3 tip = position().add(way.scale((doing("roll") ? 1.15 : 1.7) + speed * 0.5)).subtract(middle());
+        double r = tip.horizontalDistance();
+        return (r < LodeYard.SPIRE || r > LodeYard.WALL + 0.8) && way.dot(LodeYard.off(tip)) < 0 ? Met.WALL : Met.NOTHING;
     }
 
     /** Round and round along the wall as a wheel, gathering speed, and then in at you. */

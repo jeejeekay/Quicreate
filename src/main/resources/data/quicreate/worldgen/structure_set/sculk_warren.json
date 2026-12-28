@@ -6,9 +6,13 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
-    "spacing": 22,
-    "separation": 9,
-    "salt": 518840273
+    "type": "cataclysm:cataclysm_random_spread",
+    "spacing": 6,
+    "separation": 4,
+    "salt": 518840273,
+    "super_exclusion_zone": {
+      "chunk_count": 6,
+      "other_set": "#quicreate:avoid_sculk_warren"
+    }
   }
 }

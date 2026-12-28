@@ -11,7 +11,9 @@
   "terrain_adaptation": "none",
   "arena": "warren",
   "where": "below",
-  "at": 20,
+  "at": -40,
   "sinkhole": true,
-  "only_where_there_is": "ad_astra:lunar_wastelands"
+  "only_where_there_is": "ad_astra:lunar_wastelands",
+  "to": 20,
+  "sinkhole_one_in": 1
 }
