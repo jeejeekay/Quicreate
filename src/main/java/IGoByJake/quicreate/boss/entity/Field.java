@@ -268,12 +268,12 @@ public class Field extends Entity {
         if (kind == MARK && side() != Direction.UP) {              // on a wall or overhead: whoever is up against it
             Vec3 n = Vec3.atLowerCornerOf(side().getNormal());
             if (last && (damage > 0 || touch != null)) for (LivingEntity e : Harm.foes(owner, level(), AABB.ofSize(position(), r * 2 + 1, r * 2 + 1, r * 2 + 1))) if (e.getBoundingBox().getCenter().distanceTo(position()) < r + 0.8) on(e, n.scale(0.5).add(0, 0.2, 0));
-        } else if (kind < LANE && kind != HEAP && (kind != MARK || last)) for (LivingEntity e : Harm.foes(owner, level(), new AABB(getX() - now - 1, getY() - 1, getZ() - now - 1, getX() + now + 1, getY() + h, getZ() + now + 1))) {
+        } else if (kind < LANE && kind != HEAP && (kind != MARK || last)) for (LivingEntity e : Harm.foes(owner, level(), new AABB(getX() - now - 1, getY() - (ring ? 3.4 : 1), getZ() - now - 1, getX() + now + 1, getY() + (ring ? 3.4 : h), getZ() + now + 1))) {
             Vec3 d = e.position().subtract(position()).multiply(1, 0, 1);
             double far = d.length();
             Vec3 away = far < 0.01 ? Vec3.ZERO : d.scale(1 / far);
             if (ring) {
-                if (Math.abs(far - now) < 0.75 + r / entityData.get(LIFE) && e.getY() < getY() + 0.6 && e.onGround() && hit.add(e)) on(e, away.scale(0.6).add(0, 0.4, 0));
+                if (Math.abs(far - now) < 0.75 + r / entityData.get(LIFE) && Math.abs(e.getY() - getY()) < 3.4 && e.onGround() && hit.add(e)) on(e, away.scale(0.6).add(0, 0.4, 0));
             } else if (far < now + e.getBbWidth() / 2 && (kind == MARK || tickCount % every == 0)) on(e, kind == MARK ? away.scale(0.5).add(0, 0.5, 0) : away.scale(0.1));
         }
         if (last) {
@@ -382,7 +382,7 @@ public class Field extends Entity {
             }
         } else if (kind() == RIPPLE) {
             double now = r * done(partial), high = 0.75 * Math.min(1, 2.2 * (1 - done(partial)) + 0.25);
-            IGoByJake.quicreate.boss.body.Pieces.lifts(at, Math.max(0, now - 1.5), now + 1.5, d -> high * Math.pow(Math.max(0, Math.cos((d - now) / 1.5 * Math.PI / 2)), 1.5), out);
+            IGoByJake.quicreate.boss.body.Pieces.lifts(at, Math.max(0, now - 1.5), now + 1.5, d -> high * Math.pow(Math.max(0, Math.cos((d - now) / 1.5 * Math.PI / 2)), 1.5), (x, z) -> LairBoss.ground(level(), x, z, at.y + 1.6), out);
         }
     }
 

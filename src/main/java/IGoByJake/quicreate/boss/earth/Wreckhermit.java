@@ -84,6 +84,11 @@ public class Wreckhermit extends Quarry {
     // ------------------------------------------------------------------ body
 
     @Override
+    protected java.util.Set<String> high() {
+        return java.util.Set.of("harpoon");
+    }
+
+    @Override
     protected BossPart[] createParts() {
         return new BossPart[]{new BossPart(this, 1.6F, 1.6F), new BossPart(this, 3.1F, 1.5F), new BossPart(this, 4.4F, 3.4F), new BossPart(this, 2.2F, 2.0F), new BossPart(this, 1.5F, 1.2F), new BossPart(this, 1.7F, 1.7F)};
     }

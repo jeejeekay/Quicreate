@@ -15,9 +15,12 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -277,6 +280,55 @@ public abstract class LairBoss extends PhasedBoss {
     public double ground(double x, double z, double near) {
         return ground(level(), x, z, near);
     }
+
+    /** Did this blow meet that spot? Arrows by the line they fly, a player's weapon by where they look, anyone else by how close they are. */
+    public final boolean meets(DamageSource source, Vec3 spot, double radius) {
+        Entity direct = source.getDirectEntity();
+        if (direct == null) return false;
+        if (direct instanceof Projectile || direct != source.getEntity()) {
+            Vec3 v = direct.getDeltaMovement(), at = direct.getBoundingBox().getCenter();
+            return v.lengthSqr() < 0.01 ? at.distanceTo(spot) < radius + 0.4 : off(at.subtract(v), at.add(v.normalize().scale(4)), spot) < radius;
+        }
+        if (!(direct instanceof LivingEntity by)) return false;
+        Vec3 eye = by.getEyePosition();
+        double far = eye.distanceTo(spot);
+        if (far > 5.5 + radius) return false;
+        return by instanceof Player ? off(eye, eye.add(by.getViewVector(1).scale(far + 1)), spot) < radius : far < 3.6 + radius;
+    }
+
+    /** How far this point is from the line between two others. */
+    public static double off(Vec3 a, Vec3 b, Vec3 p) {
+        Vec3 d = b.subtract(a);
+        double t = Mth.clamp(p.subtract(a).dot(d) / Math.max(1.0E-6, d.lengthSqr()), 0, 1);
+        return a.add(d.scale(t)).distanceTo(p);
+    }
+
+    /** Whether its blows go up a tower somebody has built themselves. Not for those who get up there anyway, or do not care. */
+    protected boolean reachesUp() {
+        return true;
+    }
+
+    /** How high the tower under these feet is, 0 = none. */
+    protected double tower(Vec3 feet) {
+        return Sunk.tower(level(), feet);
+    }
+
+    /** The moves that go for people where they really are, however high up that is. */
+    protected java.util.Set<String> high() {
+        return java.util.Set.of();
+    }
+
+    /** Is it doing one of those? */
+    public final boolean aimsUp() {
+        return move() != null && high().contains(move().id);
+    }
+
+    /** Has this one built a tower, and stands on it? Asked while a move is chosen, when they count as standing at its foot. */
+    public final boolean towers(@Nullable LivingEntity e) {
+        return e != null && reachesUp() && (lofty.contains(e.getId()) || tower(e.position()) > 0);
+    }
+
+    final java.util.Set<Integer> lofty = new java.util.HashSet<>();
 
     /** The top of what can be stood on here, looking from a little above to a few blocks below. */
     public static double ground(Level level, double x, double z, double near) {

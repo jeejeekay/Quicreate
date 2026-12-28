@@ -1,7 +1,6 @@
 package IGoByJake.quicreate.boss.rat;
 
 import IGoByJake.quicreate.boss.Bosses;
-import IGoByJake.quicreate.boss.block.HoardBlock;
 import IGoByJake.quicreate.boss.body.Gait;
 import IGoByJake.quicreate.boss.core.BeastBoss;
 import IGoByJake.quicreate.boss.core.BossMove;
@@ -13,9 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -48,7 +45,6 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -75,7 +71,6 @@ public class RatKing extends BeastBoss implements Merchant {
     private final float[] grip = new float[Hide.SEATS];
     /** What has gone into his back since one of them last lost its hold. */
     private float jolted;
-    private final List<BlockPos> hoards = new ArrayList<>();
     private int pryWait;
     /** Where he last heard someone. */
     @Nullable
@@ -200,8 +195,55 @@ public class RatKing extends BeastBoss implements Merchant {
     @Override
     protected void pose(String move, int stage, double t, double n) {
         RatPoses.cue(gait, move, stage, t, n, asleep(), friend(), side(), tickCount);
+        if (move.equals("scream") && stage < 2 && gait.ready()) {  // up at them, if that is where they are
+            Vec3 d = aim().add(0, 0.9, 0).subtract(gait.now.head);
+            gait.cues.nod = Mth.clamp(Math.toDegrees(Math.atan2(d.y, d.horizontalDistance())), -20, 60);
+        }
     }
 
+    @Override
+    protected java.util.Set<String> high() {
+        return java.util.Set.of("scream");
+    }
+
+    // ------------------------------------------------------------------ hills
+
+    /** How high the ground is here, up hill and down; what somebody has built is not the ground. */
+    double land(double x, double z) {
+        double near = middle().y + 2.4, here = ground(x, z, near);
+        double[] round = new double[8];
+        for (int i = 0; i < 8; i++) round[i] = ground(x + Math.cos(i * Math.PI / 4) * 1.6, z + Math.sin(i * Math.PI / 4) * 1.6, near);
+        Arrays.sort(round);
+        return here > round[5] + 1.4 ? round[4] : here;
+    }
+
+    /** Not the hills. */
+    @Override
+    protected double tower(Vec3 feet) {
+        double up = feet.y - land(feet.x, feet.z), on = ground(feet.x, feet.z, feet.y - 1);
+        return up < 1.9 || up > 8 || Math.abs(feet.y - on) > 1.4 ? 0 : on - land(feet.x, feet.z);
+    }
+
+    /** Somewhere inside of his hall, and as high as he would stand there. */
+    Vec3 spot(Vec3 at) {
+        Vec3 p = inside(at, 1);
+        double half = getBbWidth() / 2 - 0.05, high = land(p.x, p.z), top = high;
+        for (int i = 0; i < 4; i++) {
+            double y = land(p.x + (i < 2 ? half : -half), p.z + (i % 2 == 0 ? half : -half));
+            if (y < high + 1.6) top = Math.max(top, y);
+        }
+        return new Vec3(p.x, top, p.z);
+    }
+
+    /** How much higher than on the level he has to jump from there to there, for the hills between. */
+    double over(Vec3 from, Vec3 to) {
+        double most = 0;
+        for (int i = 1; i < 8; i++) {
+            Vec3 p = from.lerp(to, i / 8.0);
+            most = Math.max(most, (land(p.x, p.z) - p.y) / Math.sin(Math.PI * i / 8.0) - 1.2);
+        }
+        return Math.min(3, most);
+    }
     @Override
     protected SoundEvent footfall() {
         return SoundEvents.WARDEN_STEP;
@@ -224,15 +266,7 @@ public class RatKing extends BeastBoss implements Merchant {
 
     @Override
     protected void roused() {
-        findHoards();
         if (friend()) showBar(false);
-    }
-
-    private void findHoards() {
-        hoards.clear();
-        BlockPos c = BlockPos.containing(middle());
-        int r = (int) ARENA + 3;
-        for (BlockPos p : BlockPos.betweenClosed(c.offset(-r, -1, -r), c.offset(r, 4, r))) if (level().getBlockState(p).is(Bosses.RAT_HOARD.get())) hoards.add(p.immutable());
     }
 
     @Override
@@ -306,8 +340,31 @@ public class RatKing extends BeastBoss implements Merchant {
                 level().addParticle(new Mote(0x29DFEB, 2, 12), at.x + (random.nextDouble() - 0.5) * 0.4, at.y + (random.nextDouble() - 0.5) * 0.4, at.z + (random.nextDouble() - 0.5) * 0.4, seat.out().x * 0.05, 0.02 + seat.out().y * 0.05, seat.out().z * 0.05);
             }
         }
+        if (doing("rake") && stage() == BossMove.Stage.ACTIVE) {
+            claws(0, stageTicks() - RatPoses.CUT_ONE);
+            claws(1, stageTicks() - RatPoses.CUT_TWO);
+        } else if (doing("cuff") && stage() == BossMove.Stage.ACTIVE) claws(side() > 0 ? 0 : 1, stageTicks() - 1);
+        if (!friend() && !dying() && bares() && tickCount % 2 == 0) {      // and here as well, as long as one sees it
+            Vec3 at = belly(), out = f.hindUp.scale(-1);
+            level().addParticle(new Mote(0x29DFEB, 3, 12, Mote.WISP), at.x + (random.nextDouble() - 0.5) * 0.9, at.y + (random.nextDouble() - 0.5) * 0.9, at.z + (random.nextDouble() - 0.5) * 0.9, out.x * 0.05, out.y * 0.05, out.z * 0.05);
+        }
         if (random.nextInt(5) == 0) level().addParticle(ParticleTypes.SCULK_CHARGE_POP, f.back.x + (random.nextDouble() - 0.5), f.back.y + 0.4, f.back.z + (random.nextDouble() - 0.5), 0, 0.03, 0);
         if (friend() && move() == null && tickCount % 60 == 0) level().addParticle(ParticleTypes.HEART, f.head.x, f.head.y + 1.2, f.head.z, 0, 0.05, 0);
+    }
+
+    /** Client: what a hand leaves in the air as it strikes, three lines, from where its claws were a tick ago to where they are now. */
+    private void claws(int hand, int since) {
+        if (since < -1 || since > 2) return;
+        Gait.Frame a = gait.before, b = gait.now;
+        if (a.point[hand] == null || b.point[hand] == null || b.backs[hand] == null) return;
+        Vec3 was = a.foot[hand].add(a.point[hand].scale(0.45)), is = b.foot[hand].add(b.point[hand].scale(0.45)), go = is.subtract(was);
+        Vec3 wide = go.lengthSqr() < 0.01 ? b.backs[hand] : go.normalize().cross(b.point[hand]);
+        wide = wide.lengthSqr() < 0.01 ? b.backs[hand] : wide.normalize();
+        int n = Mth.clamp((int) (go.length() / 0.16), 2, 14);
+        for (int claw = -1; claw <= 1; claw++) for (int i = 0; i < n; i++) {
+            Vec3 p = was.add(go.scale(i / (double) n)).add(wide.scale(claw * 0.24));
+            level().addParticle(new Mote(claw == 0 ? 0xF4FDFF : 0xA8F2F6, 1.9F, 5 + i * 3 / n), true, p.x, p.y, p.z, go.x * 0.05, go.y * 0.05, go.z * 0.05);
+        }
     }
 
     // ------------------------------------------------------------------ state
@@ -373,7 +430,6 @@ public class RatKing extends BeastBoss implements Merchant {
         setTarget(null);
         if (asleep()) rouse();
         else {
-            if (hoards.isEmpty()) findHoards();
             startMove(moves.sniff);
         }
         showBar(false);
@@ -551,30 +607,6 @@ public class RatKing extends BeastBoss implements Merchant {
         kin().forEach(SculkRat::panics);
     }
 
-    /** The standing hoard he would run into, if any. */
-    @Nullable
-    BlockPos hoardAhead(double reach) {
-        Vec3 nose = gait.now.head.add(forward().scale(0.6));
-        for (BlockPos p : hoards) if (level().getBlockState(p).is(Bosses.RAT_HOARD.get()) && Vec3.atCenterOf(p).subtract(nose).horizontalDistance() < reach && Math.abs(gap(Vec3.atCenterOf(p))) < 60) return p;
-        return null;
-    }
-
-    /** Comes down on whatever hoard is under him. */
-    void crush() {
-        for (BlockPos p : new ArrayList<>(hoards)) if (level().getBlockState(p).is(Bosses.RAT_HOARD.get()) && Vec3.atCenterOf(p).subtract(position()).horizontalDistance() < 2.7) smash(p);
-    }
-
-    /** Runs a hoard down: rubbish everywhere, and whatever echoed in it is gone. */
-    void smash(BlockPos hoard) {
-        for (BlockPos p : BlockPos.betweenClosed(hoard.offset(-2, -2, -2), hoard.offset(2, 2, 2))) {
-            if (p.getY() >= middle().y && level().getBlockState(p).is(Bosses.RAT_KING_BREAKS)) mess.set(level(), p.immutable(), Blocks.AIR.defaultBlockState());
-        }
-        burst(new BlockParticleOption(ParticleTypes.BLOCK, Bosses.RAT_HOARD.get().defaultBlockState()), Vec3.atCenterOf(hoard), 140, 1.1, 0.35);
-        say(SoundEvents.SCULK_CATALYST_BREAK, 4F, 0.5F);
-        say(SoundEvents.SCULK_BLOCK_BREAK, 3F, 0.5F);
-        shake(true);
-    }
-
     // ------------------------------------------------------------------ being hurt
 
     /** Coming at you teeth first, there is nothing but teeth to hit from in front. */
@@ -598,6 +630,7 @@ public class RatKing extends BeastBoss implements Merchant {
         if (source.getEntity() instanceof LivingEntity l) heard = l.position();       // that was plain enough
         if (from == null) return wounded(source, amount);
         if (!(by instanceof Projectile)) from = from.add(0, 1.2, 0);
+        if (atBelly(source)) return soft(source, amount);
         if (parries(from)) {
             turnsAside(source, gait.now.head.add(gait.now.headWay.scale(1.2)));
             return false;
@@ -622,15 +655,40 @@ public class RatKing extends BeastBoss implements Merchant {
         return Math.abs(Mth.wrapDegrees((float) (Mth.atan2(from.z - getZ(), from.x - getX()) * Mth.RAD_TO_DEG) - 90F - getYRot())) > 118;
     }
 
-    /** Where the tails begin he has nobody to cover him. It goes in; and sooner or later his tail comes round. */
-    private boolean fromBehind(DamageSource source, float amount) {
+    /** The middle of his belly. */
+    private Vec3 belly() {
+        Gait.Frame f = gait.now;
+        return f.chest.lerp(f.hips, 0.45).subtract(f.hindUp.scale(0.45));
+    }
+
+    /** Does one see it now? Up on his hind feet, or well off the ground. */
+    private boolean bares() {
+        return gait.ready() && (gait.now.hindWay.y > 0.47 || (doing("leap") || doing("zigzag")) && stage() == BossMove.Stage.ACTIVE && getY() > land(getX(), getZ()) + 0.8);
+    }
+
+    /** Did that go into his belly? Only while he shows it, and only from the side it is on: nobody gets at it under his arms or his back. */
+    private boolean atBelly(DamageSource source) {
+        Entity by = source.getDirectEntity();
+        if (by == null || !bares()) return false;
+        Vec3 at = belly(), out = gait.now.hindUp.scale(-1), from = by instanceof Projectile ? at.subtract(by.getDeltaMovement().normalize()) : by.getEyePosition();
+        return from.subtract(at).normalize().dot(out) > 0.5 && meets(source, at, 1.15);
+    }
+
+    /** Where nobody covers him it goes in twice as deep, and every so often that shakes somebody off, anybody. */
+    private boolean soft(DamageSource source, float amount) {
         if (!wounded(source, amount * 2)) return false;
         jolted += amount;
-        if (jolted >= 9 && !dying() && worn() > 0) {               // and every so often that shakes somebody off, anybody
+        if (jolted >= 9 && !dying() && worn() > 0) {
             jolted = 0;
             int skip = random.nextInt(worn());
             for (int i = 0; i < Hide.SEATS; i++) if ((bound() >> i & 1) != 0 && skip-- == 0) loosen(i, 0.55);
         }
+        return true;
+    }
+
+    /** Where the tails begin he has nobody to cover him. It goes in; and sooner or later his tail comes round. */
+    private boolean fromBehind(DamageSource source, float amount) {
+        if (!soft(source, amount)) return false;
         boolean busy = doing("shed") || doing("wake") || doing("lash") || doing("dazed") || stage() == BossMove.Stage.ACTIVE && (doing("leap") || doing("zigzag"));
         if (!dying() && !isRemoved() && !busy && tickCount > whipped + 50) {      // he cannot turn fast, but he has a tail
             whipped = tickCount;
@@ -688,9 +746,6 @@ public class RatKing extends BeastBoss implements Merchant {
         tag.putInt("Bound", bound());
         tag.putBoolean("Friend", friend());
         if (hole != null) tag.put("Hole", NbtUtils.writeBlockPos(hole));
-        ListTag all = new ListTag();
-        hoards.forEach(p -> all.add(NbtUtils.writeBlockPos(p)));
-        tag.put("Hoards", all);
     }
 
     @Override
@@ -699,7 +754,5 @@ public class RatKing extends BeastBoss implements Merchant {
         if (tag.contains("Bound")) entityData.set(BOUND, tag.getInt("Bound"));
         entityData.set(FRIEND, tag.getBoolean("Friend"));
         hole = tag.contains("Hole") ? NbtUtils.readBlockPos(tag.getCompound("Hole")) : null;
-        hoards.clear();
-        for (Tag t : tag.getList("Hoards", Tag.TAG_COMPOUND)) hoards.add(NbtUtils.readBlockPos((CompoundTag) t));
     }
 }

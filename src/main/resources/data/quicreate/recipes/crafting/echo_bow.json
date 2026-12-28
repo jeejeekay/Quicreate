@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": {
+      "item": "quicreate:curved_tooth"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "W": {
+      "item": "create_new_age:overcharged_diamond_wire"
+    }
+  },
+  "pattern": [
+    " EW",
+    "T W",
+    " EW"
+  ],
+  "result": {
+    "item": "quicreate:echo_bow"
+  }
+}

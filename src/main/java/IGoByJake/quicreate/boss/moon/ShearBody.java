@@ -580,14 +580,29 @@ public final class ShearBody {
         head(f, age, w, u, l, h, k, out);
     }
 
+    private static Vec3 turned(Vec3 a, Vec3 to, double degrees) {
+        double t = Math.toRadians(degrees);
+        return a.scale(Math.cos(t)).add(to.scale(Math.sin(t)));
+    }
+
+    /** A beak of a lip above, and below it two that open to the sides; stunned they hang. */
+    private static void lips(Frame f, double age, Vec3 w, Vec3 u, Vec3 l, Vec3 h, double k, Pieces.Sink out) {
+        double px = k / 16, o = Mth.clamp(f.jaw, 0, 1), g = gleam(f, -1), up = 2 + 16 * o;
+        String skin = hide(f, -1.6, age);
+        out.piece("mouth", h, w, u, k, k, 0.3);
+        out.piece("lipup" + skin, h.add(w.scale(11 * px)).add(u.scale(4 * px)), turned(w, u, up), turned(u, w, -up), k, k, g);
+        for (int s = -1; s <= 1; s += 2) {
+            double wide = 2 + 52 * o + 8 * f.limp + 2 * Math.sin(age * 0.21), hangs = 4 + 10 * o + 16 * f.limp;
+            Vec3 way = turned(turned(w, l.scale(s), wide), u, -hangs);
+            out.piece("flap" + (s > 0 ? "_l" : "_r") + skin, h.add(l.scale(s * 10.5 * px)).add(w.scale(11 * px)).subtract(u.scale(2.4 * px)), way, Pieces.square(way, u), k, k, g);
+        }
+    }
+
     private static void head(Frame f, double age, Vec3 w, Vec3 u, Vec3 l, Vec3 h, double k, Pieces.Sink out) {
         double px = k / 16, open = f.jaw, g = gleam(f, -1);
         out.piece("head" + hide(f, -1.6, age), h, w, u, k, k, g);
         out.piece("head_back" + hide(f, -0.6, age), h, w, u, k, k, g);
-        out.piece("mouth", h, w, u, k, k, 0.3);
-        double drop = Math.toRadians(12 + 24 * Math.max(0, open) + 14 * f.limp + 3 * Math.sin(age * 0.21));
-        Vec3 lip = w.scale(Math.cos(drop)).subtract(u.scale(Math.sin(drop)));
-        out.piece("lip", h.add(w.scale(7 * px)).subtract(u.scale(4 * px)), lip, u.scale(Math.cos(drop)).add(w.scale(Math.sin(drop))), k, k, 0.3);
+        lips(f, age, w, u, l, h, k, out);
         for (int s = -1; s <= 1; s += 2) {
             String n = s > 0 ? "_l" : "_r";
             for (int j = 0; j < 2; j++) {
@@ -613,7 +628,7 @@ public final class ShearBody {
             out.piece("point" + n, at, way, u, k, k, 0.3);
             // two little arms that push things in
             double b = Math.toRadians(16 + 26 * Math.max(0, open) + 8 * Math.sin(age * 0.31 + s * 1.4));
-            Vec3 pw = w.scale(Math.cos(b) * 0.93).add(l.scale(s * Math.sin(b))).subtract(u.scale(0.37)).normalize(), pa = h.add(l.scale(s * 5 * px)).add(w.scale(13 * px)).subtract(u.scale(4 * px));
+            Vec3 pw = w.scale(Math.cos(b) * 0.93).add(l.scale(s * Math.sin(b))).subtract(u.scale(0.37)).normalize(), pa = h.add(l.scale(s * 13.5 * px)).add(w.scale(11 * px)).subtract(u.scale(2.5 * px));
             for (int j = 0; j < 3; j++) {
                 out.piece(j == 0 ? "palp_a" : j == 1 ? "palp_b" : "palp_c", pa, pw, Pieces.square(pw, u), k, k, 0.3);
                 pa = pa.add(pw.scale((j == 0 ? 8.5 : 7) * px));

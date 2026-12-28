@@ -1,0 +1,52 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ad_astra:ice_shard",
+          "weight": 22,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "weight": 14,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ad_astra:raw_ostrum",
+          "weight": 12,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 6,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ad_astra:ostrum_nugget",
+          "weight": 18,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:raw_iron",
+          "weight": 16,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ad_astra:ostrum_ingot",
+          "weight": 4,
+          "functions": []
+        }
+      ]
+    }
+  ]
+}

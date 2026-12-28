@@ -206,6 +206,8 @@ public final class Warning {
         private RenderType look;
         private int gone, lit, hot;
         private double[] high;
+        /** Where the picture hangs down the side of a block: which one, on which side of it, from here down to there. */
+        private final java.util.List<double[]> sides = new java.util.ArrayList<>();
         private int measured = -99;
 
         private final boolean gold;
@@ -272,10 +274,23 @@ public final class Warning {
             Direction.Axis axis = side.getAxis(), ua = axis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X, va = axis == Direction.Axis.Y ? Direction.Axis.Z : Direction.Axis.Y;
             if (high == null || e.tickCount - measured > 4) {
                 high = new double[n * n];
+                double[] all = new double[(n + 2) * (n + 2)];      // and what lies round about, for where the edge of it hangs over
+                java.util.Arrays.fill(all, Double.MAX_VALUE);
                 measured = e.tickCount;
                 BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
                 for (int j = 0; j < n; j++) for (int i = 0; i < n; i++)
-                    high[j * n + i] = plan.used[j * n + i] ? face(e.level(), p, side, axis, ua, va, plan.x0 + i, plan.z0 + j, at.get(axis), sign) : Double.NaN;
+                    all[(j + 1) * (n + 2) + i + 1] = high[j * n + i] = plan.used[j * n + i] ? face(e.level(), p, side, axis, ua, va, plan.x0 + i, plan.z0 + j, at.get(axis), sign) : Double.NaN;
+                sides.clear();
+                for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) {
+                    double h = high[j * n + i];
+                    if (Double.isNaN(h)) continue;
+                    for (int k = 0; k < 4; k++) {
+                        int di = k == 0 ? 1 : k == 1 ? -1 : 0, dj = k == 2 ? 1 : k == 3 ? -1 : 0, o = (j + dj + 1) * (n + 2) + i + di + 1;
+                        if (all[o] == Double.MAX_VALUE) all[o] = face(e.level(), p, side, axis, ua, va, plan.x0 + i + di, plan.z0 + j + dj, at.get(axis), sign);
+                        double to = all[o];
+                        if (!Double.isNaN(to) && (h - to) * sign > 0.05) sides.add(new double[]{i, j, k, h, to});
+                    }
+                }
             }
             VertexConsumer out = buffers.getBuffer(look);
             Matrix4f m = pose.last().pose();
@@ -284,11 +299,26 @@ public final class Warning {
                 double h = high[j * n + i];
                 if (Double.isNaN(h)) continue;
                 float x = (float) (plan.x0 + i - at.get(ua)), z = (float) (plan.z0 + j - at.get(va)), y = (float) (h - at.get(axis) + sign * 0.014), u = i / (float) n, v = j / (float) n, w = 1F / n;
-                for (int turn = 0; turn < 2; turn++) for (int c = 0; c < 4; c++) {
-                    int k = turn == 0 ? c : 3 - c, dx = k > 1 ? 1 : 0, dz = k == 1 || k == 2 ? 1 : 0;
-                    float a0 = x + dx, b0 = z + dz;
-                    (axis == Direction.Axis.Y ? out.vertex(m, a0, y, b0) : axis == Direction.Axis.X ? out.vertex(m, y, b0, a0) : out.vertex(m, a0, b0, y)).color(255, 255, 255, a).uv(u + dx * w, v + dz * w).uv2(15728880).endVertex();
+                square(out, m, axis, new float[][]{{x, z, y, u, v}, {x, z + 1, y, u, v + w}, {x + 1, z + 1, y, u + w, v + w}, {x + 1, z, y, u + w, v}}, a);
+            }
+            for (double[] s : sides) {                             // the outermost row of pixels, drawn out all the way down
+                int i = (int) s[0], j = (int) s[1], k = (int) s[2];
+                float x = (float) (plan.x0 + i - at.get(ua)), z = (float) (plan.z0 + j - at.get(va)), y = (float) (s[3] - at.get(axis) + sign * 0.014), low = (float) (s[4] - at.get(axis) + sign * 0.014), w = 1F / n, u = i * w, v = j * w, p = w / 32, off = 0.014F;
+                if (k < 2) {
+                    float e0 = k == 0 ? x + 1 + off : x - off, t = k == 0 ? u + w - p : u + p;
+                    square(out, m, axis, new float[][]{{e0, z, y, t, v}, {e0, z + 1, y, t, v + w}, {e0, z + 1, low, t, v + w}, {e0, z, low, t, v}}, a);
+                } else {
+                    float e0 = k == 2 ? z + 1 + off : z - off, t = k == 2 ? v + w - p : v + p;
+                    square(out, m, axis, new float[][]{{x, e0, y, u, t}, {x + 1, e0, y, u + w, t}, {x + 1, e0, low, u + w, t}, {x, e0, low, u, t}}, a);
                 }
+            }
+        }
+
+        /** One square of it, seen from both sides: four corners as (u, v, along the normal), each with its place in the picture. */
+        private static void square(VertexConsumer out, Matrix4f m, Direction.Axis axis, float[][] at, int a) {
+            for (int turn = 0; turn < 2; turn++) for (int c = 0; c < 4; c++) {
+                float[] p = at[turn == 0 ? c : 3 - c];
+                (axis == Direction.Axis.Y ? out.vertex(m, p[0], p[2], p[1]) : axis == Direction.Axis.X ? out.vertex(m, p[2], p[1], p[0]) : out.vertex(m, p[0], p[1], p[2])).color(255, 255, 255, a).uv(p[3], p[4]).uv2(15728880).endVertex();
             }
         }
 
@@ -349,22 +379,27 @@ public final class Warning {
         t.draw(e, e.getPosition(partial), Direction.UP, shown(done, age), pose, buffers);
     }
 
-    /** Where along the normal the nearest face is that looks this way; not a number if there is none near. */
+    /** Where along the normal the face is that looks this way, up or down from here; not a number if there is none near, or it is a wall. */
     private static double face(Level level, BlockPos.MutableBlockPos p, Direction side, Direction.Axis n, Direction.Axis ua, Direction.Axis va, int u, int v, double cn, int sign) {
-        int from = Mth.floor(cn + sign * 1.2);
-        boolean open = false;
-        for (int i = 0; i < 5; i++) {
-            int w = from - sign * i;
-            p.set(n == Direction.Axis.X ? w : ua == Direction.Axis.X ? u : v, n == Direction.Axis.Y ? w : v, n == Direction.Axis.Z ? w : ua == Direction.Axis.Z ? u : v);
-            BlockState s = level.getBlockState(p);
-            VoxelShape shape = s.getCollisionShape(level, p);
-            if (shape.isEmpty()) {
-                open = true;
-                continue;
-            }
-            if (open || i == 0) return w + (sign > 0 ? shape.max(n) : shape.min(n));
+        int from = Mth.floor(cn + sign * 0.3);
+        double top = Double.NaN;
+        for (int i = 0; i < 6; i++) {                              // up and out of what stands there
+            VoxelShape shape = shape(level, p, n, ua, u, v, from + sign * i);
+            if (shape.isEmpty()) break;
+            if (i == 5) return Double.NaN;
+            top = from + sign * i + (sign > 0 ? shape.max(n) : shape.min(n));
+        }
+        if (!Double.isNaN(top)) return top;
+        for (int i = 1; i < 6; i++) {                              // or down to the ground
+            VoxelShape shape = shape(level, p, n, ua, u, v, from - sign * i);
+            if (!shape.isEmpty()) return from - sign * i + (sign > 0 ? shape.max(n) : shape.min(n));
         }
         return Double.NaN;
+    }
+
+    private static VoxelShape shape(Level level, BlockPos.MutableBlockPos p, Direction.Axis n, Direction.Axis ua, int u, int v, int w) {
+        p.set(n == Direction.Axis.X ? w : ua == Direction.Axis.X ? u : v, n == Direction.Axis.Y ? w : v, n == Direction.Axis.Z ? w : ua == Direction.Axis.Z ? u : v);
+        return level.getBlockState(p).getCollisionShape(level, p);
     }
 
     static Level level() {

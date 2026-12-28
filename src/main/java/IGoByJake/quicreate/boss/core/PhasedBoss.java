@@ -359,6 +359,7 @@ public abstract class PhasedBoss extends Monster {
     protected void customServerAiStep() {
         think();
         if (isRemoved()) return;
+        carries();
         settleTurn();
         tellsTime();
     }
@@ -479,7 +480,40 @@ public abstract class PhasedBoss extends Monster {
         who.hurtMarked = true;
         who.hasImpulse = true;
         who.fallDistance = 0;                       // the fall counts from this throw on, and coming down from it hurts like any other
+        if (push.lengthSqr() > 0.01) hurled.put(who, new Hurled(push, tickCount));
         Toss.falls(who, up);
+    }
+
+    /** Whoever is in the air because of it: which way, since when, and whether something stood in their way. */
+    private static final class Hurled {
+        final Vec3 way;
+        final int since;
+        boolean blocked;
+
+        Hurled(Vec3 way, int since) {
+            this.way = way;
+            this.since = since;
+        }
+    }
+
+    private final java.util.Map<LivingEntity, Hurled> hurled = new java.util.HashMap<>();
+
+    /** Who was thrown against a step or a hillside goes on over it as soon as they are high enough. */
+    private void carries() {
+        hurled.entrySet().removeIf(t -> {
+            LivingEntity e = t.getKey();
+            Hurled h = t.getValue();
+            int since = tickCount - h.since;
+            if (e.isRemoved() || since > 14 || since > 3 && e.onGround()) return true;
+            boolean stands = !e.level().noCollision(e, e.getBoundingBox().move(h.way.normalize().scale(0.4)));
+            if (stands || !h.blocked) {
+                h.blocked |= stands;
+                return false;
+            }
+            e.setDeltaMovement(h.way.x * 0.9, Math.max(e.getDeltaMovement().y * 0.6, 0.1), h.way.z * 0.9);
+            e.hurtMarked = true;
+            return true;
+        });
     }
 
     /** A blow, or the weight behind one: as high and as far as in the Overworld, wherever this is. */

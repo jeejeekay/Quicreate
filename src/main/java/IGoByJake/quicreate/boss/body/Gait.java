@@ -70,6 +70,11 @@ public final class Gait {
         public double trail;
         /** How much of its turning all of it goes round with, its hips and its tail as well, 0 to 1. Left alone they come along behind. */
         public double swivel;
+        /**
+         * The tail as a whip: how far round to its left the root of it points (degrees from straight behind) and how high; how much it does as it is told,
+         * 0 to 1 (left alone it only trails along). Every bone does it a moment after the one before.
+         */
+        public double sweep, hoist, taut;
         /** Sideways lash of the tail, how fast poses are taken, front paw raised (0 left, 1 right). */
         public double lash, snap;
         public final double[] paw = new double[2];
@@ -98,7 +103,7 @@ public final class Gait {
         public void rest() {
             fore = hind = snap = 1;
             head = new Vec3(0, 0.25, 0.95);
-            nod = tilt = glance = stretch = trail = swivel = pitch = arch = lash = curl = rear = roll = swing = kick = bound = huddle = 0;
+            sweep = hoist = taut = nod = tilt = glance = stretch = trail = swivel = pitch = arch = lash = curl = rear = roll = swing = kick = bound = huddle = 0;
             jaw = 0.08;
             heels = Double.NaN;
             air = false;
@@ -222,6 +227,9 @@ public final class Gait {
     private double yaw, turning, foreY, foreV, hindY, hindV, lean, leanV, bound, gallop, jaw, tilt, floorFore, floorHind, rear, roll, swing, pitch, arch;
     private final Vec3[] tail, held = new Vec3[2];
     private final double[] pawed = new double[2];
+    /** What the whip was told in the last few ticks, the latest first; and how taut it is. */
+    private final double[][] told = new double[8][2];
+    private double taut;
     private final Vec3[] bent = new Vec3[2];
 
     public Gait(Build build) {
@@ -357,8 +365,9 @@ public final class Gait {
         else step(ground, speed);
         gallop = Mth.lerp(0.15, gallop, cues.air ? 0 : Mth.clamp((speed - 0.3) * 4, 0, 1));
         bound += speed * 1.15;
+        slopes(ground);
         body(f, chest, hipYaw, speed);
-        pose(look, speed);
+        pose(look, speed, ground);
         if (fresh) before.copy(now);
     }
 
@@ -556,6 +565,28 @@ public final class Gait {
         floorHind = cues.air ? pos.y : Mth.lerp(0.4, floorHind, m / b);
     }
 
+    /** How far the ground tips it over to its right, in degrees; how far a hump in the ground under its belly lifts it. */
+    private double slant, hump;
+
+    /** Uphill and downhill come by themselves, from where its feet are. This is the rest of what uneven ground does to it. */
+    private void slopes(Ground ground) {
+        double tips = 0, up = 0;
+        if (!cues.air && rear < 0.2 && cues.curl <= 0) {
+            for (int i = 0; i < LEGS; i += 2) if (legs[i].down && legs[i + 1].down) tips += Math.toDegrees(Math.atan2(legs[i].foot.y - legs[i + 1].foot.y, build.feet * 2.4)) * 0.4;
+            Vec3 m = pos.add(forward(yaw).scale(build.shoulders)).lerp(hipSpot, 0.5);
+            double feet = (floorFore + floorHind) / 2, g = ground.at(m.x, m.z, feet);
+            if (g > feet + 0.3 && g < feet + 1.6) up = (g - feet - 0.3) * 0.7;
+        }
+        slant = Mth.lerp(0.18, slant, Mth.clamp(tips, -15, 15));
+        hump = Mth.lerp(0.2, hump, up);
+    }
+
+    /** What is under this, if it is ground it could stand on from here, and not a wall. */
+    private static double under(Ground ground, Vec3 p, double floor) {
+        double g = ground.at(p.x, p.z, floor + 0.3);
+        return g > floor + 1.6 ? floor : g;
+    }
+
     private void body(Vec3 f, Vec3 chest, double hipYaw, double speed) {
         double pull = 0.2 * cues.snap, wave = gallop * 0.3 * build.bob;
         foreV = foreV * 0.58 + (build.stand * cues.fore - foreY) * pull;
@@ -564,7 +595,7 @@ public final class Gait {
         hindY += hindV;
         double rock = horse * (stride == Stride.STEPS ? 0.5 : 0.4) * build.step(), b = beat * Math.PI * 2;                     // shoulders and hips see-saw, each lowest over its own feet
         wave *= stride == Stride.STEPS ? 1 - horse : 0;
-        double fy = floorFore + foreY + Math.sin(bound) * wave - Math.cos(b - 4.1) * rock, hy = floorHind + hindY + Math.sin(bound + 2.4) * wave - Math.cos(b - 0.8) * rock;
+        double fy = floorFore + hump + foreY + Math.sin(bound) * wave - Math.cos(b - 4.1) * rock, hy = floorHind + hump + hindY + Math.sin(bound + 2.4) * wave - Math.cos(b - 0.8) * rock;
         leanV = leanV * 0.6 + (Mth.clamp(turning * (1.2 + speed * 5) * build.lean, -24, 24) - lean) * 0.16;           // into the turn, more the faster
         lean += leanV;
         double walk = stride == Stride.HOOVES ? moving * Math.max(0, 1 - gear) : 0, trot = stride == Stride.HOOVES ? moving * Math.max(0, 1 - Math.abs(gear - 1)) : 0, one = build.step();
@@ -600,14 +631,14 @@ public final class Gait {
             h = m.subtract(to);
         }
         Vec3 along = c.subtract(h).normalize();
-        double r = Math.toRadians(lean + roll);
+        double r = Math.toRadians(lean + roll + slant);
         now.chest = c;
         now.hips = h;
         if (stride == Stride.SPRAWL) f = forward(yaw + Math.sin(b + 1.6) * 15 * moving);
         now.foreWay = f.scale(0.72).add(along.scale(0.28)).add(0, (c.y - h.y) * 0.12, 0).normalize().lerp(along, Math.min(1, rear * 1.4 + Math.abs(pitch) / 22)).normalize();
         now.hindWay = along;
         now.foreUp = tilted(now.foreWay, r);
-        now.hindUp = tilted(now.hindWay, Math.toRadians(lean * 0.6 + roll));
+        now.hindUp = tilted(now.hindWay, Math.toRadians(lean * 0.6 + roll + slant));
         now.back = c.lerp(h, 0.5).add(now.foreWay.subtract(along).scale(0.55)).add(0, 0.1 + build.hump + arch + 0.22 * gallop * build.bob * Math.cos(bound + 1.2) + cues.curl * 0.12, 0);
     }
 
@@ -619,7 +650,7 @@ public final class Gait {
         return u.scale(Math.cos(r)).subtract(l.scale(Math.sin(r))).normalize();
     }
 
-    private void pose(float look, double speed) {
+    private void pose(float look, double speed, Ground ground) {
         Frame b = now;
         Vec3 l = b.foreLeft();
         b.neck = b.chest.add(b.foreWay.scale(0.62 * build.step())).add(b.foreUp.scale(0.3 * build.step()));
@@ -629,7 +660,8 @@ public final class Gait {
         Vec3 want = b.neck.add(side.scale(cues.head.x)).add(0, cues.head.y + (stride == Stride.HOOVES ? Math.sin(beat * Math.PI * 4 + 2.4) * 0.07 * moving * Math.max(0, 1 - gear) * build.step() + Math.cos(beat * Math.PI * 2 - 4.1) * 0.14 * horse * build.step() : -Math.cos(beat * Math.PI * 2 - 3.3) * 0.2 * horse * build.step()) + Math.sin(bound + 0.8) * gallop * 0.12 * build.bob, 0).add(out.scale(cues.head.z * (1 + 0.15 * gallop)));
         Vec3 reach = want.subtract(b.neck);
         if (reach.length() > build.neck * 1.12) want = b.neck.add(reach.normalize().scale(build.neck * 1.12));
-        if (want.y < floorFore + build.nose) want = new Vec3(want.x, floorFore + build.nose, want.z);
+        double low = Mth.clamp(under(ground, want, floorFore), floorFore - 0.8, floorFore + 1.6) + build.nose;      // the ground may come up before its nose, or go down
+        if (want.y < low) want = new Vec3(want.x, low, want.z);
         headAt = headAt.distanceToSqr(want) > 25 ? want : headAt.add(going).lerp(want, Math.min(0.9, 0.38 * cues.snap));
         double p = Math.toRadians(cues.nod);
         Vec3 w = forward(hy).scale(Math.cos(p)).add(0, Math.sin(p), 0);
@@ -704,11 +736,23 @@ public final class Gait {
         Vec3 root = b.hips.add(b.hindWay.scale(-0.55 * build.step())).add(b.hindUp.scale(0.22 * build.step())), way = b.hindWay.scale(-1).add(0, 0.1 - cues.curl * 0.4, 0).normalize();
         b.tail[0] = tail[0] = root;
         double whip = 0.3 + Math.min(0.4, Math.abs(cues.lash) * 0.07);      // lashed, it is all muscle
+        taut = Mth.lerp(0.5, taut, cues.taut);
+        for (int i = told.length - 1; i > 0; i--) told[i] = cues.taut > 0 && taut < 0.3 ? new double[]{cues.sweep, cues.hoist} : told[i - 1];
+        told[0] = new double[]{cues.sweep, cues.hoist};
+        Vec3 behind = b.hindWay.multiply(-1, 0, -1).normalize(), beside = hl.multiply(1, 0, 1).normalize(), held = root;
         for (int i = 1; i <= build.tail; i++) {
             way = way.add(hl.scale(cues.lash * 0.2 + Math.sin(bound * 0.7 + pos.x + pos.z - i * 0.7) * 0.04)).add(0, i < 3 ? -0.1 : 0.05 + gallop * 0.05, 0).normalize();
             Vec3 stiff = tail[i - 1].add(way.scale(build.tailBone)), d = tail[i].add(0, -0.02, 0).lerp(stiff, whip).subtract(tail[i - 1]);
             tail[i] = tail[i - 1].add((d.lengthSqr() < 1.0E-5 ? way : d.normalize()).scale(build.tailBone));
-            if (tail[i].y < floorHind + 0.15) tail[i] = new Vec3(tail[i].x, floorHind + 0.15, tail[i].z);
+            if (taut > 0.01) {
+                double past = (i - 1) * 2.6 / build.tail, g = past - (int) past;
+                double[] m = told[(int) past], n = told[(int) past + 1];
+                double round = Math.toRadians(Mth.lerp(g, m[0], n[0])), high = Math.toRadians(Mth.lerp(g, m[1], n[1]));
+                held = held.add(behind.scale(Math.cos(round) * Math.cos(high)).add(beside.scale(Math.sin(round) * Math.cos(high))).add(0, Math.sin(high), 0).scale(build.tailBone));
+                tail[i] = tail[i].lerp(held, taut);
+            }
+            double lies = under(ground, tail[i], floorHind) + 0.15;
+            if (tail[i].y < lies) tail[i] = new Vec3(tail[i].x, lies, tail[i].z);
             b.tail[i] = tail[i];
             fronts(b.tailUp, i - 1, tail[i].subtract(tail[i - 1]), b.hindUp);
         }

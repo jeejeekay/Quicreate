@@ -16,13 +16,47 @@ import java.util.List;
 
 /** Something a boss leaves behind that does one thing, always, as long as it is worn (Curios slots). What it does is in {@link Trinkets}. */
 public class TrinketItem extends Item {
-    protected TrinketItem() {
-        super(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
-    }
-
     /** Without Curios it is only something to look at, but the game still starts. */
     public static Item make() {
-        return ModList.get().isLoaded("curios") ? Worn.worn() : new TrinketItem();
+        return ModList.get().isLoaded("curios") ? Worn.worn(false) : new TrinketItem();
+    }
+
+    /** One that is held up and used, in either hand; it goes on the head as well, but only by putting it there. */
+    public static Item held() {
+        return ModList.get().isLoaded("curios") ? Worn.worn(true) : new TrinketItem(true);
+    }
+
+    protected final boolean isHeld() {
+        return held;
+    }
+
+    /** Does something while the use key is held down. */
+    private final boolean held;
+
+    protected TrinketItem() {
+        this(false);
+    }
+
+    protected TrinketItem(boolean held) {
+        super(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
+        this.held = held;
+    }
+
+    @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        if (!held) return super.use(level, player, hand);
+        player.startUsingItem(hand);
+        return net.minecraft.world.InteractionResultHolder.consume(player.getItemInHand(hand));
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack) {
+        return held ? 72000 : 0;
+    }
+
+    @Override
+    public net.minecraft.world.item.UseAnim getUseAnimation(ItemStack stack) {
+        return held ? net.minecraft.world.item.UseAnim.BOW : net.minecraft.world.item.UseAnim.NONE;
     }
 
     @Override
@@ -32,13 +66,17 @@ public class TrinketItem extends Item {
 
     /** A click with it in the hand puts it on. A class of its own, so that Curios is only touched when it is there. */
     private static final class Worn extends TrinketItem implements ICurioItem {
-        static Item worn() {
-            return new Worn();
+        private Worn(boolean held) {
+            super(held);
+        }
+
+        static Item worn(boolean held) {
+            return new Worn(held);
         }
 
         @Override
         public boolean canEquipFromUse(SlotContext slot, ItemStack stack) {
-            return true;
+            return !isHeld();
         }
     }
 }

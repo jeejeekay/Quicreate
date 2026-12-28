@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ad_astra:ostrum_ingot"
+    },
+    {
+      "item": "ad_astra:ostrum_ingot"
+    },
+    {
+      "item": "ad_astra:ostrum_ingot"
+    },
+    {
+      "item": "ad_astra:ostrum_ingot"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    }
+  ],
+  "result": {
+    "item": "cataclysm:ancient_metal_nugget",
+    "count": 1
+  }
+}

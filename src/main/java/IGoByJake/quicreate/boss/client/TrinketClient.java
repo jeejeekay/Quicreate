@@ -34,6 +34,8 @@ public final class TrinketClient {
         public static void setup(FMLClientSetupEvent event) {
             event.enqueueWork(() -> {
                 ItemProperties.register(Bosses.MOON_CHAKRAM.get(), Bosses.id("out"), (stack, level, who, seed) -> ChakramItem.out(stack) ? 1 : 0);
+                ItemProperties.register(Bosses.ECHO_BOW.get(), new net.minecraft.resources.ResourceLocation("pull"), (stack, level, who, seed) -> who == null || who.getUseItem() != stack ? 0 : (stack.getUseDuration() - who.getUseItemRemainingTicks()) / 20F);
+                ItemProperties.register(Bosses.ECHO_BOW.get(), new net.minecraft.resources.ResourceLocation("pulling"), (stack, level, who, seed) -> who != null && who.isUsingItem() && who.getUseItem() == stack ? 1 : 0);
                 if (ModList.get().isLoaded("curios")) CrescentFin.register();
             });
         }

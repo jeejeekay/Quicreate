@@ -96,6 +96,8 @@ public class Shot extends Entity {
     @Nullable
     private BiConsumer<Shot, LivingEntity> landed;
     private final Set<Entity> hit = new HashSet<>();
+    /** It was aimed at somebody where they really are, on their tower: then it has to get there. */
+    private boolean truly;
     /** For drawing: the way it points. */
     public Vec3 aim = new Vec3(0, 0, 1), aimO = aim;
 
@@ -108,6 +110,7 @@ public class Shot extends Entity {
     public static Shot fire(LivingEntity owner, Kind kind, Vec3 from, Vec3 way, float damage) {
         Shot s = new Shot(Bosses.SHOT.get(), owner.level());
         s.owner = owner;
+        s.truly = owner instanceof LairBoss b && b.aimsUp();
         s.entityData.set(KIND, kind.ordinal());
         s.way = way;
         s.damage = damage;
@@ -325,12 +328,12 @@ public class Shot extends Entity {
             else if (tickCount % 2 == 0) level().addParticle(trail(), getX(), getY() + getBbHeight() / 2, getZ(), -v.x * 0.1, -v.y * 0.1 + 0.01, -v.z * 0.1);
             return;
         }
-        try (var raised = IGoByJake.quicreate.boss.core.Sunk.raise(owner)) {
-            meets(k);
+        try (var raised = IGoByJake.quicreate.boss.core.Sunk.raise(owner, truly)) {
+            meets(k, raised);
         }
     }
 
-    private void meets(Kind k) {
+    private void meets(Kind k, IGoByJake.quicreate.boss.core.Sunk raised) {
         if (owner == null || owner.isRemoved() || owner instanceof LairBoss b && b.asleep() || tickCount > life + entityData.get(WAIT)) {
             end(null);
             return;
@@ -367,6 +370,12 @@ public class Shot extends Entity {
         setPos(to.x, to.y - getBbHeight() / 2, to.z);
         setDeltaMovement(way);
         if (wall.getType() == HitResult.Type.MISS) return;
+        LivingEntity up = raised.whose(wall.getBlockPos());        // the foot of their tower: they feel that up there
+        if (up != null && k != Kind.STAR && hit.add(up)) {
+            if (damage > 0) Harm.hurt(owner, up, damage, way.multiply(0.7, 0, 0.7).add(0, 0.25, 0));
+            end(up);
+            return;
+        }
         if (bounces-- <= 0) {
             end(null);
             return;

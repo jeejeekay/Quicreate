@@ -1,0 +1,6 @@
+{
+  "parent": "quicreate:item/echo_bow",
+  "textures": {
+    "layer0": "quicreate:item/echo_bow_pulling_1"
+  }
+}

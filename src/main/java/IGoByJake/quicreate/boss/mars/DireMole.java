@@ -100,6 +100,11 @@ public class DireMole extends Quarry {
     }
 
     @Override
+    protected java.util.Set<String> high() {
+        return java.util.Set.of("maelstrom", "rite");
+    }
+
+    @Override
     @Nullable
     protected BossMove<?> makesRoom() {
         return under() || peaceful() ? null : cuff;

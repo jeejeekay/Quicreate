@@ -162,11 +162,13 @@ public final class Bosses {
 
     // what they leave behind to wear: what each does is in trinket/Trinkets
     public static final RegistryObject<Item> CRESCENT_FIN = ITEMS.register("crescent_fin", IGoByJake.quicreate.boss.trinket.TrinketItem::make);
-    public static final RegistryObject<Item> STAR_NOSE = ITEMS.register("star_nose", IGoByJake.quicreate.boss.trinket.TrinketItem::make);
+    public static final RegistryObject<Item> STAR_NOSE = ITEMS.register("star_nose", IGoByJake.quicreate.boss.trinket.TrinketItem::held);
     public static final RegistryObject<Item> STREAMER_GILL = ITEMS.register("streamer_gill", IGoByJake.quicreate.boss.trinket.TrinketItem::make);
     public static final RegistryObject<Item> POLE_RING = ITEMS.register("pole_ring", IGoByJake.quicreate.boss.trinket.TrinketItem::make);
 
     /** One edge of the Cratershear's jaws. Two of them and a little moon make the chakram. */
+    public static final RegistryObject<Item> CURVED_TOOTH = ITEMS.register("curved_tooth", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE).fireResistant()));
+    public static final RegistryObject<Item> ECHO_BOW = ITEMS.register("echo_bow", IGoByJake.quicreate.boss.item.EchoBowItem::new);
     public static final RegistryObject<Item> SHEAR_EDGE = ITEMS.register("shear_edge", IGoByJake.quicreate.boss.item.ShearEdgeItem::new);
     public static final RegistryObject<Item> MOON_CHAKRAM = ITEMS.register("moon_chakram", IGoByJake.quicreate.boss.item.ChakramItem::new);
     public static final RegistryObject<EntityType<IGoByJake.quicreate.boss.entity.Chakram>> CHAKRAM = thing("moon_chakram", IGoByJake.quicreate.boss.entity.Chakram::new, 0.9F, 0.4F, 1);

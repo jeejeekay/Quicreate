@@ -64,6 +64,11 @@ public final class Pieces {
      * They are always the same blocks in the same places: nothing turns, nothing slides, only the ground goes up and down.
      */
     public static void lifts(Vec3 at, double from, double to, java.util.function.DoubleUnaryOperator high, Sink out) {
+        lifts(at, from, to, high, (x, z) -> at.y, out);
+    }
+
+    /** The same where the ground goes up and down: how high it is at each place. */
+    public static void lifts(Vec3 at, double from, double to, java.util.function.DoubleUnaryOperator high, java.util.function.DoubleBinaryOperator ground, Sink out) {
         int far = Mth.ceil(to), cx = Mth.floor(at.x), cz = Mth.floor(at.z);
         for (int x = -far; x <= far; x++) for (int z = -far; z <= far; z++) {
             double px = cx + x + 0.5, pz = cz + z + 0.5, dx = px - at.x, dz = pz - at.z, d = Math.sqrt(dx * dx + dz * dz);
@@ -73,7 +78,7 @@ public final class Pieces {
             if (up < 0.03) continue;
             double slope = Mth.clamp((high.applyAsDouble(d + 0.4) - high.applyAsDouble(d - 0.4)) / 0.8, -0.7, 0.7), ox = d < 0.05 ? 0 : dx / d, oz = d < 0.05 ? 0 : dz / d;
             Vec3 top = new Vec3(-ox * slope * 0.7, 1, -oz * slope * 0.7).normalize();
-            out.piece("#", new Vec3(px, at.y - 0.5 + up, pz), square(top, new Vec3(0, 0, 1)), top, 0.999, 0.999, 0);
+            out.piece("#", new Vec3(px, ground.applyAsDouble(px, pz) - 0.5 + up, pz), square(top, new Vec3(0, 0, 1)), top, 0.999, 0.999, 0);
         }
     }
 }

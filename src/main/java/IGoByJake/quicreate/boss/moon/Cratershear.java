@@ -99,6 +99,11 @@ public class Cratershear extends Quarry {
     // ------------------------------------------------------------------ body
 
     @Override
+    protected boolean reachesUp() {
+        return false;                                              // it gets up there itself
+    }
+
+    @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(SPOT, new Vector3f(0, 0, 6));

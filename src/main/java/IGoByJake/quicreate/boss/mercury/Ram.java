@@ -82,6 +82,16 @@ public class Ram extends Paired {
     // ------------------------------------------------------------------ body
 
     @Override
+    protected double tower(Vec3 feet) {                            // the spire is not theirs, and it knows what to do about somebody up there
+        return feet.subtract(middle()).horizontalDistance() < 4 ? 0 : super.tower(feet);
+    }
+
+    @Override
+    protected java.util.Set<String> high() {
+        return java.util.Set.of("volley");
+    }
+
+    @Override
     protected BossPart[] createParts() {
         return new BossPart[]{new BossPart(this, 1.1F, 1.0F), new BossPart(this, 1.5F, 1.5F), new BossPart(this, 1.35F, 1.35F)};
     }

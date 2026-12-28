@@ -144,7 +144,9 @@ def rat_king():
         e = q.part(f'hd_ear_{n}', (s*6, -6, 0), (-14, s*-24, s*34)); e.box(-4, -9, -1, 8, 10, 2, 'pelt').box(-3, -8, -1.5, 6, 8, 1, 'skin')
         for i in range(3): q.part(f'hd_whisk_{n}{i}', (s*3.5, 1 + i*.8, -20), (0, s*(16 + i*14), s*(-12 + i*12))).box(0 if s > 0 else -11, 0, 0, 11, 1, 1, 'ash')
     q = r.part('jaw'); q.box(-3.5, -1, -17, 7, 3, 18, 'pelt').box(-3, -6, -18.4, 2.6, 7, 2.4, 'catalyst').box(.4, -6, -18.4, 2.6, 7, 2.4, 'catalyst')
-    q = r.part('incisor'); q.box(-2.3, -1.7, -14, 4.6, 3.4, 15, 'catalyst').part('in_edge', (0, 0, -14), (0, 45, 0)).box(-1.6, -1.2, -1.6, 3.2, 2.4, 3.2, 'catalyst')
+    q = r.part('incisor'); q.box(-2.2, -1.7, -6, 4.4, 3.4, 7, 'catalyst')          # curved back towards him
+    for nm, z, a, w, d, l in (('in_a', -6, 16, 3.8, 3, 5), ('in_b', -5, 20, 3, 2.4, 4.5), ('in_c', -4.5, 20, 1.7, 1.5, 2.8)):
+        q = q.part(nm, (0, 0, z), (a, 0, 0)); q.box(-w/2, -d/2, -l, w, d, l + 1.2, 'catalyst')
     # the crown: ribs of a shrieker, with an echo shard burning between them
     q = r.part('crown')
     for i in range(7): q.part(f'cr_{i}', rot=(0, i*360/7, 0)).part(f'cr_rib{i}', (0, 0, -6), (18, 0, 0)).box(-1.5, -9 - (i % 2)*3, -1, 3, 10 + (i % 2)*3, 2, 'ash')

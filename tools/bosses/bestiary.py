@@ -286,10 +286,12 @@ def cratershear():
     r.part('seg').box(-11, -9, -28, 22, 18, 30, P); r.part('seg_back').box(-7, -11, -27, 14, 4, 27, P); r.part('spot').box(-3.8, -3.2, -2.6, 7.6, 6.4, 4, 'spot').box(-2.6, -2, -3.8, 5.2, 4, 2, 'spot')
     r.part('head').box(-18, -6, -12, 36, 12, 24, P)
     q = r.part('head_back'); q.box(-16, -9, -10, 32, 5, 20, P).part('hb_b', (0, -7, -10), (16, 0, 0)).box(-12, -1, -9, 24, 4, 11, P)
-    q = r.part('mouth'); q.box(-8, -4, -13, 16, 8, 3, 'gullet').box(-6, -2, -13.6, 12, 4, 2, 'dark')
-    for i in range(5): x = (i - 2) * 3; q.part(f'mt_{i}', (x, -3.4, -13), (24, 0, -x)).box(-1.2, 0, -1.5, 2.4, 5 - abs(i - 2) * .8, 2.4, 'ivory')
-    q = r.part('lip'); q.box(-7, 0, -8, 14, 3, 9, 'gullet')
-    for i in range(4): x = (i - 1.5) * 3; q.part(f'lt_{i}', (x, .5, -7), (-20, 0, x)).box(-1, -4, -1, 2, 5, 2, 'ivory')
+    q = r.part('mouth'); q.box(-9, -3, -13, 18, 8, 3, 'dark').box(-6.5, -1.5, -13.6, 13, 6, 2, 'gullet')
+    q = r.part('lipup'); q.box(-12, -3, -6, 24, 4, 8, 'pearl').box(-8, -2.6, -10, 16, 4, 5, 'pearl').box(-4, -2.2, -13, 8, 4, 4, 'pearl')
+    for s, n in SIDES:                                         # below, two that open to the sides; the hinge is on the outside
+        q = r.part(f'flap_{n}'); q.box(-10 if s > 0 else -.5, -1.5, -9, 10, 5, 11, 'pearl').box(-9 if s > 0 else 0, -1.9, -7.6, 9, 2, 9, 'gullet')
+        q.part(f'fl_n{n}', (-s*4.6, .8, -8.6), (0, s*16, 0)).box(-4.4, -2, -4, 8.8, 4, 5, 'pearl')
+        for i in range(3): q.part(f'ft_{n}{i}', (-s*9.3, -.6, -7.5 + i*3.4), (0, 0, -s*16)).box(-1.6 if s > 0 else -.6, -1, -1, 2.2, 2, 2, 'ivory')
     r.part('palp_a').box(-1.6, -1.6, -9, 3.2, 3.2, 10, 'clear'); r.part('palp_b').box(-1.2, -1.2, -7, 2.4, 2.4, 8, 'clear'); r.part('palp_c').box(-.8, -.8, -4, 1.6, 1.6, 5, 'ivory')
     r.part('feeler_a').box(-1.2, -1.2, -7, 2.4, 2.4, 8, P); r.part('feeler_b').box(-1, -1, -7, 2, 2, 8, 'clear'); r.part('feeler_c').box(-.7, -.7, -7, 1.4, 1.4, 8, 'clear')
     for s, n in SIDES:                                         # two saws, one lies over the other

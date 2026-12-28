@@ -12,7 +12,7 @@ public final class ConfigManager {
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
-        b.comment("Star Nose (sneak to see ores and buildings through rock)").push("star_nose");
+        b.comment("Star Nose (use it, or sneak with it on, to see ores and buildings through rock)").push("star_nose");
         NOSE_RANGE = b.comment("How far ores and buildings show, in blocks. Never farther than the render distance.").defineInRange("range", 128, 16, 256);
         NOSE_MOBS = b.comment("How far creatures show, in blocks. 0 = not at all.").defineInRange("mobs", 32, 0, 96);
         NOSE_LINES = b.comment("How far the edges of blocks in front of you are drawn, in blocks. 0 = not at all.").defineInRange("outlines", 32, 0, 96);

@@ -50,7 +50,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * The Star Nose: sneak, and see through the ground the way a mole smells it. Rock turns to a dim blue, every kind of ore glows in
+ * The Star Nose: use it, in either hand, or sneak with it on, and see through the ground the way a mole smells it. Rock turns to a dim blue, every kind of ore glows in
  * a colour of its own (see {@link OreScent}) and gives off a scent that drifts to your nose, and whatever is neither rock nor ore
  * stands in it as a dull, black shape: that is somebody's building.
  * <p>
@@ -151,6 +151,14 @@ public final class EarthVision {
 
     // ------------------------------------------------------------------ when
 
+    /** Held up it takes a hand; it does not slow one down as other things in use do. */
+    @SubscribeEvent
+    public static void walks(net.minecraftforge.client.event.MovementInputUpdateEvent event) {
+        if (!event.getEntity().isUsingItem() || !event.getEntity().getUseItem().is(Bosses.STAR_NOSE.get()) || event.getEntity().isPassenger()) return;
+        event.getInput().leftImpulse *= 5;
+        event.getInput().forwardImpulse *= 5;
+    }
+
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
@@ -162,9 +170,9 @@ public final class EarthVision {
             if (p == null || where == null) return;
         }
         shownO = shown;
-        boolean on = p.isShiftKeyDown() && p.isAlive() && !p.isSpectator() && Trinkets.wears(p, Bosses.STAR_NOSE);
+        boolean asks = p.isUsingItem() && p.getUseItem().is(Bosses.STAR_NOSE.get()) || p.isShiftKeyDown() && Trinkets.wears(p, Bosses.STAR_NOSE), on = asks && p.isAlive() && !p.isSpectator();
         if (on && ++since < 4) on = false;                         // not at every tap of the key
-        else if (!p.isShiftKeyDown()) since = 0;
+        else if (!asks) since = 0;
         shown = Mth.clamp(shown + (on ? 0.09F : -0.16F), 0, 1);
         if (!on) {
             if (looked >= 0) run++;

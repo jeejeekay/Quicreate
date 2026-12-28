@@ -127,6 +127,11 @@ public class CrescentRay extends Quarry {
     }
 
     @Override
+    protected boolean reachesUp() {
+        return false;                                              // it gets up there itself
+    }
+
+    @Override
     public boolean checkSpawnRules(LevelAccessor level, MobSpawnType why) {
         return true;
     }

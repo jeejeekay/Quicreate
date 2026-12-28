@@ -361,13 +361,6 @@ public class FossilBoss extends BeastBoss {
         return !(by instanceof Player) ? far < 5 : off(eye, eye.add(by.getViewVector(1).scale(far + 1)), t) < 1.6;
     }
 
-    /** How far this point is from the line between two others. */
-    private static double off(Vec3 a, Vec3 b, Vec3 p) {
-        Vec3 d = b.subtract(a);
-        double t = Mth.clamp(p.subtract(a).dot(d) / Math.max(1.0E-6, d.lengthSqr()), 0, 1);
-        return a.add(d.scale(t)).distanceTo(p);
-    }
-
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(source, amount);
