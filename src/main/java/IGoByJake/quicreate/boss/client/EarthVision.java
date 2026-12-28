@@ -1,5 +1,6 @@
 package IGoByJake.quicreate.boss.client;
 
+import IGoByJake.quicreate.ConfigManager;
 import IGoByJake.quicreate.boss.Bosses;
 import IGoByJake.quicreate.boss.trinket.Trinkets;
 import com.mojang.blaze3d.platform.GlStateManager;
@@ -66,8 +67,6 @@ import java.util.concurrent.Executors;
 public final class EarthVision {
     /** What is only ground, and so is not shown. */
     private static final TagKey<Block> GROUND = TagKey.create(Registries.BLOCK, Bosses.id("earth_vision_ground"));
-    /** How far it reaches at most, in chunks; otherwise as far as the wearer's render distance. */
-    private static final int MOST = 16;
     /** How the wave starts out, and how it gathers speed: 16 blocks after 17 ticks, 64 after 42, 256 after 97. */
     private static final double SETS_OUT = 0.5, GATHERS = 0.08;
     /** Ticks after which everything is looked at again; the most faces a chunk may have, of either sort. */
@@ -211,8 +210,36 @@ public final class EarthVision {
     /** The great look round is still under way. */
     private static volatile boolean far;
 
+    /** In chunks: as far as the settings say, and no farther than the wearer's render distance. */
     private static int reach() {
-        return Math.min(MOST, Minecraft.getInstance().options.getEffectiveRenderDistance());
+        return Math.min(Mth.ceil(ConfigManager.NOSE_RANGE.get() / 16.0), Minecraft.getInstance().options.getEffectiveRenderDistance());
+    }
+
+    private static double ends() {
+        return Math.min(ConfigManager.NOSE_RANGE.get(), reach() * 16.0);
+    }
+
+    // ------------------------------------------------------------------ whoever is about
+
+    /** Does the wearer smell this one through the rock? Only once the wave has got there. The game then draws its outline over everything (mixin/NoseMixin). */
+    public static boolean smells(net.minecraft.world.entity.Entity e) {
+        LocalPlayer p = Minecraft.getInstance().player;
+        if (shown <= 0 || p == null || e == p || e.level() != where || !(e instanceof net.minecraft.world.entity.LivingEntity) || e instanceof net.minecraft.world.entity.decoration.ArmorStand || e.isInvisible() || e.isSpectator()) return false;
+        double far = ConfigManager.NOSE_MOBS.get(), d = e.distanceToSqr(p);
+        return d < far * far && d < front * front;
+    }
+
+    /** Is there anybody to be shown here, in rock the game would otherwise not even look into? */
+    public static boolean near(BlockPos at) {
+        LocalPlayer p = Minecraft.getInstance().player;
+        double far = ConfigManager.NOSE_MOBS.get();
+        return shown > 0 && p != null && at.distToCenterSqr(p.position()) < far * far;
+    }
+
+    /** Red for whatever is out for blood, a warm white for beasts, blue for people, violet for the rest. */
+    public static int scentOf(net.minecraft.world.entity.Entity e) {
+        return e instanceof net.minecraft.world.entity.monster.Enemy ? 0xFF4A3C : e instanceof net.minecraft.world.entity.player.Player ? 0x7FD4FF
+                : e instanceof net.minecraft.world.entity.animal.Animal || e instanceof net.minecraft.world.entity.animal.WaterAnimal ? 0xFFE9C4 : 0xC58CFF;
     }
 
     private static void forget() {
@@ -372,7 +399,7 @@ public final class EarthVision {
         RenderSystem.setProjectionMatrix(projection, VertexSorting.DISTANCE_TO_ORIGIN);
 
         // where the wave comes from: a block over the wearer's feet, wherever the camera is
-        double wave = Mth.lerp(partial, frontO, front), end = reach() * 16.0;
+        double wave = Mth.lerp(partial, frontO, front), end = ends();
         Vec3 nose = p.getPosition(partial).add(0, 1, 0).subtract(eye);
         Matrix4f turned = new Matrix4f(projection).mul(pose.last().pose());
         far(mc);
@@ -387,6 +414,7 @@ public final class EarthVision {
         float clouds = mc.level.effects().getCloudHeight();
         veil.safeGetUniform("Clouds").set(Float.isNaN(clouds) || mc.options.getCloudsType() == net.minecraft.client.CloudStatus.OFF ? 1.0E6F : (float) (clouds + 0.33 - eye.y));
         veil.safeGetUniform("Strength").set(f);
+        veil.safeGetUniform("Lines").set((float) ConfigManager.NOSE_LINES.get());
         veil();
         RenderSystem.depthMask(true);
         RenderSystem.clear(256, Minecraft.ON_OSX);                 // nothing of the real world is in the way from here on; the hand clears it again by itself

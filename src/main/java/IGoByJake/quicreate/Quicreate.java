@@ -59,7 +59,8 @@ public class Quicreate {
     // The obsidian rod and its bobber moved to Ore Fish Farm, which later dropped its Lava Rod for the Obsidian Sinker
     // tackle: old rods in worlds just disappear.
     MinecraftForge.EVENT_BUS.addListener(Quicreate::remapMoved);
-    new ConfigManager();
+    ConfigManager.register();
+    if (ModList.get().isLoaded("createutilities")) MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.planet.VoidFlow::tick);
     modEventBus.addListener(this::addCreative);
     FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
     FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setupClient);

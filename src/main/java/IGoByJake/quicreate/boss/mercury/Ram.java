@@ -1659,9 +1659,7 @@ public class Ram extends Paired {
 
         @Override
         public void active(int t) {
-            Ram o = twin();
             if (t == 0) boss.say(SoundEvents.ANVIL_LAND, 4F, 0.4F);
-            if (o != null && !second() && t % 5 == 0) for (int i = 1; i < 8; i++) boss.burst(new Hue(0xC86AFF), chest().lerp(o.chest(), i / 8.0), 1, 0.1, 0.02);
         }
 
         @Override

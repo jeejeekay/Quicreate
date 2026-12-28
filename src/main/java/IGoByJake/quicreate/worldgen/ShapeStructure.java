@@ -66,7 +66,7 @@ public class ShapeStructure extends Structure {
     static ShapedFeature.Ground ground(ChunkGenerator generator, LevelHeightAccessor heights, RandomState randomState, BlockPos origin) {
         java.util.Map<Long, Integer> samples = new java.util.HashMap<>();
         java.util.function.BiFunction<Integer, Integer, Integer> sample = (wx, wz) -> samples.computeIfAbsent(((long) wx << 32) ^ (wz & 0xFFFFFFFFL),
-                key -> generator.getBaseHeight(wx, wz, Heightmap.Types.WORLD_SURFACE_WG, heights, randomState));
+                key -> Land.top(generator, wx, wz, heights, randomState));
         return (dx, dz) -> {
             int wx = origin.getX() + dx, wz = origin.getZ() + dz;
             int gx = Math.floorDiv(wx, GROUND_STEP) * GROUND_STEP, gz = Math.floorDiv(wz, GROUND_STEP) * GROUND_STEP;

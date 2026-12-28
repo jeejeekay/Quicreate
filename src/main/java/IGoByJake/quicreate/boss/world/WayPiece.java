@@ -33,13 +33,17 @@ public class WayPiece extends LairPiece {
     private final int sky;
 
     public WayPiece(Arena arena, BlockPos gate, BlockPos end, int sky) {
-        super(Bosses.WAY_PIECE.get(), 0, sky == 0
+        super(Bosses.WAY_PIECE.get(), 0, sky == 0 && arena.roots() != null ? around(gate).encapsulate(new BoundingBox(end).inflatedBy(Roots.FAR)) : sky == 0
                 ? new BoundingBox(Math.min(gate.getX(), end.getX()) - 8, Math.min(gate.getY(), end.getY()) - 2, Math.min(gate.getZ(), end.getZ()) - 8, Math.max(gate.getX(), end.getX()) + 8, Math.max(gate.getY(), end.getY()) + 6, Math.max(gate.getZ(), end.getZ()) + 8)
                 : new BoundingBox(end.getX() - WIDE, end.getY() - 2, gate.getZ() - 4, end.getX() + WIDE, sky + 40, end.getZ() + WIDE));
         this.arena = arena;
         this.gate = gate;
         this.end = end;
         this.sky = sky;
+    }
+
+    private static BoundingBox around(BlockPos gate) {
+        return new BoundingBox(gate).inflatedBy(8);
     }
 
     public WayPiece(CompoundTag tag) {
@@ -63,6 +67,7 @@ public class WayPiece extends LairPiece {
         // not into another arena; its own has its gate there
         var others = IGoByJake.quicreate.worldgen.OutsideArenaFilter.arenas(level, chunk).stream().filter(a -> !a.at(gate.north(arena.out))).toList();
         arena.digs(level, gate, end, box, p -> others.stream().noneMatch(a -> a.near(p, 1)));
+        if (sky == 0 && arena.roots() != null) Roots.grow(level, gate, end, box, arena.roots(), p -> !arena.within(gate.north(arena.out), p) && others.stream().noneMatch(a -> a.near(p, 1)));
         if (sky == 0) return;
         var wall = arena.bed(0, arena.deep, 0);
         SinkholeFeature.dig(level, hole(end), HOLE, wall == null ? Blocks.STONE.defaultBlockState() : wall, sky, end.getY(), box);

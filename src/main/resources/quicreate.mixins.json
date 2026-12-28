@@ -9,12 +9,18 @@
     "HotLavaMixin",
     "LanderSoftLandingMixin",
     "MachineDrainMixin",
+    "PlanetBoilerMixin",
     "SkyblockIslesMixin",
+    "VoidTankFlowMixin",
+    "WaterBoilsMixin",
     "WorldEdgeMixin"
   ],
   "client": [
     "GuideLockedLabelMixin",
-    "GuideEntryOrderMixin"
+    "GuideEntryOrderMixin",
+    "NoseColourMixin",
+    "NoseMixin",
+    "NoseRockMixin"
   ],
   "injectors": {
     "defaultRequire": 0

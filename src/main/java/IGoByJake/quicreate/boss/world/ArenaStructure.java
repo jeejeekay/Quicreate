@@ -10,6 +10,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
+import IGoByJake.quicreate.worldgen.Land;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -83,13 +85,14 @@ public class ArenaStructure extends Structure {
         if (Isles.out(c.chunkPos()) < beyond) return Optional.empty();
         int first = to > at ? at + c.random().nextInt(to - at + 1) : at;
         java.util.Map<Long, NoiseColumn> seen = new java.util.HashMap<>();          // the same caves lie round every place and height it tries
+        java.util.Map<Long, Integer> tops = new java.util.HashMap<>();              // and the same ground over every height
         for (int[] t : TRIES) {
             int x = c.chunkPos().getMiddleBlockX() + t[0], z = c.chunkPos().getMiddleBlockZ() + t[1];
             for (int k = 0; k < (to > at ? HEIGHTS : 1); k++) {
                 int y = at + Math.floorMod(first - at + k * (to - at) / HEIGHTS, to - at + 1);        // from the height it was given on, and round again from the bottom
                 if (where == Where.BELOW && !fits(c, x, y, z)) continue;   // the cheapest question first
                 GenerationStub s = switch (where) {
-                    case BELOW -> below(c, x, y, z, seen);
+                    case BELOW -> below(c, x, y, z, seen, tops);
                     case GROUND -> ground(c, x, z);
                     case SEA -> sea(c, x, z);
                 };
@@ -115,8 +118,8 @@ public class ArenaStructure extends Structure {
     }
 
     @Nullable
-    private GenerationStub below(GenerationContext c, int x, int y, int z, java.util.Map<Long, NoiseColumn> seen) {
-        if (y + arena.deep <= c.heightAccessor().getMinBuildHeight() + 4 || y + arena.top + 5 > lie(c, x, z)[0]) return null;
+    private GenerationStub below(GenerationContext c, int x, int y, int z, java.util.Map<Long, NoiseColumn> seen, java.util.Map<Long, Integer> tops) {
+        if (y + arena.deep <= c.heightAccessor().getMinBuildHeight() + 4 || y + arena.top + 5 > tops.computeIfAbsent(ChunkPos.asLong(x, z), k -> lie(c, x, z)[0])) return null;
         BlockPos centre = new BlockPos(x, y, z), gate = centre.south(arena.out);
         if (sinkhole) {
             BlockPos end = gate.south(16);
@@ -177,13 +180,21 @@ public class ArenaStructure extends Structure {
 
     /** Where one can stand in this column, five free blocks high, at most so far above or below this; MIN_VALUE if nowhere. */
     private static int floor(GenerationContext c, int x, int near, int z, int off, java.util.Map<Long, NoiseColumn> seen) {
-        NoiseColumn column = seen.computeIfAbsent(ChunkPos.asLong(x, z), k -> c.chunkGenerator().getBaseColumn(x, z, c.heightAccessor(), c.randomState()));
         for (int up = 0; Math.abs(up) <= off; up = up <= 0 ? 1 - up : -up) {
-            boolean open = !column.getBlock(near + up - 1).isAir();
-            for (int k = 0; k < 5 && open; k++) open = column.getBlock(near + up + k).isAir();
+            boolean open = !air(c, x, near + up - 1, z, seen);
+            for (int k = 0; k < 5 && open; k++) open = air(c, x, near + up + k, z, seen);
             if (open) return near + up;
         }
         return Integer.MIN_VALUE;
+    }
+
+    /** Working out a whole column of the land takes long, and hardly any of it is ever asked for: so it is done 32 blocks at a time. */
+    private static boolean air(GenerationContext c, int x, int y, int z, java.util.Map<Long, NoiseColumn> seen) {
+        int part = Math.floorDiv(y, 32);
+        return seen.computeIfAbsent(BlockPos.asLong(x, part, z), k -> {
+            NoiseColumn column = c.chunkGenerator().getBaseColumn(x, z, LevelHeightAccessor.create(part * 32, 32), c.randomState());
+            return column == null ? new NoiseColumn(part * 32, new net.minecraft.world.level.block.state.BlockState[0]) : column;       // over or under all land there is nothing, not even a column
+        }).getBlock(y).isAir();
     }
 
     @Nullable
@@ -217,7 +228,7 @@ public class ArenaStructure extends Structure {
     }
 
     private int height(GenerationContext c, int x, int z) {
-        return c.chunkGenerator().getFirstFreeHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, c.heightAccessor(), c.randomState());
+        return Land.top(c.chunkGenerator(), x, z, c.heightAccessor(), c.randomState());
     }
 
     @Override

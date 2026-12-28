@@ -28,6 +28,9 @@ public class TeleporterScreen extends Screen {
     private final TeleportNetwork.Open data;
     private final List<Button> rows = new ArrayList<>();
     private EditBox nameBox;
+    private String typed;
+    /** The name as the server has it. */
+    private String saved;
     private int scroll;
     private int left, top, h;
 
@@ -38,6 +41,7 @@ public class TeleporterScreen extends Screen {
     private TeleporterScreen(TeleportNetwork.Open data) {
         super(Component.translatable("block.quicreate.teleporter_node"));
         this.data = data;
+        saved = data.name().equals(data.defaultName()) ? "" : data.name();
     }
 
     @Override
@@ -47,7 +51,8 @@ public class TeleporterScreen extends Screen {
         top = (height - h) / 2;
         nameBox = new EditBox(font, left + 10, top + 22, W - 20, 16, Component.translatable("gui.quicreate.teleporter.name"));
         nameBox.setMaxLength(32);
-        nameBox.setValue(data.name().equals(data.defaultName()) ? "" : data.name());
+        nameBox.setValue(typed == null ? saved : typed);           // a change of the window's size builds all of this again
+        nameBox.setResponder(s -> typed = s);
         nameBox.setHint(Component.literal(data.defaultName()).withStyle(ChatFormatting.DARK_GRAY));
         addRenderableWidget(nameBox);
         rows.clear();
@@ -94,14 +99,16 @@ public class TeleporterScreen extends Screen {
     private void go(int slot) {
         int index = scroll + slot;
         if (index >= data.destinations().size()) return;
+        saveName();                                                // first: once one is gone the server no longer lets one rename it
         TeleportNetwork.sendGo(data.pos(), data.destinations().get(index));
         onClose();
     }
 
     private void saveName() {
         String now = nameBox.getValue().strip();
-        String was = data.name().equals(data.defaultName()) ? "" : data.name();
-        if (!now.equals(was)) TeleportNetwork.sendRename(data.pos(), now);
+        if (now.equals(saved)) return;
+        saved = now;
+        TeleportNetwork.sendRename(data.pos(), now);
     }
 
     @Override
@@ -156,8 +163,11 @@ public class TeleporterScreen extends Screen {
         g.drawString(font, cost, left + W - 10 - font.width(cost), barTop + 9, 0xFF7FD8C8, false);
         if (data.destinations().isEmpty()) {
             Component none = Component.translatable("gui.quicreate.teleporter.none");
-            for (var line : font.split(none, W - 24))
-                g.drawString(font, line, left + 12, top + 72 + 10 * data.destinations().size(), 0xFF8A8098, false);
+            int y = top + 72;
+            for (var line : font.split(none, W - 24)) {
+                g.drawString(font, line, left + 12, y, 0xFFB8B0C8, false);
+                y += 11;
+            }
         }
         super.render(g, mouseX, mouseY, partialTick);
         if (data.destinations().size() > ROWS) {

@@ -1,6 +1,5 @@
 package IGoByJake.quicreate.mixin;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.material.LavaFluid;
@@ -20,9 +19,7 @@ public abstract class HotLavaMixin {
 
     @Unique
     private static boolean quicreate$hot(LevelReader level) {
-        if (!(level instanceof Level l)) return false;
-        ResourceLocation id = l.dimension().location();
-        return id.getNamespace().equals("ad_astra") && (id.getPath().equals("venus") || id.getPath().equals("mercury"));
+        return level instanceof Level l && IGoByJake.quicreate.planet.HotWorlds.is(l);
     }
 
     @Inject(method = "m_6718_(Lnet/minecraft/world/level/LevelReader;)I", at = @At("HEAD"), cancellable = true, remap = false, require = 0)

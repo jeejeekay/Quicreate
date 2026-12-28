@@ -1,15 +1,35 @@
 package IGoByJake.quicreate;
 
 import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.common.ForgeConfigSpec.BooleanValue;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
 
-public class ConfigManager{
+/** Settings: config/quicreate-client.toml for what the player sees, config/quicreate-common.toml for the world. Both are read again as soon as they are saved. */
+public final class ConfigManager {
+    public static final ForgeConfigSpec.IntValue NOSE_RANGE, NOSE_MOBS, NOSE_LINES;
+    public static final ForgeConfigSpec.BooleanValue WATER_BOILS, PLANET_HEAT, VOID_TANKS_FILL;
+    private static final ForgeConfigSpec CLIENT, COMMON;
 
-  private static ForgeConfigSpec CONFIG;
-  public static BooleanValue TESTING;
-  static {
-  }
+    static {
+        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+        b.comment("Star Nose (sneak to see ores and buildings through rock)").push("star_nose");
+        NOSE_RANGE = b.comment("How far ores and buildings show, in blocks. Never farther than the render distance.").defineInRange("range", 128, 16, 256);
+        NOSE_MOBS = b.comment("How far creatures show, in blocks. 0 = not at all.").defineInRange("mobs", 32, 0, 96);
+        NOSE_LINES = b.comment("How far the edges of blocks in front of you are drawn, in blocks. 0 = not at all.").defineInRange("outlines", 32, 0, 96);
+        b.pop();
+        CLIENT = b.build();
+        b = new ForgeConfigSpec.Builder();
+        WATER_BOILS = b.comment("Water put down on Venus and Mercury boils away at once, unless a temperature regulator keeps the place cool.").define("water_boils_on_hot_planets", true);
+        PLANET_HEAT = b.comment("Create's steam engines on Venus and Mercury are always at full heat, without burners.").define("hot_planets_heat_boilers", true);
+        VOID_TANKS_FILL = b.comment("Void Tanks go on filling at their last rate while the place they are pumped into is not loaded.").define("void_tanks_fill_unloaded", true);
+        COMMON = b.build();
+    }
 
-  public ConfigManager() {
-  }
+    private ConfigManager() {
+    }
+
+    static void register() {
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, CLIENT);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, COMMON);
+    }
 }

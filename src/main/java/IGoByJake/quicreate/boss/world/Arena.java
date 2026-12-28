@@ -211,6 +211,17 @@ public abstract class Arena {
         return s;
     }
 
+    /** What comes out of its gate and spreads through the cave outside like roots, so that one finds it; null = nothing. */
+    @Nullable
+    protected BlockState roots() {
+        return null;
+    }
+
+    /** Is this inside of its walls? */
+    boolean within(BlockPos centre, BlockPos p) {
+        return Math.hypot(p.getX() - centre.getX(), p.getZ() - centre.getZ()) < out && p.getY() >= centre.getY() + deep && p.getY() <= centre.getY() + top;
+    }
+
     // ------------------------------------------------------------------ helpers for the plans
 
     /** 0 to 99, always the same for the same place. */

@@ -398,7 +398,6 @@ public class DireMole extends Quarry {
 
     @Override
     protected void customServerAiStep() {
-        Vec3 was = position();
         super.customServerAiStep();
         if (asleep() || isRemoved()) return;
         if (sees()) {
@@ -413,8 +412,6 @@ public class DireMole extends Quarry {
         Vec3 v = getDeltaMovement();
         setDeltaMovement(v.x, 0, v.z);
         if (v.horizontalDistance() < 0.07 || tickCount % 3 != 0) return;
-        // it leaves the ground turned over behind it
-        spreads(was.subtract(forward().scale(under() ? 0.6 : 1.6)), under() ? 1.1 : 1.7, Blocks.COARSE_DIRT.defaultBlockState(), 160);
         burst(soil(), position().add(0, 0.2, 0), 5, under() ? 0.7 : 1.5, 0.1);
         if (tickCount % 12 == 0) say(SoundEvents.ROOTED_DIRT_STEP, 2.4F, 0.5F);
     }
@@ -427,8 +424,8 @@ public class DireMole extends Quarry {
         leads("cuff", "bore", "slam");
         leads("rake", "slam", "toss");
         leads("grab", "maelstrom", "rake");
-        leads("maelstrom", "clap", "bore");
-        leads("slam", "rake", "clap");
+        leads("maelstrom", "slam", "bore");
+        leads("slam", "rake", "toss");
         return List.of(new Act<>(this, "topsoil", 0.8, this::choose, this::range, () -> { }), new Act<>(this, "clay", 0.55, this::choose, this::range, () -> startMove(rite)),
                 new Act<>(this, "bedrock", -1, this::choose, this::range, () -> startMove(rite)));
     }
@@ -444,21 +441,17 @@ public class DireMole extends Quarry {
         boolean has = sees();
         Vec3 at = prey();
         double far = at.subtract(position()).horizontalDistance();
-        LivingEntity e = nearest();
-        boolean up = e != null && e.getY() > middle().y + 1.3;         // off the ground, as people are here: it has something for that
         if (!has && possessed == null && flock.size() < 2 && tickCount - called > 420 - 60 * act) return call;
         if (has) {
             may(maelstrom, 6);
             may(bore, 5);
             may(rake, 4);
-            may(clap, up && far < 7 ? 8 : 0);
             may(slam, 4);
             return pick();
         }
         may(rake, far < 6.5 ? 7 : 1);
         may(slam, far < 9 ? 6 : 1);
         may(toss, far < 5 ? 4 : 0);
-        may(clap, up && far < 7 ? 12 : far < 5 ? 2 : 0);
         may(bore, far > 9 ? 7 : 2 + act);
         may(rite, act > 0 && !clouded() && tickCount - calmed > 400 ? 6 : 0);
         return pick();
@@ -503,9 +496,14 @@ public class DireMole extends Quarry {
         if (tickCount % 4 == 0) say(SoundEvents.SNIFFER_HURT, 2F, 0.6F);
     }
 
+    /** Always what this place is built of, whatever happens to lie under it. */
+    private static BlockState stone(int i) {
+        return i % 3 == 0 ? SunkenShrine.other("alexscaves:guanostone_bricks", Blocks.CUT_RED_SANDSTONE) : SunkenShrine.other("alexscaves:guanostone", Blocks.RED_SANDSTONE);
+    }
+
     private void spray(Vec3 at, int count, double wide, double speed) {
         burst(soil(), at, count, wide, speed);
-        burst(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, Blocks.COARSE_DIRT.defaultBlockState()), at, count, wide, speed);
+        burst(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, stone(0)), at, count, wide, speed);
     }
 
     /** Hurts everyone round this spot and throws them outward. */
@@ -655,39 +653,12 @@ public class DireMole extends Quarry {
         }
     };
 
-    /** For whoever hangs in the air, and people do here: right up out of the ground, and its hands meet where they are. What it catches it throws at the floor. */
-    private final LairMove<DireMole> clap = new LairMove<>(this, "clap", 15, 10, 10, 6) {
-        @Override
-        public void windup(int t) {
-            boss.turnTo(ahead(8), 11);
-            if (far() > 3.5) boss.dash(boss.forward().scale(Math.min(0.55, (far() - 3.5) * 0.2)));
-            if (t == 1) boss.say(SoundEvents.RAVAGER_ROAR, 3F, 1.5F);
-            Vec3 at = boss.position().add(boss.forward().scale(3)).add(0, 4, 0);
-            if (t > 3) for (int i = 0; i < 6; i++) boss.burst(new Mote(0xFFFFFF, 1.6F, 5), at.add(Gait.forward(t * 20 + i * 60).scale(2.2)).add(0, (i % 3 - 1) * 1.6, 0), 1, 0, 0);
-        }
-
-        @Override
-        public void active(int t) {
-            if (t != 4) return;
-            Vec3 at = boss.position().add(boss.forward().scale(3));
-            boss.say(SoundEvents.WARDEN_ATTACK_IMPACT, 4F, 0.7F);
-            boss.say(SoundEvents.ANVIL_LAND, 2F, 0.6F);
-            boss.burst(ParticleTypes.SWEEP_ATTACK, at.add(0, 4, 0), 4, 0.8, 0);
-            boss.flare(at.add(0, 4, 0), 24, 0.8, 0.4);
-            for (LivingEntity e : boss.challengers()) {
-                double up = e.getY() - boss.middle().y;
-                if (e.position().subtract(at).horizontalDistance() < 3 && up > 0.9 && up < 7.5) {
-                    boss.strike(e, 12, boss.forward().scale(1.1).add(0, -1.3, 0));
-                    boss.say(SoundEvents.WARDEN_ATTACK_IMPACT, 4F, 1.2F);
-                }
-            }
-        }
-    };
-
     private void dives(int t) {
-        if (t < 8) turnTo(prey(), 6);
-        if (t == 8) say(Pack.sound("alexscaves:underzealot_dig", SoundEvents.SNIFFER_DIGGING), 4F, 0.6F);
-        if (t > 9) {
+        if (t < 19) turnTo(prey(), 6);
+        if (t % 5 == 1 && t < 15) say(SoundEvents.ROOTED_DIRT_STEP, 2F, 0.7F + (t % 10) * 0.04F);          // pat, pat
+        if (t == 16) say(SoundEvents.SNIFFER_SNIFFING, 3F, 0.6F);
+        if (t == 20) say(Pack.sound("alexscaves:underzealot_dig", SoundEvents.SNIFFER_DIGGING), 4F, 0.6F);
+        if (t > 21) {
             spray(position(), 14, 1.4, 0.25);
             shake(false);
         }
@@ -814,11 +785,11 @@ public class DireMole extends Quarry {
      * Under the floor and after you, and when its hands are round you it takes hold. It goes to where it felt you last. With its
      * eye open it goes wherever you go, faster than you run, and you see yourself through the eye that hangs in the dark.
      */
-    private final LairMove<DireMole> bore = new LairMove<>(this, "bore", 18, 110, 1, 0) {
+    private final LairMove<DireMole> bore = new LairMove<>(this, "bore", MoleBody.DIVES, 110, 1, 0) {
         @Override
         public void windup(int t) {
             dives(t);
-            if (t == 17 && marked != null && sees() && clouded()) {
+            if (t == MoleBody.DIVES - 1 && marked != null && sees() && clouded()) {
                 entityData.set(ROOF, boss.middle().add(0, SunkenShrine.EYE - 0.6, 0).toVector3f());
                 entityData.set(SPIED, marked.getId());
             }                    // and from now on you see yourself as something up there does
@@ -843,11 +814,6 @@ public class DireMole extends Quarry {
      */
     private final LairMove<DireMole> maelstrom = new LairMove<>(this, "maelstrom", 20, 104, 14, 6) {
         private final List<Shot> stones = new ArrayList<>();
-
-        /** Always what this place is built of, whatever happens to lie under it. */
-        private net.minecraft.world.level.block.state.BlockState stone(int i) {
-            return i % 3 == 0 ? SunkenShrine.other("alexscaves:guanostone_bricks", Blocks.CUT_RED_SANDSTONE) : SunkenShrine.other("alexscaves:guanostone", Blocks.RED_SANDSTONE);
-        }
 
         @Override
         public void start() {
@@ -1178,7 +1144,6 @@ public class DireMole extends Quarry {
             }
             if (t % 4 == 0) boss.spray(boss.position().add(0, 0.6, 0), 24, 1.8, 0.35);
             if (t % 18 == 0) boss.say(SoundEvents.RAVAGER_ROAR, 3F, 1.4F - t * 0.007F);
-            boss.spreads(boss.position(), 1.5 + t * 0.055, Blocks.COARSE_DIRT.defaultBlockState(), 400);
         }
 
         @Override

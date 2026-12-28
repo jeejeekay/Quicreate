@@ -11,6 +11,7 @@
         {"name": "Front", "type": "float", "count": 1, "values": [0.0]},
         {"name": "Clouds", "type": "float", "count": 1, "values": [1000000.0]},
         {"name": "Reach", "type": "float", "count": 1, "values": [256.0]},
+        {"name": "Lines", "type": "float", "count": 1, "values": [32.0]},
         {"name": "Strength", "type": "float", "count": 1, "values": [1.0]}
     ]
 }

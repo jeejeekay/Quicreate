@@ -113,8 +113,8 @@ def dire_mole():
     boxes as a warden has twice over: enough for round shoulders and a ruff, few enough that its outline does the work. What it
     is painted with is modelkit.cult. Tiers stand on their end: -z is up, -y is its back."""
     m = Model('dire_mole', (512, 512)); r = m.root; F = 'mole'
-    q = r.part('base'); q.box(-26, -23, -30, 52, 46, 33, F, 'cult_eyes').part('bs_t', (0, 0, 0), (0, 0, 45)).box(-22, -22, -29, 44, 44, 31, F)
-    q = r.part('belly'); q.box(-24, -21, -23, 48, 41, 27, F, 'cult_hem7_sign_eyes').part('by_t', (0, -8, 0), (0, 0, 45)).box(-20, -20, -22, 40, 40, 25, F, 'cult_hem7')
+    q = r.part('base'); q.box(-26, -23, -30, 52, 46, 33, F, 'cult_eyes')
+    q = r.part('belly'); q.box(-24, -21, -23, 48, 41, 27, F, 'cult_hem7_sign_eyes')
     q = r.part('chest'); q.box(-21, -17, -16, 42, 32, 21, F, 'cult_hem8_eyes').part('ch_hump', (0, -8, -12), (-22, 0, 0)).box(-18, -9, -10, 36, 22, 20, F, 'cult_eyes')
     for s, n in SIDES:
         q.part(f'ch_s{n}', (s*19, -2, -11), (0, s*24, s*10)).box(-7, -11, -8, 14, 22, 17, F, 'cult_hem')                      # shoulders
@@ -124,9 +124,10 @@ def dire_mole():
     q.part('hd_pk', (0, -11, 8), (-26, 0, 0)).box(-9, -6, -5, 18, 10, 14, F)
     for s, n in SIDES:
         q.part(f'hd_c{n}', (s*14, 2, -4), (0, s*-18, s*8)).box(-4, -7, -6, 8, 13, 14, F)
-        for i in range(2): q.part(f'hd_t{n}{i}', (s*(3 + i*5), 6, -9.5 + i), (-6, 0, s*-6*i)).box(-1.8, 0, -1, 4 - i, 8 - i*2, 2, 'goldtooth')
-    q = r.part('jaw'); q.box(-11, 0, -9, 22, 5, 13, F).box(-8, -1.5, -8.6, 16, 2, 9, 'tentacle')
-    for s, n in SIDES: q.part(f'jw_{n}', (s*7, 0, -8), (8, 0, s*8)).box(-1.5, -6, -1, 3, 7, 2, 'goldtooth')
+    q.box(-11, 5, -10.8, 22, 3, 2, F)                                                                  # a lip, and behind it short teeth (Jake's pick, T1)
+    for x, w, l in ((-9, 3, 3), (-5, 3, 4), (2, 3, 4), (6, 3, 3)): q.box(x, 8, -9.6, w, l, 2, 'goldtooth')
+    q = r.part('jaw'); q.box(-11, 1, -9, 22, 5, 13, F).box(-9, -.5, -8.2, 18, 2, 10, 'tentacle')
+    for x in (-7, 4): q.box(x, -2.5, -8.6, 3, 3, 2, 'goldtooth')
     r.part('nose').box(-5, -5, -2, 10, 10, 5, 'tentacle').part('ns_t', rot=(0, 0, 45)).box(-4.5, -4.5, -2.6, 9, 9, 4, 'tentacle')
     r.part('eye').box(-3.5, -3.5, -2, 7, 7, 3, 'evileye').box(-1, -3, -2.6, 2, 6, 2, 'dark')
     r.part('feeler').box(-2, -2, -11, 4, 4, 12, 'tentacle').box(-1.4, 1.4, -9, 3, 1, 8, 'membrane'); r.part('feeler_tip').box(-1.5, -1.5, -7, 3, 3, 8, 'tentacle').box(-1, -1, -12, 2, 2, 6, 'tentacle')

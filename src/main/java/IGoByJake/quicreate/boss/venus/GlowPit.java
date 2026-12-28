@@ -32,6 +32,11 @@ public final class GlowPit extends Arena {
         return other("alexscaves:radrock", Blocks.TUFF);
     }
 
+    @Override
+    protected BlockState roots() {
+        return other("alexscaves:radrock_uranium_ore", Blocks.VERDANT_FROGLIGHT);
+    }
+
     /** Where the drums stand, and how many on top of each other. */
     private static final Vec3[] DRUMS = {new Vec3(-8, 2, 3), new Vec3(-9, 1, 4), new Vec3(8, 1, 6), new Vec3(4, 1, -10), new Vec3(5, 2, -11), new Vec3(-10, 1, -6), new Vec3(11, 1, -3)};
 
