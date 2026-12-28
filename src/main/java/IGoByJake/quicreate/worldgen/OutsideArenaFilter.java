@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
@@ -30,12 +30,23 @@ public class OutsideArenaFilter extends PlacementFilter {
         return true;
     }
 
-    /** Every arena that reaches into this chunk, while it is being made. */
+    /**
+     * Every arena that reaches into this chunk, while it is being made. The game's own way to ask fails, and takes the whole game down with
+     * it, when a building begins eight chunks from a neighbour of the chunk in hand: that is one more than can be reached from there. Such
+     * a one is passed over.
+     */
     public static java.util.List<ArenaPiece> arenas(net.minecraft.world.level.LevelAccessor level, ChunkPos chunk) {
         java.util.List<ArenaPiece> out = new java.util.ArrayList<>();
-        if (!(level instanceof WorldGenRegion region)) return out;
-        StructureManager all = region.getLevel().structureManager().forWorldGenRegion(region);
-        for (StructureStart s : all.startsForStructure(chunk, t -> t.type() == IGoByJake.quicreate.boss.Bosses.ARENA.get())) for (StructurePiece p : s.getPieces()) if (p instanceof ArenaPiece a) out.add(a);
+        if (!(level instanceof WorldGenRegion region) || !region.hasChunk(chunk.x, chunk.z)) return out;
+        for (var e : region.getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_REFERENCES).getAllReferences().entrySet()) {
+            if (e.getKey().type() != IGoByJake.quicreate.boss.Bosses.ARENA.get()) continue;
+            for (long at : e.getValue()) {
+                int x = ChunkPos.getX(at), z = ChunkPos.getZ(at);
+                if (!region.hasChunk(x, z)) continue;
+                StructureStart s = region.getChunk(x, z, ChunkStatus.STRUCTURE_STARTS).getStartForStructure(e.getKey());
+                if (s != null && s.isValid()) for (StructurePiece p : s.getPieces()) if (p instanceof ArenaPiece a) out.add(a);
+            }
+        }
         return out;
     }
 
