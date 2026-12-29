@@ -13,7 +13,7 @@ import net.minecraftforge.registries.RegistryObject;
 /**
  * Satchels: bags that open straight from the hand.
  * <ul>
- *   <li>{@code quicreate:hide_satchel}: 27 slots kept on the item, like a shulker box you never place.</li>
+ *   <li>{@code quicreate:hide_satchel}: 11 x 9 slots kept on the item, for anything at all.</li>
  *   <li>{@code quicreate:void_satchel}: opens a Create Utilities Void Chest network. Its two frequency
  *   items (and public/private, like a Void Chest's owner slot) are set inside its own menu. Only with
  *   Create Utilities installed.</li>
@@ -28,6 +28,8 @@ public final class SatchelContent {
             () -> new HideSatchelItem(new Item.Properties().stacksTo(1)));
     public static RegistryObject<Item> VOID_SATCHEL;
 
+    public static final RegistryObject<MenuType<HideSatchelMenu>> HIDE_SATCHEL_MENU = MENUS.register("hide_satchel",
+            () -> IForgeMenuType.create(HideSatchelMenu::client));
     public static final RegistryObject<MenuType<VoidSatchelMenu>> VOID_SATCHEL_MENU = MENUS.register("void_satchel",
             () -> IForgeMenuType.create(VoidSatchelMenu::client));
 

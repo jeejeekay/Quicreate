@@ -74,7 +74,7 @@
   "item.quicreate.zinc_sheet": "Zinc Sheet",
   "item.quicreate.overcharged_zinc": "Overcharged Zinc",
   "item.quicreate.overcharged_zinc_sheet": "Overcharged Zinc Sheet",
-  "tooltip.quicreate.hide_satchel": "Right-click to open. Holds 27 stacks; no satchels or shulker boxes.",
+  "tooltip.quicreate.hide_satchel": "Right-click to open. Holds 99 stacks of anything, even satchels.",
   "tooltip.quicreate.void_satchel": "Right-click to open a Void Chest network. Set its two frequency items inside.",
   "tooltip.quicreate.void_satchel.frequency": "Network: %s + %s",
   "tooltip.quicreate.void_satchel.private": "Private network",

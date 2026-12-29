@@ -29,6 +29,7 @@ public final class QuicreateClient {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            net.minecraft.client.gui.screens.MenuScreens.register(IGoByJake.quicreate.satchel.SatchelContent.HIDE_SATCHEL_MENU.get(), HideSatchelScreen::new);
             // Void Satchel: frequency row + the Void Chest network's 27 slots.
             net.minecraft.client.gui.screens.MenuScreens.register(IGoByJake.quicreate.satchel.SatchelContent.VOID_SATCHEL_MENU.get(), VoidSatchelScreen::new);
             // Old-combat sword block: while the gilded sword is raised, its model turns the blade sideways.
