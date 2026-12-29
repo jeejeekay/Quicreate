@@ -168,10 +168,6 @@ def ghost(im):
     return out
 
 
-save(ring(16, True), 'moon_chakram')
-save(ghost(ring(16, False)), 'moon_chakram_out')
-save(ring(16, False), 'moon_chakram_held')
-save(ring(24, False), 'moon_chakram_ring')
 
 # ---------------------------------------------------------------- the Toxolotl: one of its streamers
 

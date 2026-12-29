@@ -29,7 +29,7 @@ import java.util.WeakHashMap;
 
 /**
  * The Moon Chakram in somebody's hand, and only there (models/item/moon_chakram.json asks for this in the four ways a hand holds it): the
- * flat ring, and its little moon turning in the middle, which pops up when the ring has come into view. Everywhere else, and while it is out, it is its flat picture.
+ * two blades as they lie together, and its little moon turning in the middle, which pops up when they have come into view. Everywhere else, and while it is out, it is its flat picture.
  */
 public final class ChakramInHand extends BlockEntityWithoutLevelRenderer {
     static final ResourceLocation HELD = Bosses.id("item/moon_chakram_held");
@@ -116,7 +116,7 @@ public final class ChakramInHand extends BlockEntityWithoutLevelRenderer {
     public void renderByItem(ItemStack stack, ItemDisplayContext how, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Minecraft mc = Minecraft.getInstance();
         pose.pushPose();
-        pose.translate(0.5, 0.5, 0.5);                             // the ring has no way of being held of its own: that is done already
+        pose.translate(0.5, 0.5, 0.5);                             // the blades have no way of being held of its own: that is done already
         mc.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, pose, buffers, light, overlay, mc.getModelManager().getModel(HELD));
         float big = 0.23F * grown(how);
         if (big < 0.004F) {

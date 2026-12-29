@@ -30,7 +30,7 @@ import java.util.Map;
 
 /**
  * The Moon Chakram in the air. It flies straight and far; every wall, floor or roof it glances off gives it more way to go. The
- * little moon in its middle goes off on whatever it hits, or where it has no way left, and the empty ring comes back through
+ * little moon between its blades goes off on whatever it hits, or where it has no way left, and the two of them come back through
  * anything. No block is ever hurt.
  */
 public class Chakram extends Entity {
@@ -38,7 +38,7 @@ public class Chakram extends Entity {
     private static final double SPEED = 2.0, FAR = 36, MORE = 14, LEASH = 56;
     private static final int BOUNCES = 16;
     /** What the little moon does to whom it hits, and to those round about, from next to it to the edge of it. */
-    private static final float HIT = 40, NEAR = 28, EDGE = 12;
+    private static final float HIT = 20, NEAR = 14, EDGE = 6;
     private static final double BLAST = 5;
 
     private static final EntityDataAccessor<Boolean> MOON = SynchedEntityData.defineId(Chakram.class, EntityDataSerializers.BOOLEAN);
@@ -68,6 +68,19 @@ public class Chakram extends Entity {
         return c;
     }
 
+    /** For the client: since how many ticks it has been on its way home. */
+    private int homeward;
+
+    public int homeward() {
+        return homeward;
+    }
+
+    /** How far it still has to go to whoever threw it. */
+    public double home(float partial) {
+        Entity who = level().getEntity(entityData.get(WHOSE));
+        return who == null ? 99 : who.getPosition(partial).add(0, who.getBbHeight() * 0.6, 0).distanceTo(getPosition(partial).add(0, getBbHeight() / 2, 0));
+    }
+
     /** The little moon is still in it, so it is on its way out. */
     public boolean moon() {
         return entityData.get(MOON);
@@ -88,7 +101,7 @@ public class Chakram extends Entity {
         if (level().isClientSide) {
             Vec3 v = getDeltaMovement(), m = middle();
             if (moon()) trails(m, v);
-            else level().addParticle(new Mote(0xD6F6FF, 1.5F, 6, Mote.EXACT), true, m.x, m.y, m.z, 0, 0, 0);
+            else homeward++;
             return;
         }
         if (owner == null || !owner.isAlive() || owner.isRemoved() || owner.level() != level() || tickCount > 380) {
@@ -223,7 +236,7 @@ public class Chakram extends Entity {
         return Math.sqrt(x * x + y * y + z * z);
     }
 
-    /** Only the little moon; the ring round it is drawn by its renderer. */
+    /** Only the little moon; the blades round it are drawn by its renderer. */
     public void draw(float partial, float age, Pieces.Sink out) {
         if (!moon()) return;
         double a = age * 0.3;

@@ -2,28 +2,20 @@
   "type": "create:mechanical_crafting",
   "acceptMirrored": false,
   "key": {
-    "D": {
-      "item": "ad_astra:desh_plate"
-    },
-    "A": {
-      "item": "quicreate:amethyst_circuit"
-    },
     "S": {
       "item": "quicreate:shear_edge"
     },
-    "P": {
-      "item": "create:precision_mechanism"
-    },
     "E": {
-      "item": "ad_astra:etrionic_core"
+      "item": "minecraft:echo_shard"
+    },
+    "P": {
+      "item": "cards:platinum_ingot"
     }
   },
   "pattern": [
-    " DDD ",
-    "DASAD",
-    "DPEPD",
-    "DASAD",
-    " DDD "
+    "SPE",
+    "PEP",
+    "EPS"
   ],
   "result": {
     "count": 1,

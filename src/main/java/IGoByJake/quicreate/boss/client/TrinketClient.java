@@ -26,7 +26,7 @@ public final class TrinketClient {
 
         @SubscribeEvent
         public static void models(ModelEvent.RegisterAdditional event) {
-            event.register(ChakramRenderer.RING);
+            for (var blade : ChakramRenderer.BLADES) event.register(blade);
             event.register(ChakramInHand.HELD);
         }
 
