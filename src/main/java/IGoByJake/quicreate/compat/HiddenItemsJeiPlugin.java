@@ -14,8 +14,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Keeps Quicreate's unfinished items out of JEI's item list: incomplete sequenced-assembly items and the
- * half-eaten omelette stages. Recipes that use them still show them.
+ * Keeps Quicreate's unfinished items out of JEI's item list: incomplete sequenced-assembly items.
+ * Recipes that use them still show them.
  *
  * <p>Also hides other mods' items the pack has replaced. Those are taken out of their tags and recipes in data
  * (see the "remove" lists in data/forge, data/c and data/ad_astra tags), so nothing makes or accepts them.

@@ -17,9 +17,9 @@ import java.util.Set;
 
 /**
  * The Quicreate creative tab, with the Ancient Gilded Sword as its icon. Items come in category order
- * (weapons, armour, machines, fishing, materials, circuits, food, spawn eggs); any Quicreate item not in
+ * (weapons, armour, machines, fishing, materials, circuits, spawn eggs); any Quicreate item not in
  * a category still shows, at the end. Hidden: in-between process items (incomplete sequenced-assembly
- * items) and the half-eaten omelette stages. JEI still lists them.
+ * items). JEI still lists them.
  * Items also keep the places they already had in vanilla tabs.
  */
 public final class QuicreateTab {
@@ -42,9 +42,7 @@ public final class QuicreateTab {
             // materials
             List.of("enderite_ingot", "witherite_nugget", "luminous_quartz", "polished_luminous_quartz", "zinc_sheet", "overcharged_zinc", "overcharged_zinc_sheet", "creative_alloy", "creative_sheet", "resonant_echo", "polarized_core"),
             // circuits
-            List.of("emerald_wafer", "amethyst_wafer", "ancient_metal_wafer", "emerald_circuit", "amethyst_circuit", "ancient_metal_circuit"),
-            // food
-            List.of("crab_omelette", "blessed_crab_omelette", "moon_cheese_omelette"));
+            List.of("emerald_wafer", "amethyst_wafer", "ancient_metal_wafer", "emerald_circuit", "amethyst_circuit", "ancient_metal_circuit"));
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("quicreate", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.quicreate"))
@@ -68,14 +66,14 @@ public final class QuicreateTab {
     private QuicreateTab() {
     }
 
-    /** Items that only exist part-way through a process, or a half-eaten food. */
+    /** Items that only exist part-way through a process. */
     private static boolean hidden(String path) {
         return unfinished(path);
     }
 
-    /** Unfinished items: incomplete sequenced-assembly items and half-eaten omelettes (also kept out of JEI). */
+    /** Unfinished items: incomplete sequenced-assembly items (also kept out of JEI). */
     public static boolean unfinished(String path) {
-        return path.startsWith("incomplete_") || path.endsWith("_omelette_2") || path.endsWith("_omelette_3");
+        return path.startsWith("incomplete_");
     }
 
     public static void register(IEventBus modBus) {

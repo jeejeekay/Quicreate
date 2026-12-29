@@ -45,8 +45,6 @@ public class Quicreate {
             () -> () -> IGoByJake.quicreate.client.CaveClient.init(modEventBus));
     // The bosses, their lairs and what comes with them
     IGoByJake.quicreate.boss.Bosses.register(modEventBus);
-    // Quicreate omelettes (amethyst crab, blessed crab, moon cheese)
-    IGoByJake.quicreate.food.QuicreateFoods.register(modEventBus);
     // guide book progress: the "quicreate:has_items" advancement trigger
     QuicreateTriggers.init(modEventBus);
     // Netherite space suit dive: client -> server message
@@ -70,12 +68,6 @@ public class Quicreate {
   }
 
   private void addCreative(BuildCreativeModeTabContentsEvent event){
-    if(event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS){
-      for (var list : java.util.List.of(IGoByJake.quicreate.food.QuicreateFoods.CRAB_OMELETTE,
-              IGoByJake.quicreate.food.QuicreateFoods.BLESSED_CRAB_OMELETTE, IGoByJake.quicreate.food.QuicreateFoods.MOON_CHEESE_OMELETTE)) {
-        event.accept(list.get(0));
-      }
-    }
     if(event.getTabKey() == CreativeModeTabs.INGREDIENTS){
       event.accept(ModRegistry.CREATIVE_ALLOY);
       event.accept(ModRegistry.CREATIVE_SHEET);
@@ -130,6 +122,12 @@ public class Quicreate {
       if (m.getKey().getPath().equals("air_shell")) m.remap(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(MODID, "oxsorption_plate")));
       // Quicreate's own brass/desh/ostrum rods were removed (2026-12-20); Ore Fish Farm's tackle takes their place.
       if (m.getKey().getPath().endsWith("_fishing_rod")) m.ignore();
+      // The crab and moon cheese omelettes went to Neopian Omelettes (2026-12-28): theirs if it has one of the same name.
+      if (m.getKey().getPath().contains("_omelette")) {
+        var theirs = new net.minecraft.resources.ResourceLocation("neopianomelettes", m.getKey().getPath());
+        if (net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(theirs)) m.remap(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(theirs));
+        else m.ignore();
+      }
       // The two windings of the Neodymium Generator Coil were removed (2026-12-28): New Age's diamond wire takes their place.
       if (m.getKey().getPath().endsWith("_winding")) {
         var wire = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("create_new_age", "overcharged_diamond_wire"));
