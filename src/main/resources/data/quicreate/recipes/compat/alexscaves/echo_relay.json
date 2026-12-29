@@ -7,22 +7,19 @@
   ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    " R ",
-    "WBW",
-    " C "
+    "A",
+    "B",
+    "C"
   ],
   "key": {
-    "R": {
-      "item": "minecraft:echo_shard"
-    },
-    "W": {
-      "item": "create_new_age:overcharged_diamond_wire"
+    "A": {
+      "item": "create_new_age:electrical_connector"
     },
     "B": {
-      "item": "create:brass_casing"
+      "item": "quicreate:amethyst_circuit"
     },
     "C": {
-      "item": "create_new_age:electrical_connector"
+      "item": "minecraft:echo_shard"
     }
   },
   "result": {
