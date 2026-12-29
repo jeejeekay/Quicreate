@@ -16,6 +16,7 @@
     "MachineDrainMixin",
     "PlanetBoilerMixin",
     "QuickSurfaceMixin",
+    "QuietAdvancementsMixin",
     "SkyblockIslesMixin",
     "VoidMotorSpinMixin",
     "VoidTankFlowMixin",
