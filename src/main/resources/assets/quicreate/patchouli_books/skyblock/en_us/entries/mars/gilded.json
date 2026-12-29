@@ -23,7 +23,7 @@
       "anchor": "gilded_sword",
       "title": "Ancient Gilded Sword",
       "item": "quicreate:ancient_gilded_sword",
-      "text": "4 wafers, 4 ostrum plates, 2 netherite scrap, a netherite ingot and a steel rod.$(br2)Right click to block with it, like a shield. It counts as one for everything, bosses too.",
+      "text": "Right click to block with it, like a shield. It counts as one for everything, bosses too.",
       "trigger": "quicreate:skyblock/gilded_sword"
     },
     {
@@ -31,7 +31,7 @@
       "item": "cataclysm:ancient_spear",
       "title": "Ancient Spear",
       "link_recipe": true,
-      "text": "Ancient metal, a bottled storm, netherite and steel rods.$(br2)It throws sand tornados. Mechanical crafters, R for the shape."
+      "text": "It throws sand tornados. One of them costs you a bottled storm."
     }
   ]
 }

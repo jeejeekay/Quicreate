@@ -15,7 +15,7 @@
       "type": "patchouli:text",
       "title": "Milestones",
       "auto": "overview",
-      "text": "$(li)$(l:venus/calorite#calorite_plate)Calorite Plate$(/l)$(li)$(l:venus/calorite#calorite_tank)Calorite Tank$(/l)$(li)$(l:venus/calorite#venus_steam)Free Steam$(/l)$(li)$(l:venus/calorite#coal_generator)Coal Generator$(/l)"
+      "text": "$(li)$(l:venus/calorite#calorite_plate)Calorite Plate$(/l)$(li)$(l:venus/calorite#calorite_tank)Calorite Tank$(/l)$(li)$(l:venus/calorite#venus_steam)Free Steam$(/l)$(li)$(l:venus/calorite#coal_generator)Combustion Generator$(/l)"
     },
     {
       "type": "quicreate:milestone",
@@ -30,7 +30,7 @@
       "anchor": "calorite_tank",
       "title": "Calorite Tank",
       "item": "ad_astra:calorite_tank",
-      "text": "4 plates, 4 gas tanks and an ostrum tank.$(br2)With a $(item)Capacity Upgrade$() one of these adds a $(l)lot$() of air to your suit.",
+      "text": "4 for the rocket.$(br2)With a $(item)Capacity Upgrade$() one of these adds a $(l)lot$() of air to your suit.",
       "trigger": "quicreate:skyblock/calorite_tank"
     },
     {
@@ -49,7 +49,7 @@
     {
       "type": "quicreate:milestone",
       "anchor": "coal_generator",
-      "title": "Coal Generator",
+      "title": "Combustion Generator",
       "item": "ad_astra:coal_generator",
       "text": "Burns coal, makes power. That's all it does.$(br2)Honestly the steam is better, but it fits in a corner and there's coal everywhere here.",
       "trigger": "quicreate:skyblock/coal_generator"

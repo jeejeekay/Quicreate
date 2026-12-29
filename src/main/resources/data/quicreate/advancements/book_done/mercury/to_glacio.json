@@ -13,7 +13,8 @@
                 "advancements": {
                   "quicreate:skyblock/calorite_engine": true,
                   "quicreate:skyblock/tier_4_rocket": true,
-                  "quicreate:skyblock/jet_suit": true
+                  "quicreate:skyblock/jet_suit": true,
+                  "quicreate:skyblock/flight_anchor": true
                 }
               }
             }

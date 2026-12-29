@@ -15,14 +15,14 @@
       "type": "patchouli:text",
       "title": "Milestones",
       "auto": "overview",
-      "text": "$(li)$(l:mars/machines#soul_catcher)Soul Catcher$(/l)$(li)$(l:mars/machines#mechanical_spawner)Mechanical Spawner$(/l)$(li)$(l:mars/machines#brass_chunk_loader)Brass Chunk Loader$(/l)$(li)$(l:mars/machines#cryo_freezer)Cryo Freezer$(/l)$(li)$(l:mars/machines#ad_energizer)Energizer$(/l)"
+      "text": "$(li)$(l:mars/machines#soul_catcher)Soul Catcher$(/l)$(li)$(l:mars/machines#mechanical_spawner)Mechanical Spawner$(/l)$(li)$(l:mars/machines#brass_chunk_loader)Brass Chunk Loader$(/l)$(li)$(l:mars/machines#cryo_freezer)Cryo Freezer$(/l)$(li)$(l:mars/machines#oxygen_sensor)Oxygen Sensor$(/l)$(li)$(l:mars/machines#ad_energizer)Energizer$(/l)"
     },
     {
       "type": "quicreate:milestone",
       "anchor": "soul_catcher",
       "title": "Soul Catcher",
       "item": "create_mob_spawners:empty_soul_catcher",
-      "text": "Needs shulker shells, 2 ancient circuits and a void core.$(br2)Splash a mob with $(l)weakness$(), get it low, right click.$(br2)Koboletons, endermen, whatever you want more of.",
+      "text": "Splash a mob with $(l)weakness$(), get it low, right click.$(br2)Koboletons, endermen, whatever you want more of.",
       "trigger": "quicreate:skyblock/soul_catcher"
     },
     {
@@ -46,8 +46,16 @@
       "anchor": "cryo_freezer",
       "title": "Cryo Freezer",
       "item": "ad_astra:cryo_freezer",
-      "text": "Ostrum, permafrost, 2 ancient circuits, a fuel refinery and a core.$(br2)Turns ice into $(item)Cryo Fuel$(). You $(l)need$() that at the very end.$(br2)Permafrost is 9 ice shards.",
+      "text": "Turns ice into $(item)Cryo Fuel$().$(br2)You $(l)need$() that at the very end of the game.",
       "trigger": "quicreate:skyblock/cryo_freezer"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "oxygen_sensor",
+      "title": "Oxygen Sensor",
+      "item": "ad_astra:oxygen_sensor",
+      "text": "Redstone signal when there is air.$(br2)So your base can close its own doors when you mess up.",
+      "trigger": "quicreate:skyblock/oxygen_sensor"
     },
     {
       "type": "quicreate:milestone",

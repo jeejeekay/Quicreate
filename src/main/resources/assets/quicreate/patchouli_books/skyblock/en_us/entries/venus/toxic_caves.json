@@ -38,7 +38,7 @@
       "anchor": "uranium_rod",
       "title": "Uranium Rod",
       "item": "alexscaves:uranium_rod",
-      "text": "Press uranium, deploy a steel plate, press it again.$(br2)Reactor fuel! One lasts a rod $(l)2 hours$(), so 5 nuclear fuels.$(br2)No more crushing and praying.",
+      "text": "Reactor fuel! One lasts a rod $(l)2 hours$(), so 5 nuclear fuels.$(br2)No more crushing and praying.",
       "trigger": "quicreate:skyblock/uranium_rod"
     },
     {
@@ -46,7 +46,7 @@
       "anchor": "polymer_plate",
       "title": "Polymer Plate",
       "item": "alexscaves:polymer_plate",
-      "text": "3 plastic, 3 sulfur and 3 ostrum plates.$(br2)The whole suit wants 17.",
+      "text": "Plastic, sulfur and ostrum.$(br2)The whole suit wants 17.",
       "trigger": "quicreate:skyblock/polymer_plate"
     },
     {
@@ -54,7 +54,7 @@
       "anchor": "hazheat_suit",
       "title": "Hazheat Suit",
       "item": "quicreate:hazheat_space_suit",
-      "text": "Built on the $(l)steel$() suit, not the netherite one, so dig that out of the chest.$(br2)3 polymer, 2 ancient circuits and 2 ostrum tanks for the chest, just polymer for the rest.",
+      "text": "Built on the $(l)steel$() suit, not the netherite one, so dig that out of the chest.",
       "trigger": "quicreate:skyblock/hazheat_suit"
     },
     {

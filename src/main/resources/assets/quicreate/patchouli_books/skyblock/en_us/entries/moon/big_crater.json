@@ -43,7 +43,7 @@
       "anchor": "moon_chakram",
       "title": "Moon Chakram",
       "item": "quicreate:moon_chakram",
-      "text": "2 shear edges, 3 echo shards, 4 platinum, mechanical crafters.$(br2)Throw it. It explodes, then comes back.$(br2)Best thing on this planet.",
+      "text": "Shear edges, echo shards and platinum.$(br2)Throw it. It explodes, then comes back.$(br2)Best thing on this planet.",
       "trigger": "quicreate:skyblock/moon_chakram"
     }
   ]

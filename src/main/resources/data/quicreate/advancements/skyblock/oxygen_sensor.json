@@ -2,10 +2,10 @@
   "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
-      "item": "quicreate:emerald_circuit"
+      "item": "ad_astra:oxygen_sensor"
     },
     "title": {
-      "text": "Emerald Circuit"
+      "text": "Oxygen Sensor"
     },
     "description": {
       "text": ""
@@ -20,7 +20,7 @@
       "trigger": "quicreate:has_items",
       "conditions": {
         "count": 1,
-        "item": "quicreate:emerald_circuit"
+        "item": "ad_astra:oxygen_sensor"
       }
     }
   },

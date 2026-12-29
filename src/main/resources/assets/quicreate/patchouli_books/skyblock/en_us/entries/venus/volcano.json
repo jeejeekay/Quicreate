@@ -15,23 +15,15 @@
       "type": "patchouli:text",
       "title": "Milestones",
       "auto": "overview",
-      "text": "$(li)$(l:venus/volcano#mech_eye)Eye of Mech$(/l)$(li)$(l:venus/volcano#infernal_spire)Infernal Spire$(/l)"
+      "text": "$(li)$(l:venus/volcano#mech_eye)Eye of Mech$(/l)"
     },
     {
       "type": "quicreate:milestone",
       "anchor": "mech_eye",
       "title": "Eye of Mech",
       "item": "cataclysm:mech_eye",
-      "text": "4 redstone blocks, 4 iron and an eye of ender.$(br2)Points at the closest big volcano. Throw a couple, they're far apart.",
+      "text": "Points at the closest big volcano. Throw a couple, they're far apart.",
       "trigger": "quicreate:skyblock/mech_eye"
-    },
-    {
-      "type": "quicreate:milestone",
-      "anchor": "infernal_spire",
-      "title": "Infernal Spire",
-      "item": "ad_astra:infernal_spire_block",
-      "text": "The dark spiky rock lining the craters.$(br2)Not that useful. But if you're holding one, you are standing really close to the edge, so, back up.",
-      "trigger": "quicreate:skyblock/infernal_spire"
     }
   ]
 }

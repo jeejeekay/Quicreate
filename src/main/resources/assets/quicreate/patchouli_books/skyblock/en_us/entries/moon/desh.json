@@ -22,7 +22,7 @@
       "anchor": "desh_plate",
       "title": "Desh Plate",
       "item": "ad_astra:desh_plate",
-      "text": "Press an ingot. You know this one.$(br2)You want around 30 for the next rocket and everything around it.",
+      "text": "Pressed desh. Around 30 gets you the next rocket and the stuff around it.",
       "trigger": "quicreate:skyblock/desh_plate"
     },
     {
@@ -46,7 +46,7 @@
       "anchor": "brass_sifter",
       "title": "Brass Sifter",
       "item": "createsifter:brass_sifter",
-      "text": "2 precision mechanisms and some desh.$(br2)It's a sifter, but more. Pair it with the new mesh and go do something else for an hour.",
+      "text": "A better sifter for the better mesh. Pair them up and go do something else for a while.",
       "trigger": "quicreate:skyblock/brass_sifter"
     },
     {
@@ -62,7 +62,7 @@
       "anchor": "desh_tank",
       "title": "Desh Tank",
       "item": "ad_astra:desh_tank",
-      "text": "4 desh plates, 4 gas tanks and a steel tank.$(br2)You need 4 of these for the rocket.",
+      "text": "The next rocket needs 4 of these.",
       "trigger": "quicreate:skyblock/desh_tank"
     }
   ]

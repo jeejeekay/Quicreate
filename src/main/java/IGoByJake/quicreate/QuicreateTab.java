@@ -42,7 +42,7 @@ public final class QuicreateTab {
             // materials
             List.of("enderite_ingot", "witherite_nugget", "luminous_quartz", "polished_luminous_quartz", "zinc_sheet", "overcharged_zinc", "overcharged_zinc_sheet", "creative_alloy", "creative_sheet"),
             // circuits
-            List.of("emerald_wafer", "amethyst_wafer", "ancient_metal_wafer", "emerald_circuit", "amethyst_circuit", "ancient_metal_circuit"));
+            List.of("amethyst_wafer", "ancient_metal_wafer", "amethyst_circuit", "ancient_metal_circuit"));
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("quicreate", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.quicreate"))

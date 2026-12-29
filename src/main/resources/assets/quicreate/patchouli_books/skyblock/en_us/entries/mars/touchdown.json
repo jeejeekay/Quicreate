@@ -52,14 +52,7 @@
     {
       "type": "patchouli:text",
       "title": "The Neighborhood",
-      "text": "$(li)Small temples, with chests$(li)Ruins with sand to brush$(li)Villages, small pyramids. $(l)Occupied.$()$(li)A big monastery$(li)Craters, dinosaur bones$(li)One really, really big maze$(br)Chests have ostrum, diamonds, ice shards and ancient bits."
-    },
-    {
-      "type": "patchouli:spotlight",
-      "item": "adastra_sealing:insulated_suit_sealing_template",
-      "title": "Better Sealing",
-      "link_recipe": true,
-      "text": "Mars temples have this one, and a $(item)Capacity Upgrade$() that adds more air.$(br2)Insulated means heat proof. Hold on to it until you have made a netherite space suit."
+      "text": "$(li)Small temples, with chests$(li)Ruins with sand to brush$(li)Villages, small pyramids. $(l)Occupied.$()$(li)A big monastery$(li)Craters, dinosaur bones$(li)One really, really big maze$(br)Temple chests can have a heat proof sealing template too, keep it."
     }
   ]
 }

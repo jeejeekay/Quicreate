@@ -22,7 +22,7 @@
       "anchor": "etrium",
       "title": "Etrium",
       "item": "ad_astra:etrium_nugget",
-      "text": "Energize an ice shard, 10,000 FE, get a nugget. 9 to an ingot.$(br2)Any way you get ice shards works, sifting is great for it.",
+      "text": "Energize an ice shard, 10,000 FE a nugget.$(br2)Sifting moon sand is an easy way to keep the shards coming.",
       "trigger": "quicreate:skyblock/etrium"
     },
     {
@@ -31,7 +31,7 @@
       "role": "sub",
       "title": "Etrium Rod",
       "item": "ad_astra:etrium_rod",
-      "text": "4 nuggets and a steel rod make 2.$(br2)These are for the next two pages, and not much else.",
+      "text": "Goes in the cores and capacitors.",
       "trigger": "quicreate:skyblock/etrium_rod"
     },
     {
@@ -39,7 +39,7 @@
       "anchor": "etrionic_core",
       "title": "Etrionic Core",
       "item": "ad_astra:etrionic_core",
-      "text": "6 steel plates and 3 rods.$(br2)Every space machine from here to the end has one of these in the bottom.",
+      "text": "Every space machine from here to the end has one of these in it.",
       "trigger": "quicreate:skyblock/etrionic_core"
     },
     {
@@ -47,7 +47,7 @@
       "anchor": "etrionic_capacitor",
       "title": "Etrionic Capacitor",
       "item": "ad_astra:etrionic_capacitor",
-      "text": "A pocket battery! Right click turns it on and it charges your stuff.$(br2)More importantly, the circuit after this one eats $(l)3 of them each$().",
+      "text": "A pocket battery! Right click turns it on and it charges your stuff.$(br2)More importantly, the circuit after amethyst eats $(l)3$() of them.",
       "trigger": "quicreate:skyblock/etrionic_capacitor"
     },
     {
@@ -56,7 +56,7 @@
       "role": "sub",
       "title": "Photovoltaic Cell",
       "item": "ad_astra:photovoltaic_etrium_cell",
-      "text": "Tinted glass, etrium and steel.$(br2)3 of these make a solar panel.",
+      "text": "3 of these make a solar panel.",
       "trigger": "quicreate:skyblock/solar_cell"
     },
     {
@@ -82,11 +82,6 @@
       "item": "ad_astra:gravity_normalizer",
       "text": "Same idea, but for gravity.$(br2)Totally optional. Mostly for people who miss the floor.",
       "trigger": "quicreate:skyblock/gravity_normalizer"
-    },
-    {
-      "type": "patchouli:text",
-      "title": "Moon Base?",
-      "text": "Nothing here makes you build one.$(br2)But later on you'll want drills running on every planet, so pick a spot you like.$(br2)Right now a chunk loader, some drills and a rocket full of chests is honestly fine."
     }
   ]
 }

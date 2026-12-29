@@ -22,7 +22,7 @@
       "anchor": "master_sword",
       "title": "Platinum Master Sword",
       "item": "quicreate:platinum_master_sword",
-      "text": "4 platinum, 2 etrium, 2 calorite plates, 2 netherite, polished amethyst and an etrium rod.$(br2)It shoots beams. Yes, like that one.",
+      "text": "It shoots beams. Yes, like that one.",
       "trigger": "quicreate:skyblock/master_sword"
     },
     {

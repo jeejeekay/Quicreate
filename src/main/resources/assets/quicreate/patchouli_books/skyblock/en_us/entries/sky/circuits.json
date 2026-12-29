@@ -15,7 +15,7 @@
       "type": "patchouli:text",
       "title": "Milestones",
       "auto": "overview",
-      "text": "$(li)$(l:sky/circuits#blank_circuit)Blank Circuit$(/l)$(li)$(l:sky/circuits#copper_circuit)Copper Circuit$(/l)$(li)$(l:sky/circuits#emerald_circuit)Emerald Circuit$(/l)"
+      "text": "$(li)$(l:sky/circuits#blank_circuit)Blank Circuit$(/l)$(li)$(l:sky/circuits#copper_circuit)Copper Circuit$(/l)"
     },
     {
       "type": "quicreate:milestone",
@@ -32,14 +32,6 @@
       "item": "create_new_age:copper_circuit",
       "text": "A blank circuit, overcharged iron wire and quartz, three rounds.",
       "trigger": "quicreate:skyblock/copper_circuit"
-    },
-    {
-      "type": "quicreate:milestone",
-      "anchor": "emerald_circuit",
-      "title": "Emerald Circuit",
-      "item": "quicreate:emerald_circuit",
-      "text": "An emerald wafer, electron tubes and copper circuits, three rounds.",
-      "trigger": "quicreate:skyblock/emerald_circuit"
     }
   ]
 }

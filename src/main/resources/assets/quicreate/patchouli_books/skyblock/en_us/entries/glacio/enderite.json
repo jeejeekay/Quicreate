@@ -22,7 +22,7 @@
       "anchor": "enderite",
       "title": "Enderite Ingot",
       "item": "quicreate:enderite_ingot",
-      "text": "Netherite, a void core and void steel, superheated.$(br2)So, back to the moon for golems. Or did you put one in a $(l:mars/machines#mechanical_spawner)box$(/l)? You put one in a box, right?",
+      "text": "Netherite, a void core and void steel.$(br2)So, back to the moon for golems.",
       "trigger": "quicreate:skyblock/enderite"
     },
     {

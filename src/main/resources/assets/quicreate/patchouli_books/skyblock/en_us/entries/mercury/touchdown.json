@@ -22,13 +22,8 @@
       "anchor": "land_mercury",
       "title": "Land on Mercury",
       "item": "ad_astra:mercury_globe",
-      "text": "Hot suit on, same rules as Venus. Water boils, steam is free, lava is fast.$(br2)Magma cubes, wither skeletons, and guys on fire.",
+      "text": "Same rules as Venus. Hot suit on, water boils, steam is free, lava is fast.$(br2)Solar panels make $(l)4 times$() what they do at home.",
       "trigger": "quicreate:skyblock/land_mercury"
-    },
-    {
-      "type": "patchouli:text",
-      "title": "Tips",
-      "text": "$(li)Low gravity, so jump over the lava.$(li)Wither skeletons just walk around. Free coal and skulls.$(li)Solar panels make $(l)4 times$() what they do at home.$(br2)Bring blocks, the ground has cracks in it."
     },
     {
       "type": "quicreate:milestone",
@@ -43,7 +38,7 @@
       "anchor": "wither_skull",
       "title": "Wither Skulls",
       "item": "minecraft:wither_skeleton_skull",
-      "text": "3 skulls and 4 soul sand, you know the guy.$(br2)Fight him somewhere you don't like. You want a $(l)nether star$() for a beacon, and one other thing on Venus.",
+      "text": "The skeletons just walk around up here. 3 skulls and 4 soul sand, you know the guy.$(br2)You want a $(l)nether star$() for a beacon, and one other thing on Venus.",
       "trigger": "quicreate:skyblock/wither_skull"
     }
   ]

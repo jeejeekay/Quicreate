@@ -9,7 +9,6 @@
       "id": "create_new_age:copper_circuit",
       "required": false
     },
-    "quicreate:emerald_circuit",
     "quicreate:amethyst_circuit",
     "quicreate:ancient_metal_circuit",
     {

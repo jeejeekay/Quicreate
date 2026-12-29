@@ -189,8 +189,6 @@ CHAPTERS = [
           "heat."),
          ("copper_circuit", "Copper Circuit", "create_new_age:copper_circuit",
           "A blank circuit, overcharged iron wire and quartz, three rounds."),
-         ("emerald_circuit", "Emerald Circuit", "quicreate:emerald_circuit",
-          "An emerald wafer, electron tubes and copper circuits, three rounds."),
      ]},
     {"id": "nuclear", "name": "Nuclear", "icon": "create_new_age:reactor_rod", "after": ["thorium"],
      "context": "Reactor rods make heat day and night.$(br2)Every side of a rod must touch a reactor part, and heat "

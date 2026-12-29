@@ -38,7 +38,7 @@
       "anchor": "flame_eye",
       "title": "Eye of Flame",
       "item": "cataclysm:flame_eye",
-      "text": "3 blaze powder, 2 netherite scrap, 3 soul sand, eye of ender.$(br2)Points at an arena. A big round one. With a throne room feel to it.",
+      "text": "Points at an arena. A big round one.",
       "trigger": "quicreate:skyblock/flame_eye"
     },
     {
@@ -46,7 +46,7 @@
       "anchor": "monstrous_eye",
       "title": "Eye of Monstrous",
       "item": "cataclysm:monstrous_eye",
-      "text": "4 lava buckets, 2 blackstone, 2 netherite scrap, eye of ender.$(br2)Points at a blacksmith. The blacksmith is optional. The blacksmith is also huge.",
+      "text": "Points at a blacksmith. The blacksmith is optional. The blacksmith is also huge.",
       "trigger": "quicreate:skyblock/monstrous_eye"
     }
   ]

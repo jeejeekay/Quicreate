@@ -19,7 +19,7 @@
     "task0": {
       "trigger": "quicreate:has_items",
       "conditions": {
-        "count": 4,
+        "count": 1,
         "item": "minecraft:end_stone"
       }
     }

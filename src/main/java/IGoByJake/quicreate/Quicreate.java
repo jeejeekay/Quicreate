@@ -74,19 +74,16 @@ public class Quicreate {
 
       event.accept(ModRegistry.CREATIVE_CASING);
 
-      event.accept(ModRegistry.EMERALD_CIRCUIT);
       //event.accept(ModRegistry.ETRIUM_CIRCUIT);
       event.accept(ModRegistry.AMETHYST_CIRCUIT);
       event.accept(ModRegistry.ANCIENT_METAL_CIRCUIT);
 
       event.accept(ModRegistry.INCOMPLETE_COPPER_CIRCUIT);
-      event.accept(ModRegistry.INCOMPLETE_EMERALD_CIRCUIT);
       //event.accept(ModRegistry.INCOMPLETE_ETRIUM_CIRCUIT);
       event.accept(ModRegistry.INCOMPLETE_AMETHYST_CIRCUIT);
       event.accept(ModRegistry.INCOMPLETE_ANCIENT_METAL_CIRCUIT);
 
       //event.accept(ModRegistry.ETRIUM_WAFER);
-      event.accept(ModRegistry.EMERALD_WAFER);
       event.accept(ModRegistry.AMETHYST_WAFER);
       event.accept(ModRegistry.ANCIENT_METAL_WAFER);
 

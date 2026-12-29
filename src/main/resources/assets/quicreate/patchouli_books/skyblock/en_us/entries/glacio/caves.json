@@ -22,7 +22,7 @@
       "anchor": "tough_hide",
       "title": "Tough Hide",
       "item": "alexscaves:tough_hide",
-      "text": "The three horned ones drop it.$(br2)4 for a satchel.",
+      "text": "The three horned ones drop it.$(br2)4 is a satchel.",
       "trigger": "quicreate:skyblock/tough_hide"
     },
     {
@@ -30,7 +30,7 @@
       "anchor": "hide_satchel",
       "title": "Hide Satchel",
       "item": "quicreate:hide_satchel",
-      "text": "A bag you right click. 27 slots, no upgrades, no nonsense.$(br2)String, 4 hide, a chest and a brass sheet.",
+      "text": "A bag you right click. 27 slots, no upgrades, no nonsense.",
       "trigger": "quicreate:skyblock/hide_satchel"
     },
     {

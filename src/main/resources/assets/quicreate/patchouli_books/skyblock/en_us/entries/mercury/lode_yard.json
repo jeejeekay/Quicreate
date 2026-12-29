@@ -43,7 +43,7 @@
       "anchor": "neodymium_coil",
       "title": "Neodymium Generator Coil",
       "item": "quicreate:neodymium_generator_coil",
-      "text": "6 red, 6 blue, 8 diamond wire and the ring.$(br2)$(l)It spins itself.$() No SU, no windmill, no steam. Just magnets around it and brushes on the end.",
+      "text": "$(l)It spins itself.$() No SU, no windmill, no steam. Just magnets around it and brushes on the end.$(br2)One ring each, so go find another pair.",
       "trigger": "quicreate:skyblock/neodymium_coil"
     },
     {

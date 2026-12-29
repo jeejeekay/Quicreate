@@ -22,7 +22,7 @@
       "anchor": "netherite_suit",
       "title": "Netherite Space Suit",
       "item": "ad_astra:netherite_space_suit",
-      "text": "A netherite chestplate, 3 ostrum plates, 2 ancient circuits and 2 ostrum tanks.",
+      "text": "This is the chest, and the only piece with circuits in it.$(br2)Real armor, heat proof, air tight.",
       "trigger": "quicreate:skyblock/netherite_suit"
     },
     {

@@ -30,13 +30,8 @@
       "anchor": "ancient_circuit",
       "title": "Ancient Metal Circuit",
       "item": "quicreate:ancient_metal_circuit",
-      "text": "Blank circuit, deploy the wafer. Then $(l)3 rounds$() of$(li)an amethyst circuit$(li)an etrionic capacitor$(li)4,500 FE",
+      "text": "Same thing again, with amethyst circuits and etrionic capacitors.$(br2)You need 3 to get to the next planet, 2 for a suit and 1 for the engine.",
       "trigger": "quicreate:skyblock/ancient_circuit"
-    },
-    {
-      "type": "patchouli:text",
-      "title": "How many?",
-      "text": "$(li)Space suit: 2$(li)Ostrum engine: 1$(li)Cryo freezer: 2$(li)Mob catcher and spawner: 6$(li)Brass chunk loader: 2$(br2)3 gets you to the next planet.$(br2)Three $(l:moon/circuits#circuit_fabricator)fabricators$(/l), one per circuit. Thank me later."
     }
   ]
 }

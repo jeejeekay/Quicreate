@@ -43,7 +43,7 @@
       "anchor": "blast_furnace",
       "title": "Etrionic Blast Furnace",
       "item": "ad_astra:etrionic_blast_furnace",
-      "text": "The lens, 4 witherite, 2 ancient circuits, a blast furnace and a core.$(br2)Makes the weird alloys on $(l)just power$(), no heat.$(br2)One lens, one furnace. So, uh, more dredges.",
+      "text": "Makes the weird alloys on $(l)just power$(), no heat, no basin.$(br2)One lens, one furnace. So, uh, more dredges.",
       "trigger": "quicreate:skyblock/blast_furnace"
     }
   ]

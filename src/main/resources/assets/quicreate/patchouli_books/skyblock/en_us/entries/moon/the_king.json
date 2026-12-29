@@ -43,7 +43,7 @@
       "anchor": "echo_bow",
       "title": "Echo Bow",
       "item": "quicreate:echo_bow",
-      "text": "His tooth, 2 echo shards and 3 overcharged diamond wires.$(br2)Every arrow screams where it lands, and it goes through armor. You are the warden now.",
+      "text": "His tooth and some echo shards.$(br2)Every arrow screams where it lands, and it goes through armor. You are the warden now.",
       "trigger": "quicreate:skyblock/echo_bow"
     }
   ]

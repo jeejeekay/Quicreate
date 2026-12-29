@@ -22,7 +22,7 @@
       "anchor": "cursed_eye",
       "title": "Eye of Curse",
       "item": "cataclysm:cursed_eye",
-      "text": "Gold, 2 phantom membranes, bone, rotten flesh, eye of ender.$(br2)Goes to a frozen prison.$(br2)Needed. This is the $(l)cursium$() one.",
+      "text": "Goes to a frozen prison.$(br2)Needed. This is the $(l)cursium$() one.",
       "trigger": "quicreate:skyblock/cursed_eye"
     },
     {
@@ -30,7 +30,7 @@
       "anchor": "storm_eye",
       "title": "Eye of Storm",
       "item": "cataclysm:storm_eye",
-      "text": "2 prismarine shards, 2 crystals, 2 diamonds, a lightning rod, a water bucket, eye of ender.$(br2)Goes to a big white temple.$(br2)Needed. This is the $(l)storm$() one.",
+      "text": "Goes to a big white temple.$(br2)Needed. This is the $(l)storm$() one.",
       "trigger": "quicreate:skyblock/storm_eye"
     },
     {
@@ -46,7 +46,7 @@
       "anchor": "abyss_eye",
       "title": "Eye of Abyss",
       "item": "cataclysm:abyss_eye",
-      "text": "4 obsidian, 4 ender pearls, eye of ender.$(br2)Goes down. Way down.$(br2)Not needed, just scary.",
+      "text": "Goes down. Way down.$(br2)Not needed, just scary.",
       "trigger": "quicreate:skyblock/abyss_eye"
     }
   ]

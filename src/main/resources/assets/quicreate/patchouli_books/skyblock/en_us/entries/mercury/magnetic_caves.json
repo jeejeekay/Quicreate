@@ -46,7 +46,7 @@
       "anchor": "compressor",
       "title": "Compressor",
       "item": "ad_astra:compressor",
-      "text": "4 calorite plates, 2 ancient circuits, a heavyweight, a train casing and a core.$(br2)Presses plates on power, a block of 9 at a time. For when one press isn't keeping up.",
+      "text": "Presses plates on power, a whole block at a time. For when one press isn't keeping up.",
       "trigger": "quicreate:skyblock/compressor"
     },
     {

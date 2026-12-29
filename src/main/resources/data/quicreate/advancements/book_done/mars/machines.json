@@ -15,6 +15,7 @@
                   "quicreate:skyblock/mechanical_spawner": true,
                   "quicreate:skyblock/brass_chunk_loader": true,
                   "quicreate:skyblock/cryo_freezer": true,
+                  "quicreate:skyblock/oxygen_sensor": true,
                   "quicreate:skyblock/ad_energizer": true
                 }
               }

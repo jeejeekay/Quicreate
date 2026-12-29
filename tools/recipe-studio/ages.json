@@ -110,14 +110,6 @@
       ]
     },
     {
-      "id": "emerald_circuit",
-      "name": "Emerald Circuit",
-      "color": "#a77de0",
-      "items": [
-        "quicreate:emerald_circuit"
-      ]
-    },
-    {
       "id": "amethyst_circuit",
       "name": "Amethyst Circuit",
       "color": "#d6b35a",

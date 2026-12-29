@@ -19,7 +19,7 @@
     "task0": {
       "trigger": "quicreate:has_items",
       "conditions": {
-        "count": 6,
+        "count": 1,
         "item": "alexscaves:azure_neodymium_ingot"
       }
     }

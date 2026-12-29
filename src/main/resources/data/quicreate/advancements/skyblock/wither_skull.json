@@ -19,7 +19,7 @@
     "task0": {
       "trigger": "quicreate:has_items",
       "conditions": {
-        "count": 3,
+        "count": 1,
         "item": "minecraft:wither_skeleton_skull"
       }
     }

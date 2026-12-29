@@ -22,7 +22,7 @@
       "anchor": "desh_engine",
       "title": "Desh Engine",
       "item": "ad_astra:desh_engine",
-      "text": "4 desh plates, an amethyst circuit, 2 fluid pipes, an engine frame and a fan.",
+      "text": "This is what the amethyst circuit was for.",
       "trigger": "quicreate:skyblock/desh_engine"
     },
     {
@@ -30,7 +30,7 @@
       "anchor": "tier_2_rocket",
       "title": "Tier 2 Rocket",
       "item": "ad_astra:tier_2_rocket",
-      "text": "Nose cone, 4 desh plates, 4 desh tanks, 4 fins and the engine.$(br2)Fits the same launch pad.",
+      "text": "Same bench, same launch pad, desh parts.",
       "trigger": "quicreate:skyblock/tier_2_rocket"
     },
     {

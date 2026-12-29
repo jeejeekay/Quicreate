@@ -2,10 +2,10 @@
   "parent": "quicreate:skyblock/root",
   "display": {
     "icon": {
-      "item": "minecraft:blaze_powder"
+      "item": "balancedflight:flight_anchor"
     },
     "title": {
-      "text": "Blaze Powder"
+      "text": "Flight Anchor"
     },
     "description": {
       "text": ""
@@ -19,8 +19,8 @@
     "task0": {
       "trigger": "quicreate:has_items",
       "conditions": {
-        "count": 4,
-        "item": "minecraft:blaze_powder"
+        "count": 1,
+        "item": "balancedflight:flight_anchor"
       }
     }
   },

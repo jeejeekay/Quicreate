@@ -9,11 +9,6 @@
       "type": "patchouli:text",
       "title": "What's Left",
       "text": "The last rocket needs calorite from here, and one really hot ingot from $(l)Mercury$().$(br2)So if you haven't been to Mercury yet, that's where you are going next. Same rocket.$(br2)$(l:mercury/to_glacio)The rocket is over here.$(/l)"
-    },
-    {
-      "type": "patchouli:text",
-      "title": "Before you leave",
-      "text": "$(li)A stack of venus cobble$(li)A chunk loader on a drill$(li)Uranium, a lot$(li)Sulfur, a lot$(li)At least one steam engine setup$(br2)You will be back though, this place just keeps paying."
     }
   ]
 }

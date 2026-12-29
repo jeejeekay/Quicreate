@@ -54,7 +54,7 @@
       "anchor": "void_eye",
       "title": "Eye of Void",
       "item": "cataclysm:void_eye",
-      "text": "4 diamonds, 4 amethyst and an eye of ender.$(br2)Special eyes find special places. This one points at whatever is behind that web.",
+      "text": "Special eyes find special places.$(br2)This one points at whatever is behind that web.",
       "trigger": "quicreate:skyblock/void_eye"
     }
   ]

@@ -9,20 +9,20 @@
     {
       "type": "patchouli:text",
       "title": "Bigger Power",
-      "text": "Diamonds and amethyst circuits unlock the good versions of everything electric.$(br2)You have one job here, make numbers go up."
+      "text": "Diamonds and amethyst circuits unlock the last energizer and the last motor.$(br2)You have one job here, make numbers go up."
     },
     {
       "type": "patchouli:text",
       "title": "Milestones",
       "auto": "overview",
-      "text": "$(li)$(l:moon/power#fluxuated_magnetite)Fluxuated Magnetite$(/l)$(li)$(l:moon/power#reinforced_energizer)Reinforced Energizer$(/l)$(li)$(l:moon/power#advanced_extension)Advanced Motor Extension$(/l)$(li)$(l:moon/power#reinforced_motor)Reinforced Motor$(/l)"
+      "text": "$(li)$(l:moon/power#fluxuated_magnetite)Fluxuated Magnetite$(/l)$(li)$(l:moon/power#reinforced_energizer)Reinforced Energizer$(/l)$(li)$(l:moon/power#reinforced_motor)Reinforced Motor$(/l)"
     },
     {
       "type": "quicreate:milestone",
       "anchor": "fluxuated_magnetite",
       "title": "Fluxuated Magnetite",
       "item": "create_new_age:fluxuated_magnetite",
-      "text": "8 per block, twice a layered magnet.$(br2)Diamond wire, steel plates and a layered magnet. 12 of them around a coil at full speed is over 700 FE a tick.",
+      "text": "Diamond magnets, twice as strong as layered ones.$(br2)12 of them around a coil at full speed is over 700 FE a tick.",
       "trigger": "quicreate:skyblock/fluxuated_magnetite"
     },
     {
@@ -37,14 +37,6 @@
       "item": "create_new_age:reinforced_energiser",
       "text": "The last one. 4 times the advanced one, 16 times the first one.$(br2)Wants a lot of spin. Later recipes go up to 100,000 FE, so yeah, make this.",
       "trigger": "quicreate:skyblock/reinforced_energizer"
-    },
-    {
-      "type": "quicreate:milestone",
-      "anchor": "advanced_extension",
-      "title": "Advanced Motor Extension",
-      "item": "create_new_age:advanced_motor_extension",
-      "text": "Goes on the back of a motor, x8 the stress.$(br2)Eats x8 the power. Fair.",
-      "trigger": "quicreate:skyblock/advanced_extension"
     },
     {
       "type": "quicreate:milestone",

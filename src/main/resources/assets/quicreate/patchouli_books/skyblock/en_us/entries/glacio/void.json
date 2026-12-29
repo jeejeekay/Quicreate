@@ -39,7 +39,7 @@
       "role": "sub",
       "title": "Void Casing",
       "item": "createutilities:void_casing",
-      "text": "Void steel on a block of obsidian. Right click, done.",
+      "text": "Void steel on a block of obsidian. Goes in every void machine.",
       "trigger": "quicreate:skyblock/void_casing"
     },
     {
@@ -48,7 +48,7 @@
       "role": "sub",
       "title": "Graviton Tube",
       "item": "createutilities:graviton_tube",
-      "text": "Polished amethyst and a void steel sheet.$(br2)One in every void machine, two in the motor.",
+      "text": "This is why you kept some amethyst.",
       "trigger": "quicreate:skyblock/graviton_tube"
     },
     {
@@ -56,7 +56,7 @@
       "anchor": "void_chest",
       "title": "Void Chest",
       "item": "createutilities:void_chest",
-      "text": "Casing, chest, tube.$(br2)Same 2 items on the front = same chest. Any planet, any distance.$(br2)Funnel in on Venus, funnel out here. That's your mail.",
+      "text": "Same 2 items on the front = same chest. Any planet, any distance.$(br2)Funnel in on Venus, funnel out here. That's your mail.",
       "trigger": "quicreate:skyblock/void_chest"
     },
     {
@@ -80,7 +80,7 @@
       "anchor": "void_motor",
       "title": "Void Motor",
       "item": "createutilities:void_motor",
-      "text": "AND rotation.$(br2)Steam on Venus is free, right? One motor there, one here. It keeps turning when you leave.$(br2)Mechanical crafters for this one.",
+      "text": "AND rotation.$(br2)Steam on Venus is free, right? One motor there, one here. It keeps turning when you leave.",
       "trigger": "quicreate:skyblock/void_motor"
     },
     {

@@ -15,7 +15,7 @@
       "type": "patchouli:text",
       "title": "Milestones",
       "auto": "overview",
-      "text": "$(li)$(l:the_sky/circuits#rubber)Rubber$(/l)$(li)$(l:the_sky/circuits#oil)Oil$(/l)$(li)$(l:the_sky/circuits#blaze_powder)Blaze Powder$(/l)$(li)$(l:the_sky/circuits#plastic)Plastic$(/l)$(li)$(l:the_sky/circuits#luminous_quartz)Luminous Quartz$(/l)$(li2)$(l:the_sky/circuits#wafer_base)Luminous Wafer Base$(/l)$(li)$(l:the_sky/circuits#overcharged_golden_sheet)Overcharged Golden Sheet$(/l)$(li)$(l:the_sky/circuits#blank_circuit)Blank Circuit$(/l)$(li)$(l:the_sky/circuits#copper_circuit)Copper Circuit$(/l)$(li)$(l:the_sky/circuits#advanced_energizer)Advanced Energizer$(/l)$(li)$(l:the_sky/circuits#advanced_solar)Advanced Solar Plate$(/l)$(li)$(l:the_sky/circuits#advanced_motor)Advanced Motor$(/l)"
+      "text": "$(li)$(l:the_sky/circuits#rubber)Rubber$(/l)$(li)$(l:the_sky/circuits#oil)Oil$(/l)$(li)$(l:the_sky/circuits#plastic)Plastic$(/l)$(li)$(l:the_sky/circuits#wafer_base)Luminous Wafer Base$(/l)$(li)$(l:the_sky/circuits#overcharged_golden_sheet)Overcharged Golden Sheet$(/l)$(li)$(l:the_sky/circuits#blank_circuit)Blank Circuit$(/l)$(li)$(l:the_sky/circuits#copper_circuit)Copper Circuit$(/l)$(li)$(l:the_sky/circuits#advanced_energizer)Advanced Energizer$(/l)$(li)$(l:the_sky/circuits#advanced_solar)Advanced Solar Plate$(/l)$(li)$(l:the_sky/circuits#advanced_motor)Advanced Motor$(/l)$(li)$(l:the_sky/circuits#advanced_extension)Advanced Motor Extension$(/l)$(li)$(l:the_sky/circuits#storage_terminal)Storage Terminal$(/l)"
     },
     {
       "type": "patchouli:text",
@@ -27,7 +27,7 @@
       "anchor": "rubber",
       "title": "Rubber",
       "item": "cards:rubber_ball",
-      "text": "Sift it out of a waterlogged sifter, better meshes give a lot more.$(br2)Or blast the $(item)Mud Blobs$() your skippers cough up, if you went with fish.",
+      "text": "Sift gravel in a waterlogged sifter, the zinc mesh is the best one for it.$(br2)Or blast the $(item)Mud Blobs$() your skippers cough up, if you went with fish.",
       "trigger": "quicreate:skyblock/rubber"
     },
     {
@@ -40,35 +40,18 @@
     },
     {
       "type": "quicreate:milestone",
-      "anchor": "blaze_powder",
-      "title": "Blaze Powder",
-      "item": "minecraft:blaze_powder",
-      "text": "No nether, no blazes.$(br2)So we put gunpowder under an energizer and it just works. 2,000 FE. Gunpowder comes from dust.",
-      "trigger": "quicreate:skyblock/blaze_powder"
-    },
-    {
-      "type": "quicreate:milestone",
       "anchor": "plastic",
       "title": "Plastic",
       "item": "cards:plastic",
-      "text": "100 mB of oil and a blaze powder, mixed over heat.$(br2)Or squish card bits and blaze powder if you have been opening card packs.",
+      "text": "100 mB of oil and a blaze powder, mixed over heat. Blaze powder is energized gunpowder.$(br2)Or squish card bits and blaze powder if you have been opening card packs.",
       "trigger": "quicreate:skyblock/plastic"
     },
     {
       "type": "quicreate:milestone",
-      "anchor": "luminous_quartz",
-      "title": "Luminous Quartz",
-      "item": "quicreate:luminous_quartz",
-      "text": "1 quartz and 3 glowstone, just mixed, no heat needed.$(br2)Glowstone comes from dust with a brass mesh.",
-      "trigger": "quicreate:skyblock/luminous_quartz"
-    },
-    {
-      "type": "quicreate:milestone",
       "anchor": "wafer_base",
-      "role": "sub",
       "title": "Luminous Wafer Base",
       "item": "quicreate:polished_luminous_quartz",
-      "text": "Send it through a saw, then a deployer holding sand paper.$(br2)Sand paper wears out! Keep a chest of it feeding that deployer.",
+      "text": "Mix quartz with 3 glowstone for $(item)Luminous Quartz$(), then saw it and deploy sand paper on it.$(br2)Sand paper wears out! Keep a chest of it feeding that deployer.",
       "trigger": "quicreate:skyblock/wafer_base"
     },
     {
@@ -110,7 +93,7 @@
       "anchor": "advanced_energizer",
       "title": "Advanced Energizer",
       "item": "create_new_age:advanced_energiser",
-      "text": "Copper circuit, 4 overcharged golden sheets and your old energizer.$(br2)4 times as fast! Put it where the diamonds go.",
+      "text": "4 times as fast as the first one! Put it where the diamonds go.",
       "trigger": "quicreate:skyblock/advanced_energizer"
     },
     {
@@ -126,8 +109,24 @@
       "anchor": "advanced_motor",
       "title": "Advanced Motor",
       "item": "create_new_age:advanced_motor",
-      "text": "Wants a precision mechanism and a layered magnet, and mechanical crafters.$(br2)4 basic motors in one.",
+      "text": "4 basic motors in one.$(br2)No circuit in it, just a precision mechanism and a good magnet. Needs mechanical crafters.",
       "trigger": "quicreate:skyblock/advanced_motor"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "advanced_extension",
+      "title": "Advanced Motor Extension",
+      "item": "create_new_age:advanced_motor_extension",
+      "text": "Goes on the back of a motor for x8 the stress.$(br2)Eats x8 the power. Fair.",
+      "trigger": "quicreate:skyblock/advanced_extension"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "storage_terminal",
+      "title": "Storage Terminal",
+      "item": "toms_storage:ts.storage_terminal",
+      "text": "All of your chests in one screen! Put it on an inventory connector.$(br2)There's a wireless one at this tier too, and a crafting one once you have the next circuit.",
+      "trigger": "quicreate:skyblock/storage_terminal"
     },
     {
       "type": "patchouli:text",

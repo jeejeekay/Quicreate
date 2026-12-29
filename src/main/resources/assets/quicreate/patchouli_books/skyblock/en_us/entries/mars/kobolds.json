@@ -52,7 +52,7 @@
       "anchor": "desert_eye",
       "title": "Eye of Desert",
       "item": "cataclysm:desert_eye",
-      "text": "Gold, chiseled sandstone, emerald, cactus, a dead bush and bits of zombie around an eye of ender.$(br2)It points at something $(l)big$().",
+      "text": "Points at something $(l)big$().",
       "trigger": "quicreate:skyblock/desert_eye"
     }
   ]

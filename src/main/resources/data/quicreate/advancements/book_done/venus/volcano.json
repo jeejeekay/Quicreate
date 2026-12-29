@@ -11,8 +11,7 @@
               "type_specific": {
                 "type": "player",
                 "advancements": {
-                  "quicreate:skyblock/mech_eye": true,
-                  "quicreate:skyblock/infernal_spire": true
+                  "quicreate:skyblock/mech_eye": true
                 }
               }
             }

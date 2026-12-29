@@ -1,12 +1,8 @@
 {
-  "item.quicreate.emerald_wafer": "Emerald Wafer",
-  "item.quicreate.emerald_circuit": "Emerald Circuit",
   "item.quicreate.etrium_wafer": "Etrium Wafer",
   "item.quicreate.etrium_circuit": "Etrium Circuit",
   "item.quicreate.ancient_metal_wafer": "Ancient Metal Wafer",
   "item.quicreate.ancient_metal_circuit": "Ancient Metal Circuit",
-  "item.quicreate.incomplete_emerald_wafer": "Incomplete Emerald Wafer",
-  "item.quicreate.incomplete_emerald_circuit": "Incomplete Emerald Circuit",
   "item.quicreate.incomplete_blank_circuit": "Incomplete Blank Circuit",
   "item.quicreate.incomplete_etrium_wafer": "Incomplete Etrium Wafer",
   "item.quicreate.incomplete_etrium_circuit": "Incomplete Etrium Circuit",

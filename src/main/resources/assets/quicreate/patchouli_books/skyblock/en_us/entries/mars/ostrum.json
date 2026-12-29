@@ -22,7 +22,7 @@
       "anchor": "ostrum_plate",
       "title": "Ostrum Plate",
       "item": "ad_astra:ostrum_plate",
-      "text": "Pressed ostrum. Around 50 of these gets you a suit and a rocket out of here.",
+      "text": "Pressed ostrum. Around 50 gets you a suit and a rocket out of here.",
       "trigger": "quicreate:skyblock/ostrum_plate"
     },
     {
@@ -31,7 +31,7 @@
       "role": "sub",
       "title": "Ostrum Tank",
       "item": "ad_astra:ostrum_tank",
-      "text": "4 ostrum plates, 4 gas tanks and a desh tank.$(br2)4 for the rocket, 2 for the suit.",
+      "text": "4 for the rocket, 2 for the suit.",
       "trigger": "quicreate:skyblock/ostrum_tank"
     },
     {
@@ -47,7 +47,7 @@
       "anchor": "netherite_ingot",
       "title": "Netherite",
       "item": "minecraft:netherite_ingot",
-      "text": "4 scrap, 4 gold. You remember.$(br2)A full suit is 4, then magnets, swords and weird metals.$(br2)The template is 8 netherrack around a diamond.",
+      "text": "A full suit is 4, then magnets, swords and weird metals.$(br2)The template is just netherrack and a diamond here.",
       "trigger": "quicreate:skyblock/netherite_ingot"
     },
     {

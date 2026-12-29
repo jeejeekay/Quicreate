@@ -15,14 +15,14 @@
       "type": "patchouli:text",
       "title": "Milestones",
       "auto": "overview",
-      "text": "$(li)$(l:mercury/to_glacio#calorite_engine)Calorite Engine$(/l)$(li)$(l:mercury/to_glacio#tier_4_rocket)Tier 4 Rocket$(/l)$(li)$(l:mercury/to_glacio#jet_suit)Jet Suit$(/l)"
+      "text": "$(li)$(l:mercury/to_glacio#calorite_engine)Calorite Engine$(/l)$(li)$(l:mercury/to_glacio#tier_4_rocket)Tier 4 Rocket$(/l)$(li)$(l:mercury/to_glacio#jet_suit)Jet Suit$(/l)$(li)$(l:mercury/to_glacio#flight_anchor)Flight Anchor$(/l)"
     },
     {
       "type": "quicreate:milestone",
       "anchor": "calorite_engine",
       "title": "Calorite Engine",
       "item": "ad_astra:calorite_engine",
-      "text": "Ignitium, 4 calorite plates, 2 calorite ingots, a fan and a whole ostrum engine.$(br2)1 ignitium! So double the rest, you need one more way later.",
+      "text": "This takes a whole ostrum engine and 1 ignitium.$(br2)Double your ignitium first, you need one more way later.",
       "trigger": "quicreate:skyblock/calorite_engine"
     },
     {
@@ -30,7 +30,7 @@
       "anchor": "tier_4_rocket",
       "title": "Tier 4 Rocket",
       "item": "ad_astra:tier_4_rocket",
-      "text": "Nose cone, 4 calorite plates, 4 calorite tanks, 4 fins, engine.$(br2)Last time you make one of these. Kind of sad actually.",
+      "text": "Last time you make one of these. Kind of sad actually.",
       "trigger": "quicreate:skyblock/tier_4_rocket"
     },
     {
@@ -38,8 +38,16 @@
       "anchor": "jet_suit",
       "title": "Jet Suit",
       "item": "ad_astra:jet_suit",
-      "text": "Your netherite space suit, 2 calorite tanks, 2 plates, 2 capacitors and a steel engine.$(br2)You $(l)fly$(). It runs on power, so charge it up in the $(l:mars/machines#ad_energizer)space energizer$(/l) first.",
+      "text": "You $(l)fly$(). Built on top of your netherite space suit.$(br2)It runs on power, so charge it up in the $(l:mars/machines#ad_energizer)space energizer$(/l) first.",
       "trigger": "quicreate:skyblock/jet_suit"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "flight_anchor",
+      "title": "Flight Anchor",
+      "item": "balancedflight:flight_anchor",
+      "text": "Real creative flight, but only near the anchor.$(br2)It has a beacon in it, so go see the wither. Great for building a base with.",
+      "trigger": "quicreate:skyblock/flight_anchor"
     },
     {
       "type": "patchouli:text",

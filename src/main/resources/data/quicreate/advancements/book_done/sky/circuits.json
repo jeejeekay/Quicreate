@@ -12,8 +12,7 @@
                 "type": "player",
                 "advancements": {
                   "quicreate:skyblock/blank_circuit": true,
-                  "quicreate:skyblock/copper_circuit": true,
-                  "quicreate:skyblock/emerald_circuit": true
+                  "quicreate:skyblock/copper_circuit": true
                 }
               }
             }

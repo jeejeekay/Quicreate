@@ -22,7 +22,7 @@
       "anchor": "ostrum_engine",
       "title": "Ostrum Engine",
       "item": "ad_astra:ostrum_engine",
-      "text": "4 ostrum plates, an $(l)ancient metal circuit$(), 2 fluid pipes, frame and fan.",
+      "text": "This one takes an $(l)ancient metal circuit$().",
       "trigger": "quicreate:skyblock/ostrum_engine"
     },
     {
@@ -30,7 +30,7 @@
       "anchor": "tier_3_rocket",
       "title": "Tier 3 Rocket",
       "item": "ad_astra:tier_3_rocket",
-      "text": "Nose cone, 4 ostrum plates, 4 ostrum tanks, 4 fins, engine.$(br2)You can recite this by now.",
+      "text": "You know how this goes by now.",
       "trigger": "quicreate:skyblock/tier_3_rocket"
     },
     {

@@ -88,7 +88,7 @@
       "anchor": "steel_engine",
       "title": "Steel Engine",
       "item": "ad_astra:steel_engine",
-      "text": "6 steel plates, a circuit, an engine frame and a rocket fan.$(br2)...or a claw. If you know you know, and if you don't it was like 5 pages ago.",
+      "text": "The expensive part of the rocket.$(br2)...or use a claw. If you know you know, and if you don't it was like 5 pages ago.",
       "trigger": "quicreate:skyblock/steel_engine"
     },
     {
