@@ -27,8 +27,8 @@ import org.joml.Matrix4f;
  *   <li>the press: a block on a rod under the head that comes down onto the item at the end of every step
  *   ({@link #pressDrop});</li>
  *   <li>while working, its lamps at full brightness: {@code block/circuit_fabricator/lights} is an animated texture
- *   laid over the front faces with the same layout as {@code block/circuit_fabricator/front}, so a lamp pixel sits on
- *   the lamp it lights.</li>
+ *   laid over the front faces by their place in the block, so a lamp pixel sits on the lamp it lights ({@code LAMPS} in
+ *   tools/fabricator_art.py).</li>
  * </ul>
  * All coordinates are for a north-facing machine, in sixteenths, then turned to the block's facing.
  */
@@ -72,8 +72,8 @@ public class CircuitFabricatorRenderer implements BlockEntityRenderer<CircuitFab
         float bottom = UP - (UP - touch) * drop;
         TextureAtlasSprite press = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(PRESS);
         VertexConsumer solid = buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));
-        box(ms, solid, press, PX0, bottom, PZ0, PX1, bottom + PH, PZ1, light);
-        if (bottom + PH < HEAD - 0.01F) box(ms, solid, press, 7.5F, bottom + PH, 7F, 8.5F, HEAD, 8F, light);
+        box(ms, solid, press, PX0, bottom, PZ0, PX1, bottom + PH, PZ1, light, 0, 2, 5);
+        if (bottom + PH < HEAD - 0.01F) box(ms, solid, press, 7.5F, bottom + PH, 7F, 8.5F, HEAD, 8F, light, 10, 0, 0);
 
         // Lamps, lit while it works (the texture itself blinks).
         if (running) {
@@ -126,21 +126,24 @@ public class CircuitFabricatorRenderer implements BlockEntityRenderer<CircuitFab
                 16 - x1, 16 - y0, 16 - x0, 16 - y1);
     }
 
-    /** A textured box (sixteenths), all six faces. */
+    /**
+     * A textured box (sixteenths), all six faces. On the texture its four sides are at {@code u}, 0; its top is at {@code u},
+     * {@code below} and its bottom as far down, {@code right} more to the right.
+     */
     private static void box(PoseStack ms, VertexConsumer vc, TextureAtlasSprite s,
-                            float x0, float y0, float z0, float x1, float y1, float z1, int light) {
+                            float x0, float y0, float z0, float x1, float y1, float z1, int light, float u, float below, float right) {
         Matrix4f m = ms.last().pose();
         Matrix3f n = ms.last().normal();
         float w = x1 - x0, h = y1 - y0, d = z1 - z0;
         // north / south
-        quad(vc, m, n, s, light, 0, 0, -1, new float[]{x1, y0, z0}, new float[]{x0, y0, z0}, new float[]{x0, y1, z0}, new float[]{x1, y1, z0}, 0, h, w, 0);
-        quad(vc, m, n, s, light, 0, 0, 1, new float[]{x0, y0, z1}, new float[]{x1, y0, z1}, new float[]{x1, y1, z1}, new float[]{x0, y1, z1}, 0, h, w, 0);
+        quad(vc, m, n, s, light, 0, 0, -1, new float[]{x1, y0, z0}, new float[]{x0, y0, z0}, new float[]{x0, y1, z0}, new float[]{x1, y1, z0}, u, h, u + w, 0);
+        quad(vc, m, n, s, light, 0, 0, 1, new float[]{x0, y0, z1}, new float[]{x1, y0, z1}, new float[]{x1, y1, z1}, new float[]{x0, y1, z1}, u, h, u + w, 0);
         // west / east
-        quad(vc, m, n, s, light, -1, 0, 0, new float[]{x0, y0, z0}, new float[]{x0, y0, z1}, new float[]{x0, y1, z1}, new float[]{x0, y1, z0}, 0, h, d, 0);
-        quad(vc, m, n, s, light, 1, 0, 0, new float[]{x1, y0, z1}, new float[]{x1, y0, z0}, new float[]{x1, y1, z0}, new float[]{x1, y1, z1}, 0, h, d, 0);
+        quad(vc, m, n, s, light, -1, 0, 0, new float[]{x0, y0, z0}, new float[]{x0, y0, z1}, new float[]{x0, y1, z1}, new float[]{x0, y1, z0}, u, h, u + d, 0);
+        quad(vc, m, n, s, light, 1, 0, 0, new float[]{x1, y0, z1}, new float[]{x1, y0, z0}, new float[]{x1, y1, z0}, new float[]{x1, y1, z1}, u, h, u + d, 0);
         // down / up
-        quad(vc, m, n, s, light, 0, -1, 0, new float[]{x0, y0, z0}, new float[]{x1, y0, z0}, new float[]{x1, y0, z1}, new float[]{x0, y0, z1}, 0, 0, w, d);
-        quad(vc, m, n, s, light, 0, 1, 0, new float[]{x0, y1, z1}, new float[]{x1, y1, z1}, new float[]{x1, y1, z0}, new float[]{x0, y1, z0}, 0, 0, w, d);
+        quad(vc, m, n, s, light, 0, -1, 0, new float[]{x0, y0, z0}, new float[]{x1, y0, z0}, new float[]{x1, y0, z1}, new float[]{x0, y0, z1}, u + right, below, u + right + w, below + d);
+        quad(vc, m, n, s, light, 0, 1, 0, new float[]{x0, y1, z1}, new float[]{x1, y1, z1}, new float[]{x1, y1, z0}, new float[]{x0, y1, z0}, u, below, u + w, below + d);
     }
 
     /**

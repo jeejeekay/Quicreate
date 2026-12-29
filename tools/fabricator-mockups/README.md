@@ -17,3 +17,5 @@ The calm sets have no shaft holes because the Circuit Fabricator runs on FE.
 [Block views](preview_block.png) show the press raised at idle and mid-stroke with lights frame 0. The shelf is empty to show the fixture. [Texture sheet](preview_sheet.png) shows each face and all four lamp frames at 12×. The checkerboard marks transparency.
 
 To regenerate, run `python tools/fabricator-mockups/gen_variants.py` from the repository root with Pillow installed. Edit the palette, pixel rows or lamp cycles in the script to tweak the designs. It reads the model and animation timing from the project and writes only here.
+
+**In the mod now (2026-12-29):** none of these as they are. `tools/fabricator_art.py` draws the machine (v8's colours, copper corner posts between brass bands) with a place on the sheet for every face, so the variant folders here no longer fit the model.
