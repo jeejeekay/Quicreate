@@ -37,8 +37,8 @@ public class CircuitFabricatorRenderer implements BlockEntityRenderer<CircuitFab
     private static final ResourceLocation PRESS = new ResourceLocation(Quicreate.MODID, "block/circuit_fabricator/press");
     private static final ResourceLocation LIGHTS = new ResourceLocation(Quicreate.MODID, "block/circuit_fabricator/lights");
 
-    /** Shelf top, the press block's footprint and height, its raised bottom and the head's underside. */
-    private static final float SHELF = 5F, PX0 = 5.5F, PX1 = 10.5F, PZ0 = 5F, PZ1 = 10F, PH = 2F, UP = 8.5F, HEAD = 11F;
+    /** Shelf top, the press block's footprint and height, its raised bottom (right up against the head) and the head's underside. */
+    private static final float SHELF = 5F, PX0 = 5.5F, PX1 = 10.5F, PZ0 = 5F, PZ1 = 10F, PH = 2F, HEAD = 11F, UP = HEAD - PH;
     /** Where the item lies on the shelf. */
     private static final float ITEM_X = 8F, ITEM_Z = 7.5F;
 
@@ -73,7 +73,7 @@ public class CircuitFabricatorRenderer implements BlockEntityRenderer<CircuitFab
         TextureAtlasSprite press = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(PRESS);
         VertexConsumer solid = buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));
         box(ms, solid, press, PX0, bottom, PZ0, PX1, bottom + PH, PZ1, light);
-        box(ms, solid, press, 7.5F, bottom + PH, 7F, 8.5F, HEAD, 8F, light);
+        if (bottom + PH < HEAD - 0.01F) box(ms, solid, press, 7.5F, bottom + PH, 7F, 8.5F, HEAD, 8F, light);
 
         // Lamps, lit while it works (the texture itself blinks).
         if (running) {
