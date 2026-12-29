@@ -16,31 +16,27 @@
   "type": "create:mechanical_crafting",
   "acceptMirrored": false,
   "pattern": [
-    " SXZ ",
-    "SXPXZ",
-    "XPCPX",
-    "SXPXZ",
-    " SXZ "
+    " ABC ",
+    "ABABC",
+    "BADCB",
+    "ABCBC",
+    " ABC "
   ],
   "key": {
-    "S": {
+    "A": {
       "item": "alexscaves:scarlet_neodymium_ingot"
     },
-    "Z": {
-      "item": "alexscaves:azure_neodymium_ingot"
-    },
-    "X": {
+    "B": {
       "item": "create_new_age:overcharged_diamond_wire"
     },
-    "P": {
-      "item": "create_new_age:overcharged_iron"
-    },
     "C": {
-      "item": "quicreate:polarized_core"
+      "item": "alexscaves:azure_neodymium_ingot"
+    },
+    "D": {
+      "item": "quicreate:pole_ring"
     }
   },
   "result": {
-    "item": "quicreate:neodymium_generator_coil",
-    "count": 1
+    "item": "quicreate:neodymium_generator_coil"
   }
 }
