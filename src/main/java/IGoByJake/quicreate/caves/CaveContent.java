@@ -47,8 +47,6 @@ public final class CaveContent {
     /** The Ancient Remnant's necklace, enchanted: a worn trinket for seeing and bottling Cursed Sandstorms. */
     public static final RegistryObject<Item> ENCHANTED_NECKLACE = ITEMS.register("enchanted_necklace_of_the_desert",
             () -> new EnchantedNecklaceItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC).fireResistant()));
-    /** Heart of Iron set between scarlet and azure neodymium: the coil's core. */
-    public static final RegistryObject<Item> POLARIZED_CORE = ITEMS.register("polarized_core", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
 
     public static final RegistryObject<Item> ACID_FLAKES = ITEMS.register("acid_flakes", () -> new Item(new Item.Properties()));
 
