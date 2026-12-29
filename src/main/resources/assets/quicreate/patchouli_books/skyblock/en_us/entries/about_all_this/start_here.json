@@ -1,5 +1,5 @@
 {
-  "name": "Skyblock Changes (Boring)",
+  "name": "Skyblock changes + Bosses",
   "icon": "minecraft:grass_block",
   "category": "quicreate:about_all_this",
   "sortnum": 0,
@@ -8,18 +8,18 @@
       "type": "patchouli:entity",
       "entity": "minecraft:salmon",
       "name": "Food Here",
-      "text": "So I like got rid of the skyblock part, why'd I do that.",
+      "text": "So I like got rid of the skyblock part, Why'd I do that. got tired of falling, Yep, skill issue.",
       "title": "Start here"
     },
     {
       "type": "patchouli:text",
       "title": "",
-      "text": "I wanted something different, there you go.$(br2)So we went and made a fish ore generation mod for the ocean, $(br2)and we filled the late game with cool stuff to see, $(br2)And we didn't want it to be grindy. We wanted to be able to replay it quickly, quicker every time. like a speedrun."
+      "text": "I wanted something different, and the water aspect kind of became a whole thing.$(br2)So theres a new fish ore generation mod, and a fishing minigame.$(br2)Then I got tired of a portion of the tech grind, so I added bosses that drop stuff to shortcut to the rocket.$(br2)Then I added stuff to the Plantets!"
     },
     {
       "type": "patchouli:text",
       "title": "",
-      "text": "Hopefully you have fun playing it once, $(br2)and if you like it enough to go again it's fun to feel yourself getting better!"
+      "text": " $(br2)And we didn't want it to be grindy. We wanted to be able to replay it quickly, quicker every time. like a speedrun.$(br2)Hopefully you have fun playing it once, $(br2)and if you like it enough to go again it's fun to feel yourself getting better!"
     },
     {
       "type": "patchouli:entity",

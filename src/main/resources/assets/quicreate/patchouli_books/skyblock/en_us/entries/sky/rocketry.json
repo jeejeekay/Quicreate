@@ -3,7 +3,6 @@
   "icon": "ad_astra:tier_1_rocket",
   "category": "quicreate:sky",
   "sortnum": 10,
-  "advancement": "quicreate:skyblock/steel",
   "turnin": "quicreate:book_done/sky/rocketry",
   "pages": [
     {

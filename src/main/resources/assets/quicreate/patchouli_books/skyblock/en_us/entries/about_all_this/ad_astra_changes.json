@@ -29,13 +29,13 @@
           "0": "ad_astra:moon_globe"
         }
       },
-      "text": "Wait no, not our plan.",
+      "text": "Wait no, not the plan.",
       "name": "WE STEAL THE MOON"
     },
     {
       "type": "patchouli:text",
       "title": "",
-      "text": "The moon is not the best place to begin the pitch since it's the learning planet, but it works.$(br2)So the moon is where you'll find the new End Temple, replacing a stronghold. $(br2)End temples have their portals front and center, but are guarded by Ender Golems and infested with Maptera."
+      "text": "The moon is the learning planet, but it gets sillier from here.$(br2)So the moon is where you'll find the new End Temple, replacing a stronghold. $(br2)End temples have their portals front and center, but are guarded by Ender Golems and infested with Maptera."
     },
     {
       "type": "patchouli:entity",
@@ -88,18 +88,19 @@
     {
       "type": "patchouli:text",
       "title": "",
-      "text": "The moon (and every other planet) has been given some terrain overhauls as well, new biomes because they needed some variety, and a dedicated (Alex's) cave biome with relevant tech loot. $(br2)The moon has the Deep Dark! The loot in the ancient cities is more relevant now, echo shards do tech stuff."
+      "text": "The moon (and every other planet) has been given some terrain overhauls, new biomes, and a cave biome with relevant tech loot. $(br2)The moon has the Deep Dark! The loot in the ancient cities is more relevant now, echo shards do tech stuff."
     },
     {
       "type": "patchouli:entity",
-      "entity": "minecraft:warden",
-      "name": "The Warden",
-      "text": "The Warden is on the moon too! $(br)Since the cities are here and all..."
+      "name": "The Warden?",
+      "text": "The Warden is on the moon too! $(br)That fella doesn't look like the warden though.",
+      "entity": "quicreate:sculk_rat",
+      "scale": 0.25
     },
     {
       "type": "patchouli:text",
       "title": "",
-      "text": "So mobs drop crafting ingredients, the cave loot is for upgraded tech stuff, this is kind of going to be the flow. $(br2)I fluff up the planets put some stuff there and dress it up.$(br2)We start going nuts with Mars."
+      "text": "I wonder who it is?$(br2)Anyway, mobs drop crafting ingredients, the cave loot is for upgraded tech stuff, this is kind of going to be the flow. $(br2)I fluff up the planets put some stuff there and dress it up.$(br2)We start going nuts with Mars."
     }
   ]
 }

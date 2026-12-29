@@ -2,7 +2,7 @@
   "name": "The Fish Thing",
   "icon": "orefishfarm:puffloater",
   "category": "quicreate:about_all_this",
-  "sortnum": 3,
+  "sortnum": 5,
   "pages": [
     {
       "type": "patchouli:text",
@@ -53,6 +53,26 @@
       "type": "patchouli:text",
       "title": "",
       "text": "Try this fish thing out, I have to force myself to build sifting setups because I want to use fish every playtest.$(br2)They work best in tandem with create stuff though. You can't escape create, $(br2)entirely..."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The fish breakdown",
+      "text": "Caught fish get skills randomly falling within a bell curve, 3 being the most common, and every number away becoming 1/3 less common.$(br2)50% for a 3, 17% for 2, 6% for 5, I'm rounding. Then potential is the same but with 7 being the most common."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Potential?",
+      "text": "Fish very slowly grow over time, until they reach their stat potential, the white outline. But mainly a baby fish cannot be born with higher stats than it's potential.$(br2)2 parent fish breed, rolls stats, then potential, then chop the stats off. wait roll stats?"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Rolling for stats",
+      "text": "So the way a fish has its genes passed on is by adding the parents stats in that area together, plus one. (T)$(br2)then rolling that many times for a $(br2)(25 + T*2.5)% chance, or 50%, whichever is lower."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Last page",
+      "text": "It does the same for potential, but minus 1 instead of plus one.$(br2)Finally the special genes some fish have all get passed down 50% of the time, and are used in a lot of fish hybrid recipes.$(br2)And they do stuff, hot blooded fish in tanks works as a heat source for boilers,etc."
     }
   ]
 }

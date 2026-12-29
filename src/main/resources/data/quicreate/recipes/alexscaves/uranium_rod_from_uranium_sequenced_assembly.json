@@ -1,0 +1,59 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "alexscaves:uranium"
+  },
+  "transitionalItem": {
+    "item": "create_new_age:incomplete_fuel"
+  },
+  "sequence": [
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_new_age:incomplete_fuel"
+        }
+      ],
+      "results": [
+        {
+          "item": "create_new_age:incomplete_fuel"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_new_age:incomplete_fuel"
+        },
+        {
+          "item": "ad_astra:steel_plate"
+        }
+      ],
+      "results": [
+        {
+          "item": "create_new_age:incomplete_fuel"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_new_age:incomplete_fuel"
+        }
+      ],
+      "results": [
+        {
+          "item": "create_new_age:incomplete_fuel"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "alexscaves:uranium_rod"
+    }
+  ],
+  "loops": 1
+}

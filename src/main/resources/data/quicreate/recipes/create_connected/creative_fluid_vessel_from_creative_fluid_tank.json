@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create_connected"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:creative_fluid_tank"
+    }
+  ],
+  "result": {
+    "item": "create_connected:creative_fluid_vessel"
+  }
+}

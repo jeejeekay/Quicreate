@@ -1,6 +1,18 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cards"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
+    {
+      "item": "cards:plastic"
+    },
+    {
+      "item": "cards:plastic"
+    },
     {
       "item": "cards:plastic"
     },
@@ -8,11 +20,22 @@
       "item": "alexscaves:sulfur_dust"
     },
     {
-      "tag": "forge:ingots/iron"
+      "item": "alexscaves:sulfur_dust"
+    },
+    {
+      "item": "alexscaves:sulfur_dust"
+    },
+    {
+      "item": "ad_astra:ostrum_plate"
+    },
+    {
+      "item": "ad_astra:ostrum_plate"
+    },
+    {
+      "item": "ad_astra:ostrum_plate"
     }
   ],
   "result": {
-    "item": "alexscaves:polymer_plate",
-    "count": 1
+    "item": "alexscaves:polymer_plate"
   }
 }

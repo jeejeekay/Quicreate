@@ -1,0 +1,95 @@
+{
+  "name": "Mercuryvenus",
+  "icon": "ad_astra:venus_globe",
+  "category": "quicreate:about_all_this",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:multiblock",
+      "name": "Omelettes",
+      "multiblock": {
+        "pattern": [
+          [
+            "0"
+          ]
+        ],
+        "mapping": {
+          "0": "ad_astra:venus_globe"
+        }
+      },
+      "text": "To be clear these are the same planet tier, I don't want anyone say I did the order wrong.",
+      "title": "Omelettes"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "neopianomelettes:meat_feast_omelette",
+      "link_recipe": true,
+      "text": "Omelettes aren't related to either planet, but you should make them. They are like a potion and a steak, three times a piece.$(br2)Earlier than here too. I did, they factor into the balance. $(br2)Venus next.",
+      "title": "Wait Omelettes?"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:mech_eye",
+      "link_recipe": true,
+      "text": "$(br2)You could probably benefit from making the cataclysm ender eyes too, speeds thing up since you  have limited air.",
+      "title": "The Special Eyes"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:the_prowler",
+      "text": "Cataclysm witherite factories are here!$(br2)And guarded by a new boss!",
+      "name": "ITS LASER HURTS"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "",
+      "multiblock": {
+        "pattern": [
+          [
+            "YX",
+            "0X"
+          ]
+        ],
+        "mapping": {
+          "0": "alexscaves:radrock_uranium_ore",
+          "X": "alexscaves:radrock_uranium_ore",
+          "Y": "alexscaves:acid"
+        }
+      },
+      "text": "$(br)Radioactive caves on venus! Try not to get hit, irradiation stops your regen!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "quicreate:hazheat_space_helmet",
+      "link_recipe": true,
+      "text": "Hazmat suit didn't really work  on venus, so we got a new suit.$(br2)The hazheat suit! It doesn't have the dodge ability of the netherite suit but you can see in lava and acid!$(br2)What? the netherite suit has a dodge?",
+      "title": "Wheres my supa suit?"
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Mercury speedrun",
+      "text": "Mercury is kind of like the nether, since the nether is not.",
+      "entity": "cataclysm:ignited_revenant"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:netherite_ministrosity",
+      "text": "And it's got the nether cataclysm bosses.",
+      "scale": 0.25,
+      "name": "Bosses"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "alexscaves:teletor",
+      "name": "stop showing me lil guys",
+      "text": "Another Alex's caves, another tech resource, another boss!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "quicreate:neodymium_generator_coil",
+      "link_recipe": true,
+      "text": "Neodymium as I write this mostly just make this new coil, but its spins itself, and it spins faster the more magnetic power it has, its so good.",
+      "title": "Neodymium Coil"
+    }
+  ]
+}

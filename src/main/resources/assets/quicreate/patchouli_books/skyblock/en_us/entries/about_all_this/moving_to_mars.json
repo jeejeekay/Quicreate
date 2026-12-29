@@ -29,7 +29,7 @@
     {
       "type": "patchouli:entity",
       "entity": "cataclysm:kobolediator",
-      "text": "Now it's a little nuts, this isn't a koboloton though, this ones for later. Also excuse me, get that outta my face.",
+      "text": "It neat enough, this isn't a koboloton though, this ones for later. Also excuse me, get that outta my face.",
       "name": "One for later",
       "scale": 1
     },
@@ -37,13 +37,13 @@
       "type": "patchouli:spotlight",
       "item": "cataclysm:vitality_ankh",
       "link_recipe": true,
-      "text": "We've also tried to build on some of what is already in cataclysm.$(br2)The kobolotons are digging under one of their unfinished pyramids. What they found down there wears the vitality ankh.$(br)It lets you see the sandstorm's cursed core to better avoid it."
+      "text": "We've also tried to build on some of what is already in cataclysm.$(br2)The kobolotons have an unfinished pyramid too. You should fall in the trap at the center, WINK WINK.$(br2)You want what's there for the sandstorm."
     },
     {
       "type": "patchouli:spotlight",
       "item": "cataclysm:necklace_of_the_desert",
       "link_recipe": true,
-      "text": "Then, after defeating the ancient remnant, $(br2)The $(item)Necklace of the desert$() changes and give you immunity to the sandstorm, and the ability to bottle it, to make $(item)Sandstorm in a Bottle$()s!$(br2)wow integration, wild."
+      "text": "Then, beat the ancient remnant in the cursed pyramid, $(br2)The $(item)Necklace of the desert$() changes and give you immunity to the sandstorm, and the ability to bottle it, to make $(item)Sandstorm in a Bottle$()s!$(br2)wow integration, wild."
     },
     {
       "type": "patchouli:entity",
@@ -60,7 +60,7 @@
     {
       "type": "patchouli:text",
       "title": "Whats he got",
-      "text": "When you find him, he will give you a mars gravity platforming challenge!$(br2)rewarding you with the crazy busted digging glove, it's so good. Just go get it. It's like spectator mode."
+      "text": "When you find him, he will give you a mars gravity platforming challenge!$(br2)rewarding you with the crazy busted digging glove, it's so good. Just go get it. It's like spectator mode.$(br2)It's a weapon too with really cool attacks, but I'm serious, spectator mode."
     },
     {
       "type": "patchouli:entity",
@@ -72,6 +72,17 @@
       "type": "patchouli:text",
       "title": "",
       "text": "You have to fight the kobolds to get their metals to make the new rocket to move on. $(br2)This planet is the point where you now have to engage with something besides digging.$(br2)Not the boss though, regular kobolotons will drop the resources you need. The boss is for infinite sandpaper $(#1e6b2a)(bottled sandstorm)$()"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "alexscaves:vesper",
+      "name": "Right, caves too.",
+      "text": "So Alex's caves is here! if you know it great, if you don't,$(br) get ready!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": " The Cultists and Bosses",
+      "text": "So the underground of mars is the Forlorn Hollow's. $(br2)A dimly lit cave full of moths, bats, cultists, Cultist created abominations, bosses, etc.$(br2) The Quicreate boss reward here is quite interesting."
     }
   ]
 }

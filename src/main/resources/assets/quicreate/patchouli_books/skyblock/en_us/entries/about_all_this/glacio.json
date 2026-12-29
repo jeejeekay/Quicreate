@@ -1,0 +1,40 @@
+{
+  "name": "Glacio",
+  "icon": "ad_astra:glacio_globe",
+  "category": "quicreate:about_all_this",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:multiblock",
+      "name": "",
+      "multiblock": {
+        "pattern": [
+          [
+            "0"
+          ]
+        ],
+        "mapping": {
+          "0": "ad_astra:glacio_globe"
+        }
+      },
+      "text": "Probably just regular ad astra glacio. yep. Seemed like a good stopping point.",
+      "title": "Glacio"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "",
+      "multiblock": {
+        "pattern": [
+          [
+            "0"
+          ]
+        ],
+        "mapping": {
+          "0": "quicreate:creative_casing"
+        }
+      },
+      "text": "what a weird box, probably nothing. $(br)$(#eae8e8)CREATIVE CASING$()",
+      "title": "B A W K S"
+    }
+  ]
+}

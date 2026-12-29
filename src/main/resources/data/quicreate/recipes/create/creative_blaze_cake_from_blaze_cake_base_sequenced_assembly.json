@@ -1,0 +1,50 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:blaze_cake_base"
+  },
+  "transitionalItem": {
+    "item": "create:blaze_cake_base"
+  },
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "create:blaze_cake_base"
+        },
+        {
+          "fluid": "ad_astra:cryo_fuel",
+          "amount": 1000
+        }
+      ],
+      "results": [
+        {
+          "item": "create:blaze_cake_base"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create:blaze_cake_base"
+        },
+        {
+          "item": "quicreate:creative_sheet"
+        }
+      ],
+      "results": [
+        {
+          "item": "create:blaze_cake_base"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "create:creative_blaze_cake"
+    }
+  ],
+  "loops": 1
+}
