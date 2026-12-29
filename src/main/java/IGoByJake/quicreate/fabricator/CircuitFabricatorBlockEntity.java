@@ -46,8 +46,8 @@ import org.jetbrains.annotations.Nullable;
  */
 public class CircuitFabricatorBlockEntity extends BlockEntity implements MenuProvider {
 
-    /** One step of the assembly: 15 seconds. */
-    public static final int STEP_TICKS = 300;
+    /** One step of the assembly: 5 seconds. */
+    public static final int STEP_TICKS = 100;
     public static final int FE_PER_TICK = 20;
     public static final int CAPACITY = 40_000;
     public static final int MAX_RECEIVE = 1_000;

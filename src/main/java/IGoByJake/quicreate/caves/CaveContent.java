@@ -44,11 +44,9 @@ public final class CaveContent {
             () -> BlockEntityType.Builder.of(EchoRelayBlockEntity::new, ECHO_RELAY.get()).build(null));
 
     // New crafting parts (see the Quicreate recipes under recipes/compat/alexscaves)
-    /** Echo shard energised in New Age's energiser: the heart of an Echo Relay. */
     /** The Ancient Remnant's necklace, enchanted: a worn trinket for seeing and bottling Cursed Sandstorms. */
     public static final RegistryObject<Item> ENCHANTED_NECKLACE = ITEMS.register("enchanted_necklace_of_the_desert",
             () -> new EnchantedNecklaceItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC).fireResistant()));
-    public static final RegistryObject<Item> RESONANT_ECHO = ITEMS.register("resonant_echo", () -> new Item(new Item.Properties()));
     /** Heart of Iron set between scarlet and azure neodymium: the coil's core. */
     public static final RegistryObject<Item> POLARIZED_CORE = ITEMS.register("polarized_core", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
 

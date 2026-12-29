@@ -26,7 +26,7 @@ import net.minecraftforge.registries.RegistryObject;
  * Put one finished circuit in its example slot (any item in {@link #CIRCUITS}, never used up); it finds the sequenced
  * assembly recipe that makes it (see {@link FabricatorPlan}) and asks for exactly that recipe's materials, one slot
  * each, up to a stack. With everything for one item there and FE in it, it takes the materials and works through
- * every step of the recipe, {@link CircuitFabricatorBlockEntity#STEP_TICKS} each (15 s), using
+ * every step of the recipe, {@link CircuitFabricatorBlockEntity#STEP_TICKS} each (5 s), using
  * {@link CircuitFabricatorBlockEntity#FE_PER_TICK} FE a tick. The item being built sits on its shelf and the press
  * comes down onto it at the end of each step; its lights blink while it works. No fluid steps.
  * <p>Automation: funnels/hoppers put materials into the slot they belong in and take finished items out.
