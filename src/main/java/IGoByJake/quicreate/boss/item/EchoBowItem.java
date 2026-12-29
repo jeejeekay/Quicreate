@@ -119,7 +119,7 @@ public class EchoBowItem extends BowItem {
         AbstractArrow a = f.arrow;
         if (a.isRemoved() || !echoes(a)) return true;
         Vec3 d = a.position().subtract(f.ring);
-        double far = d.length(), apart = 2.4;
+        double far = d.length(), apart = 7.2;
         if (a.tickCount < 2) return false;                         // not in the face of whoever shot it
         for (double at = apart; at <= far; at += apart) {
             f.ring = f.ring.add(d.scale(apart / far));
