@@ -41,16 +41,10 @@ public final class GlowPit extends Arena {
     /** Where the waste lies, and how high. */
     private static final Vec3[] HEAPS = {new Vec3(-8, 2, 3), new Vec3(-9, 1, 4), new Vec3(8, 1, 6), new Vec3(4, 1, -10), new Vec3(5, 2, -11), new Vec3(-10, 1, -6), new Vec3(11, 1, -3)};
 
-    /** How many of them are left round this middle. With drums = true those of an older pit, where drums stood in their place, are changed first. */
-    static int heaps(net.minecraft.world.level.Level level, BlockPos centre, boolean drums) {
-        Block old = other("alexscaves:waste_drum", Blocks.AIR).getBlock();
+    /** How many of the heaps round this middle are left. */
+    static int heaps(net.minecraft.world.level.Level level, BlockPos centre) {
         int left = 0;
-        for (Vec3 h : HEAPS) for (int y = 0; y < h.y; y++) {
-            BlockPos p = centre.offset((int) h.x, y, (int) h.z);
-            BlockState s = level.getBlockState(p);
-            if (drums && !s.isAir() && s.is(old)) level.setBlock(p, s = waste(), 2 | 16);
-            if (y == 0 && s.is(waste().getBlock())) left++;
-        }
+        for (Vec3 h : HEAPS) if (level.getBlockState(centre.offset((int) h.x, 0, (int) h.z)).is(waste().getBlock())) left++;
         return left;
     }
 

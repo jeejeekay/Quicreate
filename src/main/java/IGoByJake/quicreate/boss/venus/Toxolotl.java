@@ -235,12 +235,6 @@ public class Toxolotl extends Paired {
     }
 
     @Override
-    protected void roused() {
-        super.roused();
-        if (!second()) GlowPit.heaps(level(), BlockPos.containing(middle()), true);
-    }
-
-    @Override
     protected void settled() {
         entityData.set(HALF, loose());
         lets();
@@ -365,7 +359,7 @@ public class Toxolotl extends Paired {
             if (tickCount % 6 == 0) sounds(SoundEvents.SLIME_SQUISH, 1.6F, 0.6F);                 // you can hear where it is
             if (tickCount % 47 == 0) sounds(SoundEvents.FROG_AMBIENT, 3.5F, 0.4F);
         }
-        if (!loose() && !dying() && shed <= 0 && grip() == FLOOR && !second() && critters(Critter.Kind.NEWT).stream().filter(c -> !c.roams()).count() < 4 && (act() > 1 || GlowPit.heaps(level(), BlockPos.containing(middle()), false) == 0)) {           // it leaves them behind as it goes: from its last act on, or as soon as there is no waste left
+        if (!loose() && !dying() && shed <= 0 && grip() == FLOOR && !second() && critters(Critter.Kind.NEWT).stream().filter(c -> !c.roams()).count() < 4 && (act() > 1 || GlowPit.heaps(level(), BlockPos.containing(middle())) == 0)) {           // it leaves them behind as it goes: from its last act on, or as soon as there is no waste left
             shed = 320;
             Vec3 at = cling.place(body.now.hips);
             Critter.spawn(this, Critter.Kind.NEWT, at, forward().scale(-0.35).add(0, 0.25, 0));

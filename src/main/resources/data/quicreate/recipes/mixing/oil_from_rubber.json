@@ -1,6 +1,12 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cards"
+    }
+  ],
   "type": "create:mixing",
-  "heatRequirement": "superheated",
+  "heatRequirement": "heated",
   "ingredients": [
     {
       "item": "cards:rubber_ball"
@@ -8,8 +14,8 @@
   ],
   "results": [
     {
-      "amount": 50,
-      "fluid": "ad_astra:oil"
+      "fluid": "ad_astra:oil",
+      "amount": 50
     }
   ]
 }

@@ -56,7 +56,6 @@ public class Quicreate {
     MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> ShapeCommand.register(event.getDispatcher()));
     // The obsidian rod and its bobber moved to Ore Fish Farm, which later dropped its Lava Rod for the Obsidian Sinker
     // tackle: old rods in worlds just disappear.
-    MinecraftForge.EVENT_BUS.addListener(Quicreate::remapMoved);
     ConfigManager.register();
     if (ModList.get().isLoaded("createutilities")) {
         MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.planet.VoidFlow::tick);
@@ -113,31 +112,5 @@ public class Quicreate {
 
   private void setupClient(final FMLClientSetupEvent event) {
     //for client side only setup
-  }
-
-  private static void remapMoved(net.minecraftforge.registries.MissingMappingsEvent event) {
-    for (var m : event.getMappings(net.minecraftforge.registries.ForgeRegistries.Keys.ITEMS, MODID)) {
-      if (m.getKey().getPath().equals("obsidian_fishing_rod")) m.ignore();
-      if (m.getKey().getPath().equals("moonshear_spawn_egg")) m.remap(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(MODID, "cratershear_spawn_egg")));
-      if (m.getKey().getPath().equals("air_shell")) m.remap(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(MODID, "oxsorption_plate")));
-      // Quicreate's own brass/desh/ostrum rods were removed (2026-12-20); Ore Fish Farm's tackle takes their place.
-      if (m.getKey().getPath().endsWith("_fishing_rod")) m.ignore();
-      // The crab and moon cheese omelettes went to Neopian Omelettes (2026-12-28): theirs if it has one of the same name.
-      if (m.getKey().getPath().contains("_omelette")) {
-        var theirs = new net.minecraft.resources.ResourceLocation("neopianomelettes", m.getKey().getPath());
-        if (net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(theirs)) m.remap(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(theirs));
-        else m.ignore();
-      }
-      // The two windings of the Neodymium Generator Coil were removed (2026-12-28): New Age's diamond wire takes their place.
-      if (m.getKey().getPath().endsWith("_winding")) {
-        var wire = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("create_new_age", "overcharged_diamond_wire"));
-        if (wire == null || wire == net.minecraft.world.item.Items.AIR) m.ignore();
-        else m.remap(wire);
-      }
-    }
-    for (var m : event.getMappings(net.minecraftforge.registries.ForgeRegistries.Keys.ENTITY_TYPES, MODID)) {
-      if (m.getKey().getPath().equals("lava_fishing_hook")) m.ignore();
-      if (m.getKey().getPath().equals("moonshear")) m.remap(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation(MODID, "cratershear")));
-    }
   }
 }

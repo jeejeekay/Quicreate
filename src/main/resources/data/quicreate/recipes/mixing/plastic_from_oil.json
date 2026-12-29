@@ -1,10 +1,15 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cards"
+    }
+  ],
   "type": "create:mixing",
   "ingredients": [
     {
-      "amount": 100,
       "fluid": "ad_astra:oil",
-      "nbt": {}
+      "amount": 100
     },
     {
       "item": "minecraft:blaze_powder"
@@ -12,9 +17,8 @@
   ],
   "results": [
     {
-      "item": "cards:plastic",
-      "count": 1
+      "item": "cards:plastic"
     }
   ],
-  "heatRequirement": "superheated"
+  "heatRequirement": "heated"
 }
