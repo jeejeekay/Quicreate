@@ -1,0 +1,30 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/tough_hide": true,
+                  "quicreate:skyblock/hide_satchel": true,
+                  "quicreate:skyblock/void_satchel": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

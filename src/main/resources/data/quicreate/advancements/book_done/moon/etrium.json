@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/etrium": true,
+                  "quicreate:skyblock/etrium_rod": true,
+                  "quicreate:skyblock/etrionic_core": true,
+                  "quicreate:skyblock/etrionic_capacitor": true,
+                  "quicreate:skyblock/solar_cell": true,
+                  "quicreate:skyblock/solar_panel": true,
+                  "quicreate:skyblock/oxygen_distributor": true,
+                  "quicreate:skyblock/gravity_normalizer": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

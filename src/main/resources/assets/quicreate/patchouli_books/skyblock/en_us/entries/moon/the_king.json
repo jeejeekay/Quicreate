@@ -1,0 +1,50 @@
+{
+  "name": "? - The King",
+  "icon": "quicreate:curved_tooth",
+  "category": "quicreate:moon",
+  "sortnum": 10,
+  "advancement": "quicreate:skyblock/echo_shard",
+  "secret": true,
+  "turnin": "quicreate:book_done/moon/the_king",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The King",
+      "text": "You have an echo shard, so you've been down there, so you've probably heard it.$(br2)Some of the sinkholes have a rat sitting next to them. Just looking at you.$(br2)Follow it down."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:moon/the_king#rat_king)Beat the Rat King$(/l)$(li)$(l:moon/the_king#echo_bow)Echo Bow$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "quicreate:rat_king",
+      "name": "Sculk Rat King",
+      "scale": 0.5,
+      "text": "He sleeps in a hall under the sculk. He's got friends on him."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Rat Advice",
+      "text": "His people block hits from the front and sides. $(l)Get behind him.$()$(br2)When he does his jump, jump, jump, put a shield in front of the third one.$(br2)He likes cheese. I'm not going to tell you what that does."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "rat_king",
+      "title": "Beat the Rat King",
+      "item": "quicreate:curved_tooth",
+      "text": "You get his tooth. Gross.$(br2)And very useful.",
+      "trigger": "quicreate:skyblock/rat_king"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "echo_bow",
+      "title": "Echo Bow",
+      "item": "quicreate:echo_bow",
+      "text": "His tooth, 2 echo shards and 3 overcharged diamond wires.$(br2)Every arrow screams where it lands, and it goes through armor. You are the warden now.",
+      "trigger": "quicreate:skyblock/echo_bow"
+    }
+  ]
+}

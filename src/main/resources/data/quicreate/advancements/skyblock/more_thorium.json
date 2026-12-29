@@ -1,0 +1,32 @@
+{
+  "parent": "quicreate:skyblock/root",
+  "display": {
+    "icon": {
+      "item": "create_new_age:radioactive_thorium"
+    },
+    "title": {
+      "text": "Radioactive Thorium"
+    },
+    "description": {
+      "text": ""
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "task0": {
+      "trigger": "quicreate:has_items",
+      "conditions": {
+        "count": 1,
+        "item": "create_new_age:radioactive_thorium"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "task0"
+    ]
+  ]
+}

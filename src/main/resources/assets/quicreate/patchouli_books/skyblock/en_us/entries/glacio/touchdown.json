@@ -1,0 +1,55 @@
+{
+  "name": "1 - Touchdown",
+  "icon": "ad_astra:glacio_globe",
+  "category": "quicreate:glacio",
+  "sortnum": 0,
+  "advancement": "quicreate:skyblock/tier_4_rocket",
+  "turnin": "quicreate:book_done/glacio/touchdown",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Glacio",
+      "text": "Take your helmet off. Go on.$(br2)It's chilly, but there is air, there are trees, and the animals are only $(o)mostly$() trying to eat you.$(br2)Base time. The good kind."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:glacio/touchdown#land_glacio)Land on Glacio$(/l)$(li)$(l:glacio/touchdown#glacian_log)Glacian Wood$(/l)$(li)$(l:glacio/touchdown#glacio_cobblestone)Glacio Rocks$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "land_glacio",
+      "title": "Land on Glacio",
+      "item": "ad_astra:glacio_globe",
+      "text": "Different star, different sky.$(br2)Everything works here, water, plants, fire, animals. Low gravity too, so build something tall.",
+      "trigger": "quicreate:skyblock/land_glacio"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Where to live",
+      "text": "$(li)$(l)Wild Jungle$(), giant trees, ponds, berries, big animals$(li)$(l)Snowy Barrens$(), flat, quiet$(li)$(l)Ice Peaks$() and $(l)Helix Spires$(), pretty, and full of undead vikings$(br2)I'd take the jungle. One of those trees is big enough to be the whole base."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "glacian_log",
+      "title": "Glacian Wood",
+      "item": "ad_astra:glacian_log",
+      "text": "Blue-ish trees! Glow berries hang off the big ones.$(br2)Also there are fluffy rams here, shear them, their wool works in space suits.",
+      "trigger": "quicreate:skyblock/glacian_log"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "glacio_cobblestone",
+      "title": "Glacio Rocks",
+      "item": "ad_astra:glacio_cobblestone",
+      "text": "Iron, copper, coal, lapis, ice shards. No gold or redstone.$(br2)The big buildings have the stuff that's missing, and the best chests in the game.",
+      "trigger": "quicreate:skyblock/glacio_cobblestone"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bring the factory",
+      "text": "Don't carry it all. Seriously.$(br2)The $(l:glacio/void)void stuff$(/l) in a couple of chapters moves items, liquid, power and even rotation between planets.$(br2)So your old base just keeps going, and you get the mail here."
+    }
+  ]
+}

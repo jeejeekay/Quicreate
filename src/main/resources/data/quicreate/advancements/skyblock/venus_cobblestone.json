@@ -1,0 +1,32 @@
+{
+  "parent": "quicreate:skyblock/root",
+  "display": {
+    "icon": {
+      "item": "ad_astra:venus_cobblestone"
+    },
+    "title": {
+      "text": "Venus Cobblestone"
+    },
+    "description": {
+      "text": ""
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "task0": {
+      "trigger": "quicreate:has_items",
+      "conditions": {
+        "count": 4,
+        "item": "ad_astra:venus_cobblestone"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "task0"
+    ]
+  ]
+}

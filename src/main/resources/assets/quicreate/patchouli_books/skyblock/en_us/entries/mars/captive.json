@@ -1,0 +1,42 @@
+{
+  "name": "? - The Trap",
+  "icon": "cataclysm:vitality_ankh",
+  "category": "quicreate:mars",
+  "sortnum": 9,
+  "advancement": "quicreate:skyblock/ancient_metal",
+  "secret": true,
+  "turnin": "quicreate:book_done/mars/captive",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Trap",
+      "text": "The small pyramids the koboletons are working on aren't finished.$(br2)There's a hole in the middle, and they really don't want you near it, because of what they dug up.$(br2)You should go fall in it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/captive#captive_fossil)Beat the Captive Fossil$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "quicreate:captive_fossil",
+      "name": "Captive Fossil",
+      "scale": 0.3,
+      "text": "It was asleep for 60 million years and then somebody put a collar on it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Fossil Advice",
+      "text": "It's wearing a necklace. Pull on it, by hitting it, and it chokes.$(br2)Then the face. It breaks, and there's amber glowing in there.$(br2)Put out the amber.$(br2)When it starts galloping, keep moving and look up."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "captive_fossil",
+      "title": "Beat the Captive Fossil",
+      "item": "cataclysm:vitality_ankh",
+      "text": "You get the $(item)Vitality Ankh$(), always.$(br2)Wear it, and you can see the middle of a cursed sandstorm coming.$(br2)What sandstorm? Hmm.",
+      "trigger": "quicreate:skyblock/captive_fossil"
+    }
+  ]
+}

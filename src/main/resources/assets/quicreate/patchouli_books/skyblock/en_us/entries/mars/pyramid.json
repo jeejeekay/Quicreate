@@ -1,0 +1,66 @@
+{
+  "name": "? - The Maze",
+  "icon": "cataclysm:necklace_of_the_desert",
+  "category": "quicreate:mars",
+  "sortnum": 10,
+  "advancement": "quicreate:skyblock/desert_eye",
+  "secret": true,
+  "turnin": "quicreate:book_done/mars/pyramid",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Maze",
+      "text": "The eye brought you to a giant maze of red rock. The pyramid is in the center.$(br2)Koboletons in the halls, holes in the floor that go down to the caves, and sandstorms.$(br2)The storms are the problem."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/pyramid#necklace)Necklace of the Desert$(/l)$(li)$(l:mars/pyramid#remnant)Beat the Ancient Remnant$(/l)$(li)$(l:mars/pyramid#enchanted_necklace)The Enchanted Necklace$(/l)$(li)$(l:mars/pyramid#sandstorm_bottle)Infinite Sand Paper$(/l)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Storms",
+      "text": "They patrol. They also kind of know where you are.$(br2)Get caught and you go blind, then it throws you $(l)out of the whole maze$().$(br2)Duck into side paths. With the ankh on you can see the core before it sees you."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "necklace",
+      "title": "Necklace of the Desert",
+      "item": "cataclysm:necklace_of_the_desert",
+      "text": "Buried in the pyramid. Bring a $(l)brush$() and look for the weird sand.$(br2)Watch the floor. And the walls. You'll find who it belongs to.",
+      "trigger": "quicreate:skyblock/necklace"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:ancient_remnant",
+      "name": "Ancient Remnant",
+      "scale": 0.3,
+      "text": "Give him his necklace back. Then immediately regret that."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "remnant",
+      "title": "Beat the Ancient Remnant",
+      "item": "cataclysm:remnant_skull",
+      "text": "A block of ancient metal, a bottled storm, and your necklace back, except better now.$(br2)You can come back and do it again whenever.",
+      "trigger": "quicreate:skyblock/remnant"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "enchanted_necklace",
+      "title": "The Enchanted Necklace",
+      "item": "quicreate:enchanted_necklace_of_the_desert",
+      "text": "Wear it and storms can't throw you out anymore.$(br2)And if you use a glass bottle next to one, you get to keep it. It comes back in 5 minutes.",
+      "trigger": "quicreate:skyblock/enchanted_necklace"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "sandstorm_bottle",
+      "title": "Infinite Sand Paper",
+      "item": "cataclysm:sandstorm_in_a_bottle",
+      "text": "Mix a bottled storm with paper.$(br2)Bottle comes back, and the sand paper $(l)never breaks$().$(br2)All of that for sand paper. Put it in your wafer deployers.",
+      "trigger": "quicreate:skyblock/sandstorm_bottle"
+    }
+  ]
+}

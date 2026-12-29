@@ -1,0 +1,41 @@
+{
+  "name": "? - The Basement",
+  "icon": "cataclysm:gauntlet_of_guard",
+  "category": "quicreate:moon",
+  "sortnum": 9,
+  "advancement": "quicreate:skyblock/razor_sword",
+  "secret": true,
+  "turnin": "quicreate:book_done/moon/basement",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Basement",
+      "text": "So you cut the web.$(br2)Stairs go down, and down, and then there's a whole citadel buried in end stone.$(br2)And somebody has been guarding it for a really long time and is not over it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:moon/basement#ender_guardian)Beat the Ender Guardian$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:ender_guardian",
+      "name": "Ender Guardian",
+      "text": "He's in the arena in the middle. Bring your good stuff."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ender_guardian",
+      "title": "Beat the Ender Guardian",
+      "item": "cataclysm:gauntlet_of_guard",
+      "text": "You get his glove! $(br2)It pulls things to you and then you punch them. Simple tool for simple times.",
+      "trigger": "quicreate:skyblock/ender_guardian"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "While you're here",
+      "text": "The citadel is full of golems and maptera, so it's the best spot for void cores and jaws.$(br2)Cellar chests can have a notch apple in them. Seriously, check them all.$(br2)Take some end stone too."
+    }
+  ]
+}

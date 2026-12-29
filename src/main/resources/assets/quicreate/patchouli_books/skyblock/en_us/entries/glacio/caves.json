@@ -1,0 +1,52 @@
+{
+  "name": "2 - Caves & Satchels",
+  "icon": "alexscaves:tough_hide",
+  "category": "quicreate:glacio",
+  "sortnum": 1,
+  "advancement": "quicreate:skyblock/land_glacio",
+  "turnin": "quicreate:book_done/glacio/caves",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Primordial Caves",
+      "text": "So under the snow it's warm, green, and full of dinosaurs.$(br2)Most of them are chill. The one with the big head is not chill.$(br2)There are deep cracks in the ground with water at the bottom too. Something lives in those. I would not."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:glacio/caves#tough_hide)Tough Hide$(/l)$(li)$(l:glacio/caves#hide_satchel)Hide Satchel$(/l)$(li)$(l:glacio/caves#void_satchel)Void Satchel$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "tough_hide",
+      "title": "Tough Hide",
+      "item": "alexscaves:tough_hide",
+      "text": "The three horned ones drop it.$(br2)4 for a satchel.",
+      "trigger": "quicreate:skyblock/tough_hide"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "hide_satchel",
+      "title": "Hide Satchel",
+      "item": "quicreate:hide_satchel",
+      "text": "A bag you right click. 27 slots, no upgrades, no nonsense.$(br2)String, 4 hide, a chest and a brass sheet.",
+      "trigger": "quicreate:skyblock/hide_satchel"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "void_satchel",
+      "title": "Void Satchel",
+      "item": "quicreate:void_satchel",
+      "text": "That one, but the inside is a $(item)Void Chest$() somewhere else.$(br2)Set the 2 items inside to match a chest at your base, and your bag $(l)is$() that chest. From any planet.",
+      "trigger": "quicreate:skyblock/void_satchel"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "alexscaves:grottoceratops",
+      "name": "Grottoceratops",
+      "scale": 0.4,
+      "text": "Three horns, very calm. Right up until you want his leather."
+    }
+  ]
+}

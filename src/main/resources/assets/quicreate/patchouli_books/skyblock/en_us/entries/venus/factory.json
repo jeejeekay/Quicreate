@@ -1,0 +1,71 @@
+{
+  "name": "? - The Factory",
+  "icon": "cataclysm:witherite_ingot",
+  "category": "quicreate:venus",
+  "sortnum": 5,
+  "advancement": "quicreate:skyblock/mech_eye",
+  "secret": true,
+  "turnin": "quicreate:book_done/venus/factory",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Factory",
+      "text": "So the volcano has a factory in it. $(l)Under the lava.$()$(br2)There are a bunch of ways in at the bottom of the mountain, and they all kind of lead to the same place, the lowest floor.$(br2)Look for black stone in the walls, then a tunnel with windows."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:venus/factory#harbinger)Beat the Harbinger$(/l)$(li)$(l:venus/factory#witherite)Witherite$(/l)$(li)$(l:venus/factory#fusion_anvil)Mechanical Fusion Anvil$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:the_prowler",
+      "name": "The Prowler",
+      "text": "One on every floor. If you hear humming, it already knows."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Getting in",
+      "text": "The halls loop, so you can always go around a Prowler. Or fight it, it drops a bunch of redstone and iron.$(br2)Or put on a hazheat suit and just jump in the lava and look for the roof. You can see down there. I won't tell anyone."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:the_harbinger",
+      "name": "The Harbinger",
+      "scale": 0.4,
+      "text": "A robot wither. It's off when you find it. Give it a nether star to turn it on."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "harbinger",
+      "title": "Beat the Harbinger",
+      "item": "cataclysm:witherite_block",
+      "text": "A whole $(l)block$() of witherite, so 9 ingots.",
+      "trigger": "quicreate:skyblock/harbinger"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "witherite",
+      "title": "Witherite",
+      "item": "cataclysm:witherite_ingot",
+      "text": "Never spend your last one!$(br2)1 witherite, 1 netherite and 1 calorite, superheated, makes $(l)2$().$(br2)You need one at the very end, and the good weapons want 3 or 4.",
+      "trigger": "quicreate:skyblock/witherite"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "fusion_anvil",
+      "title": "Mechanical Fusion Anvil",
+      "item": "cataclysm:mechanical_fusion_anvil",
+      "text": "6 witherite, 2 redstone blocks and an anvil.$(br2)Smashes two things into one weird thing. Some of the last stuff in the game gets made on this.",
+      "trigger": "quicreate:skyblock/fusion_anvil"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:laser_gatling",
+      "title": "Big Guns",
+      "link_recipe": true,
+      "text": "Witherite makes the laser gatling, the meat shredder and the wither shoulder cannon.$(br2)Steel, calorite plates, and mechanical crafters for all of them. Look them up, they are ridiculous."
+    }
+  ]
+}

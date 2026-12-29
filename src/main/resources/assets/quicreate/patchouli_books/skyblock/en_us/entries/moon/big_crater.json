@@ -1,0 +1,50 @@
+{
+  "name": "? - The Big Crater",
+  "icon": "quicreate:shear_edge",
+  "category": "quicreate:moon",
+  "sortnum": 11,
+  "advancement": "quicreate:skyblock/platinum",
+  "secret": true,
+  "turnin": "quicreate:book_done/moon/big_crater",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Big Crater",
+      "text": "Got platinum? Then you can use what lives in the big still crater.$(br2)You'll know which one. There's an amethyst crab wandering around in it, all alone, minding its business.$(br2)Poor guy."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:moon/big_crater#cratershear)Beat the Cratershear$(/l)$(li)$(l:moon/big_crater#moon_chakram)Moon Chakram$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "quicreate:cratershear",
+      "name": "Cratershear",
+      "scale": 0.4,
+      "text": "It eats rock. And crabs. And a bit of you."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Playing Along",
+      "text": "It throws a moon at you.$(br2)$(l)Hit it back.$() I'm not joking, whack it like a tennis ball.$(br2)If it cages you in crystals, stay in the middle and wait it out."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "cratershear",
+      "title": "Beat the Cratershear",
+      "item": "quicreate:shear_edge",
+      "text": "2 Shear Edges! They cut a whole tree in one swing, and deployers can hold them too, as an axe or shears.",
+      "trigger": "quicreate:skyblock/cratershear"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "moon_chakram",
+      "title": "Moon Chakram",
+      "item": "quicreate:moon_chakram",
+      "text": "2 shear edges, 3 echo shards, 4 platinum, mechanical crafters.$(br2)Throw it. It explodes, then comes back.$(br2)Best thing on this planet.",
+      "trigger": "quicreate:skyblock/moon_chakram"
+    }
+  ]
+}

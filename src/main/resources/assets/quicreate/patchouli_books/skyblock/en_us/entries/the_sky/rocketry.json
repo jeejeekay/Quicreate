@@ -1,0 +1,121 @@
+{
+  "name": "10 - Rocketry",
+  "icon": "ad_astra:tier_1_rocket",
+  "category": "quicreate:the_sky",
+  "sortnum": 10,
+  "turnin": "quicreate:book_done/the_sky/rocketry",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Rocketry",
+      "text": "To leave the island you need:$(li)a full space suit with oxygen$(li)a rocket on a launch pad$(li)fuel, and fuel for the trip home$(br2)An Oxygen Loader fills suits and tanks from water."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:the_sky/rocketry#steel_plate)Steel Plate$(/l)$(li)$(l:the_sky/rocketry#nasa_workbench)NASA Workbench$(/l)$(li)$(l:the_sky/rocketry#fuel_refinery)Fuel Refinery$(/l)$(li)$(l:the_sky/rocketry#rocket_fuel)Rocket Fuel$(/l)$(li)$(l:the_sky/rocketry#oxygen_loader)Oxygen Loader$(/l)$(li)$(l:the_sky/rocketry#space_suit)Space Suit$(/l)$(li2)$(l:the_sky/rocketry#gas_tank)Gas Tanks$(/l)$(li)$(l:the_sky/rocketry#steel_engine)Steel Engine$(/l)$(li)$(l:the_sky/rocketry#rocket)Rocket$(/l)$(li)$(l:the_sky/rocketry#launch_pad)Launch Pad$(/l)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Shortcut",
+      "text": "Two things live on the sea near home.$(br2)The $(item)Wreckhermit$() drops a claw that works as a rocket engine, and $(l)6$() Copper Circuits.$(br2)The $(item)Driftback$() drops $(l)9$() Steel Blocks and an $(item)Oxsorption Plate$(). The plate gathers oxygen wherever you can breathe and fills your suit when used.$(br2)Together that is a whole rocket and suit."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Bill",
+      "text": "If you do it the normal way:$(br2)$(l)Steel$(), about 75 with the pad$(br)$(l)Copper circuits$(), 10 or so$(br)$(l)Nuclear fuel$(), 2$(br)$(l)Reactor casing$(), 8$(br)Plus wool, glass, a lightning rod or two and some iron. None of it is hard, theres just a lot of it."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "steel_plate",
+      "title": "Steel Plate",
+      "item": "ad_astra:steel_plate",
+      "text": "Press steel. Then press more.$(br2)2 plates craft into 4 $(item)Steel Rods$(), and those go in everything too.",
+      "trigger": "quicreate:skyblock/steel_plate"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "nasa_workbench",
+      "title": "NASA Workbench",
+      "item": "ad_astra:nasa_workbench",
+      "text": "Where the rocket is put together.",
+      "trigger": "quicreate:skyblock/nasa_workbench"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "fuel_refinery",
+      "title": "Fuel Refinery",
+      "item": "ad_astra:fuel_refinery",
+      "text": "Reactor casing, 2 circuits, 2 fluid tanks and a nuclear fuel.$(br2)Oil in, power in, fuel out. 1 bucket of oil is 1 bucket of fuel.",
+      "trigger": "quicreate:skyblock/fuel_refinery"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "rocket_fuel",
+      "title": "Rocket Fuel",
+      "item": "ad_astra:fuel_bucket",
+      "text": "$(l)Goal:$() $(l)3$() $(item)Fuel Bucket$()$(br2)Oil is rubber balls in a superheated mixer. A Fuel Refinery turns oil into fuel.",
+      "trigger": "quicreate:skyblock/rocket_fuel"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "oxygen_loader",
+      "title": "Oxygen Loader",
+      "item": "ad_astra:oxygen_loader",
+      "text": "Same recipe with gas tanks.$(br2)Give it water and power, it fills your suit and your tanks. 100 mB of water makes 4 mB of air, so pump it, don't bucket it.",
+      "trigger": "quicreate:skyblock/oxygen_loader"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "space_suit",
+      "title": "Space Suit",
+      "item": "ad_astra:space_suit",
+      "text": "Holds the oxygen you breathe. Wear the helmet, pants and boots with it.",
+      "trigger": "quicreate:skyblock/space_suit"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "gas_tank",
+      "role": "sub",
+      "title": "Gas Tanks",
+      "item": "ad_astra:gas_tank",
+      "text": "Spare air! Right click to fill your suit from it.$(br2)A suit holds 1,000 and a $(item)Large Gas Tank$() holds 3,000. Take a couple of the big ones.",
+      "trigger": "quicreate:skyblock/gas_tank"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "steel_engine",
+      "title": "Steel Engine",
+      "item": "ad_astra:steel_engine",
+      "text": "6 steel plates, a circuit, an engine frame and a rocket fan.$(br2)...or a claw. If you know you know, and if you don't it was like 5 pages ago.",
+      "trigger": "quicreate:skyblock/steel_engine"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "rocket",
+      "title": "Rocket",
+      "item": "ad_astra:tier_1_rocket",
+      "text": "Built on the NASA Workbench: nose cone, fins, steel tanks and a steel engine.",
+      "trigger": "quicreate:skyblock/rocket"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "launch_pad",
+      "title": "Launch Pad",
+      "item": "ad_astra:launch_pad",
+      "text": "Stand the rocket on it, fuel it and climb in. Next stop: the Moon.",
+      "trigger": "quicreate:skyblock/launch_pad"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Packing List",
+      "text": "$(li)3 fuel buckets for the way home$(li)Another launch pad$(li)Full gas tanks$(li)Food, blocks, a sword$(br2)You keep your stuff if you die, but your rocket is still up there, without you."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Flying",
+      "text": "Pad down, rocket on it, fill it, get in, press space.$(br2)Pick a planet on the way up. Coming down, $(l)hold space$() to brake the lander.$(br2)Your rocket is packed inside the lander, take it out before you wander off."
+    }
+  ]
+}

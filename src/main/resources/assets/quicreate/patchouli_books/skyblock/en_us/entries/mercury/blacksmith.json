@@ -1,0 +1,45 @@
+{
+  "name": "? - The Blacksmith",
+  "icon": "cataclysm:infernal_forge",
+  "category": "quicreate:mercury",
+  "sortnum": 6,
+  "advancement": "quicreate:skyblock/monstrous_eye",
+  "secret": true,
+  "turnin": "quicreate:book_done/mercury/blacksmith",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Blacksmith",
+      "text": "Soul fire, chains, a really big forge, and a really big guy sleeping in it.$(br2)You don't need anything he has. He has cool stuff though."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mercury/blacksmith#monstrosity)Beat the Monstrosity$(/l)$(li)$(l:mercury/blacksmith#lava_cell)Lava Power Cells$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:netherite_monstrosity",
+      "name": "Netherite Monstrosity",
+      "scale": 0.25,
+      "text": "He drinks lava to heal. So don't let him near the lava."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "monstrosity",
+      "title": "Beat the Monstrosity",
+      "item": "cataclysm:infernal_forge",
+      "text": "The $(item)Infernal Forge$(), it's a hammer and a pickaxe and it's silly.",
+      "trigger": "quicreate:skyblock/monstrosity"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "lava_cell",
+      "title": "Lava Power Cells",
+      "item": "cataclysm:lava_power_cell",
+      "text": "He drops 16 or more.$(br2)Drain one with an item drain, 1,000 mB of lava, and you $(l)keep the cell$(). Drain it again.$(br2)Infinite lava, one block. ok maybe you did need it.",
+      "trigger": "quicreate:skyblock/lava_cell"
+    }
+  ]
+}

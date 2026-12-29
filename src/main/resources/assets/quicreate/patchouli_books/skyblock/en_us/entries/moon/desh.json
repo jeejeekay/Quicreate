@@ -1,0 +1,69 @@
+{
+  "name": "2 - Desh",
+  "icon": "ad_astra:desh_ingot",
+  "category": "quicreate:moon",
+  "sortnum": 1,
+  "advancement": "quicreate:skyblock/desh",
+  "turnin": "quicreate:book_done/moon/desh",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Desh Stuff",
+      "text": "New planet, new metal, same machines.$(br2)You can mine it, or take the moon home with you and let the machines mine it. Guess which one I like."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:moon/desh#desh_plate)Desh Plate$(/l)$(li)$(l:moon/desh#moon_cobblestone)Moon Cobblestone$(/l)$(li)$(l:moon/desh#advanced_mesh)Advanced Brass Mesh$(/l)$(li)$(l:moon/desh#brass_sifter)Brass Sifter$(/l)$(li)$(l:moon/desh#diamond)Diamonds$(/l)$(li)$(l:moon/desh#desh_tank)Desh Tank$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "desh_plate",
+      "title": "Desh Plate",
+      "item": "ad_astra:desh_plate",
+      "text": "Press an ingot. You know this one.$(br2)You want around 30 for the next rocket and everything around it.",
+      "trigger": "quicreate:skyblock/desh_plate"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "moon_cobblestone",
+      "title": "Moon Cobblestone",
+      "item": "ad_astra:moon_cobblestone",
+      "text": "Bring some home! Put it under an extruder and it makes more moon.$(br2)Mill it for moon sand, sift that.",
+      "trigger": "quicreate:skyblock/moon_cobblestone"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "advanced_mesh",
+      "title": "Advanced Brass Mesh",
+      "item": "createsifter:advanced_brass_mesh",
+      "text": "The last mesh you will ever make.$(br2)$(l)Moon sand:$() desh, ice shards, amethyst, cheese$(br)$(l)Sand:$() raw metals, emeralds, diamonds$(br)$(l)Gravel:$() raw metals, lots of thorium",
+      "trigger": "quicreate:skyblock/advanced_mesh"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "brass_sifter",
+      "title": "Brass Sifter",
+      "item": "createsifter:brass_sifter",
+      "text": "2 precision mechanisms and some desh.$(br2)It's a sifter, but more. Pair it with the new mesh and go do something else for an hour.",
+      "trigger": "quicreate:skyblock/brass_sifter"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "diamond",
+      "title": "Diamonds",
+      "item": "minecraft:diamond",
+      "text": "None in the ground here. I checked.$(br2)Sift $(l)regular sand$() with the new mesh, 1 in 100.$(br2)Mars has real ore, but you need some to $(l)get$() to Mars, so start now.",
+      "trigger": "quicreate:skyblock/diamond"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "desh_tank",
+      "title": "Desh Tank",
+      "item": "ad_astra:desh_tank",
+      "text": "4 desh plates, 4 gas tanks and a steel tank.$(br2)You need 4 of these for the rocket.",
+      "trigger": "quicreate:skyblock/desh_tank"
+    }
+  ]
+}

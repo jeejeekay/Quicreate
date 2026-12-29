@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/magnetite": true,
+                  "quicreate:skyblock/copper_wire": true,
+                  "quicreate:skyblock/generator_coil": true,
+                  "quicreate:skyblock/carbon_brushes": true,
+                  "quicreate:skyblock/connector": true,
+                  "quicreate:skyblock/energizer": true,
+                  "quicreate:skyblock/overcharged_iron": true,
+                  "quicreate:skyblock/redstone_magnet": true,
+                  "quicreate:skyblock/layered_magnet": true,
+                  "quicreate:skyblock/motor": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

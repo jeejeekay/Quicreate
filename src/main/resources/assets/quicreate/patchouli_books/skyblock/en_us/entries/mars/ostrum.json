@@ -1,0 +1,62 @@
+{
+  "name": "2 - Ostrum & Netherite",
+  "icon": "ad_astra:ostrum_ingot",
+  "category": "quicreate:mars",
+  "sortnum": 1,
+  "advancement": "quicreate:skyblock/ostrum",
+  "turnin": "quicreate:book_done/mars/ostrum",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Two Metals",
+      "text": "Ostrum is the new desh. Netherite is netherite.$(br2)You need a lot of both by the end of this planet."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/ostrum#ostrum_plate)Ostrum Plate$(/l)$(li2)$(l:mars/ostrum#ostrum_tank)Ostrum Tank$(/l)$(li)$(l:mars/ostrum#netherite_scrap)Netherite Scrap$(/l)$(li)$(l:mars/ostrum#netherite_ingot)Netherite$(/l)$(li)$(l:mars/ostrum#netherite_magnet)Netherite Magnet$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ostrum_plate",
+      "title": "Ostrum Plate",
+      "item": "ad_astra:ostrum_plate",
+      "text": "Pressed ostrum. Around 50 of these gets you a suit and a rocket out of here.",
+      "trigger": "quicreate:skyblock/ostrum_plate"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ostrum_tank",
+      "role": "sub",
+      "title": "Ostrum Tank",
+      "item": "ad_astra:ostrum_tank",
+      "text": "4 ostrum plates, 4 gas tanks and a desh tank.$(br2)4 for the rocket, 2 for the suit.",
+      "trigger": "quicreate:skyblock/ostrum_tank"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "netherite_scrap",
+      "title": "Netherite Scrap",
+      "item": "minecraft:netherite_scrap",
+      "text": "Ancient debris is buried in the high rock here, around Y 90 to 130. $(l)High$(), not low, don't dig down for it.$(br2)Smelt it like normal.",
+      "trigger": "quicreate:skyblock/netherite_scrap"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "netherite_ingot",
+      "title": "Netherite",
+      "item": "minecraft:netherite_ingot",
+      "text": "4 scrap, 4 gold. You remember.$(br2)A full suit is 4, then magnets, swords and weird metals.$(br2)The template is 8 netherrack around a diamond.",
+      "trigger": "quicreate:skyblock/netherite_ingot"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "netherite_magnet",
+      "title": "Netherite Magnet",
+      "item": "create_new_age:netherite_magnet",
+      "text": "Strength $(l)24$(). Each!$(br2)And a whole netherite ingot each.$(br2)12 of them is over 2,000 FE a tick from one coil, if you can spin the thing.",
+      "trigger": "quicreate:skyblock/netherite_magnet"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "? - The Sunken City",
+  "icon": "cataclysm:tidal_claws",
+  "category": "quicreate:glacio",
+  "sortnum": 9,
+  "advancement": "quicreate:skyblock/abyss_eye",
+  "secret": true,
+  "turnin": "quicreate:book_done/glacio/sunken_city",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Sunken City",
+      "text": "Under the ice, under the water, a whole city.$(br2)Bring water breathing, night vision, and somebody to hold your hand.$(br2)The chests are worth it. The vault has everything."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:glacio/sunken_city#leviathan)Beat the Leviathan$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:the_leviathan",
+      "name": "The Leviathan",
+      "scale": 0.15,
+      "text": "It's behind you."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "leviathan",
+      "title": "Beat the Leviathan",
+      "item": "cataclysm:tidal_claws",
+      "text": "Claws that grapple you around like a very wet superhero, and an egg.$(br2)Hatch the egg if you want your own tiny one. You do.",
+      "trigger": "quicreate:skyblock/leviathan"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "9 - Next Stop, Mars",
+  "icon": "ad_astra:tier_2_rocket",
+  "category": "quicreate:moon",
+  "sortnum": 8,
+  "advancement": "quicreate:skyblock/amethyst_circuit",
+  "turnin": "quicreate:book_done/moon/to_mars",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "To Mars",
+      "text": "Same workbench, better parts.$(br2)Your old rocket won't reach it, but keep it, it still does the moon."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:moon/to_mars#desh_engine)Desh Engine$(/l)$(li)$(l:moon/to_mars#tier_2_rocket)Tier 2 Rocket$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "desh_engine",
+      "title": "Desh Engine",
+      "item": "ad_astra:desh_engine",
+      "text": "4 desh plates, an amethyst circuit, 2 fluid pipes, an engine frame and a fan.",
+      "trigger": "quicreate:skyblock/desh_engine"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "tier_2_rocket",
+      "title": "Tier 2 Rocket",
+      "item": "ad_astra:tier_2_rocket",
+      "text": "Nose cone, 4 desh plates, 4 desh tanks, 4 fins and the engine.$(br2)Fits the same launch pad.",
+      "trigger": "quicreate:skyblock/tier_2_rocket"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Before you go",
+      "text": "$(li)Same suit is fine, Mars is cold too$(li)3 more fuel buckets$(li)A real weapon. Mars has people.$(li)A few $(item)Etrionic Capacitors$()$(br2)The moon just wanted you to dig. Mars is going to make you fight for it."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "name": "3 - Toxic Caves",
+  "icon": "alexscaves:uranium",
+  "category": "quicreate:venus",
+  "sortnum": 2,
+  "advancement": "quicreate:skyblock/land_venus",
+  "turnin": "quicreate:book_done/venus/toxic_caves",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Toxic Caves",
+      "text": "Under everything on Venus. Green, glowing, dripping.$(br2)$(l)Irradiated$() means you don't heal, so don't hang around.$(br2)Acid eats armor. The holes in the ground go straight down here, so watch your step, or don't."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:venus/toxic_caves#sulfur)Sulfur$(/l)$(li)$(l:venus/toxic_caves#uranium)Uranium$(/l)$(li)$(l:venus/toxic_caves#uranium_rod)Uranium Rod$(/l)$(li)$(l:venus/toxic_caves#polymer_plate)Polymer Plate$(/l)$(li)$(l:venus/toxic_caves#hazheat_suit)Hazheat Suit$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "sulfur",
+      "title": "Sulfur",
+      "item": "alexscaves:sulfur_dust",
+      "text": "Yellow crystals on the walls near the acid.$(br2)Get 40 or so, you need 3 for every polymer plate.",
+      "trigger": "quicreate:skyblock/sulfur"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "uranium",
+      "title": "Uranium",
+      "item": "alexscaves:uranium",
+      "text": "Glowing green ore in the cave walls.$(br2)There are other things that glow down here, and some of them follow you home.",
+      "trigger": "quicreate:skyblock/uranium"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "uranium_rod",
+      "title": "Uranium Rod",
+      "item": "alexscaves:uranium_rod",
+      "text": "Press uranium, deploy a steel plate, press it again.$(br2)Reactor fuel! One lasts a rod $(l)2 hours$(), so 5 nuclear fuels.$(br2)No more crushing and praying.",
+      "trigger": "quicreate:skyblock/uranium_rod"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "polymer_plate",
+      "title": "Polymer Plate",
+      "item": "alexscaves:polymer_plate",
+      "text": "3 plastic, 3 sulfur and 3 ostrum plates.$(br2)The whole suit wants 17.",
+      "trigger": "quicreate:skyblock/polymer_plate"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "hazheat_suit",
+      "title": "Hazheat Suit",
+      "item": "quicreate:hazheat_space_suit",
+      "text": "Built on the $(l)steel$() suit, not the netherite one, so dig that out of the chest.$(br2)3 polymer, 2 ancient circuits and 2 ostrum tanks for the chest, just polymer for the rest.",
+      "trigger": "quicreate:skyblock/hazheat_suit"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Why you want it",
+      "text": "$(li)Heat proof, air tight$(li)$(l)No radiation$(), caves or reactors$(li)See in lava, acid and powder snow$(br2)It doesn't dodge, that's still the netherite one.$(br2)So this for exploring, that for fighting. And a lava lake just became a swimming pool. Hmm, a lava lake..."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "quicreate:radrock_calorite_ore",
+      "title": "Radrock Ores",
+      "link_recipe": true,
+      "text": "The cave rock has calorite, coal, diamond and gold right in the walls.$(br2)Way more calorite than up top. Earthrend gauntlet, hazheat suit, go swimming."
+    }
+  ]
+}

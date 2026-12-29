@@ -1,0 +1,58 @@
+{
+  "name": "2 - Calorite & Steam",
+  "icon": "ad_astra:calorite_ingot",
+  "category": "quicreate:venus",
+  "sortnum": 1,
+  "advancement": "quicreate:skyblock/calorite",
+  "turnin": "quicreate:book_done/venus/calorite",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Calorite",
+      "text": "Fourth space metal, last space metal.$(br2)And while we're here, free power."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:venus/calorite#calorite_plate)Calorite Plate$(/l)$(li)$(l:venus/calorite#calorite_tank)Calorite Tank$(/l)$(li)$(l:venus/calorite#venus_steam)Free Steam$(/l)$(li)$(l:venus/calorite#coal_generator)Coal Generator$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "calorite_plate",
+      "title": "Calorite Plate",
+      "item": "ad_astra:calorite_plate",
+      "text": "Press it. Around 30 for the last rocket, plus a jet suit if you want one, and you want one.",
+      "trigger": "quicreate:skyblock/calorite_plate"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "calorite_tank",
+      "title": "Calorite Tank",
+      "item": "ad_astra:calorite_tank",
+      "text": "4 plates, 4 gas tanks and an ostrum tank.$(br2)With a $(item)Capacity Upgrade$() one of these adds a $(l)lot$() of air to your suit.",
+      "trigger": "quicreate:skyblock/calorite_tank"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "venus_steam",
+      "title": "Free Steam",
+      "item": "create:steam_engine",
+      "text": "Steam engines on Venus and Mercury are always at full heat. No burners, nothing.$(br2)Tank, water, engines, done. Just keep the water in pipes.",
+      "trigger": "quicreate:skyblock/steam_engine"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "So do it big",
+      "text": "A boiler at max level is 18 levels.$(br2)So 72 tank blocks, 180 mB of water a tick and 18 engines is about 295,000 SU.$(br2)Put coils on that, and a couple of $(l:moon/deep_dark#echo_relay)echo relays$(/l), and your whole Venus base is done forever."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "coal_generator",
+      "title": "Coal Generator",
+      "item": "ad_astra:coal_generator",
+      "text": "Burns coal, makes power. That's all it does.$(br2)Honestly the steam is better, but it fits in a corner and there's coal everywhere here.",
+      "trigger": "quicreate:skyblock/coal_generator"
+    }
+  ]
+}

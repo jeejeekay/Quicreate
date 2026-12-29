@@ -1,0 +1,53 @@
+{
+  "name": "8 - The End",
+  "icon": "minecraft:dragon_egg",
+  "category": "quicreate:moon",
+  "sortnum": 7,
+  "advancement": "quicreate:skyblock/ender_pearl",
+  "turnin": "quicreate:book_done/moon/the_end",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The End",
+      "text": "The $(o)soft$() ending. Classic skyblock win condition, dragon dead, credits, go to bed.$(br2)There's a lot more game after it, but you can absolutely stand here and feel good about yourself first."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:moon/the_end#end_stone)End Stone$(/l)$(li)$(l:moon/the_end#dragon)Beat the Dragon$(/l)$(li)$(l:moon/the_end#shulker_shell)Shulker Shells$(/l)$(li)$(l:moon/the_end#elytra)Elytra$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "end_stone",
+      "title": "End Stone",
+      "item": "minecraft:end_stone",
+      "text": "Grab a few! One under an extruder makes more, mill it, and sift that with the advanced mesh.$(br2)Ender pearls, chorus fruit and even $(l)shulker shells$(), all from home.",
+      "trigger": "quicreate:skyblock/end_stone"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "dragon",
+      "title": "Beat the Dragon",
+      "item": "minecraft:dragon_head",
+      "text": "You know how this goes. Crystals, then beds or arrows or whatever your thing is.$(br2)GG! That's a skyblock done.$(br2)...so anyway, there's 4 more planets.",
+      "trigger": "quicreate:skyblock/dragon"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "shulker_shell",
+      "title": "Shulker Shells",
+      "item": "minecraft:shulker_shell",
+      "text": "End cities have them, sifted end stone has them.$(br2)2 go in a thing that catches mobs later on, and boxes are nice when your whole life is in a rocket.",
+      "trigger": "quicreate:skyblock/shulker_shell"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "elytra",
+      "title": "Elytra",
+      "item": "minecraft:elytra",
+      "text": "In low gravity this is a different game.$(br2)If you find one, take it everywhere.",
+      "trigger": "quicreate:skyblock/elytra"
+    }
+  ]
+}

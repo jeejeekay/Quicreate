@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/sulfur": true,
+                  "quicreate:skyblock/uranium": true,
+                  "quicreate:skyblock/uranium_rod": true,
+                  "quicreate:skyblock/polymer_plate": true,
+                  "quicreate:skyblock/hazheat_suit": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

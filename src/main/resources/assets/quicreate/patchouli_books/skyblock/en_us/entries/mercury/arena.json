@@ -1,0 +1,49 @@
+{
+  "name": "? - The Burning Arena",
+  "icon": "cataclysm:ignitium_ingot",
+  "category": "quicreate:mercury",
+  "sortnum": 5,
+  "advancement": "quicreate:skyblock/flame_eye",
+  "secret": true,
+  "turnin": "quicreate:book_done/mercury/arena",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Arena",
+      "text": "Down inside there's an altar.$(br2)Put $(item)Burning Ashes$() on it and he shows up.$(br2)Clear the revenants on the way in first, they drop ashes anyway."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mercury/arena#ignis)Beat Ignis$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:ignis",
+      "name": "Ignis",
+      "scale": 0.4,
+      "text": "Big sword, big shield, bigger temper. When he turns blue it gets worse."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ignis Advice",
+      "text": "Don't hold your shield up all day, he breaks it.$(br2)This is what the $(l:mars/suit)netherite suit's dodge$(/l) is for. Sideways. Every time.$(br2)And eat a meat feast omelette first."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ignis",
+      "title": "Beat Ignis",
+      "item": "cataclysm:ignitium_ingot",
+      "text": "Ignitium!$(br2)Before you spend any: 1 ignitium, 1 platinum, 1 burning ashes, superheated, is $(l)2$() ignitium.$(br2)Then the engine.",
+      "trigger": "quicreate:skyblock/ignis"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:the_incinerator",
+      "title": "Fire Stuff",
+      "link_recipe": true,
+      "text": "The Incinerator is built out of your ancient gilded sword.$(br2)The $(item)Bulwark of the Flame$() only takes 1 ignitium and it's the best shield in the game."
+    }
+  ]
+}

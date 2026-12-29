@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/fluxuated_magnetite": true,
+                  "quicreate:skyblock/reinforced_energizer": true,
+                  "quicreate:skyblock/advanced_extension": true,
+                  "quicreate:skyblock/reinforced_motor": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

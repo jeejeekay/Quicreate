@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/amethyst": true,
+                  "quicreate:skyblock/polished_amethyst": true,
+                  "quicreate:skyblock/overcharged_diamond": true,
+                  "quicreate:skyblock/amethyst_circuit": true,
+                  "quicreate:skyblock/sturdy_sheet": true,
+                  "quicreate:skyblock/circuit_fabricator": true,
+                  "quicreate:skyblock/smart_crafter": true,
+                  "quicreate:skyblock/chunk_loader": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

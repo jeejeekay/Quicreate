@@ -1,0 +1,65 @@
+{
+  "name": "1 - Touchdown",
+  "icon": "ad_astra:mars_globe",
+  "category": "quicreate:mars",
+  "sortnum": 0,
+  "advancement": "quicreate:skyblock/tier_2_rocket",
+  "turnin": "quicreate:book_done/mars/touchdown",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Mars",
+      "text": "The list:$(li)$(l)Ostrum$(), that's just mining$(li)$(l)Ancient debris$(), also mining$(li)$(l)Ancient metal$(), that's not mining$(br2)Then a suit that survives the next two planets, and a rocket to get there."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/touchdown#land_mars)Land on Mars$(/l)$(li)$(l:mars/touchdown#ostrum)Ostrum$(/l)$(li)$(l:mars/touchdown#mars_cobblestone)Mars Cobblestone$(/l)$(li)$(l:mars/touchdown#conglomerate)Conglomerate$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "land_mars",
+      "title": "Land on Mars",
+      "item": "ad_astra:mars_globe",
+      "text": "Cold, no air, and there are raptors.$(br2)Rocket out of the lander, same as last time.",
+      "trigger": "quicreate:skyblock/land_mars"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ostrum",
+      "title": "Ostrum",
+      "item": "ad_astra:raw_ostrum",
+      "text": "Deep underground, and in the walls of the caves way below, where there's a lot more of it.$(br2)Needs a good pickaxe.",
+      "trigger": "quicreate:skyblock/ostrum"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "mars_cobblestone",
+      "title": "Mars Cobblestone",
+      "item": "ad_astra:mars_cobblestone",
+      "text": "You know the drill. Or the extruder. Heh.$(br2)Mill it into mars sand and sift that.$(br2)$(l)Mars sand:$() iron, ostrum, ice shards, $(l)diamonds$()",
+      "trigger": "quicreate:skyblock/mars_cobblestone"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "conglomerate",
+      "title": "Conglomerate",
+      "item": "ad_astra:conglomerate",
+      "text": "The lumpy boulders.$(br2)Sift it for ice shards, ostrum, clay, and 1 in 200 is $(l)ancient debris$(). It extrudes too, so 1 in 200 of $(o)forever$().",
+      "trigger": "quicreate:skyblock/conglomerate"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Neighborhood",
+      "text": "$(li)Small temples, with chests$(li)Ruins with sand to brush$(li)Villages, small pyramids. $(l)Occupied.$()$(li)A big monastery$(li)Craters, dinosaur bones$(li)One really, really big maze$(br)Chests have ostrum, diamonds, ice shards and ancient bits."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "adastra_sealing:insulated_suit_sealing_template",
+      "title": "Better Sealing",
+      "link_recipe": true,
+      "text": "Mars temples have this one, and a $(item)Capacity Upgrade$() that adds more air.$(br2)Insulated means heat proof. Hold on to it until you have made a netherite space suit."
+    }
+  ]
+}

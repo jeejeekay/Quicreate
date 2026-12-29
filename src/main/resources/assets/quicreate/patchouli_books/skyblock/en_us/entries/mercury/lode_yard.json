@@ -1,0 +1,55 @@
+{
+  "name": "? - The Lode Yard",
+  "icon": "quicreate:pole_ring",
+  "category": "quicreate:mercury",
+  "sortnum": 7,
+  "advancement": "quicreate:skyblock/azure_neodymium",
+  "secret": true,
+  "turnin": "quicreate:book_done/mercury/lode_yard",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Lode Yard",
+      "text": "Red one, blue one, both in your pocket. Now something knows you have them.$(br2)Look for a sinkhole that comes down next to a big round hall, neodymium pillars, one gate.$(br2)Take the iron off maybe."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mercury/lode_yard#ferrox_azur)Beat Ferrox and Azur$(/l)$(li)$(l:mercury/lode_yard#neodymium_coil)Neodymium Generator Coil$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "quicreate:ferrox_azur",
+      "name": "Ferrox and Azur",
+      "scale": 0.4,
+      "text": "Two goats. Held together by magnets. One health bar."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Goat Advice",
+      "text": "They take turns, so watch the one that's $(l)not$() running at you.$(br2)Azur turns into a wheel and goes around the wall. Stay in the middle.$(br2)When the blue one makes a storm, shoot the big glowing part and it falls over."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ferrox_azur",
+      "title": "Beat Ferrox and Azur",
+      "item": "quicreate:pole_ring",
+      "text": "The $(item)Pole Ring$() pulls items to you.$(br2)Wear it, or, and hear me out...",
+      "trigger": "quicreate:skyblock/ferrox_azur"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "neodymium_coil",
+      "title": "Neodymium Generator Coil",
+      "item": "quicreate:neodymium_generator_coil",
+      "text": "6 red, 6 blue, 8 diamond wire and the ring.$(br2)$(l)It spins itself.$() No SU, no windmill, no steam. Just magnets around it and brushes on the end.",
+      "trigger": "quicreate:skyblock/neodymium_coil"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How fast?",
+      "text": "Stronger magnets, faster spin. All 12 the same:$(br2)$(l)Magnetite:$() 8 RPM$(br)$(l)Redstone, Layered:$() 16, 32$(br)$(l)Fluxuated:$() 64$(br)$(l)Netherite:$() 128$(br)So 12 netherite magnets is about 1,350 FE a tick from $(l)nothing$(). Line up a few!"
+    }
+  ]
+}

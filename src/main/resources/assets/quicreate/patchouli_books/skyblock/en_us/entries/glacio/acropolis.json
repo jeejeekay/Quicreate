@@ -1,0 +1,42 @@
+{
+  "name": "? - The Acropolis",
+  "icon": "cataclysm:essence_of_the_storm",
+  "category": "quicreate:glacio",
+  "sortnum": 7,
+  "advancement": "quicreate:skyblock/storm_eye",
+  "secret": true,
+  "turnin": "quicreate:book_done/glacio/acropolis",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Acropolis",
+      "text": "White marble, a lot of water, and everybody in it has claws.$(br2)Bring something for lightning. Like not being there."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:glacio/acropolis#scylla)Beat Scylla$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:scylla",
+      "name": "Scylla",
+      "scale": 0.4,
+      "text": "Queen of the place. Anchors, spears, a storm, the works."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Advice",
+      "text": "Stay dry! Water and lightning do what you think.$(br2)She has a lot of reach, so either be on top of her or really far away, the middle is the worst spot.$(br2)Regeneration helps a lot here, wear the gill."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "scylla",
+      "title": "Beat Scylla",
+      "item": "cataclysm:essence_of_the_storm",
+      "text": "3 or 4 $(item)Essence of the Storm$().$(br2)This is the one thing you $(l)can't$() double. Every creative alloy is one of these, so you and her are going to be seeing each other.",
+      "trigger": "quicreate:skyblock/scylla"
+    }
+  ]
+}

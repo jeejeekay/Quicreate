@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/ender_pearl": true,
+                  "quicreate:skyblock/void_jaw": true,
+                  "quicreate:skyblock/void_core": true,
+                  "quicreate:skyblock/razor_sword": true,
+                  "quicreate:skyblock/void_eye": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

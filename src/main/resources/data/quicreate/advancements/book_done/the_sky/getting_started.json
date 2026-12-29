@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/logs": true,
+                  "quicreate:skyblock/leaf_weaver_spider": true,
+                  "quicreate:skyblock/cobblestone": true,
+                  "quicreate:skyblock/furnace": true,
+                  "quicreate:skyblock/andesite_alloy": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

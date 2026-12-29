@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/scarlet_neodymium": true,
+                  "quicreate:skyblock/azure_neodymium": true,
+                  "quicreate:skyblock/heavyweight": true,
+                  "quicreate:skyblock/compressor": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

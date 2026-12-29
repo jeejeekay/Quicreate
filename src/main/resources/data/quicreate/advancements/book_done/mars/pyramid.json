@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/necklace": true,
+                  "quicreate:skyblock/remnant": true,
+                  "quicreate:skyblock/enchanted_necklace": true,
+                  "quicreate:skyblock/sandstorm_bottle": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

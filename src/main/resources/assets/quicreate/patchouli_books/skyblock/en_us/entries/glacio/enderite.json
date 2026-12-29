@@ -1,0 +1,37 @@
+{
+  "name": "4 - Enderite",
+  "icon": "quicreate:enderite_ingot",
+  "category": "quicreate:glacio",
+  "sortnum": 3,
+  "advancement": "quicreate:skyblock/void_steel",
+  "turnin": "quicreate:book_done/glacio/enderite",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Enderite",
+      "text": "Metal number, I lost count.$(br2)It's the box that the last thing in the game comes in."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:glacio/enderite#enderite)Enderite Ingot$(/l)$(li)$(l:glacio/enderite#enderite_block)Block of Enderite$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "enderite",
+      "title": "Enderite Ingot",
+      "item": "quicreate:enderite_ingot",
+      "text": "Netherite, a void core and void steel, superheated.$(br2)So, back to the moon for golems. Or did you put one in a $(l:mars/machines#mechanical_spawner)box$(/l)? You put one in a box, right?",
+      "trigger": "quicreate:skyblock/enderite"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "enderite_block",
+      "title": "Block of Enderite",
+      "item": "cataclysm:enderite_block",
+      "text": "$(l)4$() ingots, not 9, pressed in a superheated basin.$(br2)You need 1 for every creative casing.",
+      "trigger": "quicreate:skyblock/enderite_block"
+    }
+  ]
+}

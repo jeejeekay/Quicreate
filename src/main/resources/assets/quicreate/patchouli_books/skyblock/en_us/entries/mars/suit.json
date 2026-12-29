@@ -1,0 +1,47 @@
+{
+  "name": "6 - The Netherite Suit",
+  "icon": "ad_astra:netherite_space_suit",
+  "category": "quicreate:mars",
+  "sortnum": 5,
+  "advancement": "quicreate:skyblock/ancient_circuit",
+  "turnin": "quicreate:book_done/mars/suit",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "A Real Suit",
+      "text": "The next two planets are hot. Like, lead melts hot.$(br2)The steel suit does cold, this one does both, and it's real armor on top.$(br2)Don't get in the next rocket without it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/suit#netherite_suit)Netherite Space Suit$(/l)$(li)$(l:mars/suit#netherite_suit_rest)Helmet, Pants, Boots$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "netherite_suit",
+      "title": "Netherite Space Suit",
+      "item": "ad_astra:netherite_space_suit",
+      "text": "A netherite chestplate, 3 ostrum plates, 2 ancient circuits and 2 ostrum tanks.",
+      "trigger": "quicreate:skyblock/netherite_suit"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "netherite_suit_rest",
+      "title": "Helmet, Pants, Boots",
+      "item": "ad_astra:netherite_space_helmet",
+      "text": "Netherite armor and plates, that's it, no circuits.$(br2)You need all 4 on for it to count.",
+      "trigger": "quicreate:skyblock/netherite_suit_rest"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "IT DODGES",
+      "text": "Full suit on, walk $(l)sideways or backwards$() and press $(k:key.sprint).$(br2)You dive, and nothing can hit you for half a second.$(br2)It costs hunger, and too many in a row makes you slow, so don't panic roll. I see you."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Or seal it",
+      "text": "If you like your own armor more, use the $(l)insulated$() template from the Mars temples with a netherite suit piece.$(br2)Heat proof, air tight, still your armor.$(br2)But the dodge is only for the real suit. Trade offs!"
+    }
+  ]
+}

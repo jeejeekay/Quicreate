@@ -1,0 +1,37 @@
+{
+  "name": "? - The Empty Armor",
+  "icon": "mowziesmobs:wrought_axe",
+  "category": "quicreate:glacio",
+  "sortnum": 10,
+  "advancement": "quicreate:skyblock/black_steel",
+  "secret": true,
+  "turnin": "quicreate:book_done/glacio/wrought",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Empty Armor",
+      "text": "You have black steel, so you've been digging around in old halls.$(br2)Some small rooms underground have a suit of armor sitting by itself. No loot, no traps.$(br2)Just waiting for you to walk up to it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:glacio/wrought#wroughtnaut)Beat the Wroughtnaut$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "mowziesmobs:ferrous_wroughtnaut",
+      "name": "Ferrous Wroughtnaut",
+      "scale": 0.4,
+      "text": "Only its back is soft. Wait for the big swing to get stuck."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "wroughtnaut",
+      "title": "Beat the Wroughtnaut",
+      "item": "mowziesmobs:wrought_axe",
+      "text": "A helmet and an axe, and neither one ever breaks.$(br2)Optional! But an axe that never breaks.",
+      "trigger": "quicreate:skyblock/wroughtnaut"
+    }
+  ]
+}

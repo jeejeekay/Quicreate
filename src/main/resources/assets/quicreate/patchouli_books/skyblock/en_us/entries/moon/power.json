@@ -1,0 +1,58 @@
+{
+  "name": "5 - Bigger Power",
+  "icon": "create_new_age:fluxuated_magnetite",
+  "category": "quicreate:moon",
+  "sortnum": 4,
+  "advancement": "quicreate:skyblock/amethyst_circuit",
+  "turnin": "quicreate:book_done/moon/power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Bigger Power",
+      "text": "Diamonds and amethyst circuits unlock the good versions of everything electric.$(br2)You have one job here, make numbers go up."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:moon/power#fluxuated_magnetite)Fluxuated Magnetite$(/l)$(li)$(l:moon/power#reinforced_energizer)Reinforced Energizer$(/l)$(li)$(l:moon/power#advanced_extension)Advanced Motor Extension$(/l)$(li)$(l:moon/power#reinforced_motor)Reinforced Motor$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "fluxuated_magnetite",
+      "title": "Fluxuated Magnetite",
+      "item": "create_new_age:fluxuated_magnetite",
+      "text": "8 per block, twice a layered magnet.$(br2)Diamond wire, steel plates and a layered magnet. 12 of them around a coil at full speed is over 700 FE a tick.",
+      "trigger": "quicreate:skyblock/fluxuated_magnetite"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Can you spin it?",
+      "text": "A coil with 12 of those wants 120 SU for every RPM.$(br2)At 256 RPM that's 30,720 SU, so 2 steam engines per coil.$(br2)If you're still on windmills, this is the page where you $(l:the_sky/heat#steam_engine)stop being on windmills$(/l)."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "reinforced_energizer",
+      "title": "Reinforced Energizer",
+      "item": "create_new_age:reinforced_energiser",
+      "text": "The last one. 4 times the advanced one, 16 times the first one.$(br2)Wants a lot of spin. Later recipes go up to 100,000 FE, so yeah, make this.",
+      "trigger": "quicreate:skyblock/reinforced_energizer"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "advanced_extension",
+      "title": "Advanced Motor Extension",
+      "item": "create_new_age:advanced_motor_extension",
+      "text": "Goes on the back of a motor, x8 the stress.$(br2)Eats x8 the power. Fair.",
+      "trigger": "quicreate:skyblock/advanced_extension"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "reinforced_motor",
+      "title": "Reinforced Motor",
+      "item": "create_new_age:reinforced_motor",
+      "text": "128 RPM and 8,192 SU, out of a wire, anywhere you want.$(br2)Great for planets, where water wheels are kind of a problem.",
+      "trigger": "quicreate:skyblock/reinforced_motor"
+    }
+  ]
+}

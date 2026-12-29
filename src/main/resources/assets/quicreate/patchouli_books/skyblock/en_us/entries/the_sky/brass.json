@@ -1,0 +1,179 @@
+{
+  "name": "6 - Brass",
+  "icon": "create:brass_ingot",
+  "category": "quicreate:the_sky",
+  "sortnum": 6,
+  "advancement": "quicreate:skyblock/zinc",
+  "turnin": "quicreate:book_done/the_sky/brass",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Brass",
+      "text": "Brass is copper and zinc mixed over heat, so it needs a Mixer and a Heater first.$(br2)It builds the smarter machines: deployers, mechanical crafters and the extruder."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:the_sky/brass#brass_ingot)Brass$(/l)$(li)$(l:the_sky/brass#electron_tube)Electron Tube$(/l)$(li)$(l:the_sky/brass#deployer)Deployer$(/l)$(li)$(l:the_sky/brass#precision_mechanism)Precision Mechanism$(/l)$(li)$(l:the_sky/brass#mechanical_crafter)Mechanical Crafters$(/l)$(li)$(l:the_sky/brass#mechanical_extruder)Mechanical Extruder$(/l)$(li)$(l:the_sky/brass#crushing_wheels)Crushing Wheels$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "brass_ingot",
+      "title": "Brass",
+      "item": "create:brass_ingot",
+      "text": "Made by heating copper and zinc in a basin with a mixer.",
+      "trigger": "quicreate:skyblock/brass_ingot"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "electron_tube",
+      "title": "Electron Tube",
+      "item": "create:electron_tube",
+      "text": "Quartz and redstone make rose quartz, sand paper makes it shiny, then stick it on an iron sheet.$(br2)Everything smart has one in it. Quartz comes from sand with a zinc mesh.",
+      "trigger": "quicreate:skyblock/electron_tube"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "deployer",
+      "title": "Deployer",
+      "item": "create:deployer",
+      "text": "An automatic hand. Can hold and place things in contraptions, or interact.",
+      "trigger": "quicreate:skyblock/deployer"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "precision_mechanism",
+      "title": "Precision Mechanism",
+      "item": "create:precision_mechanism",
+      "text": "Made with deployers. Used to make more complex machines.",
+      "trigger": "quicreate:skyblock/precision_mechanism"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mechanisms, how",
+      "text": "Golden sheet, then deploy a cogwheel, a large cogwheel and an iron nugget. $(l)5 times.$()$(br2)Three deployers over a belt, loop it back around.$(br2)This is $(l)sequenced assembly$(), and it's practice. Circuits are this but worse."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "mechanical_crafter",
+      "title": "Mechanical Crafters",
+      "item": "create:mechanical_crafter",
+      "text": "Used for larger crafting recipes or automation. $(br2)Pay attention to where it's arrows point.",
+      "trigger": "quicreate:skyblock/mechanical_crafter"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "21 mechanical crafters",
+      "multiblock": {
+        "pattern": [
+          [
+            " ",
+            "D",
+            "D",
+            "D",
+            " "
+          ],
+          [
+            "D",
+            "D",
+            "D",
+            "D",
+            "D"
+          ],
+          [
+            "D",
+            "D",
+            "0",
+            "D",
+            "D"
+          ],
+          [
+            "L",
+            "D",
+            "D",
+            "D",
+            "R"
+          ],
+          [
+            " ",
+            "L",
+            "D",
+            "R",
+            " "
+          ]
+        ],
+        "mapping": {
+          "0": "create:mechanical_crafter[facing=east,pointing=down]",
+          "D": "create:mechanical_crafter[facing=east,pointing=down]",
+          "L": "create:mechanical_crafter[facing=east,pointing=left]",
+          "R": "create:mechanical_crafter[facing=east,pointing=right]"
+        }
+      },
+      "enable_visualize": true,
+      "text": "You'll need something like this soon."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "mechanical_extruder",
+      "title": "Mechanical Extruder",
+      "item": "create_mechanical_extruder:mechanical_extruder",
+      "text": "Ok with this thing, you can consolidate sifting.$(br2)It can create exactly the resource you want! $(br2)Sort of. You'll need a new processing system.",
+      "trigger": "quicreate:skyblock/mechanical_extruder"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Extruder setup",
+      "multiblock": {
+        "pattern": [
+          [
+            "L0W"
+          ],
+          [
+            " C "
+          ]
+        ],
+        "mapping": {
+          "0": "create_mechanical_extruder:mechanical_extruder[facing=east]",
+          "L": "minecraft:lava",
+          "W": "minecraft:water",
+          "C": "minecraft:iron_block"
+        }
+      },
+      "enable_visualize": true,
+      "text": ""
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Pick your rock",
+      "text": "The block under it picks the stone. Lava on one side, water on the other, neither gets used up.$(br2)$(l)Iron block:$() crimsite$(br)$(l)Copper block:$() veridium$(br)$(l)Zinc block:$() asurine$(br)$(l)Gold block:$() ochrum$(br)$(l)Quartz block:$() diorite$(br)Crush those for metal, forever."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "More rocks",
+      "text": "$(l)Andesite alloy block:$() andesite$(br)$(l)Nether bricks:$() netherrack$(br)$(l)Soul soil + blue ice:$() basalt, no water$(br2)And any space cobblestone makes more of itself.$(br2)So take $(l)one$() home from every planet and you own that planet."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "crushing_wheels",
+      "title": "Crushing Wheels",
+      "item": "create:crushing_wheel",
+      "text": "Crush more items more quicker.",
+      "trigger": "quicreate:skyblock/crushing_wheels"
+    },
+    {
+      "type": "patchouli:image",
+      "title": "Don't Fall in",
+      "images": [
+        "quicreate:textures/gui/book/build/crushing_wheels.png"
+      ],
+      "border": true,
+      "text": ""
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What to crush",
+      "text": "Those rocks give crushed ore, then wash it with a fan blowing through water.$(br2)9 nuggets each, plus a little extra:$(br)$(l)Iron:$() redstone$(br)$(l)Copper:$() clay$(br)$(l)Zinc:$() gunpowder$(br)$(l)Gold:$() quartz$(br2)So 4 rocks later you don't sift anymore."
+    }
+  ]
+}

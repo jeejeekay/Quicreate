@@ -1,0 +1,42 @@
+{
+  "name": "4 - Ancient Circuits",
+  "icon": "quicreate:ancient_metal_circuit",
+  "category": "quicreate:mars",
+  "sortnum": 3,
+  "advancement": "quicreate:skyblock/ancient_metal",
+  "turnin": "quicreate:book_done/mars/circuits",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Last Circuit",
+      "text": "Yep. 3 amethyst circuits in every one.$(br2)And 3 capacitors, with an amethyst circuit in each.$(br2)So that's 18 copper circuits, for $(l)one$(). Automated, right? You automated them?$(br2)This is the last kind though, promise."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/circuits#ancient_wafer)Ancient Metal Wafer$(/l)$(li)$(l:mars/circuits#ancient_circuit)Ancient Metal Circuit$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ancient_wafer",
+      "title": "Ancient Metal Wafer",
+      "item": "quicreate:ancient_metal_wafer",
+      "text": "Press an ancient metal ingot, then 50,000 FE.$(br2)Use the $(l:moon/power#reinforced_energizer)reinforced energizer$(/l) or bring a book.",
+      "trigger": "quicreate:skyblock/ancient_wafer"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ancient_circuit",
+      "title": "Ancient Metal Circuit",
+      "item": "quicreate:ancient_metal_circuit",
+      "text": "Blank circuit, deploy the wafer. Then $(l)3 rounds$() of$(li)an amethyst circuit$(li)an etrionic capacitor$(li)4,500 FE",
+      "trigger": "quicreate:skyblock/ancient_circuit"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How many?",
+      "text": "$(li)Space suit: 2$(li)Ostrum engine: 1$(li)Cryo freezer: 2$(li)Mob catcher and spawner: 6$(li)Brass chunk loader: 2$(br2)3 gets you to the next planet.$(br2)Three $(l:moon/circuits#circuit_fabricator)fabricators$(/l), one per circuit. Thank me later."
+    }
+  ]
+}

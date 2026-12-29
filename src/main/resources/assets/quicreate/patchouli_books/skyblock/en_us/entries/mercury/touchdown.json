@@ -1,0 +1,50 @@
+{
+  "name": "1 - Touchdown",
+  "icon": "ad_astra:mercury_globe",
+  "category": "quicreate:mercury",
+  "sortnum": 0,
+  "advancement": "quicreate:skyblock/tier_3_rocket",
+  "turnin": "quicreate:book_done/mercury/touchdown",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Mercury",
+      "text": "The list:$(li)$(l)Platinum$(), finally, real ore$(li)$(l)Neodymium$(), magnets that spin themselves$(li)$(l)Ignitium$(), for the last engine$(br2)No chests, no villages, nobody nice."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mercury/touchdown#land_mercury)Land on Mercury$(/l)$(li)$(l:mercury/touchdown#real_platinum)Platinum$(/l)$(li)$(l:mercury/touchdown#wither_skull)Wither Skulls$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "land_mercury",
+      "title": "Land on Mercury",
+      "item": "ad_astra:mercury_globe",
+      "text": "Hot suit on, same rules as Venus. Water boils, steam is free, lava is fast.$(br2)Magma cubes, wither skeletons, and guys on fire.",
+      "trigger": "quicreate:skyblock/land_mercury"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Tips",
+      "text": "$(li)Low gravity, so jump over the lava.$(li)Wither skeletons just walk around. Free coal and skulls.$(li)Solar panels make $(l)4 times$() what they do at home.$(br2)Bring blocks, the ground has cracks in it."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "real_platinum",
+      "title": "Platinum",
+      "item": "cards:platinum_ingot",
+      "text": "Low in the rock, Y 0 to 30, and a lot of it in the caves below that.$(br2)This is the $(l)doubling$() metal. Get a stack. Get two.",
+      "trigger": "quicreate:skyblock/real_platinum"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "wither_skull",
+      "title": "Wither Skulls",
+      "item": "minecraft:wither_skeleton_skull",
+      "text": "3 skulls and 4 soul sand, you know the guy.$(br2)Fight him somewhere you don't like. You want a $(l)nether star$() for a beacon, and one other thing on Venus.",
+      "trigger": "quicreate:skyblock/wither_skull"
+    }
+  ]
+}

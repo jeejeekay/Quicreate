@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/cursed_eye": true,
+                  "quicreate:skyblock/storm_eye": true,
+                  "quicreate:skyblock/cryo_fuel": true,
+                  "quicreate:skyblock/abyss_eye": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/hand_crank": true,
+                  "quicreate:skyblock/shafts_cogwheels": true,
+                  "quicreate:skyblock/water_wheel": true,
+                  "quicreate:skyblock/goggles": true,
+                  "quicreate:skyblock/belt": true,
+                  "quicreate:skyblock/windmill": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

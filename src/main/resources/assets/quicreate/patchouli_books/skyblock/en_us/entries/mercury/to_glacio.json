@@ -1,0 +1,50 @@
+{
+  "name": "5 - The Last Rocket",
+  "icon": "ad_astra:tier_4_rocket",
+  "category": "quicreate:mercury",
+  "sortnum": 4,
+  "advancement": "quicreate:skyblock/calorite_plate",
+  "turnin": "quicreate:book_done/mercury/to_glacio",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Last Rocket",
+      "text": "Calorite from Venus, ignitium from here.$(br2)And then you go to a different $(l)star$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mercury/to_glacio#calorite_engine)Calorite Engine$(/l)$(li)$(l:mercury/to_glacio#tier_4_rocket)Tier 4 Rocket$(/l)$(li)$(l:mercury/to_glacio#jet_suit)Jet Suit$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "calorite_engine",
+      "title": "Calorite Engine",
+      "item": "ad_astra:calorite_engine",
+      "text": "Ignitium, 4 calorite plates, 2 calorite ingots, a fan and a whole ostrum engine.$(br2)1 ignitium! So double the rest, you need one more way later.",
+      "trigger": "quicreate:skyblock/calorite_engine"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "tier_4_rocket",
+      "title": "Tier 4 Rocket",
+      "item": "ad_astra:tier_4_rocket",
+      "text": "Nose cone, 4 calorite plates, 4 calorite tanks, 4 fins, engine.$(br2)Last time you make one of these. Kind of sad actually.",
+      "trigger": "quicreate:skyblock/tier_4_rocket"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "jet_suit",
+      "title": "Jet Suit",
+      "item": "ad_astra:jet_suit",
+      "text": "Your netherite space suit, 2 calorite tanks, 2 plates, 2 capacitors and a steel engine.$(br2)You $(l)fly$(). It runs on power, so charge it up in the $(l:mars/machines#ad_energizer)space energizer$(/l) first.",
+      "trigger": "quicreate:skyblock/jet_suit"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Pack up",
+      "text": "You are not coming home for a while, because where you're going is better than home.$(br2)$(li)Beds, seeds, saplings, animals$(li)A teleporter's worth of chests$(li)Warm-ish clothes$(li)Everything you want to build with$(br)I'm serious. $(l)Move in.$()"
+    }
+  ]
+}

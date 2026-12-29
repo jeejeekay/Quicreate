@@ -1,0 +1,42 @@
+{
+  "name": "? - The Glow Pit",
+  "icon": "quicreate:streamer_gill",
+  "category": "quicreate:venus",
+  "sortnum": 7,
+  "advancement": "quicreate:skyblock/uranium",
+  "secret": true,
+  "turnin": "quicreate:book_done/venus/glow_pit",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Glow Pit",
+      "text": "You found uranium. So did something else.$(br2)Some of the sinkholes come down right next to a big cave with a gate, and roots growing uranium around the door.$(br2)If the little ones run at you, don't let them hug you."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:venus/glow_pit#toxolotl)Beat the Toxolotl$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "quicreate:toxolotl",
+      "name": "Toxolotl",
+      "scale": 0.35,
+      "text": "He's see through! He's smiling! He's going to melt you!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lotl Advice",
+      "text": "There's waste sitting around the room, and it explodes.$(br2)It doesn't hurt him, but it does knock him $(l)on his back$(). So make him stand next to it.$(br2)Later there's two of him. That's normal. One health bar."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "toxolotl",
+      "title": "Beat the Toxolotl",
+      "item": "quicreate:streamer_gill",
+      "text": "The $(item)Streamer Gill$() heals you a heart every 10 seconds, forever. Charm slot.$(br2)You basically took his whole thing. How do you feel.",
+      "trigger": "quicreate:skyblock/toxolotl"
+    }
+  ]
+}

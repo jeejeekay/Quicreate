@@ -1,0 +1,42 @@
+{
+  "name": "? - Under the Snow",
+  "icon": "mowziesmobs:ice_crystal",
+  "category": "quicreate:glacio",
+  "sortnum": 8,
+  "advancement": "quicreate:skyblock/cryo_fuel",
+  "secret": true,
+  "turnin": "quicreate:book_done/glacio/frostmaw",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Under the Snow",
+      "text": "Now that you have something colder than the planet, you should know what the big snow piles are.$(br2)They're breathing."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:glacio/frostmaw#ice_crystal)Ice Crystal$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "mowziesmobs:frostmaw",
+      "name": "Frostmaw",
+      "scale": 0.25,
+      "text": "Big, fuzzy, asleep. Holding a shiny thing."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Two ways",
+      "text": "$(l)Sneaky:$() while it's sleeping, crouch up and just take the crystal out of its hand. It wakes up. Run.$(br2)$(l)Not sneaky:$() bring fire, hit it, don't stand in front of the ice breath.$(br2)You only need $(l)1$(), it doesn't get used up."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ice_crystal",
+      "title": "Ice Crystal",
+      "item": "mowziesmobs:ice_crystal",
+      "text": "Right click for an ice storm of your own.$(br2)But mostly, this goes in the creative sheet.",
+      "trigger": "quicreate:skyblock/ice_crystal"
+    }
+  ]
+}

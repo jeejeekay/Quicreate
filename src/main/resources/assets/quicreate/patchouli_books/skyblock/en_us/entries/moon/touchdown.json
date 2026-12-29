@@ -1,0 +1,76 @@
+{
+  "name": "1 - Touchdown",
+  "icon": "ad_astra:moon_globe",
+  "category": "quicreate:moon",
+  "sortnum": 0,
+  "advancement": "quicreate:skyblock/rocket",
+  "turnin": "quicreate:book_done/moon/touchdown",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Moon",
+      "text": "So the plan is dig up desh, find amethyst, and make a better rocket.$(br2)Also there is a dragon to beat, kind of the point of the game, but no rush.$(br2)Everything you need for Mars is on this rock. Most of it even stays still."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:moon/touchdown#land_moon)Land on the Moon$(/l)$(li)$(l:moon/touchdown#desh)Desh$(/l)$(li)$(l:moon/touchdown#ice_shard)Ice Shard$(/l)$(li)$(l:moon/touchdown#cheese)Cheese$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "land_moon",
+      "title": "Land on the Moon",
+      "item": "ad_astra:moon_globe",
+      "text": "One small step for you, and like 40 hours of cobblestone for the last guy who tried.$(br2)First thing, open the lander and $(l)take your rocket out of it$().",
+      "trigger": "quicreate:skyblock/land_moon"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Not Dying",
+      "text": "$(li)Your suit holds 1,000 mB of air. Gas tanks refill it.$(li)All 4 suit pieces, or you just lose.$(li)Fall damage is tiny. Jump off stuff.$(li)Water freezes, plants die, fire goes out.$(br2)An $(item)Oxsorption Plate$() refills back home."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "desh",
+      "title": "Desh",
+      "item": "ad_astra:raw_desh",
+      "text": "The orange one. It's all over the place underground, and the deep dark has it too.$(br2)Smelt it like anything else. $(br2)This is what the next rocket is made of.",
+      "trigger": "quicreate:skyblock/desh"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ice_shard",
+      "title": "Ice Shard",
+      "item": "ad_astra:ice_shard",
+      "text": "Looks like nothing, but it's secretly the electronics planet's whole deal.$(br2)Save them! They turn into etrium.",
+      "trigger": "quicreate:skyblock/ice_shard"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "cheese",
+      "title": "Cheese",
+      "item": "ad_astra:cheese",
+      "text": "Yes.$(br2)You can eat it, there's an omelette for it, and somebody down there $(l)really$() likes it.",
+      "trigger": "quicreate:skyblock/cheese"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "ad_astra:lunarian",
+      "name": "Lunarians",
+      "text": "Friendly, and they like emeralds. The veiny ones are not and don't."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Free Stuff",
+      "text": "Villages, towers and dungeons have chests, and every one has fuel or a full air tank. So you can't really get stuck.$(br2)$(li)Iron, desh, ice shards$(li)Emeralds, to trade$(li)Templates that $(l)seal$() armor. Look for those!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "adastra_sealing:space_suit_sealing_template",
+      "title": "Sealing",
+      "link_recipe": true,
+      "text": "Put this, any armor, and the matching space suit piece in a smithing table.$(br2)Now your good armor $(l)is$() a space suit, enchants and all.$(br2)You can copy the template with diamonds and a steel block."
+    }
+  ]
+}

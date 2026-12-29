@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/steel_plate": true,
+                  "quicreate:skyblock/nasa_workbench": true,
+                  "quicreate:skyblock/fuel_refinery": true,
+                  "quicreate:skyblock/rocket_fuel": true,
+                  "quicreate:skyblock/oxygen_loader": true,
+                  "quicreate:skyblock/space_suit": true,
+                  "quicreate:skyblock/gas_tank": true,
+                  "quicreate:skyblock/steel_engine": true,
+                  "quicreate:skyblock/rocket": true,
+                  "quicreate:skyblock/launch_pad": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

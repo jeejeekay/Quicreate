@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/dying_ember": true,
+                  "quicreate:skyblock/burning_ashes": true,
+                  "quicreate:skyblock/flame_eye": true,
+                  "quicreate:skyblock/monstrous_eye": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

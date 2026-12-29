@@ -1,0 +1,59 @@
+{
+  "name": "3 - Koboletons",
+  "icon": "cataclysm:koboleton_bone",
+  "category": "quicreate:mars",
+  "sortnum": 2,
+  "advancement": "quicreate:skyblock/ostrum",
+  "turnin": "quicreate:book_done/mars/kobolds",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Locals",
+      "text": "Angry little skeleton lizards, and they can knock your weapon right out of your hands.$(br2)They have $(item)Ancient Metal$(), and you need it for literally everything after this.$(br2)So, sorry little guys."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/kobolds#koboleton_bone)Koboleton Bone$(/l)$(li)$(l:mars/kobolds#ancient_metal_nugget)Ancient Metal Nugget$(/l)$(li)$(l:mars/kobolds#ancient_metal)Ancient Metal$(/l)$(li)$(l:mars/kobolds#desert_eye)Eye of Desert$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:koboleton",
+      "name": "Koboleton",
+      "text": "Villages, small pyramids, and just wandering around."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "koboleton_bone",
+      "title": "Koboleton Bone",
+      "item": "cataclysm:koboleton_bone",
+      "text": "They drop a couple each.$(br2)Mill them for bone meal, and 1 in 20 has a bit of ancient metal in it.$(br2)Don't throw them away!",
+      "trigger": "quicreate:skyblock/koboleton_bone"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ancient_metal_nugget",
+      "title": "Ancient Metal Nugget",
+      "item": "cataclysm:ancient_metal_nugget",
+      "text": "From them, from their chests, or make your own: 4 ostrum ingots and 4 netherite scrap.$(br2)That's a bad deal, but it's a $(l)peaceful$() bad deal.",
+      "trigger": "quicreate:skyblock/ancient_metal_nugget"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ancient_metal",
+      "title": "Ancient Metal",
+      "item": "cataclysm:ancient_metal_ingot",
+      "text": "9 nuggets, or find whole ones.$(br2)The big snake ladies in the village always drop some.$(br2)Superheated with platinum, $(l)one$() nugget is a whole ingot.",
+      "trigger": "quicreate:skyblock/ancient_metal"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "desert_eye",
+      "title": "Eye of Desert",
+      "item": "cataclysm:desert_eye",
+      "text": "Gold, chiseled sandstone, emerald, cactus, a dead bush and bits of zombie around an eye of ender.$(br2)It points at something $(l)big$().",
+      "trigger": "quicreate:skyblock/desert_eye"
+    }
+  ]
+}

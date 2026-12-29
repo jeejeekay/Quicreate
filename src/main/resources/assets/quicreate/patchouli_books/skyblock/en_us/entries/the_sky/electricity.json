@@ -1,0 +1,198 @@
+{
+  "name": "7 - Electricity",
+  "icon": "create_new_age:generator_coil",
+  "category": "quicreate:the_sky",
+  "sortnum": 7,
+  "advancement": "quicreate:skyblock/zinc",
+  "turnin": "quicreate:book_done/the_sky/electricity",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Electricity",
+      "text": "A Generator Coil makes power while it spins next to Magnetite, up to 12 blocks a coil.$(br2)Carbon Brushes on the end of the coil collect the power, and Connectors carry it by wire."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:the_sky/electricity#magnetite)Magnetite Block$(/l)$(li)$(l:the_sky/electricity#copper_wire)Copper Wire$(/l)$(li)$(l:the_sky/electricity#generator_coil)Generator Coil$(/l)$(li)$(l:the_sky/electricity#carbon_brushes)Carbon Brushes$(/l)$(li)$(l:the_sky/electricity#connector)Connector$(/l)$(li)$(l:the_sky/electricity#energizer)Energizer$(/l)$(li)$(l:the_sky/electricity#overcharged_iron)Overcharged Iron$(/l)$(li)$(l:the_sky/electricity#redstone_magnet)Better Magnets$(/l)$(li2)$(l:the_sky/electricity#layered_magnet)Layered Magnet$(/l)$(li)$(l:the_sky/electricity#motor)Motor$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "magnetite",
+      "title": "Magnetite Block",
+      "item": "create_new_age:magnetite_block",
+      "text": "2 iron and 2 andesite alloy. That's it. cheap!$(br2)You want 12 for each coil, all the way around it.",
+      "trigger": "quicreate:skyblock/magnetite"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "copper_wire",
+      "title": "Copper Wire",
+      "item": "create_new_age:copper_wire",
+      "text": "Send copper sheets through a saw, 4 wires each.$(br2)You need 8 for a coil, and more for stringing up your base like a birthday party.",
+      "trigger": "quicreate:skyblock/copper_wire"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "generator_coil",
+      "title": "Generator Coil",
+      "item": "create_new_age:generator_coil",
+      "text": "A generator coil is used to create electricity.$(br2)place it near magnetic blocks like $(item)Magnetite Block$() and connect $(item)Carbon Brushes$() to output ⚡. faster spinning = more ⚡.",
+      "trigger": "quicreate:skyblock/generator_coil"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Generator",
+      "multiblock": {
+        "pattern": [
+          [
+            "     ",
+            "  M  ",
+            "  M  ",
+            "  M  ",
+            "     "
+          ],
+          [
+            "  M  ",
+            "     ",
+            "     ",
+            "     ",
+            "  M  "
+          ],
+          [
+            "  M  ",
+            "     ",
+            "  0I ",
+            "     ",
+            "  M  "
+          ],
+          [
+            "  M  ",
+            "     ",
+            "     ",
+            "     ",
+            "  M  "
+          ],
+          [
+            "     ",
+            "  M  ",
+            "  M  ",
+            "  M  ",
+            "     "
+          ]
+        ],
+        "mapping": {
+          "0": "quicreate:preview_generator_coil[axis=z]",
+          "A": "create:large_cogwheel[axis=x,waterlogged=false]",
+          "B": "create:metal_girder[axis=x,bottom=true,top=false,waterlogged=false,x=true,z=false]",
+          "C": "create:metal_girder[axis=y,bottom=true,top=true,waterlogged=false,x=false,z=false]",
+          "D": "create:metal_girder[axis=y,bottom=true,top=true,waterlogged=false,x=true,z=false]",
+          "E": "create:metal_girder_encased_shaft[axis=z,bottom=false,top=false,waterlogged=false]",
+          "F": "create:shaft[axis=x,waterlogged=false]",
+          "G": "create:stressometer[axis_along_first=false,facing=east]",
+          "H": "create_new_age:basic_motor[facing=east]",
+          "I": "create_new_age:carbon_brushes[facing=north]",
+          "J": "create_new_age:electrical_connector[facing=down]",
+          "K": "create_new_age:electrical_connector[facing=up]",
+          "L": "quicreate:preview_generator_coil[axis=z]",
+          "M": "create_new_age:magnetite_block"
+        }
+      },
+      "enable_visualize": true,
+      "text": "Coil surrounded by magnetite. Stronger magnets make more power."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Coil Math",
+      "text": "Power = $(l)magnets x speed$().$(br2)12 magnetite at 32 RPM is about 11 FE a tick. At 256 RPM it's 90.$(br2)Every magnet makes the coil heavier, so it stalls without enough SU.$(br2)Bring a good $(l:the_sky/power#windmill)windmill$(/l)."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "carbon_brushes",
+      "title": "Carbon Brushes",
+      "item": "create_new_age:carbon_brushes",
+      "text": "The power comes out these brushes rather than the coil, $(br)so attach your machines to this or use connectors.",
+      "trigger": "quicreate:skyblock/carbon_brushes"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "One brush, 8 coils",
+      "text": "Coils can be lined up on the same shaft, and one set of brushes on the end collects from up to $(l)8$() of them.$(br2)So make it long, not wide."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "connector",
+      "title": "Connector",
+      "item": "create_new_age:electrical_connector",
+      "text": "Wires will carry ⚡ between connectors to your machines.",
+      "trigger": "quicreate:skyblock/connector"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Wires",
+      "text": "Click a connector with a wire, then another, up to 32 blocks away.$(br2)Better wire loses less: copper, then golden, then diamond.$(br2)Connectors push into the block they sit on. A wrench turns one around to pull instead, like out of a battery."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "energizer",
+      "title": "Energizer",
+      "item": "create_new_age:basic_energiser",
+      "text": "Used to charge items in recipes with power and rpm. you can stick it straight onto a charged carbon brush with a depot under.$(br2)THIS IS THE THING YOU NEED TO BUILD FOR RECIPES.",
+      "trigger": "quicreate:skyblock/energizer"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Energizer Tips",
+      "text": "It wants $(l)power and rotation$(), both. Forgetting one is the most popular way to be confused by it.$(br2)Faster spinning charges faster and drinks more.$(br2)A weak generator still works, it just takes its sweet time."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Go charge stuff",
+      "text": "$(li)Iron, gold, zinc, 1,000 or so$(li)Golden sheet, $(l)after$() deploying glowstone on it$(li)Gunpowder into $(l)blaze powder$(), 2,000$(li)Bricks, for a $(l:the_sky/nuclear)reactor$(/l)$(li)Diamonds, 10,000$(br)Overcharged stuff is what the good machines are made of."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "overcharged_iron",
+      "title": "Overcharged Iron",
+      "item": "create_new_age:overcharged_iron",
+      "text": "Your first zapped thing! 1,000 FE.$(br2)Press it, or zap the sheet instead, same thing.",
+      "trigger": "quicreate:skyblock/overcharged_iron"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "redstone_magnet",
+      "title": "Better Magnets",
+      "item": "create_new_age:redstone_magnet",
+      "text": "4 magnetite and 5 redstone, twice as strong.$(br2)Same coil, same speed, x2 the power.$(br2)Well, and more stress. Always more stress.",
+      "trigger": "quicreate:skyblock/redstone_magnet"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "layered_magnet",
+      "role": "sub",
+      "title": "Layered Magnet",
+      "item": "create_new_age:layered_magnet",
+      "text": "Overcharged iron sheets and overcharged golden sheets around a redstone magnet.$(br2)Twice as strong again.",
+      "trigger": "quicreate:skyblock/layered_magnet"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The magnet list",
+      "text": "$(l)Magnetite:$() 1$(br)$(l)Redstone:$() 2$(br)$(l)Layered:$() 4$(br)$(l)Fluxuated:$() 8, needs diamonds$(br)$(l)Netherite:$() 24, needs, you know$(br2)Weak magnets waste more too, magnetite turns a third of your SU into power, layered gets you two thirds."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "motor",
+      "title": "Motor",
+      "item": "create_new_age:basic_motor",
+      "text": "Power in through connectors, rotation out, anywhere.",
+      "trigger": "quicreate:skyblock/motor"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Motors",
+      "text": "$(l)Basic:$() 32 RPM, 512 SU$(br)$(l)Advanced:$() 64 RPM, 2,048 SU$(br)$(l)Reinforced:$() 128 RPM, 8,192 SU$(br2)A $(item)Motor Extension$() on the back gives it x4, the advanced one x8.$(br2)And no, a motor can't run the coil that powers it. We all tried it."
+    }
+  ]
+}

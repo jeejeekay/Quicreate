@@ -1,0 +1,61 @@
+{
+  "name": "5 - Mob Grinders & More",
+  "icon": "create_mob_spawners:mechanical_spawner",
+  "category": "quicreate:mars",
+  "sortnum": 4,
+  "advancement": "quicreate:skyblock/ancient_circuit",
+  "turnin": "quicreate:book_done/mars/machines",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Never Again",
+      "text": "If something annoying drops something good, we put it in a box.$(br2)That's the whole chapter."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/machines#soul_catcher)Soul Catcher$(/l)$(li)$(l:mars/machines#mechanical_spawner)Mechanical Spawner$(/l)$(li)$(l:mars/machines#brass_chunk_loader)Brass Chunk Loader$(/l)$(li)$(l:mars/machines#cryo_freezer)Cryo Freezer$(/l)$(li)$(l:mars/machines#ad_energizer)Energizer$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "soul_catcher",
+      "title": "Soul Catcher",
+      "item": "create_mob_spawners:empty_soul_catcher",
+      "text": "Needs shulker shells, 2 ancient circuits and a void core.$(br2)Splash a mob with $(l)weakness$(), get it low, right click.$(br2)Koboletons, endermen, whatever you want more of.",
+      "trigger": "quicreate:skyblock/soul_catcher"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "mechanical_spawner",
+      "title": "Mechanical Spawner",
+      "item": "create_mob_spawners:mechanical_spawner",
+      "text": "Put the soul in, spin it, pump in $(l)regeneration potion$(). Ghast tears and nether wart come from soul sand.$(br2)Crushing wheels do the rest. Infinite ancient metal!",
+      "trigger": "quicreate:skyblock/mechanical_spawner"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "brass_chunk_loader",
+      "title": "Brass Chunk Loader",
+      "item": "create_power_loader:empty_brass_chunk_loader",
+      "text": "Bigger area than the andesite one.$(br2)Put one here and Mars keeps working while you are gone.",
+      "trigger": "quicreate:skyblock/brass_chunk_loader"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "cryo_freezer",
+      "title": "Cryo Freezer",
+      "item": "ad_astra:cryo_freezer",
+      "text": "Ostrum, permafrost, 2 ancient circuits, a fuel refinery and a core.$(br2)Turns ice into $(item)Cryo Fuel$(). You $(l)need$() that at the very end.$(br2)Permafrost is 9 ice shards.",
+      "trigger": "quicreate:skyblock/cryo_freezer"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ad_energizer",
+      "title": "Energizer",
+      "item": "ad_astra:energizer",
+      "text": "Not that energizer. $(o)Space$() Energizer.$(br2)A huge battery that keeps its charge when you pick it up. Right click with something to charge it.",
+      "trigger": "quicreate:skyblock/ad_energizer"
+    }
+  ]
+}

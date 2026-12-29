@@ -1,0 +1,49 @@
+{
+  "name": "? - The Frozen Prison",
+  "icon": "cataclysm:cursium_ingot",
+  "category": "quicreate:glacio",
+  "sortnum": 6,
+  "advancement": "quicreate:skyblock/cursed_eye",
+  "secret": true,
+  "turnin": "quicreate:book_done/glacio/prison",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Prison",
+      "text": "Cells, chains, draugr everywhere, and it's all frozen.$(br2)Loot it on the way, black steel and good chests in every hall.$(br2)The one they built it for is still in there."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:glacio/prison#maledictus)Beat Maledictus$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "cataclysm:maledictus",
+      "name": "Maledictus",
+      "scale": 0.5,
+      "text": "A ghost king with too many weapons."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Advice",
+      "text": "He's quick. Really quick. Don't trade hits with him.$(br2)Dodge $(l)through$() him, not away from him, his stuff reaches pretty far.$(br2)Shields work on some of it. Good luck with which."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "maledictus",
+      "title": "Beat Maledictus",
+      "item": "cataclysm:cursium_ingot",
+      "text": "3 or 4 cursium. And 1 cursium, 1 void steel and 1 platinum, superheated, is $(l)2$().$(br2)So you only do this once. Unless you liked it.",
+      "trigger": "quicreate:skyblock/maledictus"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:cursium_chestplate",
+      "title": "Cursium Armor",
+      "link_recipe": true,
+      "text": "Cursium is an armor upgrade too, at a smithing table.$(br2)And cursium armor can be sealed, so, final suit?"
+    }
+  ]
+}

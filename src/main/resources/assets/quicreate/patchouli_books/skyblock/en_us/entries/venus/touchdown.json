@@ -1,0 +1,61 @@
+{
+  "name": "1 - Touchdown",
+  "icon": "ad_astra:venus_globe",
+  "category": "quicreate:venus",
+  "sortnum": 0,
+  "advancement": "quicreate:skyblock/tier_3_rocket",
+  "turnin": "quicreate:book_done/venus/touchdown",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Venus",
+      "text": "What we want here:$(li)$(l)Calorite$(), the next rocket metal$(li)$(l)Uranium$(), better fuel$(li)$(l)Polymer$(), for the best suit$(li)$(l)Witherite$(), and that one is guarded$(br2)Venus and Mercury go together, you need stuff from both for the last rocket."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:venus/touchdown#land_venus)Land on Venus$(/l)$(li)$(l:venus/touchdown#calorite)Calorite$(/l)$(li)$(l:venus/touchdown#venus_cobblestone)Venus Cobblestone$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "land_venus",
+      "title": "Land on Venus",
+      "item": "ad_astra:venus_globe",
+      "text": "464 degrees. No air. The rain burns.$(br2)$(l)All 4 pieces$() of a heat proof suit, or you are a puddle.",
+      "trigger": "quicreate:skyblock/land_venus"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Hot Planet Rules",
+      "text": "$(li)Water you place boils away, unless the room is regulated.$(li)Pipes and tanks of water are ok.$(li)Lava runs fast here, like the nether.$(li)Don't stand in the green stuff.$(br)And the good one, $(l)boilers don't need heat$(). At all. $(l:venus/calorite#venus_steam)Look.$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "calorite",
+      "title": "Calorite",
+      "item": "ad_astra:raw_calorite",
+      "text": "Deep in the rock, all over the volcanoes, and way more of it down in the caves.$(br2)Coal, gold and diamonds here too.",
+      "trigger": "quicreate:skyblock/calorite"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "venus_cobblestone",
+      "title": "Venus Cobblestone",
+      "item": "ad_astra:venus_cobblestone",
+      "text": "Take one home. You know why.$(br2)$(l)Venus sand:$() coal, raw gold, 5% diamonds, 5% calorite nuggets$(br2)Best diamonds you can sift, by the way.",
+      "trigger": "quicreate:skyblock/venus_cobblestone"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "ad_astra:pygro",
+      "name": "Pygro",
+      "text": "Space piglins. Wear gold, throw them gold, get stuff."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bartering",
+      "text": "It's the piglin thing, but they pay better.$(br2)$(li)Calorite$(li)Netherite scrap$(li)Ender pearls$(li)Nether wart, ghast tears, soul sand, blaze rods$(li)Wither skulls$(li)A totem, if they like you$(br)Crush ochrum for gold and just go nuts."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "? - Shiny Things",
+  "icon": "quicreate:ancient_gilded_sword",
+  "category": "quicreate:mars",
+  "sortnum": 12,
+  "advancement": "quicreate:skyblock/ancient_wafer",
+  "secret": true,
+  "turnin": "quicreate:book_done/mars/gilded",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Shiny Things",
+      "text": "You have wafers now, and wafers make weapons.$(br2)None of this is needed. All of it is fun."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/gilded#gilded_sword)Ancient Gilded Sword$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "gilded_sword",
+      "title": "Ancient Gilded Sword",
+      "item": "quicreate:ancient_gilded_sword",
+      "text": "4 wafers, 4 ostrum plates, 2 netherite scrap, a netherite ingot and a steel rod.$(br2)Right click to block with it, like a shield. It counts as one for everything, bosses too.",
+      "trigger": "quicreate:skyblock/gilded_sword"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cataclysm:ancient_spear",
+      "title": "Ancient Spear",
+      "link_recipe": true,
+      "text": "Ancient metal, a bottled storm, netherite and steel rods.$(br2)It throws sand tornados. Mechanical crafters, R for the shape."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "2 - What Platinum Does",
+  "icon": "cards:platinum_ingot",
+  "category": "quicreate:mercury",
+  "sortnum": 1,
+  "advancement": "quicreate:skyblock/real_platinum",
+  "turnin": "quicreate:book_done/mercury/platinum",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Doubling",
+      "text": "Rare metal + platinum + superheat = more rare metal.$(br2)$(li)1 ancient metal $(l)nugget$() -> an ingot$(li)1 black steel $(l)nugget$() -> an ingot$(li)Ignitium and cursium, 1 -> 2$(br2)So you only ever need to win once, then you can farm it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mercury/platinum#master_sword)Platinum Master Sword$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "master_sword",
+      "title": "Platinum Master Sword",
+      "item": "quicreate:platinum_master_sword",
+      "text": "4 platinum, 2 etrium, 2 calorite plates, 2 netherite, polished amethyst and an etrium rod.$(br2)It shoots beams. Yes, like that one.",
+      "trigger": "quicreate:skyblock/master_sword"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "cards:platinum_ore",
+      "title": "More Platinum",
+      "link_recipe": true,
+      "text": "It's in the galena down in the magnetic caves too, bigger veins.$(br2)Once you know where the caves are, don't bother with the surface."
+    }
+  ]
+}

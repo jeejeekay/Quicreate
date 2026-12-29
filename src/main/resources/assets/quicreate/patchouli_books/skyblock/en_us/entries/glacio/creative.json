@@ -1,0 +1,101 @@
+{
+  "name": "6 - Creative Items",
+  "icon": "quicreate:creative_casing",
+  "category": "quicreate:glacio",
+  "sortnum": 5,
+  "advancement": "quicreate:skyblock/void_steel",
+  "turnin": "quicreate:book_done/glacio/creative",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Creative",
+      "text": "This is it, the actual end.$(br2)Everything you went and got, from every planet, in one pot. And you get to break the game with it.$(br2)These are the real creative mode blocks. Infinite. I'm not kidding."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:glacio/creative#creative_alloy)Creative Alloy$(/l)$(li)$(l:glacio/creative#creative_sheet)Creative Sheet$(/l)$(li)$(l:glacio/creative#creative_casing)Creative Casing$(/l)$(li)$(l:glacio/creative#creative_motor)Creative Motor$(/l)$(li)$(l:glacio/creative#creative_blaze_cake)Creative Blaze Cake$(/l)$(li)$(l:glacio/creative#creative_fluid_tank)Creative Fluid Tank$(/l)$(li2)$(l:glacio/creative#creative_vessel)Creative Fluid Vessel$(/l)$(li)$(l:glacio/creative#creative_crate)Creative Crate$(/l)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Shopping List",
+      "text": "$(li)$(l)Witherite$(), Venus$(li)$(l)Ignitium$(), Mercury$(li)$(l)Cursium$(), Glacio$(li)$(l)Essence of the Storm$(), Glacio$(br2)One of each is 1 alloy.$(br2)The first 3 can be doubled forever. The essence can't, it's 3 or 4 a fight, so that's your real limit. Spend them on purpose."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "creative_alloy",
+      "title": "Creative Alloy",
+      "item": "quicreate:creative_alloy",
+      "text": "All 4, superheated mixer.$(br2)Congratulations, it's pink.$(br2)Each creative thing starts with one of these, so decide what you want first.",
+      "trigger": "quicreate:skyblock/creative_alloy"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "creative_sheet",
+      "title": "Creative Sheet",
+      "item": "quicreate:creative_sheet",
+      "text": "One alloy, $(l)16 rounds$() of$(li)250 mB cryo fuel$(li)the ice crystal$(li)100,000 FE$(li)a sturdy sheet$(li)press$(br2)If you do this by hand I'm calling someone.",
+      "trigger": "quicreate:skyblock/creative_sheet"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What 16 rounds is",
+      "text": "$(li)4 buckets of cryo fuel$(li)16 sturdy sheets$(li)1 ice crystal, the deployer keeps it$(li)1.6 million FE$(br2)Spout, deployer, energizer, deployer, press, on a loop. The $(l:moon/circuits#circuit_fabricator)fabricator$(/l) only does circuits, so you have to build this one."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "creative_casing",
+      "title": "Creative Casing",
+      "item": "quicreate:creative_casing",
+      "text": "A creative sheet on a block of enderite, by hand or deployer.$(br2)The weird box! It's the middle of the really big ones.",
+      "trigger": "quicreate:skyblock/creative_casing"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "creative_motor",
+      "title": "Creative Motor",
+      "item": "create:creative_motor",
+      "text": "A rotation speed controller and a creative alloy, on the $(l:venus/factory#fusion_anvil)fusion anvil$(/l).$(br2)Infinite SU, any speed up to 256. Every windmill you ever built just felt something.",
+      "trigger": "quicreate:skyblock/creative_motor"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "creative_blaze_cake",
+      "title": "Creative Blaze Cake",
+      "item": "create:creative_blaze_cake",
+      "text": "A blaze cake base, a bucket of cryo fuel, and a creative sheet.$(br2)Feed it to a blaze burner and it's superheated $(l)forever$(). Click again to change how hot.",
+      "trigger": "quicreate:skyblock/creative_blaze_cake"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "creative_fluid_tank",
+      "title": "Creative Fluid Tank",
+      "item": "create:creative_fluid_tank",
+      "text": "Put any liquid in it once and it never runs out. Fuel, lava, cryo fuel, chocolate.$(br2)One big mechanical crafting job. Still working on the exact recipe, press R and see.",
+      "trigger": "quicreate:skyblock/creative_fluid_tank"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "creative_vessel",
+      "role": "sub",
+      "title": "Creative Fluid Vessel",
+      "item": "create_connected:creative_fluid_vessel",
+      "text": "The same thing, but lying down.$(br2)Just craft the tank into it.",
+      "trigger": "quicreate:skyblock/creative_vessel"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "creative_crate",
+      "title": "Creative Crate",
+      "item": "create:creative_crate",
+      "text": "Put one item in the slot. Now you have that item. All of it.$(br2)Also a big mechanical craft, also still being decided.$(br2)I have nothing left to teach you.",
+      "trigger": "quicreate:skyblock/creative_crate"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "That's All",
+      "text": "You left home in a tin can with a bucket of oxygen, and now you own 5 planets and physics.$(br2)Thank you for playing, seriously.$(br2)Now, go do it again. $(l)Faster.$()"
+    }
+  ]
+}

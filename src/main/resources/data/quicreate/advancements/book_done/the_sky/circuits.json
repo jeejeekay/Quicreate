@@ -1,0 +1,39 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/rubber": true,
+                  "quicreate:skyblock/oil": true,
+                  "quicreate:skyblock/blaze_powder": true,
+                  "quicreate:skyblock/plastic": true,
+                  "quicreate:skyblock/luminous_quartz": true,
+                  "quicreate:skyblock/wafer_base": true,
+                  "quicreate:skyblock/overcharged_golden_sheet": true,
+                  "quicreate:skyblock/blank_circuit": true,
+                  "quicreate:skyblock/copper_circuit": true,
+                  "quicreate:skyblock/advanced_energizer": true,
+                  "quicreate:skyblock/advanced_solar": true,
+                  "quicreate:skyblock/advanced_motor": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

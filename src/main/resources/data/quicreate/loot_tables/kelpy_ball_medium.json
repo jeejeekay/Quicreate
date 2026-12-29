@@ -11,7 +11,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:turtle_egg",
-          "weight": 5,
+          "weight": 20,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -26,7 +26,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:scute",
-          "weight": 5,
+          "weight": 20,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -50,7 +50,8 @@
                 "max": 12
               }
             }
-          ]
+          ],
+          "weight": 4
         },
         {
           "type": "minecraft:item",
@@ -64,7 +65,8 @@
                 "max": 12
               }
             }
-          ]
+          ],
+          "weight": 4
         },
         {
           "type": "minecraft:item",
@@ -78,7 +80,8 @@
                 "max": 12
               }
             }
-          ]
+          ],
+          "weight": 4
         },
         {
           "type": "minecraft:item",
@@ -92,7 +95,8 @@
                 "max": 12
               }
             }
-          ]
+          ],
+          "weight": 4
         },
         {
           "type": "minecraft:item",
@@ -106,26 +110,29 @@
                 "max": 12
               }
             }
-          ]
+          ],
+          "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:coast_armor_trim_smithing_template"
+          "name": "minecraft:coast_armor_trim_smithing_template",
+          "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:tide_armor_trim_smithing_template"
+          "name": "minecraft:tide_armor_trim_smithing_template",
+          "weight": 4
         },
         {
           "type": "minecraft:tag",
           "name": "minecraft:creeper_drop_music_discs",
           "expand": true,
-          "weight": 5
+          "weight": 20
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:pointed_dripstone",
-          "weight": 5,
+          "weight": 20,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -140,7 +147,7 @@
         {
           "type": "minecraft:loot_table",
           "name": "quicreate:kelpy_ball_saplings",
-          "weight": 5,
+          "weight": 20,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -151,6 +158,11 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create_new_age:thorium",
+          "weight": 8
         }
       ]
     }

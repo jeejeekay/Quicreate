@@ -1,0 +1,139 @@
+{
+  "name": "9 - Nuclear",
+  "icon": "create_new_age:reactor_rod",
+  "category": "quicreate:the_sky",
+  "sortnum": 9,
+  "advancement": "quicreate:skyblock/thorium",
+  "turnin": "quicreate:book_done/the_sky/nuclear",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Nuclear",
+      "text": "Reactor rods make heat day and night.$(br2)Every side of a rod must touch a reactor part, and heat vents must carry the heat away or it builds up."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:the_sky/nuclear#more_thorium)Radioactive Thorium$(/l)$(li)$(l:the_sky/nuclear#nuclear_fuel)Nuclear Fuel$(/l)$(li)$(l:the_sky/nuclear#reactor_casing)Reactor Casing$(/l)$(li2)$(l:the_sky/nuclear#reactor_glass)Reactor Glass$(/l)$(li)$(l:the_sky/nuclear#reactor_rod)Reactor Rod$(/l)$(li)$(l:the_sky/nuclear#fuel_acceptor)Fuel Acceptor$(/l)$(li)$(l:the_sky/nuclear#heat_vent)Heat Vent$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "more_thorium",
+      "title": "Radioactive Thorium",
+      "item": "create_new_age:radioactive_thorium",
+      "text": "Crush thorium for a 10% chance at the spicy kind.$(br2)Double it first! 1 thorium, clay, stone and a bucket of water mixed is $(l)2$() thorium.",
+      "trigger": "quicreate:skyblock/more_thorium"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "nuclear_fuel",
+      "title": "Nuclear Fuel",
+      "item": "create_new_age:nuclear_fuel",
+      "text": "Crush thorium into radioactive thorium, then press it onto an iron sheet.",
+      "trigger": "quicreate:skyblock/nuclear_fuel"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Do I have to?",
+      "text": "$(l)Yes$(), a little.$(br2)The $(item)Fuel Refinery$() and the $(item)Oxygen Loader$() both have nuclear fuel and reactor casing in them. No reactor needed, just the parts.$(br2)But one rod superheats a heater, day, night, rain, whatever. So you should."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "reactor_casing",
+      "title": "Reactor Casing",
+      "item": "create_new_age:reactor_casing",
+      "text": "Energised bricks with an iron sheet, pressed. The shell of the reactor.",
+      "trigger": "quicreate:skyblock/reactor_casing"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "reactor_glass",
+      "role": "sub",
+      "title": "Reactor Glass",
+      "item": "create_new_age:reactor_glass",
+      "text": "4 casing and 5 framed glass. Counts the same as casing.$(br2)4 of them go in the rods anyway, and it's nice to see your problem before it happens.",
+      "trigger": "quicreate:skyblock/reactor_glass"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "reactor_rod",
+      "title": "Reactor Rod",
+      "item": "create_new_age:reactor_rod",
+      "text": "Burns nuclear fuel into heat. A Fuel Acceptor loads it and Heat Vents cool it.",
+      "trigger": "quicreate:skyblock/reactor_rod"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "fuel_acceptor",
+      "title": "Fuel Acceptor",
+      "item": "create_new_age:reactor_fuel_acceptor",
+      "text": "Put it on the end of the row and funnel fuel in.$(br2)It feeds every rod in a straight line, up to 32 of them. One fuel lasts a rod $(l)24 minutes$().",
+      "trigger": "quicreate:skyblock/fuel_acceptor"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "heat_vent",
+      "title": "Heat Vent",
+      "item": "create_new_age:reactor_heat_vent",
+      "text": "This is how the heat gets out. It also reads a straight line of rods.$(br2)Pipe it straight into heaters or your boiler.",
+      "trigger": "quicreate:skyblock/heat_vent"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "A small reactor",
+      "multiblock": {
+        "pattern": [
+          [
+            " HJJJH ",
+            " HJJJH ",
+            " HJJJH ",
+            "       ",
+            "       "
+          ],
+          [
+            " HJJJH ",
+            "FKLLLIA",
+            " HJJJH ",
+            "       ",
+            "       "
+          ],
+          [
+            " HHHHH ",
+            "BHHHHH ",
+            "DHHHHH ",
+            "D      ",
+            "ECGG0  "
+          ]
+        ],
+        "mapping": {
+          "0": "create_new_age:heater[blaze=none]",
+          "A": "create:andesite_funnel[extracting=false,facing=south,powered=false,waterlogged=false]",
+          "B": "create_new_age:heat_pipe[down=false,east=true,north=false,south=false,up=true,west=false]",
+          "C": "create_new_age:heat_pipe[down=false,east=false,north=true,south=true,up=false,west=false]",
+          "D": "create_new_age:heat_pipe[down=false,east=true,north=false,south=false,up=false,west=true]",
+          "E": "create_new_age:heat_pipe[down=false,east=false,north=false,south=true,up=false,west=true]",
+          "F": "create_new_age:heat_pipe[down=true,east=false,north=false,south=true,up=false,west=false]",
+          "G": "create_new_age:heater[blaze=none]",
+          "H": "create_new_age:reactor_casing",
+          "I": "create_new_age:reactor_fuel_acceptor[facing=south]",
+          "J": "create_new_age:reactor_glass",
+          "K": "create_new_age:reactor_heat_vent[facing=north]",
+          "L": "create_new_age:reactor_rod[axis=z,lit=false]"
+        }
+      },
+      "enable_visualize": true,
+      "text": "Rods in a casing, with a fuel acceptor, a heat vent and heat pipes."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Reactor Rules",
+      "text": "$(li)A rod makes $(l)600$() heat a second, so 1 superheated heater.$(li)$(l)Every$() side of a rod touches another rod, casing, glass, vent or acceptor.$(li)Use the heat or it climbs. Past 26,000 it stops being a reactor and starts being a hole."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Radiation",
+      "text": "An open reactor irradiates you, and then $(l)you do not heal$(). Finish the box before you put fuel in.$(br2)Never break a running rod. It explodes, there is fire, it's your fault.$(br2)There's a real suit for this, a few planets from now."
+    }
+  ]
+}

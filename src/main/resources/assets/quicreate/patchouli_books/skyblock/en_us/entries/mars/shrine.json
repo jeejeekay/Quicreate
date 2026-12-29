@@ -1,0 +1,42 @@
+{
+  "name": "? - The Shrine",
+  "icon": "quicreate:star_nose",
+  "category": "quicreate:mars",
+  "sortnum": 11,
+  "advancement": "quicreate:skyblock/dark_tatters",
+  "secret": true,
+  "turnin": "quicreate:book_done/mars/shrine",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Shrine",
+      "text": "So the cultists do have something.$(br2)Look for the sinkholes that end in a big lit cave, there's a gate at the back with candles and way too much black cloth."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/shrine#dire_mole)Beat the Dire Mole$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "quicreate:dire_mole",
+      "name": "Dire Mole",
+      "scale": 0.3,
+      "text": "Blind. Doesn't need to see you. Feels your feet."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mole Advice",
+      "text": "When it digs, keep running and $(l)turn back$() at the last second, just running straight gets you grabbed.$(br2)When it brings the storm in, there's an eye up in the clouds. Shoot the eye.$(br2)Do that twice and it stops being polite."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "dire_mole",
+      "title": "Beat the Dire Mole",
+      "item": "quicreate:star_nose",
+      "text": "The $(item)Star Nose$() shows you ores and buildings $(l)through the walls$().$(br2)Hold it and use it, or wear it on your head and sneak.$(br2)Yes you wear the nose.",
+      "trigger": "quicreate:skyblock/dire_mole"
+    }
+  ]
+}

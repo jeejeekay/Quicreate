@@ -1,0 +1,42 @@
+{
+  "name": "9 - Next Stop, Omelettes",
+  "icon": "ad_astra:tier_3_rocket",
+  "category": "quicreate:mars",
+  "sortnum": 8,
+  "advancement": "quicreate:skyblock/ancient_circuit",
+  "turnin": "quicreate:book_done/mars/to_venus",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Two Planets",
+      "text": "The next rocket does $(l)both$() Venus and Mercury. Same tier, pick whichever.$(br2)I'd say Venus first, then Mercury, but you'll be back and forth anyway."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/to_venus#ostrum_engine)Ostrum Engine$(/l)$(li)$(l:mars/to_venus#tier_3_rocket)Tier 3 Rocket$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ostrum_engine",
+      "title": "Ostrum Engine",
+      "item": "ad_astra:ostrum_engine",
+      "text": "4 ostrum plates, an $(l)ancient metal circuit$(), 2 fluid pipes, frame and fan.",
+      "trigger": "quicreate:skyblock/ostrum_engine"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "tier_3_rocket",
+      "title": "Tier 3 Rocket",
+      "item": "ad_astra:tier_3_rocket",
+      "text": "Nose cone, 4 ostrum plates, 4 ostrum tanks, 4 fins, engine.$(br2)You can recite this by now.",
+      "trigger": "quicreate:skyblock/tier_3_rocket"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Before you go",
+      "text": "$(li)$(l)Netherite suit on.$() All of it.$(li)No water. It boils away there.$(li)Real food, omelettes are great$(li)Spare air, lots of it$(li)A shield$(br2)Oh, and leave something running here. You'll want more ancient metal than you think."
+    }
+  ]
+}

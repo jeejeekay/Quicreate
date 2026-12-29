@@ -1,0 +1,92 @@
+{
+  "name": "4 - Etrium & Air",
+  "icon": "ad_astra:etrium_ingot",
+  "category": "quicreate:moon",
+  "sortnum": 3,
+  "advancement": "quicreate:skyblock/ice_shard",
+  "turnin": "quicreate:book_done/moon/etrium",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Space Tech",
+      "text": "Ice shards are the start of all the space machines, the ones that let you actually live out here instead of holding your breath."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:moon/etrium#etrium)Etrium$(/l)$(li2)$(l:moon/etrium#etrium_rod)Etrium Rod$(/l)$(li)$(l:moon/etrium#etrionic_core)Etrionic Core$(/l)$(li)$(l:moon/etrium#etrionic_capacitor)Etrionic Capacitor$(/l)$(li2)$(l:moon/etrium#solar_cell)Photovoltaic Cell$(/l)$(li)$(l:moon/etrium#solar_panel)Solar Panel$(/l)$(li)$(l:moon/etrium#oxygen_distributor)Oxygen Distributor$(/l)$(li)$(l:moon/etrium#gravity_normalizer)Gravity Normalizer$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "etrium",
+      "title": "Etrium",
+      "item": "ad_astra:etrium_nugget",
+      "text": "Energize an ice shard, 10,000 FE, get a nugget. 9 to an ingot.$(br2)Any way you get ice shards works, sifting is great for it.",
+      "trigger": "quicreate:skyblock/etrium"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "etrium_rod",
+      "role": "sub",
+      "title": "Etrium Rod",
+      "item": "ad_astra:etrium_rod",
+      "text": "4 nuggets and a steel rod make 2.$(br2)These are for the next two pages, and not much else.",
+      "trigger": "quicreate:skyblock/etrium_rod"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "etrionic_core",
+      "title": "Etrionic Core",
+      "item": "ad_astra:etrionic_core",
+      "text": "6 steel plates and 3 rods.$(br2)Every space machine from here to the end has one of these in the bottom.",
+      "trigger": "quicreate:skyblock/etrionic_core"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "etrionic_capacitor",
+      "title": "Etrionic Capacitor",
+      "item": "ad_astra:etrionic_capacitor",
+      "text": "A pocket battery! Right click turns it on and it charges your stuff.$(br2)More importantly, the circuit after this one eats $(l)3 of them each$().",
+      "trigger": "quicreate:skyblock/etrionic_capacitor"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "solar_cell",
+      "role": "sub",
+      "title": "Photovoltaic Cell",
+      "item": "ad_astra:photovoltaic_etrium_cell",
+      "text": "Tinted glass, etrium and steel.$(br2)3 of these make a solar panel.",
+      "trigger": "quicreate:skyblock/solar_cell"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "solar_panel",
+      "title": "Solar Panel",
+      "item": "ad_astra:solar_panel",
+      "text": "Power with no coil, no windmill, no moving parts.$(br2)Better on the moon than at home, and best close to the sun. Remember that around Mercury.",
+      "trigger": "quicreate:skyblock/solar_panel"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "oxygen_distributor",
+      "title": "Oxygen Distributor",
+      "item": "ad_astra:oxygen_distributor",
+      "text": "Build a room with no holes, put this in it, give it water and power. Now you can breathe in there, and it's warm.$(br2)Pipes and cables make holes! Use the duct ones through walls.",
+      "trigger": "quicreate:skyblock/oxygen_distributor"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "gravity_normalizer",
+      "title": "Gravity Normalizer",
+      "item": "ad_astra:gravity_normalizer",
+      "text": "Same idea, but for gravity.$(br2)Totally optional. Mostly for people who miss the floor.",
+      "trigger": "quicreate:skyblock/gravity_normalizer"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Moon Base?",
+      "text": "Nothing here makes you build one.$(br2)But later on you'll want drills running on every planet, so pick a spot you like.$(br2)Right now a chunk loader, some drills and a rocket full of chests is honestly fine."
+    }
+  ]
+}

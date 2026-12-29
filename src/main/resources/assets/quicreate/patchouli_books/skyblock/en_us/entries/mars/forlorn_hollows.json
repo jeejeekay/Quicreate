@@ -1,0 +1,51 @@
+{
+  "name": "8 - Forlorn Hollows",
+  "icon": "alexscaves:guanostone",
+  "category": "quicreate:mars",
+  "sortnum": 7,
+  "advancement": "quicreate:skyblock/land_mars",
+  "turnin": "quicreate:book_done/mars/forlorn_hollows",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Forlorn Hollows",
+      "text": "Everything under Mars is this. Dark, foggy, quiet, full of bats.$(br2)Things in here watch you, and mostly they leave you alone if you keep a light on you.$(br2)Mostly."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/forlorn_hollows#guanostone)Guanostone$(/l)$(li)$(l:mars/forlorn_hollows#moth_dust)Moth Dust$(/l)$(li)$(l:mars/forlorn_hollows#dark_tatters)Dark Tatters$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "guanostone",
+      "title": "Guanostone",
+      "item": "alexscaves:guanostone",
+      "text": "It's made of what you think it's made of.$(br2)But there's a TON of ostrum in it, way more than up top. Easily the best mining on the planet.",
+      "trigger": "quicreate:skyblock/guanostone"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "alexscaves:underzealot",
+      "name": "Underzealots",
+      "text": "Little hooded guys. If they are standing in a circle, maybe interrupt them."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "moth_dust",
+      "title": "Moth Dust",
+      "item": "alexscaves:moth_dust",
+      "text": "Big moths that go to light. Harmless, and pretty honestly.$(br2)Follow a moth and there's light, and light is good down here.",
+      "trigger": "quicreate:skyblock/moth_dust"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "dark_tatters",
+      "title": "Dark Tatters",
+      "item": "alexscaves:dark_tatters",
+      "text": "The cultists and the things watching you wear it.$(br2)$(br)Wonder what they are worshipping down here.",
+      "trigger": "quicreate:skyblock/dark_tatters"
+    }
+  ]
+}

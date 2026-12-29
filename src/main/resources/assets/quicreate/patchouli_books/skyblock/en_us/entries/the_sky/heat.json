@@ -1,0 +1,161 @@
+{
+  "name": "5 - Heat",
+  "icon": "create_new_age:heater",
+  "category": "quicreate:the_sky",
+  "sortnum": 5,
+  "advancement": "quicreate:skyblock/copper",
+  "turnin": "quicreate:book_done/the_sky/heat",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Heat",
+      "text": "Blaze burners are not the normal path for heat anymore. Early on heat comes from Create: New Age Tech.$(br2)Solar plates collect heat in daylight, and and pump it to a heater.$(br2)Though solar heat stops at night..."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:the_sky/heat#solar_heating_plate)Solar Heating Plate$(/l)$(li)$(l:the_sky/heat#heater)Heater$(/l)$(li)$(l:the_sky/heat#heat_pipes)Heat Pipes & Pumps$(/l)$(li)$(l:the_sky/heat#stirling_engine)Stirling Engine$(/l)$(li)$(l:the_sky/heat#steam_engine)Steam Engine$(/l)$(li)$(l:the_sky/heat#lava)Lava$(/l)$(li)$(l:the_sky/heat#steel)Steel$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "solar_heating_plate",
+      "title": "Solar Heating Plate",
+      "item": "create_new_age:basic_solar_heating_plate",
+      "text": "While in the sun, generates heat. $(br2)Pump this heat where you want it used.",
+      "trigger": "quicreate:skyblock/solar_heating_plate"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How much heat?",
+      "text": "Everything here counts heat per second.$(br2)$(l)Basic plate:$() 40 at noon$(br)$(l)Advanced plate:$() 120 at noon$(br)Less in the morning and evening, none at night, and they need open sky.$(br2)Goggles show the real number."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "heater",
+      "title": "Heater",
+      "item": "create_new_age:heater",
+      "text": "This is usually where you want it used. $(br2)The heater replaces blaze burners. Even better, all you need for super heating is more heat sources.",
+      "trigger": "quicreate:skyblock/heater"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Heater Levels",
+      "text": "It gets hotter in steps, per second:$(br2)$(l)100:$() heated, makes brass$(br)$(l)400:$() a full blaze burner$(br)$(l)500:$() $(#1a6bb5)superheated$(), blue fire$(br)So 3 basic plates for brass, 13 for superheating. Or 5 advanced ones. Or $(l:the_sky/nuclear)a reactor$(/l), whichever."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "heat_pipes",
+      "title": "Heat Pipes & Pumps",
+      "item": "create_new_age:heat_pipe",
+      "text": "Pipes carry heat to the heater. Heat Pumps push it along.$(br2)These technically can generate lava if you let them get too hot.",
+      "trigger": "quicreate:skyblock/heat_pipes"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "",
+      "multiblock": {
+        "pattern": [
+          [
+            "  ",
+            "A ",
+            "  "
+          ],
+          [
+            "B ",
+            "0B",
+            "B "
+          ]
+        ],
+        "mapping": {
+          "0": "create_new_age:heater[blaze=fading]",
+          "A": "create:basin",
+          "B": "create_new_age:basic_solar_heating_plate"
+        }
+      },
+      "text": ""
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Plumbing",
+      "text": "Pipes share heat evenly, both ways. Pumps only push one way, so put one between your plates and heater.$(br2)Long pipes leak. Keep it short!$(br2)Past 10,000 a block melts into lava, so always have something using the heat."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "stirling_engine",
+      "title": "Stirling Engine",
+      "item": "create_new_age:stirling_engine",
+      "text": "Turns spare heat into rotation.",
+      "trigger": "quicreate:skyblock/stirling_engine"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Stirling numbers",
+      "text": "Put it on top of the heat.$(br2)$(l)50 a second:$() 16 RPM, 512 SU$(br)$(l)100 a second:$() 32 RPM, 1,024 SU$(br2)It never uses more than 100, so spread heat over a few engines instead of cooking one."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Heat to rotation",
+      "multiblock": {
+        "pattern": [
+          [
+            " 0 ",
+            "   ",
+            "  G"
+          ],
+          [
+            " C ",
+            " E ",
+            "ADB"
+          ]
+        ],
+        "mapping": {
+          "0": "create_new_age:stirling_engine[axis=z]",
+          "A": "create_new_age:basic_solar_heating_plate",
+          "B": "create_new_age:heat_pipe[down=false,east=false,north=true,south=false,up=true,west=false]",
+          "C": "create_new_age:heat_pipe[down=false,east=true,north=false,south=false,up=true,west=false]",
+          "D": "create_new_age:heat_pipe[down=false,east=false,north=true,south=true,up=false,west=true]",
+          "E": "create_new_age:heat_pump[down=false,east=true,facing=west,north=false,south=false,up=false,west=true]",
+          "F": "create_new_age:stirling_engine[axis=z]",
+          "G": "create_new_age:stirling_engine[axis=x]"
+        }
+      },
+      "enable_visualize": true,
+      "text": "Solar heat, piped to Stirling engines, becomes rotation."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "steam_engine",
+      "title": "Steam Engine",
+      "item": "create:steam_engine",
+      "text": "Heaters under a fluid tank, pump water in, engines on the side with a shaft 2 blocks out.$(br2)Your goggles tell you what it's missing.",
+      "trigger": "quicreate:skyblock/steam_engine"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Boilers",
+      "text": "Size, water and heat. The worst one decides your level.$(br2)$(l)Size:$() 4 tank blocks a level$(br)$(l)Water:$() 10 mB a tick a level$(br)$(l)Heat:$() 1 for a heater at 100, 2 at 400, 3 superheated$(br)One engine a level, 16,384 SU. That's $(l)64$() water wheels. From 3 solar plates."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "lava",
+      "title": "Lava",
+      "item": "minecraft:lava_bucket",
+      "text": "Cobblestone in a $(l)heated$() mixer melts into 50 mB of lava.$(br2)You will need it for obsidian, for $(item)Sturdy Sheets$(), and for looking cool.",
+      "trigger": "quicreate:skyblock/lava"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "steel",
+      "title": "Steel",
+      "item": "ad_astra:steel_ingot",
+      "text": "Iron and charcoal in a $(l)superheated$() mixer. Opens Rocketry.$(br2)You don't need to rush this, there are heating upgrades, and a turtle, or so I've heard.",
+      "trigger": "quicreate:skyblock/steel"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What needs what",
+      "text": "$(l)Heated$()$(li)Brass$(li)Lava$(li)Oil and plastic$(br2)$(l)Superheated$()$(li)Steel$(li)Obsidian, from 4 powdered obsidian$(li)Every weird space metal later on"
+    }
+  ]
+}

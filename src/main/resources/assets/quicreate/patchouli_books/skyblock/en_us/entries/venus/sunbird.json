@@ -1,0 +1,37 @@
+{
+  "name": "? - The Fungal Forest",
+  "icon": "mowziesmobs:sol_visage",
+  "category": "quicreate:venus",
+  "sortnum": 8,
+  "advancement": "quicreate:skyblock/aeronos",
+  "secret": true,
+  "turnin": "quicreate:book_done/venus/sunbird",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Fungal Forest",
+      "text": "You found the purple mushrooms, so you found the nice part of Venus.$(br2)Somebody lives in it. Little masked guys, dancing, a big fire, a throne.$(br2)They aren't mean until you are. Their boss will even trade."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:venus/sunbird#umvuthi)...or Beat Umvuthi$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "mowziesmobs:umvuthi",
+      "name": "Umvuthi",
+      "scale": 0.4,
+      "text": "The Sunbird. Give him what he asks for and he blesses you, every day, for free."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "umvuthi",
+      "title": "...or Beat Umvuthi",
+      "item": "mowziesmobs:sol_visage",
+      "text": "His mask lets you have your own little masked guys, and sunbeams.$(br2)But then nobody blesses you anymore. Think about it.$(br2)Totally optional.",
+      "trigger": "quicreate:skyblock/umvuthi"
+    }
+  ]
+}

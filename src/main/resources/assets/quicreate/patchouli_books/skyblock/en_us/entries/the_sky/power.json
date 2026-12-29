@@ -1,0 +1,128 @@
+{
+  "name": "2 - Power",
+  "icon": "create:water_wheel",
+  "category": "quicreate:the_sky",
+  "sortnum": 1,
+  "advancement": "quicreate:skyblock/andesite_alloy",
+  "turnin": "quicreate:book_done/the_sky/power",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Power",
+      "text": "I really, really hope you know how the Create Mod works already, but we're going to make a little crash course just in case.$(br2)Create contraptions run on rotation. An engine of sorts will turn shafts and cogwheels to drive machines."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:the_sky/power#hand_crank)Hand Crank$(/l)$(li)$(l:the_sky/power#shafts_cogwheels)Shafts & Cogwheels$(/l)$(li)$(l:the_sky/power#water_wheel)Water Wheel$(/l)$(li)$(l:the_sky/power#goggles)Engineer's Goggles$(/l)$(li)$(l:the_sky/power#belt)Belts$(/l)$(li)$(l:the_sky/power#windmill)Windmill$(/l)$(li)$(l:the_sky/power#a_windmill)A Windmill$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "hand_crank",
+      "title": "Hand Crank",
+      "item": "create:hand_crank",
+      "text": "This is like baby's first turning object, feel free to make this to learn how create works.$(br2)It spins with right click and can be helpful, but should be automated quickly.",
+      "trigger": "quicreate:skyblock/hand_crank"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "shafts_cogwheels",
+      "title": "Shafts & Cogwheels",
+      "item": "create:large_cogwheel",
+      "text": "Shafts and Cogwheels carry rotation around your factory, if you aren't familiar, large and small cogwheels can be used together to change your rotation speeds.",
+      "trigger": "quicreate:skyblock/shafts_cogwheels"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Speed & Stress",
+      "text": "Two numbers run everything in Create.$(br2)$(l)Speed$() is RPM. More speed, more faster.$(br2)$(l)Stress$() is SU. Generators give some, machines eat some, faster ones eat more.$(br2)Use too much and everything just stops. Not broken, just sad."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Changing Speed",
+      "text": "A large cogwheel into a small one doubles the speed, the other way halves it.$(br2)Doing it twice is x4. Top speed is $(l)256$().$(br2)Two powered lines of different speeds touching will break a shaft. It's ok, it happens to everyone."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "water_wheel",
+      "title": "Water Wheel",
+      "item": "create:water_wheel",
+      "text": "Place a water wheel in moving water for easy to make free rotation energy!$(br2)Since theres space here, later you can make belts and chains to move power, chains are especially great!",
+      "trigger": "quicreate:skyblock/water_wheel"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "goggles",
+      "title": "Engineer's Goggles",
+      "item": "create:goggles",
+      "text": "Wear these and look at stuff. Speed, stress, heat, power, it tells you all of it.$(br2)They need a golden sheet, so come back for them, but seriously $(l)come back for them$().",
+      "trigger": "quicreate:skyblock/goggles"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "belt",
+      "title": "Belts",
+      "item": "create:belt_connector",
+      "text": "Right click one shaft then another, up to 20 blocks away.$(br2)Moves items $(l)and$() rotation. Made from dried kelp, or rubber.$(br2)Most machines work right over a belt.",
+      "trigger": "quicreate:skyblock/belt"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "windmill",
+      "title": "Windmill",
+      "item": "create:windmill_bearing",
+      "text": "This is an introduction to contraptions. A windmill bearing hold a block on its sticky side, and sail blocks can be attached to make it spin. Windmills spin faster with more sails. Example ->",
+      "trigger": "quicreate:skyblock/windmill"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "anchor": "a_windmill",
+      "name": "",
+      "multiblock": {
+        "pattern": [
+          [
+            " W ",
+            "X Z",
+            " Y "
+          ],
+          [
+            " W ",
+            "X0Z",
+            " Y "
+          ],
+          [
+            "   ",
+            " M ",
+            "   "
+          ]
+        ],
+        "mapping": {
+          "0": "minecraft:birch_planks",
+          "Z": "create:white_sail[facing=east]",
+          "Y": "create:white_sail[facing=north]",
+          "X": "create:white_sail[facing=west]",
+          "W": "create:white_sail[facing=south]",
+          "M": "create:windmill_bearing[facing=up]"
+        }
+      },
+      "text": "A windmill bearing on the bottom and 8 sails. 8 is the minimum required to spin.",
+      "title": "A Windmill"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)DO$() NOT underestimate windmills.$(br2)They spin faster with more sails, making all of your stuff work faster with each upgrade.$(br2)Leaf weavers make wool cheap early.$(br2)I wrote this right after a windmill playthrough.",
+      "title": "On Windmills"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How many sails?",
+      "text": "Every 8 sails is another step of power, 512 SU each.$(br2)$(l)8 sails:$() 1 RPM$(br)$(l)64 sails:$() 8 RPM$(br)$(l)128 sails:$() 16 RPM, the max, 8,192 SU$(br2)So it is always slow, it's just strong. Gear it up! x2 the speed costs you nothing but cogwheels."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Which one next?",
+      "text": "$(li)$(l)Water wheels$(), 256 SU each, just keep adding them.$(li)$(l)Windmills$(), way more, needs wool.$(li)$(l:the_sky/heat#stirling_engine)Stirling engines$(/l), 1,024 SU from heat.$(li)$(l:the_sky/heat#steam_engine)Steam engines$(/l), silly numbers.$(br2)Mixers won't even move below 32 RPM, so gear up before you make one."
+    }
+  ]
+}

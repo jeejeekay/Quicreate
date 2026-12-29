@@ -1,0 +1,60 @@
+{
+  "name": "3 - Magnetic Caves",
+  "icon": "alexscaves:scarlet_neodymium_ingot",
+  "category": "quicreate:mercury",
+  "sortnum": 2,
+  "advancement": "quicreate:skyblock/land_mercury",
+  "turnin": "quicreate:book_done/mercury/magnetic_caves",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Magnetic Caves",
+      "text": "Deep under Mercury. Glowing, buzzing, and your iron armor is going to have opinions.$(br2)There are magnets in the floor and the ceiling, and they do pull.$(br2)Everything alive in here is made of scrap."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mercury/magnetic_caves#scarlet_neodymium)Scarlet Neodymium$(/l)$(li)$(l:mercury/magnetic_caves#azure_neodymium)Azure Neodymium$(/l)$(li)$(l:mercury/magnetic_caves#heavyweight)Heavyweight$(/l)$(li)$(l:mercury/magnetic_caves#compressor)Compressor$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "scarlet_neodymium",
+      "title": "Scarlet Neodymium",
+      "item": "alexscaves:scarlet_neodymium_ingot",
+      "text": "The red one. Break the spikes and pillars for raw, then smelt it.$(br2)You need 6 of each color.",
+      "trigger": "quicreate:skyblock/scarlet_neodymium"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "azure_neodymium",
+      "title": "Azure Neodymium",
+      "item": "alexscaves:azure_neodymium_ingot",
+      "text": "The blue one! Same thing.$(br2)The floaty guys juggling swords drop both.$(br2)Red and blue stick to each other. Remember that.",
+      "trigger": "quicreate:skyblock/azure_neodymium"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "heavyweight",
+      "title": "Heavyweight",
+      "item": "alexscaves:heavyweight",
+      "text": "Those things on the ceiling with a weight on a chain, you want the weight.$(br2)Look up. Always look up in here.",
+      "trigger": "quicreate:skyblock/heavyweight"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "compressor",
+      "title": "Compressor",
+      "item": "ad_astra:compressor",
+      "text": "4 calorite plates, 2 ancient circuits, a heavyweight, a train casing and a core.$(br2)Presses plates on power, a block of 9 at a time. For when one press isn't keeping up.",
+      "trigger": "quicreate:skyblock/compressor"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "create_new_age:magnetite_block",
+      "title": "Free Magnets",
+      "link_recipe": true,
+      "text": "There are blobs of actual magnetite just sitting in the walls down here.$(br2)Not that you need it at this point. Still nice."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/creative_alloy": true,
+                  "quicreate:skyblock/creative_sheet": true,
+                  "quicreate:skyblock/creative_casing": true,
+                  "quicreate:skyblock/creative_motor": true,
+                  "quicreate:skyblock/creative_blaze_cake": true,
+                  "quicreate:skyblock/creative_fluid_tank": true,
+                  "quicreate:skyblock/creative_vessel": true,
+                  "quicreate:skyblock/creative_crate": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

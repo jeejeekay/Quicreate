@@ -1,0 +1,88 @@
+{
+  "name": "3B - Fishing",
+  "icon": "minecraft:fishing_rod",
+  "category": "quicreate:the_sky",
+  "sortnum": 3,
+  "advancement": "quicreate:skyblock/cobblestone",
+  "turnin": "quicreate:book_done/the_sky/fishing",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Fishing",
+      "text": "Fishing is the other road to resources. Ore fish shed scales and teeth that count as nuggets, and cooking one gives its raw ore.$(br2)Also keep an eye out for kelpy balls, they're helpful."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:the_sky/fishing#fishing_rod)Fishing Rod$(/l)$(li)$(l:the_sky/fishing#fish_tank)Fish Tank$(/l)$(li)$(l:the_sky/fishing#puffloater)Puffloater$(/l)$(li)$(l:the_sky/fishing#shell_sinker)Shell Sinker$(/l)$(li)$(l:the_sky/fishing#squid_spinner)Squid Spinner$(/l)$(li)$(l:the_sky/fishing#obsidian_sinker)Obsidian Sinker$(/l)$(li)$(l:the_sky/fishing#skim_pickle)Skim Pickle$(/l)$(li)$(l:the_sky/fishing#breeding_fish)Genetics$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "fishing_rod",
+      "title": "Fishing Rod",
+      "item": "minecraft:fishing_rod",
+      "text": "Well if it's not a real skyblock, might as well fish!$(br2)Theres a new fishing minigame and whole new system of ore fish.",
+      "trigger": "quicreate:skyblock/fishing_rod"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "fish_tank",
+      "title": "Fish Tank",
+      "item": "orefishfarm:fish_tank",
+      "text": "Fish can be kept in fish tanks, and some will shed resources when you feed them.$(br2)This is how you can farm resources without sifting! WIP",
+      "trigger": "quicreate:skyblock/fish_tank"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "puffloater",
+      "title": "Puffloater",
+      "item": "orefishfarm:puffloater",
+      "text": "Fishing rods can get tackle attachments, changing their loot tables!$(br2)The Puffloater make Cuprum Eels and Ironpaima appear.",
+      "trigger": "quicreate:skyblock/puffloater"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "shell_sinker",
+      "title": "Shell Sinker",
+      "item": "orefishfarm:shell_sinker",
+      "text": "The Shell sinker finds you bottom feeders like Stonefish and Sandsharks to farm basic resources, and the rare Sturginc.$(br2)...for zinc, sturginc for zinc. Is that clear enough?",
+      "trigger": "quicreate:skyblock/shell_sinker"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "squid_spinner",
+      "title": "Squid Spinner",
+      "item": "orefishfarm:squid_spinner",
+      "text": "A silvery fly tackle, or zincy or whatever. Attracts the fast fish, Dorado,  Barkacuda, and Obsidmarlin.",
+      "trigger": "quicreate:skyblock/squid_spinner"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "obsidian_sinker",
+      "title": "Obsidian Sinker",
+      "item": "orefishfarm:obsidian_sinker",
+      "text": "Obsidian scales can be used to make the Obsidian Sinker, which makes your rod fish in lava instead of water. WOW, original.$(br2)Different fish, and fish with special genes appear in lava, and other liquids.",
+      "trigger": "quicreate:skyblock/obsidian_sinker"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "skim_pickle",
+      "title": "Skim Pickle",
+      "item": "orefishfarm:skim_pickle",
+      "text": "The skim pickl, $(br2)wait did that last page say genes?",
+      "trigger": "quicreate:skyblock/skim_pickle"
+    },
+    {
+      "type": "patchouli:text",
+      "anchor": "breeding_fish",
+      "text": "Consequences of Fish.$(br2)Fish have genetics affecting their hunger, shed rate, how many items it can haul (that's for later), etc.$(br2)These, plus some secondary qualities are passed on through breeding in larger tanks!",
+      "title": "Genetics"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Kelpy Balls",
+      "text": "Balls of kelp with stuff in them. Right click to open, sneak to open the whole stack.$(br2)$(l)Light:$() string, iron, copper$(br)$(l)Medium:$() music discs, saplings, coral, even $(l)thorium$()$(br)$(l)Heavy:$() tridents, totems, a sniffer??$(br)Deployers can open them for you."
+    }
+  ]
+}

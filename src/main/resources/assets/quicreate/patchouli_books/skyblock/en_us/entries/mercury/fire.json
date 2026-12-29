@@ -1,0 +1,53 @@
+{
+  "name": "4 - Things on Fire",
+  "icon": "cataclysm:burning_ashes",
+  "category": "quicreate:mercury",
+  "sortnum": 3,
+  "advancement": "quicreate:skyblock/land_mercury",
+  "turnin": "quicreate:book_done/mercury/fire",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Things on Fire",
+      "text": "The last engine needs $(l)ignitium$().$(br2)There's none in the ground. Somebody has it. You can probably guess what he's like from the name."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mercury/fire#dying_ember)Dying Ember$(/l)$(li)$(l:mercury/fire#burning_ashes)Burning Ashes$(/l)$(li)$(l:mercury/fire#flame_eye)Eye of Flame$(/l)$(li)$(l:mercury/fire#monstrous_eye)Eye of Monstrous$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "dying_ember",
+      "title": "Dying Ember",
+      "item": "cataclysm:dying_ember",
+      "text": "The burning berserkers walking around outside drop these. 4 make $(item)Burning Ashes$().$(br2)They spin. Don't stand near them while they spin.",
+      "trigger": "quicreate:skyblock/dying_ember"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "burning_ashes",
+      "title": "Burning Ashes",
+      "item": "cataclysm:burning_ashes",
+      "text": "Ashes, platinum and ignitium makes 2 ignitium.$(br2)You also need some of this to wake somebody up.",
+      "trigger": "quicreate:skyblock/burning_ashes"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "flame_eye",
+      "title": "Eye of Flame",
+      "item": "cataclysm:flame_eye",
+      "text": "3 blaze powder, 2 netherite scrap, 3 soul sand, eye of ender.$(br2)Points at an arena. A big round one. With a throne room feel to it.",
+      "trigger": "quicreate:skyblock/flame_eye"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "monstrous_eye",
+      "title": "Eye of Monstrous",
+      "item": "cataclysm:monstrous_eye",
+      "text": "4 lava buckets, 2 blackstone, 2 netherite scrap, eye of ender.$(br2)Points at a blacksmith. The blacksmith is optional. The blacksmith is also huge.",
+      "trigger": "quicreate:skyblock/monstrous_eye"
+    }
+  ]
+}

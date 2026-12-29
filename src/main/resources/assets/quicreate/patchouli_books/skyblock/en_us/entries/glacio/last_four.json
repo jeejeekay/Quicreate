@@ -1,0 +1,53 @@
+{
+  "name": "5 - The Last Few",
+  "icon": "cataclysm:cursed_eye",
+  "category": "quicreate:glacio",
+  "sortnum": 4,
+  "advancement": "quicreate:skyblock/land_glacio",
+  "turnin": "quicreate:book_done/glacio/last_four",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Last Few",
+      "text": "The end of the game wants 3 things from here, and they are all in somebody's pocket.$(br2)Make an eye, follow the eye, deal with whoever is there.$(br2)You've got a jet suit and a laser gatling. You'll be fine."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:glacio/last_four#cursed_eye)Eye of Curse$(/l)$(li)$(l:glacio/last_four#storm_eye)Eye of Storm$(/l)$(li)$(l:glacio/last_four#cryo_fuel)Cryo Fuel$(/l)$(li)$(l:glacio/last_four#abyss_eye)Eye of Abyss$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "cursed_eye",
+      "title": "Eye of Curse",
+      "item": "cataclysm:cursed_eye",
+      "text": "Gold, 2 phantom membranes, bone, rotten flesh, eye of ender.$(br2)Goes to a frozen prison.$(br2)Needed. This is the $(l)cursium$() one.",
+      "trigger": "quicreate:skyblock/cursed_eye"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "storm_eye",
+      "title": "Eye of Storm",
+      "item": "cataclysm:storm_eye",
+      "text": "2 prismarine shards, 2 crystals, 2 diamonds, a lightning rod, a water bucket, eye of ender.$(br2)Goes to a big white temple.$(br2)Needed. This is the $(l)storm$() one.",
+      "trigger": "quicreate:skyblock/storm_eye"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "cryo_fuel",
+      "title": "Cryo Fuel",
+      "item": "ad_astra:cryo_fuel_bucket",
+      "text": "Ice shards in the $(l:mars/machines#cryo_freezer)cryo freezer$(/l), 25 mB each.$(br2)You need 4 $(l)buckets$() a creative sheet, so 160 shards.$(br2)It also gets cold enough to interest somebody.",
+      "trigger": "quicreate:skyblock/cryo_fuel"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "abyss_eye",
+      "title": "Eye of Abyss",
+      "item": "cataclysm:abyss_eye",
+      "text": "4 obsidian, 4 ender pearls, eye of ender.$(br2)Goes down. Way down.$(br2)Not needed, just scary.",
+      "trigger": "quicreate:skyblock/abyss_eye"
+    }
+  ]
+}

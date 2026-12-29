@@ -1,0 +1,50 @@
+{
+  "name": "? - On Top of It",
+  "icon": "quicreate:ore_laser_lens",
+  "category": "quicreate:venus",
+  "sortnum": 6,
+  "advancement": "quicreate:skyblock/witherite",
+  "secret": true,
+  "turnin": "quicreate:book_done/venus/dredge",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "On Top of It",
+      "text": "The factory's dead. So what's still moving in the lake?$(br2)Go up into the crater. One of the openings has a broken bridge going out to the middle.$(br2)Walk out there."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:venus/dredge#dredge)Beat the Dredge$(/l)$(li)$(l:venus/dredge#blast_furnace)Etrionic Blast Furnace$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "quicreate:dredge",
+      "name": "The Dredge",
+      "scale": 0.15,
+      "text": "It's a dragon. It's a mining machine. It's home."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Dredge Advice",
+      "text": "When it dives at you, $(l)shield$(). It bounces off and flops around, and that's your turn.$(br2)If it's charging a ball of light in its mouth, shoot it.$(br2)The ground gets smaller the longer this goes. Hurry up."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "dredge",
+      "title": "Beat the Dredge",
+      "item": "quicreate:ore_laser_lens",
+      "text": "3 witherite and its lens.$(br2)And it falls through the factory's roof on the way out, so now you have stairs down. Thanks!",
+      "trigger": "quicreate:skyblock/dredge"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "blast_furnace",
+      "title": "Etrionic Blast Furnace",
+      "item": "ad_astra:etrionic_blast_furnace",
+      "text": "The lens, 4 witherite, 2 ancient circuits, a blast furnace and a core.$(br2)Makes the weird alloys on $(l)just power$(), no heat.$(br2)One lens, one furnace. So, uh, more dredges.",
+      "trigger": "quicreate:skyblock/blast_furnace"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "7 - The End Temple",
+  "icon": "cataclysm:void_core",
+  "category": "quicreate:moon",
+  "sortnum": 6,
+  "advancement": "quicreate:skyblock/desh",
+  "turnin": "quicreate:book_done/moon/end_temple",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "End Temple",
+      "text": "So, dragon time.$(br2)Eyes of ender work here! Throw one and it takes you to a temple instead of a stronghold.$(br2)The portal is right there in the main hall, no library, no silverfish. There is a guy standing in front of it though."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:moon/end_temple#ender_pearl)Ender Pearls$(/l)$(li)$(l:moon/end_temple#void_jaw)Void Jaws$(/l)$(li)$(l:moon/end_temple#void_core)Void Core$(/l)$(li)$(l:moon/end_temple#razor_sword)Maptera Razor Sword$(/l)$(li)$(l:moon/end_temple#void_eye)Eye of Void$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "ender_pearl",
+      "title": "Ender Pearls",
+      "item": "minecraft:ender_pearl",
+      "text": "Endermen live on the moon.$(br2)Eyes need blaze powder, and you already make that out of gunpowder.$(br2)12 eyes to be safe, plus a few to throw.",
+      "trigger": "quicreate:skyblock/ender_pearl"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "void_jaw",
+      "title": "Void Jaws",
+      "item": "cataclysm:void_jaw",
+      "text": "The bugs crawling out of the floor are Endermaptera. 2 jaws each, and you want 5.$(br2)They keep coming, so just hang out for a bit.",
+      "trigger": "quicreate:skyblock/void_jaw"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "void_core",
+      "title": "Void Core",
+      "item": "cataclysm:void_core",
+      "text": "The golem in the hall drops this.$(br2)Hits like a truck, slow like a truck. Back up, wait, hit it.$(br2)You want more of these later, so remember where he lives.",
+      "trigger": "quicreate:skyblock/void_core"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "razor_sword",
+      "title": "Maptera Razor Sword",
+      "item": "quicreate:maptera_razor_sword",
+      "text": "Fast. Works as shears. Mechanical crafters, press R for the shape.$(br2)And it's the only thing that cuts the big pink web in the temple. You did see the web, right?",
+      "trigger": "quicreate:skyblock/razor_sword"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "void_eye",
+      "title": "Eye of Void",
+      "item": "cataclysm:void_eye",
+      "text": "4 diamonds, 4 amethyst and an eye of ender.$(br2)Special eyes find special places. This one points at whatever is behind that web.",
+      "trigger": "quicreate:skyblock/void_eye"
+    }
+  ]
+}

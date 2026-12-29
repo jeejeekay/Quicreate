@@ -1,0 +1,92 @@
+{
+  "name": "3 - Black Steel & Void",
+  "icon": "createutilities:void_steel_ingot",
+  "category": "quicreate:glacio",
+  "sortnum": 2,
+  "advancement": "quicreate:skyblock/land_glacio",
+  "turnin": "quicreate:book_done/glacio/void",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Void Stuff",
+      "text": "Black steel is on the vikings.$(br2)Mix it with an ender pearl and it stops caring about distance."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:glacio/void#black_steel)Black Steel$(/l)$(li)$(l:glacio/void#void_steel)Void Steel$(/l)$(li2)$(l:glacio/void#void_casing)Void Casing$(/l)$(li2)$(l:glacio/void#graviton_tube)Graviton Tube$(/l)$(li)$(l:glacio/void#void_chest)Void Chest$(/l)$(li)$(l:glacio/void#void_tank)Void Tank$(/l)$(li)$(l:glacio/void#void_battery)Void Battery$(/l)$(li)$(l:glacio/void#void_motor)Void Motor$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "black_steel",
+      "title": "Black Steel",
+      "item": "cataclysm:black_steel_ingot",
+      "text": "Draugr drop nuggets, the big ones drop ingots. Spires, temples, villages, they are everywhere up in the ice.$(br2)With platinum, $(l)1 nugget$() is a whole ingot.",
+      "trigger": "quicreate:skyblock/black_steel"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "void_steel",
+      "title": "Void Steel",
+      "item": "createutilities:void_steel_ingot",
+      "text": "Black steel and an ender pearl, superheated.$(br2)Press some into sheets, you need both.",
+      "trigger": "quicreate:skyblock/void_steel"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "void_casing",
+      "role": "sub",
+      "title": "Void Casing",
+      "item": "createutilities:void_casing",
+      "text": "Void steel on a block of obsidian. Right click, done.",
+      "trigger": "quicreate:skyblock/void_casing"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "graviton_tube",
+      "role": "sub",
+      "title": "Graviton Tube",
+      "item": "createutilities:graviton_tube",
+      "text": "Polished amethyst and a void steel sheet.$(br2)One in every void machine, two in the motor.",
+      "trigger": "quicreate:skyblock/graviton_tube"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "void_chest",
+      "title": "Void Chest",
+      "item": "createutilities:void_chest",
+      "text": "Casing, chest, tube.$(br2)Same 2 items on the front = same chest. Any planet, any distance.$(br2)Funnel in on Venus, funnel out here. That's your mail.",
+      "trigger": "quicreate:skyblock/void_chest"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "void_tank",
+      "title": "Void Tank",
+      "item": "createutilities:void_tank",
+      "text": "That, but for liquid. Lava, fuel, oxygen.$(br2)And it keeps filling even when nobody is there, I made sure.",
+      "trigger": "quicreate:skyblock/void_tank"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "void_battery",
+      "title": "Void Battery",
+      "item": "createutilities:void_battery",
+      "text": "And power. Solar panels on Mercury, lights on in your house.",
+      "trigger": "quicreate:skyblock/void_battery"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "void_motor",
+      "title": "Void Motor",
+      "item": "createutilities:void_motor",
+      "text": "AND rotation.$(br2)Steam on Venus is free, right? One motor there, one here. It keeps turning when you leave.$(br2)Mechanical crafters for this one.",
+      "trigger": "quicreate:skyblock/void_motor"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Teleporter?",
+      "text": "There's a $(item)Teleporter Node$() too. Set it like a void chest, 500,000 FE a trip, any planet to any planet, no rocket.$(br2)I haven't settled on its recipe yet, so check with R, it might be in by the time you read this."
+    }
+  ]
+}

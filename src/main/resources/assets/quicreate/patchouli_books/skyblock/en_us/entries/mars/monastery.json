@@ -1,0 +1,40 @@
+{
+  "name": "7 - The Monastery",
+  "icon": "mowziesmobs:earthrend_gauntlet",
+  "category": "quicreate:mars",
+  "sortnum": 6,
+  "advancement": "quicreate:skyblock/land_mars",
+  "turnin": "quicreate:book_done/mars/monastery",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The Monastery",
+      "text": "There's a big temple with flying rock guys around it.$(br2)Nobody at the top wants to kill you, he just wants to see if you can jump."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:mars/monastery#earthrend_gauntlet)Earthrend Gauntlet$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "mowziesmobs:sculptor",
+      "name": "Tongbi",
+      "text": "He wants a $(item)Bluff Rod$(). The flying rocks outside have those."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Test",
+      "text": "He makes a tower of floating platforms and you have to get to the top. $(l)133 seconds$().$(br2)Mars gravity helps a lot. No flying, no gliding, no cheating, he can tell.$(br2)Fall off and you can just ask again."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "earthrend_gauntlet",
+      "title": "Earthrend Gauntlet",
+      "item": "mowziesmobs:earthrend_gauntlet",
+      "text": "THE digging glove.$(br2)Hold right click and you swim through the ground. Like a dolphin.$(br2)Get this first, before anything else on this planet. I mean it.",
+      "trigger": "quicreate:skyblock/earthrend_gauntlet"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "6 - The Deep Dark",
+  "icon": "minecraft:sculk",
+  "category": "quicreate:moon",
+  "sortnum": 5,
+  "advancement": "quicreate:skyblock/land_moon",
+  "turnin": "quicreate:book_done/moon/deep_dark",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Down There",
+      "text": "All the caves under the moon are deep dark. All of them.$(br2)Sculk hears you. Sneak, bring wool, and if it goes dark and you hear a heartbeat, leave.$(br2)There are sinkholes on the surface that go straight down to it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:moon/deep_dark#sculk)Sculk$(/l)$(li)$(l:moon/deep_dark#echo_shard)Echo Shards$(/l)$(li)$(l:moon/deep_dark#echo_relay)Echo Relay$(/l)$(li)$(l:moon/deep_dark#platinum)Platinum$(/l)"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "sculk",
+      "title": "Sculk",
+      "item": "minecraft:sculk",
+      "text": "Silk touch, or use a hoe if you just want xp.$(br2)Desh, iron, ice shards and cheese are in the rock down here too, there's just an audience.",
+      "trigger": "quicreate:skyblock/sculk"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "echo_shard",
+      "title": "Echo Shards",
+      "item": "minecraft:echo_shard",
+      "text": "Only in $(l)ancient city$() chests.$(br2)And this time they actually do something besides a compass that tells you where you messed up.",
+      "trigger": "quicreate:skyblock/echo_shard"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "echo_relay",
+      "title": "Echo Relay",
+      "item": "quicreate:echo_relay",
+      "text": "Wireless power!! 2 for one shard.$(br2)Same two items on both, one sends, one receives. Any distance, same planet.$(br2)Empty hand flips which is which.",
+      "trigger": "quicreate:skyblock/echo_relay"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "platinum",
+      "title": "Platinum",
+      "item": "cards:raw_platinum",
+      "text": "Sometimes theres a bit of platinum ore stuck in an ancient city.$(br2)Grab it if you see it! It's the hard part of a really good weapon, and there won't be more until $(l)way$() later.",
+      "trigger": "quicreate:skyblock/platinum"
+    }
+  ]
+}

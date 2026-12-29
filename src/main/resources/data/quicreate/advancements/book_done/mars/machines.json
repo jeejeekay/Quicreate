@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/soul_catcher": true,
+                  "quicreate:skyblock/mechanical_spawner": true,
+                  "quicreate:skyblock/brass_chunk_loader": true,
+                  "quicreate:skyblock/cryo_freezer": true,
+                  "quicreate:skyblock/ad_energizer": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

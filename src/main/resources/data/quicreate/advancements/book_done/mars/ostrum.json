@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "player",
+                "advancements": {
+                  "quicreate:skyblock/ostrum_plate": true,
+                  "quicreate:skyblock/ostrum_tank": true,
+                  "quicreate:skyblock/netherite_scrap": true,
+                  "quicreate:skyblock/netherite_ingot": true,
+                  "quicreate:skyblock/netherite_magnet": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

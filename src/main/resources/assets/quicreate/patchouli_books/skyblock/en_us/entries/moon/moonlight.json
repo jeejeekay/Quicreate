@@ -1,0 +1,42 @@
+{
+  "name": "? - Something in the Sky",
+  "icon": "quicreate:crescent_fin",
+  "category": "quicreate:moon",
+  "sortnum": 12,
+  "advancement": "quicreate:skyblock/amethyst_circuit",
+  "secret": true,
+  "turnin": "quicreate:book_done/moon/moonlight",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Look Up",
+      "text": "With that much amethyst on you, you start to notice the sky doesn't line up right sometimes.$(br2)Out on the open plains, a piece of the stars moves."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Milestones",
+      "auto": "overview",
+      "text": "$(li)$(l:moon/moonlight#crescent_ray)Beat the Crescent Ray$(/l)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "quicreate:crescent_ray",
+      "name": "Crescent Ray",
+      "scale": 0.4,
+      "text": "It flies by now and then. It doesn't have a home, so keep your eyes open."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Which one?",
+      "text": "It makes copies of itself. They're all see through, and only the one about to hit you goes solid.$(br2)A chakram pops them.$(br2)So don't guess, wait."
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "crescent_ray",
+      "title": "Beat the Crescent Ray",
+      "item": "quicreate:crescent_fin",
+      "text": "The $(item)Crescent Fin$() goes in a charm slot and lets you glide like an elytra.$(br2)And your chestplate stays on. In space, that's kind of a big deal.",
+      "trigger": "quicreate:skyblock/crescent_ray"
+    }
+  ]
+}
