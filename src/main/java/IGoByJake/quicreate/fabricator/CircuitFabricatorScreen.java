@@ -26,6 +26,8 @@ public class CircuitFabricatorScreen extends AbstractContainerScreen<CircuitFabr
     /** Machine panel text, labels, the grey inventory panel's text, and the veil over faded items. */
     private static final int INK = 0xFFE4E2EE, SOFT = 0xFF9C97B4, INV_INK = 0xFF404040, VEIL = 0xB0282538;
     private static final int GAUGE_X = 9, GAUGE_Y = 24, GAUGE_W = 6, GAUGE_H = 62;
+    /** Middle of the dark strip between the gauge's marks and the materials' box: the label is nearly as wide as that. */
+    private static final int EXAMPLE_X = 39;
     private static final int ARROW_X = 123, ARROW_Y = 48, ARROW_W = 18, ARROW_H = 14;
 
     public CircuitFabricatorScreen(CircuitFabricatorMenu menu, Inventory inv, Component title) {
@@ -65,10 +67,10 @@ public class CircuitFabricatorScreen extends AbstractContainerScreen<CircuitFabr
     protected void renderLabels(GuiGraphics g, int mx, int my) {
         g.drawString(font, title, 8, titleLabelY, INK, false);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, INV_INK, false);
-        centred(g, Component.translatable("gui.quicreate.fabricator.example_1"), CircuitFabricatorMenu.TEMPLATE_X + 8, 26, SOFT);
-        centred(g, Component.translatable("gui.quicreate.fabricator.example_2"), CircuitFabricatorMenu.TEMPLATE_X + 8, 35, SOFT);
-        g.drawString(font, Component.translatable("gui.quicreate.fabricator.materials"), CircuitFabricatorMenu.MAT_X, 21, SOFT, false);
-        centred(g, Component.translatable("gui.quicreate.fabricator.output"), CircuitFabricatorMenu.OUT_X + 8, 35, SOFT);
+        centred(g, Component.translatable("gui.quicreate.fabricator.example_1"), EXAMPLE_X, 24, SOFT);
+        centred(g, Component.translatable("gui.quicreate.fabricator.example_2"), EXAMPLE_X, 33, SOFT);
+        centred(g, Component.translatable("gui.quicreate.fabricator.materials"), CircuitFabricatorMenu.MAT_X + 26, 22, SOFT);
+        centred(g, Component.translatable("gui.quicreate.fabricator.output"), CircuitFabricatorMenu.OUT_X + 8, 31, SOFT);
         centred(g, status(), 97, 77, INK);
     }
 
