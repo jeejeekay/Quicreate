@@ -113,7 +113,7 @@ public class Prop extends Entity {
     /** Broken, by someone or by nobody. */
     public void crumble(@Nullable LivingEntity by) {
         if (isRemoved()) return;
-        Harm.burst(level(), new Hue(kind().colour), middle(), 26, getBbWidth() * 0.3, 0.4);
+        Harm.burst(level(), IGoByJake.quicreate.boss.entity.Mote.dart(kind().colour), middle(), 26, getBbWidth() * 0.3, 0.4);
         playSound(kind().broken, 1.6F, 0.8F);
         discard();
         if (boss != null && !boss.isRemoved()) boss.broken(this, by);
@@ -125,7 +125,7 @@ public class Prop extends Entity {
         shook = 8;
         level().broadcastEntityEvent(this, (byte) 60);
         playSound(kind().touched, 1.4F, 0.8F);
-        Harm.burst(level(), new Hue(kind().colour), middle(), 5, getBbWidth() * 0.3, 0.2);
+        Harm.burst(level(), IGoByJake.quicreate.boss.entity.Mote.dart(kind().colour), middle(), 5, getBbWidth() * 0.3, 0.2);
         if (entityData.get(WORN) < kind().tough) return false;
         crumble(by);
         return true;

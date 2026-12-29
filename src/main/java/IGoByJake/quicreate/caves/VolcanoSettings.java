@@ -163,14 +163,17 @@ public record VolcanoSettings(Layout layout, Surface surface, Tunnels tunnels, H
      * level, junction to junction, leaning toward the nearest player within hunt blocks; once a player on its level is
      * more than leash blocks off it heads toward them along the halls (like the Mars sandstorms), so it never falls
      * behind or idles. Chased off its level, it walks back. A killed guard returns after respawn_ticks. No bots spawn
-     * naturally on a volcano; Watchers (and the odd Prowler) only inside the factory, from its own spawn list.
+     * naturally on a volcano; the factory has its own spawn list. watchers: how many Watchers (cataclysm:the_watcher)
+     * stand about on the infernal spire block round the inside of the crater, above the lava; 0 for none. A killed one
+     * is made up for a minute later.
      */
-    public record Mobs(int hunt, int leash, int respawnTicks) {
-        public static final Mobs DEFAULT = new Mobs(128, 24, 6000);
+    public record Mobs(int hunt, int leash, int respawnTicks, int watchers) {
+        public static final Mobs DEFAULT = new Mobs(128, 24, 6000, 10);
         static final Codec<Mobs> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.intRange(16, 512).optionalFieldOf("hunt", DEFAULT.hunt).forGetter(Mobs::hunt),
                 Codec.intRange(4, 128).optionalFieldOf("leash", DEFAULT.leash).forGetter(Mobs::leash),
-                Codec.intRange(0, 72000).optionalFieldOf("respawn_ticks", DEFAULT.respawnTicks).forGetter(Mobs::respawnTicks)
+                Codec.intRange(0, 72000).optionalFieldOf("respawn_ticks", DEFAULT.respawnTicks).forGetter(Mobs::respawnTicks),
+                Codec.intRange(0, 64).optionalFieldOf("watchers", DEFAULT.watchers).forGetter(Mobs::watchers)
         ).apply(i, Mobs::new));
     }
 

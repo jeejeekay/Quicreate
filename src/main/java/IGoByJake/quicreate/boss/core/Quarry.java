@@ -1,7 +1,6 @@
 package IGoByJake.quicreate.boss.core;
 
 import IGoByJake.quicreate.boss.entity.Critter;
-import IGoByJake.quicreate.boss.entity.Hue;
 import IGoByJake.quicreate.boss.entity.Prop;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -189,7 +188,7 @@ public abstract class Quarry extends LairBoss {
     // ------------------------------------------------------------------ its things
 
     public final ParticleOptions light() {
-        return new Hue(glow);
+        return IGoByJake.quicreate.boss.entity.Mote.dart(glow);
     }
 
     /** Darts of its own light in a ring. */

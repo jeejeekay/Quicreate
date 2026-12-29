@@ -16,6 +16,38 @@
     {
       "id": "quicreate:still_crater",
       "required": false
+    },
+    {
+      "id": "cataclysm:burning_arena",
+      "required": false
+    },
+    {
+      "id": "cataclysm:soul_black_smith",
+      "required": false
+    },
+    {
+      "id": "ad_astra:pygro_village",
+      "required": false
+    },
+    {
+      "id": "ad_astra:pygro_tower",
+      "required": false
+    },
+    {
+      "id": "ad_astra:mars_temple",
+      "required": false
+    },
+    {
+      "id": "ad_astra:venus_bullet",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:monasteries",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:umvuthana_groves",
+      "required": false
     }
   ]
 }

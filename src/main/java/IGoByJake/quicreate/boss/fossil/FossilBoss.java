@@ -318,7 +318,7 @@ public class FossilBoss extends BeastBoss {
         say(SoundEvents.BONE_BLOCK_BREAK, 4F, 0.4F);
         say(SoundEvents.SHIELD_BREAK, 3F, 0.5F);
         burst(ParticleTypes.CRIT, gait.now.head.add(gait.now.headWay), 60, 1.1, 0.5);
-        darts(Bosses.STREAK.get(), gait.now.head, 26, 0.9, 0.7);
+        darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), gait.now.head, 26, 0.9, 0.7);
     }
 
     /** The face comes off in five pieces. They come down round the room, and break. */
@@ -332,7 +332,7 @@ public class FossilBoss extends BeastBoss {
             FacePiece.fly(this, i, from, to);
         }
         burst(bone(), from, 260, 1.6, 0.5);
-        darts(Bosses.STREAK.get(), from, 60, 1.4, 0.8);
+        darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), from, 60, 1.4, 0.8);
         say(SoundEvents.SHIELD_BREAK, 4F, 0.4F);
         say(SoundEvents.GENERIC_EXPLODE, 2F, 0.9F);
         shake(true);
@@ -396,7 +396,7 @@ public class FossilBoss extends BeastBoss {
         say(SoundEvents.SKELETON_HORSE_HURT, 1.6F, 0.5F);
         if (!struck) return true;
         say(SoundEvents.AMETHYST_BLOCK_HIT, 2F, 0.7F);
-        darts(Bosses.STREAK.get(), throat(), 10, 0.5, 0.6);
+        darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), throat(), 10, 0.5, 0.6);
         if ((doing("gallop") && stage() == BossMove.Stage.ACTIVE || doing("barrel") && stage() == BossMove.Stage.ACTIVE) && !dying()) {           // in full career: its legs go
             startMove(moves.tumble);
         }
@@ -415,7 +415,7 @@ public class FossilBoss extends BeastBoss {
     private void choke(@Nullable LivingEntity by) {
         say(SoundEvents.AMETHYST_BLOCK_BREAK, 4F, 0.6F);
         say(SoundEvents.RAVAGER_STUNNED, 4F, 0.6F);
-        darts(Bosses.STREAK.get(), throat(), 40, 1, 0.8);
+        darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), throat(), 40, 1, 0.8);
         burst(ParticleTypes.FLASH, throat(), 1, 0, 0);
         chip(8, by);
         if (tossed != null && !tossed.isRemoved()) {                                  // the one in the air is let down easy

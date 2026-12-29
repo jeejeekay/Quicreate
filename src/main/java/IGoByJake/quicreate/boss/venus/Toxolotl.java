@@ -46,7 +46,7 @@ import java.util.List;
  * and down again on top of you.
  * <p>
  * It is never up there for long. From two thirds of its health there are two of it, one low and one high, with one life
- * between them; from one third it sheds young ones that run at you and burst. The drums that stand about do the same, and
+ * between them; from one third it sheds young ones that run at you and burst. The heaps of waste that lie about do the same, and
  * more so: whatever goes off beside it throws it on its back. A few live loose in the caves of Venus, half the size, and
  * stay on the floor.
  */
@@ -235,6 +235,12 @@ public class Toxolotl extends Paired {
     }
 
     @Override
+    protected void roused() {
+        super.roused();
+        if (!second()) GlowPit.heaps(level(), BlockPos.containing(middle()), true);
+    }
+
+    @Override
     protected void settled() {
         entityData.set(HALF, loose());
         lets();
@@ -359,7 +365,7 @@ public class Toxolotl extends Paired {
             if (tickCount % 6 == 0) sounds(SoundEvents.SLIME_SQUISH, 1.6F, 0.6F);                 // you can hear where it is
             if (tickCount % 47 == 0) sounds(SoundEvents.FROG_AMBIENT, 3.5F, 0.4F);
         }
-        if (!loose() && act() > 1 && !dying() && shed <= 0 && grip() == FLOOR && !second() && critters(Critter.Kind.NEWT).stream().filter(c -> !c.roams()).count() < 4) {           // it leaves them behind as it goes
+        if (!loose() && !dying() && shed <= 0 && grip() == FLOOR && !second() && critters(Critter.Kind.NEWT).stream().filter(c -> !c.roams()).count() < 4 && (act() > 1 || GlowPit.heaps(level(), BlockPos.containing(middle()), false) == 0)) {           // it leaves them behind as it goes: from its last act on, or as soon as there is no waste left
             shed = 320;
             Vec3 at = cling.place(body.now.hips);
             Critter.spawn(this, Critter.Kind.NEWT, at, forward().scale(-0.35).add(0, 0.25, 0));
@@ -419,7 +425,7 @@ public class Toxolotl extends Paired {
         blast(c.position().add(0, 0.3, 0), 2.6, 7);
     }
 
-    /** Acid, all round this spot. Takes the drums near it along, and lays any of its own kind on its back. */
+    /** Acid, all round this spot. Takes the waste near it along, and lays any of its own kind on its back. */
     private void blast(Vec3 at, double r, float damage) {
         burst(new Mote(glow, 3F, 18), at, (int) (r * 22), r * 0.3, 0.35);
         burst(net.minecraft.core.particles.ParticleTypes.ITEM_SLIME, at, (int) (r * 20), r * 0.35, 0.3);
@@ -433,21 +439,21 @@ public class Toxolotl extends Paired {
         }
         if (asleep()) return;
         if (r < 4) pool(at, r * 0.6, 60);
-        for (Toxolotl h : mate() == null ? List.of(this) : List.of(this, mate())) if (h.touches(new net.minecraft.world.phys.AABB(at, at).inflate(r))) h.upset(r > 4 ? 0.05F : 0.02F);
+        for (Toxolotl h : mate() == null ? List.of(this) : List.of(this, mate())) if (h.touches(new net.minecraft.world.phys.AABB(at, at).inflate(r))) h.upset();
         if (loose()) return;
         BlockPos c = BlockPos.containing(at);
-        for (BlockPos p : BlockPos.betweenClosed(c.offset(-3, -2, -3), c.offset(3, 2, 3))) if (level().getBlockState(p).is(GlowPit.drum().getBlock()) && Vec3.atCenterOf(p).distanceTo(at) < r + 1) {
+        for (BlockPos p : BlockPos.betweenClosed(c.offset(-3, -2, -3), c.offset(3, 2, 3))) if (level().getBlockState(p).is(GlowPit.waste().getBlock()) && Vec3.atCenterOf(p).distanceTo(at) < r + 1) {
             detonate(p);
             return;
         }
     }
 
-    /** A drum, and any on top of it. They are back, new, after a while. */
+    /** A heap of waste, from the top down. It is gone for the rest of the fight: later on its young do what that did. */
     private void detonate(BlockPos at) {
         BlockPos p = at.immutable();
-        while (level().getBlockState(p.below()).is(GlowPit.drum().getBlock())) p = p.below();
+        while (level().getBlockState(p.below()).is(GlowPit.waste().getBlock())) p = p.below();
         Vec3 m = Vec3.atCenterOf(p);
-        for (int i = 0; i < 3 && level().getBlockState(p.above(i)).is(GlowPit.drum().getBlock()); i++) brief(p.above(i), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 900);
+        for (int i = 2; i >= 0; i--) if (level().getBlockState(p.above(i)).is(GlowPit.waste().getBlock())) mess.set(level(), p.above(i).immutable(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
         shake(true);
         burst(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, m, 1, 0, 0);
         burst(net.minecraft.core.particles.ParticleTypes.LAVA, m, 24, 0.6, 0.3);
@@ -459,21 +465,21 @@ public class Toxolotl extends Paired {
 
     @Override
     protected boolean spares(net.minecraft.world.level.block.state.BlockState s) {
-        return s.is(GlowPit.drum().getBlock());
+        return s.is(GlowPit.waste().getBlock());
     }
 
-    /** Is there a drum here? */
+    /** Is there waste here? */
     @Nullable
-    private BlockPos drum(Vec3 at, double r) {
+    private BlockPos waste(Vec3 at, double r) {
         BlockPos c = BlockPos.containing(at);
-        for (BlockPos p : BlockPos.betweenClosed(c.offset(-2, 0, -2), c.offset(2, 1, 2))) if (level().getBlockState(p).is(GlowPit.drum().getBlock()) && Vec3.atCenterOf(p).distanceTo(at) < r) return p.immutable();
+        for (BlockPos p : BlockPos.betweenClosed(c.offset(-2, 0, -2), c.offset(2, 1, 2))) if (level().getBlockState(p).is(GlowPit.waste().getBlock()) && Vec3.atCenterOf(p).distanceTo(at) < r) return p.immutable();
         return null;
     }
 
-    private void upset(float hurts) {
+    /** On its back. That does it no harm by itself: it is the moment to hit it. */
+    private void upset() {
         if (dying() || doing("split") || doing("wake")) return;
-        if (!loose()) first().take(getMaxHealth() * hurts, null);
-        if (dying() || isRemoved() || doing("stunned") || doing("death") || doing("split") || first().dying()) return;      // that may have been what it took to split it
+        if (dying() || isRemoved() || doing("stunned") || doing("death") || doing("split") || first().dying()) return;
         startMove(stunned);
     }
 
@@ -756,7 +762,7 @@ public class Toxolotl extends Paired {
      * What an axolotl does in the water. It gathers itself with its chest on the floor, folds its legs back along its sides, and is off:
      * flat on its belly over its own slime, in long strokes of the tail, right across the pit. Toward the end it lets its hind end come
      * round, slides until it lies across its own way and throws its streamers open; and then it comes back, the older it gets the more
-     * often. Where it has been the floor stays acid. It does not steer, so it can be led into a drum, and that is the end of the drum.
+     * often. Where it has been the floor stays acid. It does not steer, so it can be led into a heap of waste, and that lays it on its back.
      */
     private final LairMove<Toxolotl> slip = new LairMove<>(this, "slip", 22, 220, 12, 8) {
         /** What it is at: gliding, coming round, or gathering itself for the next one. Goes to the players as {@link #side()}. */
@@ -813,16 +819,16 @@ public class Toxolotl extends Paired {
             if (since >= 22) does(GLIDES);
         }
 
-        /** Is any of it up against a drum? */
+        /** Is any of it up against the waste? */
         private boolean bumps() {
             if (loose()) return false;
             Gait.Frame b = boss.body.now;
             for (Vec3 p : new Vec3[]{boss.position().add(way.scale(1.8)), boss.position().add(way.scale(0.6)), b.chest, b.hips, b.tail[4]}) {
-                BlockPos d = drum(new Vec3(p.x, boss.getY() + 0.5, p.z), 1.7);
+                BlockPos d = waste(new Vec3(p.x, boss.getY() + 0.5, p.z), 1.7);
                 if (d == null) continue;
                 boss.dash(Vec3.ZERO);
                 detonate(d);
-                if (boss.move() == this) boss.upset(0.05F);         // whatever reached it of that: it went into it head first
+                if (boss.move() == this) boss.upset();         // whatever reached it of that: it went into it head first
                 return true;
             }
             return false;
@@ -998,8 +1004,8 @@ public class Toxolotl extends Paired {
             if (t % 5 != 0) return;
             boss.spreads(at, 1.7, GlowPit.wet(), 130);
             pool(at, 1.7, 130);
-            BlockPos drum = drum(at.add(0, 0.5, 0), 1.7);
-            if (drum != null) detonate(drum);
+            BlockPos heap = waste(at.add(0, 0.5, 0), 1.7);
+            if (heap != null) detonate(heap);
         }
     };
 

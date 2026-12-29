@@ -82,7 +82,7 @@ public class GroundSpike extends Entity {
             return;
         }
         if (t == 1) {
-            if (level() instanceof ServerLevel l && kind() == SCULK) l.sendParticles(Bosses.SOUL_STREAK.get(), getX(), getY() + 0.2, getZ(), 0, (random.nextDouble() - 0.5) * 0.4, 1, (random.nextDouble() - 0.5) * 0.4, 0.35);
+            if (level() instanceof ServerLevel l && kind() == SCULK) l.sendParticles(IGoByJake.quicreate.boss.entity.Mote.dart(0x29DFEB), getX(), getY() + 0.2, getZ(), 0, (random.nextDouble() - 0.5) * 0.4, 1, (random.nextDouble() - 0.5) * 0.4, 0.35);
             if (kind() == SCULK) playSound(SoundEvents.SCULK_CATALYST_BLOOM, 1.6F, 0.6F + random.nextFloat() * 0.3F);
             else if (random.nextInt(3) == 0) playSound(SoundEvents.BONE_BLOCK_BREAK, 1.1F, 0.55F + random.nextFloat() * 0.3F);
             AABB box = getBoundingBox().inflate(0.15, 0.7, 0.15);

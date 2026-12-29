@@ -36,12 +36,17 @@ import java.util.Set;
  *       for them along the halls, so you can't leave it behind. Chased off its level, it walks back. Seeing a
  *       player, its own AI takes over and attacks.</li>
  * </ul>
+ * And its Watchers: see {@link #watch}.
  */
 @Mod.EventBusSubscriber(modid = Quicreate.MODID)
 public final class VolcanoGuards {
 
     private static final ResourceLocation PROWLER = new ResourceLocation("cataclysm", "the_prowler");
     static final String VOLCANO = "QuicreateGuardVolcano", FLOOR = "QuicreateGuardFloor";
+    private static final ResourceLocation WATCHER = new ResourceLocation("cataclysm", "the_watcher");
+    static final String CRATER = "QuicreateCraterWatcher";
+    /** When a Watcher of this volcano's crater last died, by game time. Not saved either. */
+    private static final Map<Long, Long> LOST = new HashMap<>();
     /** When each (volcano, level) guard was killed, by game time. Not saved: a restart brings them all back. */
     private static final Map<Long, Long> KILLED = new HashMap<>();
 
@@ -65,6 +70,9 @@ public final class VolcanoGuards {
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
         var e = event.getEntity();
+        if (e.level() instanceof ServerLevel level && e.getPersistentData().getBoolean(CRATER)) {
+            for (VolcanoField.Plan plan : VolcanoField.plansNear(level, e.blockPosition(), 16)) LOST.put((long) plan.salt, level.getGameTime());
+        }
         if (e.level().isClientSide() || !isGuard(e)) return;
         KILLED.put(key(e.getPersistentData().getLong(VOLCANO), e.getPersistentData().getInt(FLOOR)), e.level().getGameTime());
     }
@@ -95,11 +103,36 @@ public final class VolcanoGuards {
             else byFloor.put(floor, m);
         }
         long now = level.getGameTime();
+        watch(level, plan, box, now);
         for (int k = 0; k < plan.levels.size(); k++) {
             if (byFloor.containsKey(k)) continue;
             Long killed = KILLED.get(key(volcano, k));
             if (killed != null && now - killed < plan.set.mobs().respawnTicks()) continue;
             spawn(level, plan, k);
+        }
+    }
+
+    /** The Watchers on the inside of the crater. The factory's list never got one out there: nothing may spawn by itself on a volcano. */
+    private static void watch(ServerLevel level, VolcanoField.Plan plan, AABB box, long now) {
+        int want = plan.set.mobs().watchers();
+        var type = ForgeRegistries.ENTITY_TYPES.getValue(WATCHER);
+        if (want <= 0 || !ForgeRegistries.ENTITY_TYPES.containsKey(WATCHER) || type == null) return;
+        Long lost = LOST.get((long) plan.salt);
+        if (lost != null && now - lost < 1200) return;
+        int there = level.getEntitiesOfClass(PathfinderMob.class, box, e -> e.getPersistentData().getBoolean(CRATER)).size();
+        java.util.Random rnd = new java.util.Random(level.getRandom().nextLong());
+        for (int i = 0; i < 40 && there < want; i++) {
+            BlockPos pos = VolcanoField.onTheInside(level, plan, rnd);
+            if (pos == null) continue;
+            double near = Double.MAX_VALUE;
+            for (ServerPlayer p : level.players()) if (!p.isSpectator()) near = Math.min(near, p.distanceToSqr(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5));
+            if (near < 24 * 24 || near > 110 * 110 || !level.noCollision(type.getAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) continue;
+            if (!(type.create(level) instanceof PathfinderMob mob)) return;
+            mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, rnd.nextFloat() * 360F, 0);
+            mob.getPersistentData().putBoolean(CRATER, true);
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null, null);
+            level.addFreshEntity(mob);
+            there++;
         }
     }
 

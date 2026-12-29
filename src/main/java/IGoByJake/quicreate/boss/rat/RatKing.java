@@ -721,7 +721,7 @@ public class RatKing extends BeastBoss implements Merchant {
 
     /** Darts of echo light in a ring; lift is how much of it goes up. */
     void echo(Vec3 at, int count, double speed, double lift) {
-        darts(Bosses.SOUL_STREAK.get(), at, count, speed, lift);
+        darts(IGoByJake.quicreate.boss.entity.Mote.dart(0x29DFEB), at, count, speed, lift);
     }
 
     void shriek(float pitch) {

@@ -87,10 +87,7 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void particles(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(Bosses.HUE_STREAK.get(), StreakParticle.Hued::new);
         event.registerSpriteSet(Bosses.MOTE.get(), MoteParticle.Provider::new);
         event.registerSpriteSet(Bosses.DIZZY.get(), DizzyParticle.Provider::new);
-        event.registerSpriteSet(Bosses.STREAK.get(), s -> new StreakParticle.Provider(s, 0));
-        event.registerSpriteSet(Bosses.SOUL_STREAK.get(), s -> new StreakParticle.Provider(s, 2));
     }
 }

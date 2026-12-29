@@ -14,5 +14,6 @@
   "at": -52,
   "to": 12,
   "only_where_there_is": "ad_astra:martian_wastelands",
-  "opens_into": "alexscaves:forlorn_canyon"
+  "opens_into": "alexscaves:forlorn_canyon",
+  "sinkhole": true
 }

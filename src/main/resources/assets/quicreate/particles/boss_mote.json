@@ -1,10 +1,10 @@
 {
   "textures": [
     "quicreate:boss/mote",
-    "quicreate:boss/ember",
-    "quicreate:boss/flame",
-    "quicreate:boss/puff",
-    "quicreate:boss/drop",
+    "quicreate:boss/mote",
+    "quicreate:boss/mote",
+    "quicreate:boss/mote",
+    "quicreate:boss/mote",
     "quicreate:boss/grain",
     "quicreate:boss/shard",
     "quicreate:boss/star",

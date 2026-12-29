@@ -12,7 +12,6 @@ import IGoByJake.quicreate.boss.core.Paired;
 import IGoByJake.quicreate.boss.core.PhasedBoss;
 import IGoByJake.quicreate.boss.entity.Field;
 import IGoByJake.quicreate.boss.entity.Harm;
-import IGoByJake.quicreate.boss.entity.Hue;
 import IGoByJake.quicreate.boss.entity.Mote;
 import IGoByJake.quicreate.boss.entity.Pack;
 import IGoByJake.quicreate.boss.entity.Shot;
@@ -61,9 +60,6 @@ public class Ram extends Paired {
     private final Gait.Frame frame = new Gait.Frame(RamBody.BUILD);
     private final Gait.Frame last = new Gait.Frame(RamBody.BUILD);
     private int flips, flippedAt = -99, sat;
-    /** How far it has laid itself over onto the wall, 0 to 1, and which way is up for it there. */
-    private double cling, clingO;
-    private Vec3 inward = new Vec3(0, 0, 1);
     private double wheel, wheelO, swarm, swarmO, joined, joinedO, seam, seamO, asHammer, asHammerO, turned, turnedO, lift, liftO;
     /** One leap onto the spire, how much of it is looking; how long it takes up there to throw everyone off, and to take aim. */
     private static final int LEAP = 34, LOOKS = 20, THROWS = 26, AIMS = 34, LOCKED = 14;
@@ -106,12 +102,6 @@ public class Ram extends Paired {
             b = from.add(d.scale(RamBody.HAFT * 0.55));
             c = from.add(d.scale(RamBody.HAFT * 0.2));
         }
-        if (cling > 0) {
-            Vec3 way = forward();
-            a = position().add(RamBody.leans(a.subtract(position()), way, inward, cling));
-            b = position().add(RamBody.leans(b.subtract(position()), way, inward, cling));
-            c = position().add(RamBody.leans(c.subtract(position()), way, inward, cling));
-        }
         parts[0].middle(a);
         parts[1].middle(b);
         parts[2].middle(c);
@@ -135,12 +125,8 @@ public class Ram extends Paired {
             yRotO = getYRot();
             body.again();
         }
-        boolean walls = move.equals("arc") && stage == 1, table = up && t >= LEAP;
-        clingO = cling;
-        cling = Mth.clamp(cling + (walls ? 0.12 : -0.2), 0, 1);
-        Vec3 in = middle().subtract(position()).multiply(1, 0, 1);
-        if (cling > 0 && in.lengthSqr() > 1) inward = in.normalize();
-        body.tick(position(), getYRot(), Mth.wrapDegrees(yHeadRot - getYRot()), walls || table ? (x, z, near) -> getY() : this::ground);      // on the wall the wall is its floor
+        boolean table = up && t >= LEAP;
+        body.tick(position(), getYRot(), Mth.wrapDegrees(yHeadRot - getYRot()), table ? (x, z, near) -> getY() : this::ground);      
         boolean on = stage < 2;
         wheelO = wheel;
         wheel = Mth.clamp(wheel + (on && (move.equals("roll") || move.equals("circuit")) ? 0.1 : -0.12), 0, 1);
@@ -177,8 +163,6 @@ public class Ram extends Paired {
             if (s > 0) p = RamBody.between(p, RamBody.swarm(p, i, now.size(), mid, age), s, i, mid);
             if (h > 0) p = RamBody.between(p, RamBody.hammer(p, i, at, way, Mth.lerp(partial, liftO, lift)), h, i, mid);
             if (j > 0) p = RamBody.between(p, RamBody.half(p, i, at, way, Mth.lerp(partial, seamO, seam)), j, i, mid);
-            double lean = Mth.lerp(partial, clingO, cling);
-            if (lean > 0) p = new RamBody.Part(p.name(), at.add(RamBody.leans(p.at().subtract(at), way, inward, lean)), RamBody.leans(p.way(), way, inward, lean), RamBody.leans(p.up(), way, inward, lean));
             out.piece(p.name(), p.at(), p.way(), p.up(), large, large, glow);
         }
     }
@@ -296,7 +280,7 @@ public class Ram extends Paired {
     /** Finds its way round the spires, except when it is running something down. */
     @Override
     protected double girth() {
-        return doing("pincer") || doing("dash") || doing("roll") || doing("circuit") || doing("storm") || doing("perch") || doing("janus") || doing("arc") && stage() == BossMove.Stage.ACTIVE ? 0 : 1.8;
+        return doing("pincer") || doing("dash") || doing("roll") || doing("circuit") || doing("storm") || doing("perch") || doing("janus") ? 0 : 1.8;
     }
 
     @Override
@@ -395,7 +379,7 @@ public class Ram extends Paired {
 
     /** A new act opens with both of them. */
     private void both(boolean run) {
-        if (!second()) startMove(run ? arc : whirl);
+        if (!second()) startMove(run ? whirl : janus);
     }
 
     /**
@@ -488,7 +472,7 @@ public class Ram extends Paired {
 
     /** One after another, so that all of them come round: none of them waits for something else to have happened first. */
     private BossMove<?> together() {
-        List<BossMove<?>> all = act() > 1 ? List.of(janus, arc, whirl) : List.of(janus, arc);
+        List<BossMove<?>> all = act() > 1 ? List.of(janus, whirl) : List.of(whirl, janus);
         return all.get(joint++ % all.size());
     }
 
@@ -498,7 +482,7 @@ public class Ram extends Paired {
      */
     @Nullable
     private BossMove<?> fills(Ram t) {
-        if (t.doing("janus") || t.doing("arc") || t.doing("whirl") || t.doing("pincer") || t.doing("repel") || ++waited < (t.doing("storm") ? 14 : red() ? 24 : 48)) return null;
+        if (t.doing("janus") || t.doing("whirl") || t.doing("pincer") || t.doing("repel") || ++waited < (t.doing("storm") ? 14 : red() ? 24 : 48)) return null;
         waited = 0;
         ((Ram) first()).singles++;
         LivingEntity e = nearest();
@@ -574,7 +558,7 @@ public class Ram extends Paired {
             if (t != (second() ? 12 : 3)) return;
             boss.say(SoundEvents.GOAT_SCREAMING_AMBIENT, 4F, second() ? 0.8F : 0.5F);
             boss.say(SoundEvents.IRON_GOLEM_REPAIR, 3F, 0.5F);
-            boss.darts(new Hue(colour()), chest(), 40, 1.1, 0.5);
+            boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(colour()), chest(), 40, 1.1, 0.5);
             boss.shake(false);
         }
     };
@@ -793,7 +777,7 @@ public class Ram extends Paired {
                 double d = e.position().subtract(from).dot(l);
                 smashes(e, 12, l.scale(d >= 0 ? 1.9 : -1.9).add(way.scale(0.7)).add(0, 0.66, 0));
             }
-            Field.ripple(boss, boss.floor(head), 8 + act(), 18, colour(), 5);
+            Field.ripple(boss, boss.floor(head), 8 + act(), 18, colour(), 0);     // no way over it with the hammer coming down: only to be seen
         }
     };
 
@@ -935,7 +919,7 @@ public class Ram extends Paired {
             if (t != 39) return;
             boss.say(SoundEvents.WARDEN_SONIC_BOOM, 3F, 1.2F);
             boss.shake(true);
-            boss.darts(new Hue(colour()), chest(), 50, 1.3, 0.2);
+            boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(colour()), chest(), 50, 1.3, 0.2);
             hits(near(boss.position().add(0, 1, 0), 5.2, -1), 8, 2.6, 0.7);
         }
     };
@@ -951,127 +935,6 @@ public class Ram extends Paired {
             shove(7, -1, 0.42);
         }
     };
-
-    /** For the line: how far round the first of them is, how high each of them is going, and when they think again. */
-    private double spins;
-    private boolean lows = true, lowsO = true;
-
-    /**
-     * Up onto the wall with them, one opposite the other, and round it at a run, a line of sparks between them. Now one of them is down by the
-     * floor and now up under the roof, and so the line leans: low enough to jump on one side, high enough to walk under on the other.
-     * Look which of them is coming, and stand accordingly.
-     */
-    private final LairMove<Ram> arc = new LairMove<>(this, "arc", 60, 168, 8, 8) {
-        private static final double LOW = 0.6, HIGH = 5.6;
-        private static final int STAYS = 26;
-        private int way;
-        private Vec3 from = Vec3.ZERO;
-        private double high;
-
-        @Override
-        public void start() {
-            super.start();
-            high = 0;
-            way = 2;
-            lows = lowsO = true;
-            Ram t = twin();
-            if (t != null && !t.doing("arc") && !t.open()) {
-                t.side(boss.side());
-                t.startMove(t.arc);
-            }
-        }
-
-        private void rounds(double speed) {
-            Vec3 out = boss.position().subtract(boss.middle()).multiply(1, 0, 1);
-            double a = Math.atan2(out.z, out.x) + boss.side() * 0.42;
-            boss.run(boss.middle().add(Math.cos(a) * 13.5, 0, Math.sin(a) * 13.5), speed, 12);
-            boss.lookAt = boss.middle();
-        }
-
-        /** How far it is from being opposite the other one. */
-        private double across() {
-            Ram o = twin();
-            if (o == null) return 0;
-            Vec3 a = boss.position().subtract(boss.middle()), b = o.position().subtract(boss.middle());
-            return Mth.wrapDegrees(Math.toDegrees(Math.atan2(b.z, b.x) - Math.atan2(a.z, a.x)) - 180);
-        }
-
-        @Override
-        public void windup(int t) {
-            Ram o = twin();
-            if (o == null || !o.doing("arc") && t > 2) {
-                boss.endMove();
-                return;
-            }
-            double off = across();
-            rounds(second() ? 0.5 : 0.5 + Mth.clamp(off * boss.side() * 0.01, -0.3, 0.3));
-            if (!second() && t > 20 && Math.abs(off) < 16) {
-                boss.nextStage();
-                if (o.stage() == BossMove.Stage.WINDUP) o.nextStage();
-            }
-        }
-
-        @Override
-        public void active(int t) {
-            Ram o = twin();
-            if (o == null || !o.doing("arc")) {
-                boss.endMove();
-                return;
-            }
-            if (t == 0) {
-                from = boss.position();
-                Vec3 d = from.subtract(boss.middle());
-                if (!second()) spins = Math.atan2(d.z, d.x);
-                boss.say(SoundEvents.GOAT_LONG_JUMP, 4F, 0.7F);
-            }
-            if (!second()) {
-                spins += boss.side() * Math.min(1, (t + 4) / 24.0) * (0.044 + 0.005 * act());
-                if (t % STAYS == 14) {                             // one up and one down, the other way about, or both of them down: never the same again
-                    int now = (way + 1 + boss.random.nextInt(2)) % 3;
-                    way = now;
-                    lows = now != 1;
-                    lowsO = now != 0;
-                    boss.say(SoundEvents.LODESTONE_COMPASS_LOCK, 3F, lows ? 0.7F : 1.3F);
-                }
-            }
-            Ram first = second() ? o : boss;
-            double a = first.spins + (second() ? Math.PI : 0), goal = t < 14 ? LOW : (second() ? first.lowsO : first.lows) ? LOW : HIGH;
-            high += Mth.clamp(goal - high, -0.55, 0.55);
-            boss.held = true;
-            boss.setNoGravity(true);
-            boss.setDeltaMovement(Vec3.ZERO);
-            Vec3 wall = boss.middle().add(Math.cos(a) * (LodeYard.WALL + 0.25), high, Math.sin(a) * (LodeYard.WALL + 0.25)), p = from.lerp(wall, Gait.ease(Math.min(1, (t + 1) / 9.0)));
-            boss.setPos(p.x, p.y, p.z);
-            boss.face((float) Gait.yawOf(new Vec3(-Math.sin(a), 0, Math.cos(a)).scale(boss.side())));
-            boss.lookAt = null;
-            if (t % 4 == 0) boss.burst(ParticleTypes.ELECTRIC_SPARK, boss.position(), 4, 0.4, 0.1);
-            if (second()) return;
-            if (t == 6) {
-                boss.say(SoundEvents.BEACON_ACTIVATE, 5F, 1.4F);
-                double on = spins;                                  // where the two of them will be when it burns
-                for (int k = t + 1; k <= t + 25; k++) on += boss.side() * Math.min(1, (k + 4) / 24.0) * (0.044 + 0.005 * act());
-                Vec3 across = new Vec3(Math.cos(on), 0, Math.sin(on)).scale(LodeYard.WALL);
-                lane(boss.middle().add(across), boss.middle().subtract(across), 1.6, 24, 9);
-                IGoByJake.quicreate.boss.entity.Ray.cast(boss, () -> !boss.doing("arc") || !o.doing("arc") || boss.stage() != BossMove.Stage.ACTIVE ? null : new Vec3[]{boss.heart(), o.heart()}, 0.6, 24, 170, RED, 6).and(BLUE).through();
-            }
-            if (t % 12 == 0 && t > 20) boss.say(Pack.sound("alexscaves:tesla_fire", SoundEvents.TRIDENT_HIT), 1.4F, 1.3F);
-        }
-
-        @Override
-        public void stop() {
-            boss.lands();
-            Vec3 d = boss.position().subtract(boss.middle()).multiply(1, 0, 1);
-            if (d.length() < LodeYard.WALL - 2.4) return;
-            Vec3 in = boss.middle().add(d.normalize().scale(LodeYard.WALL - 2.4));
-            boss.setPos(in.x, Math.max(boss.getY(), boss.ground(in.x, in.z, boss.middle().y)), in.z);
-        }
-    };
-
-    /** Its core, on the wall. */
-    public Vec3 heart() {
-        Vec3 in = middle().subtract(position()).multiply(1, 0, 1);
-        return position().add(in.lengthSqr() < 1 ? Vec3.ZERO : in.normalize().scale(1.1));
-    }
 
     /** Both at once from two sides, at whatever is in the middle. If that is nothing any more, so much the worse for them. */
     private final LairMove<Ram> pincer = new LairMove<>(this, "pincer", 48, 46, 10, 8) {
@@ -1629,7 +1492,7 @@ public class Ram extends Paired {
                 r.setYRot((float) Gait.yawOf(mid.subtract(at)));
                 r.yBodyRot = r.yHeadRot = r.getYRot();
                 if (t % 3 == 0) for (LivingEntity e : at(at.add(0, 1, 0), 1.9)) if (r.strike(e, 8, new Vec3(-Math.sin(a) * 1.9, 0.66, Math.cos(a) * 1.9))) r.say(SoundEvents.GOAT_RAM_IMPACT, 3F, 0.7F);
-                if (t % 4 == 0) r.burst(new Hue(r.colour()), at.add(0, 1, 0), 3, 0.5, 0.1);
+                if (t % 4 == 0) r.burst(IGoByJake.quicreate.boss.entity.Mote.dart(r.colour()), at.add(0, 1, 0), 3, 0.5, 0.1);
             }
             if (t % 9 == 0) boss.say(SoundEvents.GRINDSTONE_USE, 3F, 0.6F + (float) fast);
             if (t == 127) {                                      // and lets go
@@ -1677,7 +1540,7 @@ public class Ram extends Paired {
         @Override
         public void recover(int t) {
             if (t != 8 || second()) return;
-            for (Ram r : twin() == null ? List.of(boss) : List.of(boss, twin())) r.darts(new Hue(r.colour()), r.chest(), 70, 1.4, 0.8);
+            for (Ram r : twin() == null ? List.of(boss) : List.of(boss, twin())) r.darts(IGoByJake.quicreate.boss.entity.Mote.dart(r.colour()), r.chest(), 70, 1.4, 0.8);
             boss.say(SoundEvents.ANVIL_DESTROY, 5F, 0.4F);
             boss.end();
         }

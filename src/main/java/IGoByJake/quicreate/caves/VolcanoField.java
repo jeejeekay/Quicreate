@@ -384,6 +384,19 @@ public final class VolcanoField {
     /** How long the level bit at the head of those stairs is, and how many blocks they go for each one up. */
     private static final double LANDING = 4, STEP = 1.25;
 
+    /** Somewhere on the inside of the crater, between the lava and the rim, one can stand on its infernal spire block; null if this throw missed. */
+    @Nullable
+    static BlockPos onTheInside(ServerLevel server, Plan plan, java.util.Random rnd) {
+        var l = plan.set.layout();
+        double a = rnd.nextDouble() * Math.PI * 2, r = l.lakeRadius() + 2 + rnd.nextDouble() * (l.rimRadius() - l.lakeRadius() - 3);
+        double[] at = unbend(plan.center, plan.set, Math.cos(a) * r, Math.sin(a) * r);
+        BlockPos p = BlockPos.containing(at[0], 0, at[1]);
+        if (!server.hasChunkAt(p)) return null;
+        p = server.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, p);
+        if (p.getY() <= plan.center.factory().lava() + 1 || !server.getFluidState(p).isEmpty()) return null;
+        return server.getBlockState(p.below()).is(block("ad_astra", "infernal_spire_block").getBlock()) ? p : null;
+    }
+
     /** For the tests: of each way in to the nearest volcano, where one steps onto its stairs from the land, and the hall it leads to. */
     public static List<BlockPos[]> waysIn(ServerLevel server, BlockPos near) {
         List<BlockPos[]> out = new ArrayList<>();

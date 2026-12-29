@@ -270,7 +270,7 @@ public class Shot extends Entity {
     }
 
     public ParticleOptions trail() {
-        return kind() == Kind.CLOD ? new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, stuff()) : new Hue(kind().colour);
+        return kind() == Kind.CLOD ? new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, stuff()) : IGoByJake.quicreate.boss.entity.Mote.dart(kind().colour);
     }
 
     @Override

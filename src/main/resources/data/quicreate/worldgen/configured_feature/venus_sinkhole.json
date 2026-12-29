@@ -11,7 +11,7 @@
     "slope": 5.0,
     "tilt": 12.0,
     "roughness": 2.0,
-    "chance": 24,
+    "chance": 90,
     "wall": "ad_astra:venus_stone"
   }
 }

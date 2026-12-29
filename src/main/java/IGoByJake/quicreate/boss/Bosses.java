@@ -6,7 +6,6 @@ import IGoByJake.quicreate.boss.core.PhasedBoss;
 import IGoByJake.quicreate.boss.entity.Critter;
 import IGoByJake.quicreate.boss.entity.Field;
 import IGoByJake.quicreate.boss.entity.GroundSpike;
-import IGoByJake.quicreate.boss.entity.Hue;
 import IGoByJake.quicreate.boss.entity.Mote;
 import IGoByJake.quicreate.boss.entity.Prop;
 import IGoByJake.quicreate.boss.entity.Ray;
@@ -99,14 +98,6 @@ public final class Bosses {
     /** A rat's heap of treasures; it sounds, and shines a little, while the echo of a dead one is in it. */
     public static final RegistryObject<Block> RAT_HOARD = block("rat_hoard", () -> new HoardBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_BLACK).strength(1.5F, 6.0F).sound(SoundType.SCULK_CATALYST).lightLevel(s -> s.getValue(HoardBlock.ECHO) ? 9 : 0).noOcclusion().isValidSpawn((s, l, p, t) -> false)));
-
-    /** A dart of light, drawn along the way it flies. */
-    public static final RegistryObject<SimpleParticleType> STREAK = PARTICLES.register("boss_streak", () -> new SimpleParticleType(true));
-    /** And in the colours of sculk. */
-    public static final RegistryObject<SimpleParticleType> SOUL_STREAK = PARTICLES.register("boss_soul_streak", () -> new SimpleParticleType(true));
-
-    /** And in any colour at all. */
-    public static final RegistryObject<Hue.Type> HUE_STREAK = PARTICLES.register("boss_hue", Hue.Type::new);
 
     /** Squares of light, for everything that is not solid. */
     public static final RegistryObject<Mote.Type> MOTE = PARTICLES.register("boss_mote", Mote.Type::new);

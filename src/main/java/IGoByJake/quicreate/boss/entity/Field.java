@@ -322,7 +322,7 @@ public class Field extends Entity {
             double half = half(position(), w);
             for (int i = 0; i < half; i++) {
                 Vec3 p = position().add(l.scale((random.nextDouble() * 2 - 1) * half)).add(w.scale(0.5));
-                puff(new Mote(0xF4FDFF, 2.6F, 9, Mote.DROP), p.x, p.y + h, p.z, w.x * 0.2, 0.1 + random.nextDouble() * 0.12, w.z * 0.2);
+                puff(new Mote(0xF4FDFF, 2.6F, 9, Mote.CRUMB), p.x, p.y + h, p.z, w.x * 0.2, 0.1 + random.nextDouble() * 0.12, w.z * 0.2);
                 if (i % 2 == 0) puff(ParticleTypes.SPLASH, p.x, p.y + 0.2, p.z, w.x * 0.3, 0.2, w.z * 0.3);
             }
         } else if (kind == POOL) {

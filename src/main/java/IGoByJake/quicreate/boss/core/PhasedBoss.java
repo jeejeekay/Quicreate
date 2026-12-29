@@ -724,11 +724,18 @@ public abstract class PhasedBoss extends Monster {
      * the phase, or starts the death scene, like any other wound.
      */
     public final void take(float amount, @Nullable LivingEntity by) {
+        take(amount, by, true);
+    }
+
+    /** The same; not shown on this one if it was the other of the two that was struck. */
+    protected final void take(float amount, @Nullable LivingEntity by, boolean shows) {
         if (dying) return;
         if (by instanceof Player p) setLastHurtByPlayer(p);
         else if (by != null) setLastHurtByMob(by);
-        hurtTime = hurtDuration = 10;                          // the red flash
-        level().broadcastDamageEvent(this, damageSources().generic());
+        if (shows) {
+            hurtTime = hurtDuration = 10;                      // the red flash
+            level().broadcastDamageEvent(this, damageSources().generic());
+        }
         setHealth(Math.max(1, getHealth() - amount));
         level().broadcastEntityEvent(this, BIG_SHAKE);
         if (getHealth() <= 1) {

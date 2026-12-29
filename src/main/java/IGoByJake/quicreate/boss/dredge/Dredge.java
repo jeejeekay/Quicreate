@@ -521,7 +521,7 @@ public class Dredge extends PhasedBoss {
     void scorch(float damage) {
         Vec3 from = beamStart(), end = beamEnd();
         for (LivingEntity e : challengers()) if (e.getBoundingBox().inflate(0.25).clip(from, end).isPresent() && e.hurt(damageSources().mobAttack(this), damage)) e.setSecondsOnFire(2);
-        burst(Bosses.STREAK.get(), end, 3, 0.1, 0.35);
+        burst(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), end, 3, 0.1, 0.35);
         burst(ParticleTypes.LAVA, end, 1, 0.1, 0);
     }
 
@@ -592,7 +592,7 @@ public class Dredge extends PhasedBoss {
         for (int i = 0; i < count; i++) {
             double a = Math.PI * 2 * (i + random.nextDouble() * 0.7) / count, up = lift * (0.3 + random.nextDouble());
             double s = speed * (0.7 + random.nextDouble() * 0.6);
-            l.sendParticles(Bosses.STREAK.get(), at.x, at.y, at.z, 0, Math.cos(a), up, Math.sin(a), s);
+            l.sendParticles(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), at.x, at.y, at.z, 0, Math.cos(a), up, Math.sin(a), s);
         }
     }
 

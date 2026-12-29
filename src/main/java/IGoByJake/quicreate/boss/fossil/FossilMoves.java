@@ -194,7 +194,7 @@ final class FossilMoves {
         @Override
         public void active(int t) {
             if (t == 3) boss.roar(1);
-            if (t > 2 && t < 28 && t % 4 == 0) boss.darts(Bosses.STREAK.get(), boss.throat(), 20, 1, 0.8);
+            if (t > 2 && t < 28 && t % 4 == 0) boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), boss.throat(), 20, 1, 0.8);
         }
     }
 
@@ -248,7 +248,7 @@ final class FossilMoves {
             boss.turnTo(prey(), 2.5F);
             boss.lookAt = prey();
             if (t == 0) boss.roar(1.05F);
-            if (t % 5 == 0) boss.darts(Bosses.STREAK.get(), boss.throat(), 10, 0.6, 0.6);
+            if (t % 5 == 0) boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), boss.throat(), 10, 0.6, 0.6);
             if (t % 8 == 4) dust(boss.gait.now.foot[(t / 8) % 2], 14, 0.5);
             if (t < 12) for (LivingEntity e : ahead(5.5, 0.3)) if (t % 6 == 5) boss.strike(e, 2, away(e, 0.9, 0.2));
         }
@@ -366,7 +366,7 @@ final class FossilMoves {
             }
             Vec3 mouth = follow();
             if (t % 9 == 0) boss.say(SoundEvents.RAVAGER_AMBIENT, 2F, 0.7F);
-            if (t % 4 == 0) boss.darts(Bosses.STREAK.get(), boss.throat(), 6, 0.35, 1.2);
+            if (t % 4 == 0) boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), boss.throat(), 6, 0.35, 1.2);
             Vec3 d = e.position().subtract(mouth);
             if (e.getDeltaMovement().y > 0 && t < 40 || d.horizontalDistance() > 1.9 || d.y > 0.5 || d.y < -2.5) return;
             e.fallDistance = 0;
@@ -517,7 +517,7 @@ final class FossilMoves {
 
         @Override
         public void active(int t) {
-            if (t % 4 == 0) boss.darts(Bosses.STREAK.get(), boss.throat(), 8, 0.7, 0.7);
+            if (t % 4 == 0) boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), boss.throat(), 8, 0.7, 0.7);
             if (t % 8 == 0) boss.say(SoundEvents.RAVAGER_HURT, 3F, 0.5F);
             if (t > 8) boss.turnTo(prey(), 5);
         }
@@ -611,7 +611,7 @@ final class FossilMoves {
                 boss.roar(0.8F);
                 for (LivingEntity e : boss.challengers()) if (e.distanceTo(boss) < 8) boss.strike(e, 5, away(e, 1.3, 0.5));
             }
-            if (t % 4 == 0) boss.darts(Bosses.STREAK.get(), boss.throat(), 18, 1, 0.8);
+            if (t % 4 == 0) boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), boss.throat(), 18, 1, 0.8);
         }
 
         @Override
@@ -793,7 +793,7 @@ final class FossilMoves {
             super.start();
             boss.say(SoundEvents.AMETHYST_BLOCK_BREAK, 4F, 0.6F);
             boss.say(SoundEvents.RAVAGER_STUNNED, 4F, 0.5F);
-            boss.darts(Bosses.STREAK.get(), boss.throat(), 40, 1, 0.8);
+            boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), boss.throat(), 40, 1, 0.8);
             boss.dash(boss.forward().scale(1.5));
         }
 
@@ -810,7 +810,7 @@ final class FossilMoves {
         @Override
         public void active(int t) {
             if (boss.comesRound()) boss.nextStage();
-            if (t % 7 == 0) boss.darts(Bosses.STREAK.get(), boss.throat(), 5, 0.3, 0.6);
+            if (t % 7 == 0) boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), boss.throat(), 5, 0.3, 0.6);
         }
     }
 
@@ -873,7 +873,7 @@ final class FossilMoves {
             if (left != 0) return;
             boss.roar(1.1F);
             dust(boss.position(), 120, 2);
-            boss.darts(Bosses.STREAK.get(), boss.throat(), 30, 1, 0.9);
+            boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), boss.throat(), 30, 1, 0.9);
             for (LivingEntity e : boss.challengers()) if (e.position().subtract(boss.position()).horizontalDistance() < 3.3 && Math.abs(e.getY() - boss.getY()) < 3) boss.strike(e, 9, away(e, 0.9, 0.7));
         }
 
@@ -1009,7 +1009,7 @@ final class FossilMoves {
         public void windup(int t) {
             if (t == 2) boss.say(SoundEvents.RAVAGER_ROAR, 4F, 0.4F);
             boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFF9A2A, 2F, 12), boss.throat(), 3, 0.3, 0.04);
-            if (t % 6 == 0) boss.darts(Bosses.STREAK.get(), boss.throat(), 14, 0.7 + t * 0.02, 0.9);
+            if (t % 6 == 0) boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), boss.throat(), 14, 0.7 + t * 0.02, 0.9);
         }
 
         @Override
@@ -1021,7 +1021,7 @@ final class FossilMoves {
                     Vec3 at = t % 30 < 15 ? boss.gait.now.chest : boss.gait.now.hips;
                     boss.burst(ParticleTypes.EXPLOSION, at, 2, 0.6, 0);
                     boss.burst(FossilBoss.bone(), at, 70, 1, 0.5);
-                    boss.darts(Bosses.STREAK.get(), at, 26, 1.1, 0.9);
+                    boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), at, 26, 1.1, 0.9);
                     boss.say(SoundEvents.GENERIC_EXPLODE, 2F, 1.1F);
                     boss.say(SoundEvents.AMETHYST_BLOCK_BREAK, 4F, 0.5F + t * 0.008F);
                     boss.shake(false);
@@ -1035,7 +1035,7 @@ final class FossilMoves {
                 boss.shake(true);
                 boss.burst(ParticleTypes.EXPLOSION_EMITTER, at, 1, 0, 0);
                 boss.burst(ParticleTypes.FLASH, at, 1, 0, 0);
-                for (int i = 0; i < 4; i++) boss.darts(Bosses.STREAK.get(), at, 40, 0.8 + i * 0.5, 0.4 + i * 0.4);
+                for (int i = 0; i < 4; i++) boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), at, 40, 0.8 + i * 0.5, 0.4 + i * 0.4);
                 boss.burst(FossilBoss.bone(), at, 260, 1.8, 0.7);
                 boss.say(SoundEvents.GENERIC_EXPLODE, 5F, 0.5F);
                 boss.say(SoundEvents.RAVAGER_DEATH, 5F, 0.5F);
@@ -1052,7 +1052,7 @@ final class FossilMoves {
         public void recover(int t) {
             boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFB04A, 1.4F, 12), boss.position().add(0, 0.6, 0), 2, 0.8, 0.02);
             if (t != 30) return;
-            boss.darts(Bosses.STREAK.get(), boss.position().add(0, 0.8, 0), 50, 1.1, 1);
+            boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), boss.position().add(0, 0.8, 0), 50, 1.1, 1);
             boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xB8A07A, 2.4F, 24), boss.position().add(0, 0.6, 0), 60, 1.6, 0.03);
             boss.say(SoundEvents.CANDLE_EXTINGUISH, 4F, 0.5F);
             boss.end();

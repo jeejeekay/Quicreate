@@ -69,7 +69,8 @@
     "mobs": {
       "hunt": 128,
       "leash": 24,
-      "respawn_ticks": 6000
+      "respawn_ticks": 6000,
+      "watchers": 10
     }
   }
 }

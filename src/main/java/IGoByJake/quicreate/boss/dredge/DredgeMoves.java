@@ -167,7 +167,10 @@ final class DredgeMoves {
 
     /** Up through the crust and into the air. The first time ends in the roar. */
     private final class Rise extends Move {
+        /** How far back from you its ring in the air begins: so that it swims your way, give or take 75 degrees, for as long as it roars. */
+        private static final double BEFORE = Math.toRadians(125);
         private Vec3 at = Vec3.ZERO;
+        private double from;
 
         Rise(String id, int windup, int recover) {
             super(id, windup, 34, recover);
@@ -211,7 +214,11 @@ final class DredgeMoves {
 
         @Override
         public void recover(int t) {
-            double a = t * 0.06;
+            if (t == 0) {
+                Vec3 to = preyOrMiddle().subtract(boss.centre()).multiply(1, 0, 1);
+                from = first() && to.lengthSqr() > 1 ? Math.atan2(to.z, to.x) - BEFORE : 0;
+            }
+            double a = from + t * 0.06;
             boss.swim(at.add(Math.cos(a) * 7, 9.5, Math.sin(a) * 7), first() ? 0.24 : 0.42, 9, 0);          // one wide slow ring, never through itself
             Vec3 p = prey();
             boss.lookAt = p == null ? null : p.add(0, 1, 0);
@@ -901,7 +908,7 @@ final class DredgeMoves {
     }
 
     private static net.minecraft.core.particles.ParticleOptions streak() {
-        return IGoByJake.quicreate.boss.Bosses.STREAK.get();
+        return IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A);
     }
 
     /** A stretch of the fight is over: it boils over, throwing everyone back. */

@@ -129,6 +129,11 @@ public class Critter extends Monster {
     }
 
     @Override
+    protected net.minecraft.network.chat.Component getTypeName() {
+        return kind() == Kind.CRABLET ? net.minecraft.network.chat.Component.translatable("entity.quicreate.boss_critter.crab") : super.getTypeName();
+    }
+
+    @Override
     public net.minecraft.world.entity.MobType getMobType() {
         return kind() == Kind.CRABLET ? net.minecraft.world.entity.MobType.ARTHROPOD : super.getMobType();
     }
@@ -137,7 +142,7 @@ public class Critter extends Monster {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (boss == null && entityData.get(BOSS) >= 0 || boss != null && (boss.isRemoved() || boss.asleep() && home == null || boss.dying()) || tickCount > life) {
-            Harm.burst(level(), new Hue(kind().colour), position().add(0, 0.4, 0), 8, 0.3, 0.1);
+            Harm.burst(level(), IGoByJake.quicreate.boss.entity.Mote.dart(kind().colour), position().add(0, 0.4, 0), 8, 0.3, 0.1);
             discard();
             return;
         }

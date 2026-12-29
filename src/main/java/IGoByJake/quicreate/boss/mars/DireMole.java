@@ -774,7 +774,7 @@ public class DireMole extends Quarry {
                 boss.strike(has, 4, Vec3.ZERO);
                 boss.say(SoundEvents.GENERIC_EAT, 4F, 0.5F);
                 boss.say(SoundEvents.TURTLE_EGG_CRACK, 3F, 0.5F);
-                boss.burst(new Mote(0x9C1108, 2.4F, 14, Mote.DROP), has.getBoundingBox().getCenter(), 14, 0.35, 0.25);
+                boss.burst(new Mote(0x9C1108, 2.4F, 14, Mote.CRUMB), has.getBoundingBox().getCenter(), 14, 0.35, 0.25);
             }
             if (t < 40) boss.turnTo(boss.middle(), 4);
             if (t == 47) entityData.set(CAUGHT, -1);

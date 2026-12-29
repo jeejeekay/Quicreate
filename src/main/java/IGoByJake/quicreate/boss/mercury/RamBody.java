@@ -41,7 +41,7 @@ public final class RamBody {
                     c.paw[(int) (t / 7) % 2] = Math.max(0, Math.sin(t / 7 * Math.PI)) * 0.5;
                 }
             }
-            case "circuit", "arc" -> {                              // the long way round, head down and looking for its line
+            case "circuit" -> {                              // the long way round, head down and looking for its line
                 c.head = h(0, 0.02, 1.0);
                 c.nod = -30;
                 c.fore = 0.92;
@@ -143,13 +143,6 @@ public final class RamBody {
         c.glance = 26 * k;
         c.lash = 0;
         c.jaw = 0;
-    }
-
-    /** The same thing laid over: turned about the way it runs, until up is this way in. */
-    public static Vec3 leans(Vec3 v, Vec3 way, Vec3 in, double k) {
-        Vec3 up = new Vec3(0, 1, 0);
-        double a = Math.PI / 2 * k, c = Math.cos(a), s = Math.sin(a), side = v.dot(in), high = v.y;
-        return v.subtract(in.scale(side)).subtract(0, high, 0).add(up.scale(high * c - side * s)).add(in.scale(high * s + side * c));
     }
 
     // ------------------------------------------------------------------ what it is put together from

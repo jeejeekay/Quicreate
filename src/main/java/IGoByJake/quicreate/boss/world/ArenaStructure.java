@@ -103,7 +103,7 @@ public class ArenaStructure extends Structure {
         boolean hole = sinkhole && (oneIn == 1 || c.random().nextInt(oneIn) == 0) && !built(c);
         boolean rare = outside.isPresent() && c.random().nextInt(outside.get().oneIn) != 0;
         Hollows seen = where == Where.BELOW && !hole ? Hollows.of(c.chunkGenerator(), c.randomState()) : null;          // the same caves lie round every place and height it tries
-        if (cavern.isPresent() && where == Where.BELOW) {
+        if (cavern.isPresent() && where == Where.BELOW && !hole) {
             GenerationStub s = beside(c, seen);
             if (s != null) return Optional.of(s);
         }
@@ -140,6 +140,7 @@ public class ArenaStructure extends Structure {
         int x = c.chunkPos().getMiddleBlockX(), z = c.chunkPos().getMiddleBlockZ() + arena.out + 16;
         for (var set : c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).getTagOrEmpty(UNDUG)) {
             if (!(set.value().placement() instanceof net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement p)) continue;
+            if (set.value().structures().stream().noneMatch(s -> s.structure().value().biomes().stream().anyMatch(c.biomeSource().possibleBiomes()::contains))) continue;      // of another world
             boolean ours = set.value().structures().stream().allMatch(s -> s.structure().value() instanceof ArenaStructure);
             for (int i = -1; i <= 1; i++) for (int k = -1; k <= 1; k++) {
                 ChunkPos at = p.getPotentialStructureChunk(c.seed(), (x >> 4) + i * p.spacing(), (z >> 4) + k * p.spacing());
@@ -187,11 +188,13 @@ public class ArenaStructure extends Structure {
         BlockPos centre = new BlockPos(x, y, z), gate = centre.south(arena.out);
         if (seen == null) {
             if (!sinkhole) return null;
-            BlockPos end = gate.south(16);
+            BlockPos end = gate.south(cavern.isPresent() ? WayPiece.DEEP : 16);
             int sky = height(c, end.getX(), end.getZ()) - 1;
             return new GenerationStub(centre, pieces -> {
                 pieces.addPiece(new ArenaPiece(arena, centre));
+                if (cavern.isPresent()) pieces.addPiece(new WayPiece(arena, gate, end, WayPiece.HALL));          // a hall at the foot of the hole, open to every cave near it, and the gate wide open to that
                 pieces.addPiece(new WayPiece(arena, gate, end, sky));
+                if (cavern.isPresent()) pieces.addPiece(new WayPiece(arena, gate, gate.south(BACK), WayPiece.MOUTH));
             });
         }
         java.util.List<BlockPos> ends = new java.util.ArrayList<>();

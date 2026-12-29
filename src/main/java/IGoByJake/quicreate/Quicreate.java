@@ -130,6 +130,12 @@ public class Quicreate {
       if (m.getKey().getPath().equals("air_shell")) m.remap(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(MODID, "oxsorption_plate")));
       // Quicreate's own brass/desh/ostrum rods were removed (2026-12-20); Ore Fish Farm's tackle takes their place.
       if (m.getKey().getPath().endsWith("_fishing_rod")) m.ignore();
+      // The two windings of the Neodymium Generator Coil were removed (2026-12-28): New Age's diamond wire takes their place.
+      if (m.getKey().getPath().endsWith("_winding")) {
+        var wire = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("create_new_age", "overcharged_diamond_wire"));
+        if (wire == null || wire == net.minecraft.world.item.Items.AIR) m.ignore();
+        else m.remap(wire);
+      }
     }
     for (var m : event.getMappings(net.minecraftforge.registries.ForgeRegistries.Keys.ENTITY_TYPES, MODID)) {
       if (m.getKey().getPath().equals("lava_fishing_hook")) m.ignore();

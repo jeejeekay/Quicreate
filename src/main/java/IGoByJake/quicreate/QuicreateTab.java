@@ -19,7 +19,7 @@ import java.util.Set;
  * The Quicreate creative tab, with the Ancient Gilded Sword as its icon. Items come in category order
  * (weapons, armour, machines, fishing, materials, circuits, food, spawn eggs); any Quicreate item not in
  * a category still shows, at the end. Hidden: in-between process items (incomplete sequenced-assembly
- * items, the un-energised Neodymium Winding) and the half-eaten omelette stages. JEI still lists them.
+ * items) and the half-eaten omelette stages. JEI still lists them.
  * Items also keep the places they already had in vanilla tabs.
  */
 public final class QuicreateTab {
@@ -40,7 +40,7 @@ public final class QuicreateTab {
             // fishing
             List.of("leaf_weaver_spider", "light_kelpy_ball", "medium_kelpy_ball", "heavy_kelpy_ball", "acid_flakes"),
             // materials
-            List.of("enderite_ingot", "witherite_nugget", "luminous_quartz", "polished_luminous_quartz", "zinc_sheet", "overcharged_zinc", "overcharged_zinc_sheet", "creative_alloy", "creative_sheet", "resonant_echo", "polarized_winding", "polarized_core"),
+            List.of("enderite_ingot", "witherite_nugget", "luminous_quartz", "polished_luminous_quartz", "zinc_sheet", "overcharged_zinc", "overcharged_zinc_sheet", "creative_alloy", "creative_sheet", "resonant_echo", "polarized_core"),
             // circuits
             List.of("emerald_wafer", "amethyst_wafer", "ancient_metal_wafer", "emerald_circuit", "amethyst_circuit", "ancient_metal_circuit"),
             // food
@@ -70,7 +70,7 @@ public final class QuicreateTab {
 
     /** Items that only exist part-way through a process, or a half-eaten food. */
     private static boolean hidden(String path) {
-        return unfinished(path) || path.equals("neodymium_winding");
+        return unfinished(path);
     }
 
     /** Unfinished items: incomplete sequenced-assembly items and half-eaten omelettes (also kept out of JEI). */

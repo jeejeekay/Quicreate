@@ -143,7 +143,7 @@ public abstract class Paired extends Quarry {
         level().broadcastDamageEvent(this, source);
         invulnerableTime = 20;
         felt(amount);
-        first().take(amount, source.getEntity() instanceof net.minecraft.world.entity.LivingEntity l ? l : null);
+        first().take(amount, source.getEntity() instanceof net.minecraft.world.entity.LivingEntity l ? l : null, first() == this);
     }
 
     @Override

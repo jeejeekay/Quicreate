@@ -14,8 +14,8 @@ import net.minecraft.network.FriendlyByteBuf;
  * With a look it is a shape of eight by eight pixels in three flat shades of that colour, as detailed as the game's own are.
  */
 public record Mote(int colour, float size, int life, int look) implements ParticleOptions {
-    /** The looks, in the order of the pictures in particles/mote.json. What glows, burns or smokes is made of plain squares: 1 to 3 are not used any more. */
-    public static final int PLAIN = 0, DROP = 4, GRAIN = 5, SHARD = 6, STAR = 7, WISP = 8, BOLT = 9;
+    /** The looks, in the order of the pictures in particles/mote.json. What glows, burns or smokes is made of plain squares: 1 to 4 are not used any more. */
+    public static final int PLAIN = 0, GRAIN = 5, SHARD = 6, STAR = 7, WISP = 8, BOLT = 9;
     /** Plain squares too: one of exactly this colour, size and life, for whatever is laid out in a pattern; and one that falls. */
     public static final int EXACT = 10, CRUMB = 11;
     /**
@@ -23,6 +23,11 @@ public record Mote(int colour, float size, int life, int look) implements Partic
      * and is gone, all at the same moment. In one colour, or in none (0): then the rainbow goes round it once.
      */
     public static final int BLOOM = 12;
+
+    /** One that is flung out of something: what used to be a long dart is a square like all the others. */
+    public static Mote dart(int colour) {
+        return new Mote(colour, 1.7F, 16);
+    }
 
     public Mote(int colour, float size, int life) {
         this(colour, size, life, PLAIN);

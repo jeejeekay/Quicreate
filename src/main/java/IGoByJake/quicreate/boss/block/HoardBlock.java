@@ -44,7 +44,7 @@ public class HoardBlock extends Block {
 
     private static void snuff(BlockState state, Level level, BlockPos pos) {
         if (level.isClientSide) {
-            for (int i = 0; i < 14; i++) level.addParticle(Bosses.SOUL_STREAK.get(), pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, (level.random.nextDouble() - 0.5) * 0.5, level.random.nextDouble() * 0.5, (level.random.nextDouble() - 0.5) * 0.5);
+            for (int i = 0; i < 14; i++) level.addParticle(IGoByJake.quicreate.boss.entity.Mote.dart(0x29DFEB), pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, (level.random.nextDouble() - 0.5) * 0.5, level.random.nextDouble() * 0.5, (level.random.nextDouble() - 0.5) * 0.5);
             return;
         }
         level.setBlockAndUpdate(pos, state.setValue(ECHO, false));

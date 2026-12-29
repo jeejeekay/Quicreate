@@ -81,8 +81,14 @@ public class WayPiece extends LairPiece {
         } else arena.digs(level, gate, end, box, p -> others.stream().noneMatch(a -> a.near(p, 1)));
         if ((sky == 0 || sky == MOUTH) && arena.roots() != null) Roots.grow(level, gate, end, box, arena.roots(), p -> !arena.within(gate.north(arena.out), p) && others.stream().noneMatch(a -> a.near(p, 1)));
         if (sky == 0 || sky == MOUTH || sky == PLAIN) return;
-        var wall = arena.bed(0, arena.deep, 0);
+        var wall = switch (arena.id) {                             // what lava it meets up there is kept out with the stone of that place
+            case "lodeyard" -> Arena.other("ad_astra:mercury_stone", Blocks.STONE);
+            case "shrine" -> Arena.other("ad_astra:mars_stone", Blocks.STONE);
+            case "pit" -> Arena.other("ad_astra:venus_stone", Blocks.STONE);
+            default -> arena.bed(0, arena.deep, 0);
+        };
         SinkholeFeature.dig(level, hole(end), HOLE, wall == null ? Blocks.STONE.defaultBlockState() : wall, sky, end.getY(), box);
+        if (!arena.id.equals("warren")) return;
         BlockPos post = SculkRat.post(end, sky);
         if (box.isInside(post)) SculkRat.lookout(level, post, end);
     }

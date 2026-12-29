@@ -247,7 +247,7 @@ public class Driftback extends Quarry {
             entityData.set(LOST, entityData.get(LOST) | 1 << which);
             Vec3 at = which == WHIP ? body.now.tail[6] : body.now.tip[which];
             burst(ParticleTypes.CLOUD, at, 30, 1.2, 0.1);
-            burst(new IGoByJake.quicreate.boss.entity.Hue(WATER), at, 40, 1.4, 0.3);
+            burst(IGoByJake.quicreate.boss.entity.Mote.dart(WATER), at, 40, 1.4, 0.3);
             heard(at, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 3F, 0.5F);
             startMove(flinch);
         }
@@ -378,7 +378,7 @@ public class Driftback extends Quarry {
         if (!aboard(which)) return 0;                                // out there it is only something in the water
         float much = Math.min(amount * 0.95F, Math.max(1, getMaxHealth() * EACH - worn[which]));
         worn[which] += much;
-        if (tickCount % 2 == 0) burst(new IGoByJake.quicreate.boss.entity.Hue(WATER), from == null ? body.now.tip[which & 3] : from, 6, 0.3, 0.15);
+        if (tickCount % 2 == 0) burst(IGoByJake.quicreate.boss.entity.Mote.dart(WATER), from == null ? body.now.tip[which & 3] : from, 6, 0.3, 0.15);
         if (worn[which] >= getMaxHealth() * EACH - 0.01F) beaten = which;
         return much;
     }
@@ -688,7 +688,7 @@ public class Driftback extends Quarry {
     private void chokes(LivingEntity by) {
         Vec3 on = TurtleBody.tongue(body.now);
         splash(on, 80, 1);
-        burst(new Mote(0xFF5C8A, 4F, 18, Mote.DROP), on, 40, 0.5, 0.4);
+        burst(new Mote(0xFF5C8A, 4F, 18, Mote.CRUMB), on, 40, 0.5, 0.4);
         cry(SoundEvents.TURTLE_HURT, 6F, 0.5F);
         take(getMaxHealth() * 0.015F, by);
         if (!dying()) startMove(daze);

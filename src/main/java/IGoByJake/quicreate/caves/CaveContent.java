@@ -49,10 +49,6 @@ public final class CaveContent {
     public static final RegistryObject<Item> ENCHANTED_NECKLACE = ITEMS.register("enchanted_necklace_of_the_desert",
             () -> new EnchantedNecklaceItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC).fireResistant()));
     public static final RegistryObject<Item> RESONANT_ECHO = ITEMS.register("resonant_echo", () -> new Item(new Item.Properties()));
-    /** Copper wire wound with raw neodymium, before energising. */
-    public static final RegistryObject<Item> NEODYMIUM_WINDING = ITEMS.register("neodymium_winding", () -> new Item(new Item.Properties()));
-    /** The energised winding the Neodymium Generator Coil is wound from. */
-    public static final RegistryObject<Item> POLARIZED_WINDING = ITEMS.register("polarized_winding", () -> new Item(new Item.Properties()));
     /** Heart of Iron set between scarlet and azure neodymium: the coil's core. */
     public static final RegistryObject<Item> POLARIZED_CORE = ITEMS.register("polarized_core", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
 
