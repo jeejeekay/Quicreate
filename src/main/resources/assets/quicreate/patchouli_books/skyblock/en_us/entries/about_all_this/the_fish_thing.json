@@ -67,12 +67,12 @@
     {
       "type": "patchouli:text",
       "title": "Rolling for stats",
-      "text": "So the way a fish has its genes passed on is by adding the parents stats in that area together, plus one. (T)$(br2)then rolling that many times for a $(br2)(25 + T*2.5)% chance, or 50%, whichever is lower."
+      "text": "So the way a fish has its genes passed on is by adding the parents stats in that area together, plus one. (T)$(br2)then rolling that many times for a $(br2)(25 + T*2.5)% chance, or 50%, whichever is lower, to get a +1 stat.$(br2)So 2 lvl 5s will roll a 50% chance, 11 times."
     },
     {
       "type": "patchouli:text",
       "title": "Last page",
-      "text": "It does the same for potential, but minus 1 instead of plus one.$(br2)Finally the special genes some fish have all get passed down 50% of the time, and are used in a lot of fish hybrid recipes.$(br2)And they do stuff, hot blooded fish in tanks works as a heat source for boilers,etc."
+      "text": "It does the same for potential, but minus 1 instead of plus one.$(br2)Finally the special genes some fish have all get passed down 50% of the time, and are used in a lot of fish hybrid recipes.$(br2)And they do stuff, hot blooded fish in tanks works as a heat source for boilers, etc."
     }
   ]
 }
