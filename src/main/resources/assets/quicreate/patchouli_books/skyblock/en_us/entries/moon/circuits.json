@@ -15,23 +15,7 @@
       "type": "patchouli:text",
       "title": "Milestones",
       "auto": "overview",
-      "text": "$(li)$(l:moon/circuits#amethyst)Amethyst$(/l)$(li)$(l:moon/circuits#polished_amethyst)Polished Amethyst$(/l)$(li)$(l:moon/circuits#overcharged_diamond)Overcharged Diamond$(/l)$(li)$(l:moon/circuits#amethyst_circuit)Amethyst Circuit$(/l)$(li)$(l:moon/circuits#sturdy_sheet)Sturdy Sheet$(/l)$(li)$(l:moon/circuits#circuit_fabricator)Circuit Fabricator$(/l)$(li)$(l:moon/circuits#smart_crafter)Smart Crafter$(/l)$(li)$(l:moon/circuits#chunk_loader)Andesite Chunk Loader$(/l)"
-    },
-    {
-      "type": "quicreate:milestone",
-      "anchor": "amethyst",
-      "title": "Amethyst",
-      "item": "minecraft:amethyst_shard",
-      "text": "Geodes are down in the moon's caves, crabs carry it around, and moon sand drops it.$(br2)If you find budding amethyst leave it there and come back a lot.",
-      "trigger": "quicreate:skyblock/amethyst"
-    },
-    {
-      "type": "quicreate:milestone",
-      "anchor": "polished_amethyst",
-      "title": "Polished Amethyst",
-      "item": "createutilities:polished_amethyst",
-      "text": "Sand paper, again. A deployer can do it.$(br2)$(l)Saw it, then energize it$() for 20,000 FE and it's an $(item)Amethyst Wafer$().",
-      "trigger": "quicreate:skyblock/polished_amethyst"
+      "text": "$(li)$(l:moon/circuits#overcharged_diamond)Overcharged Diamond$(/l)$(li)$(l:moon/circuits#amethyst)Amethyst$(/l)$(li)$(l:moon/circuits#amethyst_circuit)Amethyst Circuit$(/l)$(li)$(l:moon/circuits#sturdy_sheet)Sturdy Sheet$(/l)$(li)$(l:moon/circuits#circuit_fabricator)Circuit Fabricator$(/l)$(li)$(l:moon/circuits#smart_crafter)Smart Crafter$(/l)$(li)$(l:moon/circuits#chunk_loader)Andesite Chunk Loader$(/l)"
     },
     {
       "type": "quicreate:milestone",
@@ -43,23 +27,26 @@
     },
     {
       "type": "quicreate:milestone",
+      "anchor": "amethyst",
+      "title": "Amethyst",
+      "item": "minecraft:amethyst_shard",
+      "text": "Geodes are down in the moon's caves, crabs carry it around, and moon sand drops it.",
+      "trigger": "quicreate:skyblock/amethyst"
+    },
+    {
+      "type": "quicreate:milestone",
       "anchor": "amethyst_circuit",
       "title": "Amethyst Circuit",
       "item": "quicreate:amethyst_circuit",
-      "text": "Blank circuit, deploy an amethyst wafer. Then $(l)3 rounds$() of$(li)a copper circuit$(li)an overcharged diamond wire$(li)1,500 FE$(br)1 for the rocket. Way more for everything else.",
+      "text": "uh oh, recursive crafting. only 1 for the next rocket though, but there's a lot of new stuff to make.",
       "trigger": "quicreate:skyblock/amethyst_circuit"
-    },
-    {
-      "type": "patchouli:text",
-      "title": "Shopping List",
-      "text": "One amethyst circuit is really$(li)4 plastic$(li)3 copper sheets$(li)9 electron tubes$(li)9 gold wire$(li)3 diamond wire$(li)1 amethyst$(br)and over 40,000 FE just for the wafer and wires.$(br2)Bigger generator time? $(l:moon/power)Bigger generator time.$(/l)"
     },
     {
       "type": "quicreate:milestone",
       "anchor": "sturdy_sheet",
       "title": "Sturdy Sheet",
       "item": "create:sturdy_sheet",
-      "text": "Fill powdered obsidian with 500 mB of lava, then press it twice.$(br2)Click one onto a brass casing for a $(item)Train Casing$(). We don't have trains. It's for machines.",
+      "text": "Yep we're actually making these. Apply it to a brass casing for a $(item)Sturdy Casing$() for new tech bases.",
       "trigger": "quicreate:skyblock/sturdy_sheet"
     },
     {
@@ -67,7 +54,7 @@
       "anchor": "circuit_fabricator",
       "title": "Circuit Fabricator",
       "item": "quicreate:circuit_fabricator",
-      "text": "THE ONE BLOCK.$(br2)Show it a finished circuit, give it parts and power, and it does the whole thing itself. 5 seconds a step.$(br2)No belts, no loops, no tears.",
+      "text": "The new circuit maker$(br2)give it a finished circuit and parts and power, and it builds a circuit all on its own.",
       "trigger": "quicreate:skyblock/circuit_fabricator"
     },
     {
@@ -75,7 +62,7 @@
       "anchor": "smart_crafter",
       "title": "Smart Crafter",
       "item": "smartcrafter:smart_crafter",
-      "text": "9 mechanical crafters in one block, and it knows what you want.$(br2)Worth it the second time you have to rebuild a crafter wall.",
+      "text": "A more compact 3x3 mechnical crafter. $(br2)feed in whatever ingredients, it holds a lot of recipes",
       "trigger": "quicreate:skyblock/smart_crafter"
     },
     {
@@ -83,7 +70,7 @@
       "anchor": "chunk_loader",
       "title": "Andesite Chunk Loader",
       "item": "create_power_loader:empty_andesite_chunk_loader",
-      "text": "Keeps your base running while you are up here.$(br2)It's empty when you make it, look it up for how to fill it. Spin it and go away.",
+      "text": "Chunk loading is pretty important and helpful, $(br2)you gotta catch a ghast in it though.",
       "trigger": "quicreate:skyblock/chunk_loader"
     }
   ]

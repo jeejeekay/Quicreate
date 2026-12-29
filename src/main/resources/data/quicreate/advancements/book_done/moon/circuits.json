@@ -12,13 +12,12 @@
                 "type": "player",
                 "advancements": {
                   "quicreate:skyblock/amethyst": true,
-                  "quicreate:skyblock/polished_amethyst": true,
-                  "quicreate:skyblock/overcharged_diamond": true,
                   "quicreate:skyblock/amethyst_circuit": true,
-                  "quicreate:skyblock/sturdy_sheet": true,
+                  "quicreate:skyblock/chunk_loader": true,
                   "quicreate:skyblock/circuit_fabricator": true,
+                  "quicreate:skyblock/overcharged_diamond": true,
                   "quicreate:skyblock/smart_crafter": true,
-                  "quicreate:skyblock/chunk_loader": true
+                  "quicreate:skyblock/sturdy_sheet": true
                 }
               }
             }

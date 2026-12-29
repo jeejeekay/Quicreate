@@ -13,8 +13,7 @@
                 "advancements": {
                   "quicreate:skyblock/land_moon": true,
                   "quicreate:skyblock/desh": true,
-                  "quicreate:skyblock/ice_shard": true,
-                  "quicreate:skyblock/cheese": true
+                  "quicreate:skyblock/ice_shard": true
                 }
               }
             }
