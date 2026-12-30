@@ -269,8 +269,8 @@ public class Critter extends Monster {
         }
         for (int i = 0; i < k.limbs; i++) {
             int s = i % 2 == 0 ? 1 : -1, row = i / 2, rows = k.limbs / 2;
-            double z = rows == 1 ? 0 : (row / (rows - 1.0) - 0.5) * getBbWidth() * 1.1, a = 0.8 * Math.sin(walk * 1.1 + (s + 1) * 1.57 + row * 2.2) * much;
             boolean crab = k == Kind.CRABLET;
+            double z = rows == 1 ? 0 : (row / (rows - 1.0) - 0.5) * getBbWidth() * (crab ? 0.5 : 1.1), a = 0.8 * Math.sin(walk * 1.1 + (s + 1) * 1.57 + row * 2.2) * much + (crab ? z * 2.6 : 0);      // a crab's all come out of its shell and spread from there
             Vec3 hip = b.add(l.scale(s * getBbWidth() * (crab ? 0.42 : 0.26))).add(f.scale(z)).add(0, k == Kind.NEWT ? 0.2 : crab ? 0.25 : getBbHeight() * 0.42, 0);
             Vec3 way = crab || k == Kind.NEWT ? l.scale(s).add(f.scale(a)).add(0, -0.7, 0).normalize() : up.scale(-1).add(f.scale(a)).normalize();
             out.piece(look + "_limb", hip, way, Pieces.square(way, f), 1, 1, 1);
