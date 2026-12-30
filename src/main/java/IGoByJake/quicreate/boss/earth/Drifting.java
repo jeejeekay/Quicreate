@@ -63,6 +63,8 @@ public final class Drifting extends SavedData {
     /** Where the sandbank was put into a world that was there before it. */
     @Nullable
     private BlockPos bank;
+    /** Islands that stay for good, because what they were has been beaten. */
+    private final java.util.Set<BlockPos> stay = new java.util.HashSet<>();
 
     public static Drifting of(ServerLevel l) {
         return l.getDataStorage().computeIfAbsent(Drifting::read, Drifting::new, "quicreate_drifting_isle");
@@ -94,6 +96,23 @@ public final class Drifting extends SavedData {
     @Nullable
     public static BlockPos tries(ServerLevel l) {
         return spot(l, Arenas.ISLE, of(l).bank);
+    }
+
+    /** This island is here for good. */
+    public void stays(BlockPos c) {
+        stay.add(c.immutable());
+        setDirty();
+    }
+
+    /** Is this on one of the islands it looks after, or no farther than that from its shore? */
+    public boolean near(BlockPos p, int by) {
+        if (at != null && near(p, at, Arenas.ISLE.out + by) || bank != null && near(p, bank, Arenas.SHOALS.out + by)) return true;
+        for (BlockPos c : stay) if (near(p, c, Arenas.ISLE.out + by)) return true;
+        return false;
+    }
+
+    private static boolean near(BlockPos p, BlockPos c, int by) {
+        return Math.hypot(p.getX() - c.getX(), p.getZ() - c.getZ()) < by;
     }
 
     public void looks(ServerLevel l) {
@@ -148,6 +167,7 @@ public final class Drifting extends SavedData {
         var beasts = l.getEntitiesOfClass(Driftback.class, all, b -> !b.dying());
         if (beasts.isEmpty()) {                                    // beaten: what is left is only an island
             holds(l, at, false);
+            stays(at);
             at = null;
             wait(l, 4, 6);
             return;
@@ -269,6 +289,7 @@ public final class Drifting extends SavedData {
         d.shoals = tag.getBoolean("Shoals");
         d.next = tag.contains("Next") ? NbtUtils.readBlockPos(tag.getCompound("Next")) : null;
         d.bank = tag.contains("Bank") ? NbtUtils.readBlockPos(tag.getCompound("Bank")) : null;
+        for (long c : tag.getLongArray("Stay")) d.stay.add(BlockPos.of(c));
         return d;
     }
 
@@ -277,6 +298,7 @@ public final class Drifting extends SavedData {
         if (at != null) tag.put("At", NbtUtils.writeBlockPos(at));
         if (next != null) tag.put("Next", NbtUtils.writeBlockPos(next));      // the land it has asked for stays fetched until it has said what comes of it
         if (bank != null) tag.put("Bank", NbtUtils.writeBlockPos(bank));
+        tag.putLongArray("Stay", stay.stream().mapToLong(BlockPos::asLong).toArray());
         tag.putLong("Until", until);
         tag.putBoolean("Shoals", shoals);
         return tag;
