@@ -112,7 +112,7 @@ public class ArenaStructure extends Structure {
             int x = c.chunkPos().getMiddleBlockX() + t[0], z = c.chunkPos().getMiddleBlockZ() + t[1];
             for (int k = 0; k < (to > at ? HEIGHTS : 1); k++) {
                 int y = at + Math.floorMod(first - at + k * (to - at) / HEIGHTS, to - at + 1);        // from the height it was given on, and round again from the bottom
-                if (where == Where.BELOW && !fits(c, x, y, z)) continue;   // the cheapest question first
+                if (where == Where.BELOW && (!fits(c, x, y, z) || cuts(c, x, y, z))) continue;   // the cheapest question first
                 GenerationStub s = switch (where) {
                     case BELOW -> below(c, x, y, z, seen, tops);
                     case GROUND -> ground(c, x, z);
@@ -150,6 +150,21 @@ public class ArenaStructure extends Structure {
         return false;
     }
 
+    private static final net.minecraft.resources.ResourceLocation PYRAMIDS = Bosses.id("desert_sites");
+    /** How far the middle of the hall under one of those lies from where the building begins, and how deep under the ground that hall goes: both at most. */
+    private static final int ASIDE = 34, UNDER = 56;
+
+    /** Would it cut into the hall of the Captive Fossil? That one belongs to the building over it, so it is asked for by itself. */
+    private boolean cuts(GenerationContext c, int x, int y, int z) {
+        var set = c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(PYRAMIDS);
+        if (set == null || !(set.placement() instanceof net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement p) || !has(c, "martian_wastelands")) return false;
+        for (int i = -1; i <= 1; i++) for (int k = -1; k <= 1; k++) {
+            ChunkPos at = p.getPotentialStructureChunk(c.seed(), (x >> 4) + i * p.spacing(), (z >> 4) + k * p.spacing());
+            if (Math.hypot(at.getMinBlockX() - x, at.getMinBlockZ() - z) < arena.out + Arenas.BONEYARD.out + ASIDE && y + arena.top + 4 > height(c, at.getMinBlockX(), at.getMinBlockZ()) - UNDER) return true;
+        }
+        return false;
+    }
+
     /** Lowest and highest ground over it, or under it. */
     private int[] lie(GenerationContext c, int x, int z) {
         int r = arena.out * 2 / 3, low = Integer.MAX_VALUE, high = Integer.MIN_VALUE;
@@ -174,6 +189,7 @@ public class ArenaStructure extends Structure {
             if (Math.abs(centre.getX() - c.chunkPos().getMiddleBlockX()) > STRAY || Math.abs(centre.getZ() - c.chunkPos().getMiddleBlockZ()) > STRAY) continue;
             if (centre.getY() + arena.deep <= c.heightAccessor().getMinBuildHeight() + 4 || !fits(c, end.getX(), end.getY(), end.getZ()) || centre.getY() + arena.top + 5 > lie(c, centre.getX(), centre.getZ())[0]) continue;
             if (!clear(c, centre.getX(), centre.getZ())) return null;
+            if (cuts(c, centre.getX(), centre.getY(), centre.getZ())) continue;
             return new GenerationStub(end, pieces -> {
                 pieces.addPiece(new ArenaPiece(arena, centre));
                 pieces.addPiece(new WayPiece(arena, gate, end, WayPiece.MOUTH));

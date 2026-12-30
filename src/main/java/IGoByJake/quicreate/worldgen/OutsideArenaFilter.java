@@ -39,7 +39,8 @@ public class OutsideArenaFilter extends PlacementFilter {
         java.util.List<ArenaPiece> out = new java.util.ArrayList<>();
         if (!(level instanceof WorldGenRegion region) || !region.hasChunk(chunk.x, chunk.z)) return out;
         for (var e : region.getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_REFERENCES).getAllReferences().entrySet()) {
-            if (e.getKey().type() != IGoByJake.quicreate.boss.Bosses.ARENA.get()) continue;
+            // the Captive Fossil's hall belongs to the small pyramid over it, which is wrapped in turn to keep it out of the mazes
+            if (!(e.getKey() instanceof IGoByJake.quicreate.boss.world.ArenaStructure || e.getKey() instanceof IGoByJake.quicreate.boss.world.LairBelowStructure || e.getKey() instanceof IGoByJake.quicreate.caves.OutsideHoodooStructure)) continue;
             for (long at : e.getValue()) {
                 int x = ChunkPos.getX(at), z = ChunkPos.getZ(at);
                 if (!region.hasChunk(x, z)) continue;

@@ -206,9 +206,8 @@ public final class Bosses {
         MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.boss.earth.Drifting::tick);
         MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.boss.earth.Drifting::slept);
         MinecraftForge.EVENT_BUS.addListener(Bosses::intrudes);
-        MinecraftForge.EVENT_BUS.addListener(Bosses::landsAtNight);
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerSpawnPhantomsEvent e) -> {
-            if (e.getEntity().level() instanceof net.minecraft.server.level.ServerLevel l && IGoByJake.quicreate.boss.world.Isles.calm(l, e.getEntity().blockPosition())) e.setResult(Event.Result.DENY);
+            if (e.getEntity().level() instanceof net.minecraft.server.level.ServerLevel l && IGoByJake.quicreate.boss.world.Quiet.at(l, e.getEntity().blockPosition())) e.setResult(Event.Result.DENY);
         });
         MinecraftForge.EVENT_BUS.addListener(IGoByJake.quicreate.boss.entity.Enters::tick);
     }
@@ -229,20 +228,10 @@ public final class Bosses {
         event.put(DREDGE.get(), Dredge.attributes().build());
     }
 
-    /** Nothing turns up by itself in a boss's room, even where the building over it has creatures of its own. */
+    /** Nothing hostile turns up by itself in a boss's home for as long as the boss lives. */
     private static void intrudes(MobSpawnEvent.PositionCheck event) {
-        if (event.getSpawnType() != MobSpawnType.NATURAL) return;
-        BlockPos at = BlockPos.containing(event.getX(), event.getY(), event.getZ());
-        var structures = event.getLevel().getLevel().structureManager();
-        for (var e : structures.getAllStructuresAt(at).keySet()) if (e instanceof LairBelowStructure || e instanceof IGoByJake.quicreate.caves.OutsideHoodooStructure) {
-            for (var piece : structures.getStructureAt(at, e).getPieces()) if (piece instanceof ArenaPiece && piece.getBoundingBox().isInside(at)) event.setResult(Event.Result.DENY);
-        }
-    }
-
-    /** The bosses' islands at sea are quiet at night: nothing hostile turns up there by itself but the boss. */
-    private static void landsAtNight(MobSpawnEvent.PositionCheck event) {
         if (event.getSpawnType() != MobSpawnType.NATURAL && event.getSpawnType() != MobSpawnType.PATROL || !(event.getEntity() instanceof net.minecraft.world.entity.monster.Enemy)) return;
-        if (IGoByJake.quicreate.boss.world.Isles.calm(event.getLevel().getLevel(), BlockPos.containing(event.getX(), event.getY(), event.getZ()))) event.setResult(Event.Result.DENY);
+        if (IGoByJake.quicreate.boss.world.Quiet.at(event.getLevel().getLevel(), BlockPos.containing(event.getX(), event.getY(), event.getZ()))) event.setResult(Event.Result.DENY);
     }
 
     /** Cheese, anywhere near him, and it is all over. */

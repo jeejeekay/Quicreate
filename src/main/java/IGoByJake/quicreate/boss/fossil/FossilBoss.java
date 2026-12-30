@@ -210,6 +210,20 @@ public class FossilBoss extends BeastBoss {
         gate(false);
     }
 
+    /** Looked after once, before anybody wakes it: a sinkhole used to be able to go right through its hall. */
+    private boolean mended;
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (mended || !asleep() || tickCount < 40 || tickCount % 20 != 0 || home == null || !(level() instanceof net.minecraft.server.level.ServerLevel l)) return;
+        int out = IGoByJake.quicreate.boss.world.Arenas.BONEYARD.out;
+        for (int x = home.getX() - out >> 4; x <= home.getX() + out >> 4; x++) for (int z = home.getZ() - out >> 4; z <= home.getZ() + out >> 4; z++) if (l.getChunkSource().getChunkNow(x, z) == null) return;
+        mended = true;
+        IGoByJake.quicreate.boss.world.Arenas.BONEYARD.mends(l, home);
+        if (Math.abs(getY() - home.getY()) > 2) moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, getYRot(), 0);      // it had gone down it
+    }
+
     @Override
     protected void settled() {
         gate(true);

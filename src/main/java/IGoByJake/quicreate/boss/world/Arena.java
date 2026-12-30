@@ -80,6 +80,22 @@ public abstract class Arena {
         return set;
     }
 
+    /**
+     * A floor that something has gone through while the land was made, a sinkhole say, or the boss would fall down it. Only a hole as big as
+     * that, and only the floor: what people have dug stays, and so does another way in through the roof. How many blocks it took.
+     */
+    public final int mends(ServerLevel level, BlockPos centre) {
+        java.util.List<BlockPos> gone = new java.util.ArrayList<>();
+        for (int y = deep; y < 0; y++) for (int x = -out; x <= out; x++) for (int z = -out; z <= out; z++) {
+            BlockPos p = centre.offset(x, y, z);
+            BlockState be = at(x, y, z), is = level.getBlockState(p);
+            if (be != null && be.canOcclude() && (is.isAir() || !is.getFluidState().isEmpty())) gone.add(p);
+        }
+        if (gone.size() < 60) return 0;
+        for (BlockPos p : gone) level.setBlock(p, firm(level, p, at(p.getX() - centre.getX(), p.getY() - centre.getY(), p.getZ() - centre.getZ())), Block.UPDATE_CLIENTS);
+        return gone.size();
+    }
+
     /** For places that lie in the sea, put somewhere by command: a bowl of stone to keep the sea in, up to this height. */
     protected final void basin(ServerLevel level, BlockPos centre, int sea) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();

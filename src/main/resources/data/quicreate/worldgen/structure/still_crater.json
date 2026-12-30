@@ -5,12 +5,7 @@
     "quicreate:lunar_cratered_maria"
   ],
   "step": "top_layer_modification",
-  "spawn_overrides": {
-    "monster": {
-      "bounding_box": "full",
-      "spawns": []
-    }
-  },
+  "spawn_overrides": {},
   "terrain_adaptation": "none",
   "arena": "crater",
   "where": "ground",

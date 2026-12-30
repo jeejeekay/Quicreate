@@ -87,7 +87,7 @@ public class WayPiece extends LairPiece {
             case "pit" -> Arena.other("ad_astra:venus_stone", Blocks.STONE);
             default -> arena.bed(0, arena.deep, 0);
         };
-        SinkholeFeature.dig(level, hole(end), HOLE, wall == null ? Blocks.STONE.defaultBlockState() : wall, sky, end.getY(), box);
+        SinkholeFeature.dig(level, hole(end), HOLE, wall == null ? Blocks.STONE.defaultBlockState() : wall, sky, end.getY(), box, p -> others.stream().noneMatch(a -> a.near(p, 5)));
         if (!arena.id.equals("warren")) return;
         BlockPos post = SculkRat.post(end, sky);
         if (box.isInside(post)) SculkRat.lookout(level, post, end);

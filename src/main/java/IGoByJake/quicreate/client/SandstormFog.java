@@ -59,6 +59,7 @@ public final class SandstormFog {
         float out = out(event.getCamera());
         close = Mth.clamp(1 - out / CORE, 0, 1);
         float far = sight(out);
+        SandstormEntity.sight = Math.min(far, 1000);
         if (far >= event.getFarPlaneDistance()) return;
         event.setNearPlaneDistance(Math.min(event.getNearPlaneDistance(), far * Mth.lerp(close, 0.1F, 0.45F)));      // in the thick of it the sand right in front of one stays sharp
         event.setFarPlaneDistance(far);

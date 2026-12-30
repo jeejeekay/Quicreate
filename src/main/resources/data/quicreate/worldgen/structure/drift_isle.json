@@ -2,12 +2,7 @@
   "type": "quicreate:boss_arena",
   "biomes": "#minecraft:is_overworld",
   "step": "surface_structures",
-  "spawn_overrides": {
-    "monster": {
-      "bounding_box": "full",
-      "spawns": []
-    }
-  },
+  "spawn_overrides": {},
   "terrain_adaptation": "none",
   "arena": "isle",
   "where": "sea",

@@ -56,15 +56,6 @@ public final class Isles {
         return least;
     }
 
-    /** How far off the shore of a boss's island nothing hostile turns up by itself. The drowned come ashore at night, so the sea round it counts too. */
-    private static final int CALM = 24;
-
-    /** Is this on an island at sea where a boss lives or lived, or close to one? Whatever stands high over it or lies deep under it is not. */
-    public static boolean calm(ServerLevel l, BlockPos at) {
-        if (l.dimension() != net.minecraft.world.level.Level.OVERWORLD || Math.abs(at.getY() - l.getSeaLevel()) > 32) return false;
-        return IGoByJake.quicreate.boss.earth.Drifting.of(l).near(at, CALM) || off(l, at, true) < Arenas.SHOALS.out + CALM;
-    }
-
     /** How many chunks this is from the middle of the world, which is where a skyblock begins. */
     static double out(ChunkPos p) {
         return Math.hypot(p.x, p.z);

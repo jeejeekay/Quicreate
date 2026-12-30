@@ -73,6 +73,7 @@ public class SandParticle extends TextureSheetParticle {
     @Override
     public void tick() {
         super.tick();
+        if (age % 10 == 0) light = -1;
         float life = (float) age / lifetime;
         // Snappy fades: in over the first 6% of its life, out over the last fifth.
         alpha = peakAlpha * Math.min(1, Math.min(life * 16, (1 - life) * 5));
@@ -103,10 +104,16 @@ public class SandParticle extends TextureSheetParticle {
         return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
 
+    /** Looked up now and then only: there are a thousand of them, and it is asked for every one in every picture. */
+    private int light = -1;
+
     @Override
     protected int getLightColor(float partial) {
-        int light = super.getLightColor(partial);
-        return LightTexture.pack(Math.max(LightTexture.block(light), 12), Math.max(LightTexture.sky(light), 8));
+        if (light < 0) {
+            int here = super.getLightColor(partial);
+            light = LightTexture.pack(Math.max(LightTexture.block(here), 12), Math.max(LightTexture.sky(here), 8));
+        }
+        return light;
     }
 
     public record Provider(SpriteSet sprites, Kind kind) implements ParticleProvider<SimpleParticleType> {

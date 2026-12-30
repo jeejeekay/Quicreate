@@ -83,6 +83,11 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
      * shaft whichever part is dug first, so a structure can build one piece by piece too.
      */
     public static void dig(WorldGenLevel level, SinkholeField.Sink sink, SinkholeConfiguration cfg, BlockState wall, int top, int bottom, BoundingBox box) {
+        dig(level, sink, cfg, wall, top, bottom, box, p -> true);
+    }
+
+    /** The same, only where it may. */
+    public static void dig(WorldGenLevel level, SinkholeField.Sink sink, SinkholeConfiguration cfg, BlockState wall, int top, int bottom, BoundingBox box, java.util.function.Predicate<BlockPos> may) {
         RandomSource rand = RandomSource.create(sink.seed());
         BlockPos o = BlockPos.containing(sink.x(), top, sink.z());
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
@@ -121,7 +126,7 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
                     double d2 = u * u + v * v;
                     if (d2 > s2) continue;
                     m.set(Mth.floor(cx) + dx, y, Mth.floor(cz) + dz);
-                    if (!box.isInside(m)) continue;
+                    if (!box.isInside(m) || !may.test(m)) continue;
                     BlockState s = level.getBlockState(m);
                     if (s.isAir() || s.is(Blocks.BEDROCK) || s.is(BlockTags.FEATURES_CANNOT_REPLACE) || s.hasBlockEntity()) continue;
                     if (d2 > r2) {

@@ -470,6 +470,14 @@ public class SandstormEntity extends Entity {
     // ---- client particles ----------------------------------------------------------------------------------
 
     private static BlockState marsSand;
+    /** How high the dark column in the middle stands, in heights of the cloud. */
+    private static final double TALL = 1.55;
+    /** Set by the client: how far one sees in the sand just now. */
+    public static float sight = 1000;
+
+    private static boolean near(double x, double y, double z, double by) {
+        return x * x + y * y + z * z < by * by;
+    }
 
     /** A random point on (shell 1) or inside the cloud's egg shape, as {x, y, z, unit dx, unit dz}. */
     private double[] pointIn(double shell, double minUp) {
@@ -497,21 +505,24 @@ public class SandstormEntity extends Entity {
         // The body: puffs packed toward the middle so its shape reads clearly, thinning out to the edge,
         // plus small flecks of grit through all of it.
         // Its middle is a dark column that stands higher than the walls and widens upward: that is what one sees coming.
-        for (int i = 0; i < 22; i++) {
+        // Whatever lies behind what one can see from inside a storm is not made at all, and the small grit only where it can be told apart.
+        double ox = player.getX(), oy = player.getEyeY(), oz = player.getZ(), sees = sight + 10;
+        for (int i = 0; i < 12; i++) {
             if (random.nextFloat() > fade) continue;
             double up = Math.pow(random.nextDouble(), 1.3), a = random.nextDouble() * Math.PI * 2, r = Math.sqrt(random.nextDouble()) * (10 + 16 * up);
-            whirl(CaveContent.SAND_BILLOW.get(), getX() + Math.cos(a) * r, ground + 1 + up * height() * 2.4, getZ() + Math.sin(a) * r, 0.5);
+            double x = getX() + Math.cos(a) * r, y = ground + 1 + up * height() * TALL, z = getZ() + Math.sin(a) * r;
+            if (near(x - ox, y - oy, z - oz, sees)) whirl(CaveContent.SAND_BILLOW.get(), x, y, z, 0.5);
         }
-        for (int i = 0; i < 34; i++) {
+        for (int i = 0; i < 16; i++) {
             if (random.nextFloat() > fade) continue;
             double[] p = pointIn(0.6 * Math.pow(random.nextDouble(), 1.5), -0.05);  // puffs stay in the core
-            if (p[1] < ground) continue;
+            if (p[1] < ground || !near(p[0] - ox, p[1] - oy, p[2] - oz, sees)) continue;
             puff(p[0], p[1], p[2], 0.35);
         }
-        for (int i = 0; i < 95; i++) {
+        for (int i = 0; i < 40; i++) {
             if (random.nextFloat() > fade) continue;
             double[] p = pointIn(Math.pow(random.nextDouble(), 1.1), -0.05);         // grit fills the whole cloud
-            if (p[1] < ground) continue;
+            if (p[1] < ground || !near(p[0] - ox, p[1] - oy, p[2] - oz, Math.min(sees, 90))) continue;
             double dx = p[0] - getX(), dz = p[2] - getZ(), d = Math.sqrt(dx * dx + dz * dz) + 1e-3;
             level().addParticle(CaveContent.SAND_GRIT.get(), p[0], p[1], p[2], -dz / d * 0.7, 0.01, dx / d * 0.7);
         }
@@ -522,7 +533,7 @@ public class SandstormEntity extends Entity {
         if (inside > 1.3) return;
         // The closer to the middle, the more of them, the closer round one, and the more of them large.
         double core = Mth.clamp(1 - inside / 0.42, 0, 1), wide = Mth.lerp(Math.min(1, core * 1.4), 48, 15);
-        for (int i = 0, n = (int) (24 + 90 * core); i < n; i++) {
+        for (int i = 0, n = (int) (16 + 44 * core); i < n; i++) {
             if (random.nextFloat() > fade) continue;
             double x = px + (random.nextDouble() - 0.5) * wide, y = py + (random.nextDouble() - 0.3) * wide / 3, z = pz + (random.nextDouble() - 0.5) * wide;
             double ex = (x - getX()) / radius(), ey = (y - getY()) / height(), ez = (z - getZ()) / radius();

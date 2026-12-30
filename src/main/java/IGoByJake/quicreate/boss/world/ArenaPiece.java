@@ -29,6 +29,15 @@ public class ArenaPiece extends LairPiece {
         centre = NbtUtils.readBlockPos(tag.getCompound("Centre"));
     }
 
+    /** The middle of its floor. */
+    public BlockPos centre() {
+        return centre;
+    }
+
+    public Arena arena() {
+        return arena;
+    }
+
     boolean at(BlockPos middle) {
         return centre.equals(middle);
     }

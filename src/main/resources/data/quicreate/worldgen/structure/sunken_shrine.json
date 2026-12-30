@@ -2,12 +2,7 @@
   "type": "quicreate:boss_arena",
   "biomes": "alexscaves:forlorn_hollows",
   "step": "top_layer_modification",
-  "spawn_overrides": {
-    "monster": {
-      "bounding_box": "full",
-      "spawns": []
-    }
-  },
+  "spawn_overrides": {},
   "terrain_adaptation": "none",
   "arena": "shrine",
   "where": "below",

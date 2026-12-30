@@ -2,12 +2,7 @@
   "type": "quicreate:boss_arena",
   "biomes": "alexscaves:magnetic_caves",
   "step": "top_layer_modification",
-  "spawn_overrides": {
-    "monster": {
-      "bounding_box": "full",
-      "spawns": []
-    }
-  },
+  "spawn_overrides": {},
   "terrain_adaptation": "none",
   "arena": "lodeyard",
   "where": "below",

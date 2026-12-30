@@ -48,6 +48,10 @@
     {
       "id": "mowziesmobs:umvuthana_groves",
       "required": false
+    },
+    {
+      "id": "quicreate:desert_sites",
+      "required": false
     }
   ]
 }
