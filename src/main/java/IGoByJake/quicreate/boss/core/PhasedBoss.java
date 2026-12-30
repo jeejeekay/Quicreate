@@ -1069,6 +1069,24 @@ public abstract class PhasedBoss extends Monster {
         IGoByJake.quicreate.boss.entity.Harm.puffs(level(), type, at, count, new Vec3(spread, spread * 0.5, spread), speed);
     }
 
+    /** How long the roar lasts that a boss begins with. */
+    public static final int HERALDS = 30;
+
+    /**
+     * That roar, the same for every one of them: ring after ring of white streaks out of its mouth, faster and faster, and others along
+     * the ground. Ask every tick; t = ticks since it opened its mouth.
+     */
+    public final void heralds(int t, Vec3 mouth, Vec3 ground, int colour) {
+        if (t < 0 || t >= HERALDS) return;
+        if (t % 3 == 2) rays(mouth, 26, 1.1 + t * 0.02, 0.5, colour);
+        if (t % 6 == 2) rays(ground.add(0, 0.3, 0), 30, 0.9, 0.05, colour);
+        if (t % 8 == 0) shake(false);
+    }
+
+    private void rays(Vec3 at, int count, double speed, double lift, int colour) {
+        IGoByJake.quicreate.boss.entity.Harm.puffs(level(), new IGoByJake.quicreate.boss.entity.Mote(colour, (float) speed, count, IGoByJake.quicreate.boss.entity.Mote.RAYS), at, 0, new Vec3(0, lift, 0), 1);
+    }
+
     public final void say(SoundEvent sound, float volume, float pitch) {
         level().playSound(null, blockPosition(), sound, getSoundSource(), volume, pitch);
     }

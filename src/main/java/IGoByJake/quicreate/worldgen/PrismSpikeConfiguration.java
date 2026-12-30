@@ -22,9 +22,10 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
  * @param spread      cluster: how far extra spikes sit from the first; ring: ring radius
  * @param arrangement cluster = spikes leaning in random directions; ring = evenly spaced around a circle, leaning outward
  * @param blocks      spike blocks
+ * @param others      cluster: how large the spikes round the first are, against it
  */
 public record PrismSpikeConfiguration(IntProvider length, FloatProvider width, float taper, FloatProvider tilt, float sink,
-                                      IntProvider count, float spread, Arrangement arrangement, BlockStateProvider blocks)
+                                      IntProvider count, float spread, Arrangement arrangement, BlockStateProvider blocks, float others)
         implements FeatureConfiguration {
 
     public enum Arrangement implements StringRepresentable {
@@ -47,13 +48,14 @@ public record PrismSpikeConfiguration(IntProvider length, FloatProvider width, f
 
     public static final Codec<PrismSpikeConfiguration> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             IntProvider.codec(1, 128).fieldOf("length").forGetter(PrismSpikeConfiguration::length),
-            FloatProvider.codec(1.0F, 24.0F).fieldOf("width").forGetter(PrismSpikeConfiguration::width),
+            FloatProvider.codec(1.0F, 32.0F).fieldOf("width").forGetter(PrismSpikeConfiguration::width),
             Codec.floatRange(0.0F, 1.0F).optionalFieldOf("taper", 0.8F).forGetter(PrismSpikeConfiguration::taper),
             FloatProvider.codec(0.0F, 80.0F).optionalFieldOf("tilt", ConstantFloat.of(0.0F)).forGetter(PrismSpikeConfiguration::tilt),
             Codec.floatRange(0.0F, 0.9F).optionalFieldOf("sink", 0.25F).forGetter(PrismSpikeConfiguration::sink),
             IntProvider.codec(1, 12).optionalFieldOf("count", UniformInt.of(1, 3)).forGetter(PrismSpikeConfiguration::count),
             Codec.floatRange(0.0F, 24.0F).optionalFieldOf("spread", 8.0F).forGetter(PrismSpikeConfiguration::spread),
             Arrangement.CODEC.optionalFieldOf("arrangement", Arrangement.CLUSTER).forGetter(PrismSpikeConfiguration::arrangement),
-            BlockStateProvider.CODEC.fieldOf("blocks").forGetter(PrismSpikeConfiguration::blocks)
+            BlockStateProvider.CODEC.fieldOf("blocks").forGetter(PrismSpikeConfiguration::blocks),
+            Codec.floatRange(0.1F, 1.0F).optionalFieldOf("others", 1.0F).forGetter(PrismSpikeConfiguration::others)
     ).apply(instance, PrismSpikeConfiguration::new));
 }

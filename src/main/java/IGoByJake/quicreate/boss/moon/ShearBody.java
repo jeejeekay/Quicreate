@@ -239,9 +239,9 @@ public final class ShearBody {
                     double u = stage == 1 ? t : 99;
                     want = u < 34 ? v(0, mix(-3.1, 5.6, Gait.ease((u - 5) / 9)), 0) : v(0, 4.6, 0).add(way.scale(2.4));
                     look = u < 34 ? v(0, 30, 0.2).add(way.scale(4)) : prey.add(0, 1, 0);
-                    jaw = u < 5 ? 0 : u < 34 ? 0.16 * Math.max(0, Math.sin(u * 0.9)) : u < 56 ? 1 : 0.4;
+                    jaw = u < 5 ? 0 : u < 34 ? 0.16 * Math.max(0, Math.sin(u * 0.9)) : u < 69 ? 1 : 0.4;
                     snap = u < 14 ? 3 : 1.2;
-                    lit = u > 36 && u < 50 ? 1 : 0;
+                    lit = u > 36 && u < 66 ? 1 : 0;
                 }
             }
             case "snip" -> {                                       // a feint, then drawn back into a deep S, rattling; and then the head is simply there, and worries what it has got

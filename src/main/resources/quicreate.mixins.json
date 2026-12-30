@@ -11,6 +11,7 @@
     "ChasmKeepsClearMixin",
     "CrescentGlideMixin",
     "FerrocaveMixin",
+    "FerrocavePieceMixin",
     "ForlornCanyonMixin",
     "HotLavaMixin",
     "LanderSoftLandingMixin",

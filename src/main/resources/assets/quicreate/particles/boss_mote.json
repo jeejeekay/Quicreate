@@ -9,6 +9,7 @@
     "quicreate:boss/shard",
     "quicreate:boss/star",
     "quicreate:boss/wisp",
-    "quicreate:boss/bolt"
+    "quicreate:boss/bolt",
+    "quicreate:boss/streak"
   ]
 }

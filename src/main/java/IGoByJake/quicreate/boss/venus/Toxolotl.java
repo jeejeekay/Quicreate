@@ -470,6 +470,16 @@ public class Toxolotl extends Paired {
         return null;
     }
 
+    /** Is there room to set off that way? Not from beside a heap of waste, or with one right before its nose: it would go up at once, and nobody would know why. */
+    private boolean clear(Vec3 way) {
+        if (loose()) return true;
+        Vec3 to = way.multiply(1, 0, 1);
+        to = to.lengthSqr() < 0.01 ? forward() : to.normalize();
+        for (double d = -2.5; d <= 5.1; d += 1.25) if (waste(position().add(to.scale(d)).add(0, 0.5, 0), 2.6) != null) return false;
+        for (Vec3 p : new Vec3[]{body.now.chest, body.now.hips, body.now.tail[4]}) if (p != null && waste(new Vec3(p.x, getY() + 0.5, p.z), 2.6) != null) return false;
+        return true;
+    }
+
     /** On its back. That does it no harm by itself: it is the moment to hit it. */
     private void upset() {
         if (dying() || doing("split") || doing("wake")) return;
@@ -541,7 +551,7 @@ public class Toxolotl extends Paired {
         may(tail, behind ? 12 : 6);
         may(snap, far < 8 && !behind ? 8 : 1);
         may(spit, far > 5 ? 4 : 1);
-        may(slip, far > 5 ? 7 : 3);
+        may(slip, !clear(prey().subtract(position())) ? 0 : far > 5 ? 7 : 3);
         may(pulse, 4);
         return pick();
     }
@@ -612,7 +622,7 @@ public class Toxolotl extends Paired {
         return inside(e == null ? prey() : ahead(e, ticks), 1);
     }
 
-    private final LairMove<Toxolotl> wake = new LairMove<>(this, "wake", 26, 28, 14, 10) {
+    private final LairMove<Toxolotl> wake = new LairMove<>(this, "wake", 26, 36, 14, 10) {
         @Override
         public void windup(int t) {
             boss.turnTo(prey(), 4);
@@ -621,9 +631,9 @@ public class Toxolotl extends Paired {
         @Override
         public void active(int t) {
             boss.turnTo(prey(), 5);
+            boss.heralds(t - 3, mouth(), boss.position(), glow);
             if (t != 3) return;
             boss.say(SoundEvents.RAVAGER_ROAR, 3F, 1.3F);
-            boss.burst(new Mote(glow, 2.2F, 20), mouth(), 60, 0.5, 0.4);
             boss.shake(true);
         }
     };
@@ -761,7 +771,7 @@ public class Toxolotl extends Paired {
     private final LairMove<Toxolotl> slip = new LairMove<>(this, "slip", 22, 220, 12, 8) {
         /** What it is at: gliding, coming round, or gathering itself for the next one. Goes to the players as {@link #side()}. */
         private static final int GLIDES = 1, SLIDES = -1, GATHERS = 2;
-        private Vec3 way = Vec3.ZERO, end = Vec3.ZERO, laid = Vec3.ZERO;
+        private Vec3 way = Vec3.ZERO, end = Vec3.ZERO, laid = Vec3.ZERO, from = Vec3.ZERO;
         private int legs, since;
         private double round;
         private final java.util.Set<LivingEntity> met = new java.util.HashSet<>();
@@ -772,6 +782,7 @@ public class Toxolotl extends Paired {
             for (int i = 0; i < (loose() ? 11 : 44) && (loose() || end.add(way).subtract(boss.middle()).horizontalDistance() < GlowPit.WALL - 1); i++) end = end.add(way);
             lane(boss.position().add(way.scale(1.5)), end, 1.9, ticks, 1.4);
             met.clear();
+            from = boss.position();
         }
 
         private void does(int what) {
@@ -808,14 +819,20 @@ public class Toxolotl extends Paired {
             boss.dash(Vec3.ZERO);
             if (since < 8) boss.turnTo(prey(), 9);
             else boss.turnTo(boss.position().add(way.scale(5)), 24);
-            if (since == 8) aims(14);
+            if (since == 8) {
+                aims(14);
+                if (!clear(way)) {                                  // it has come to lie beside a heap: that was it
+                    boss.nextStage();
+                    return;
+                }
+            }
             if (since == 9) boss.say(SoundEvents.AXOLOTL_ATTACK, 3F, 0.5F);
             if (since >= 22) does(GLIDES);
         }
 
         /** Is any of it up against the waste? */
         private boolean bumps() {
-            if (loose()) return false;
+            if (loose() || boss.position().distanceTo(from) < 2.5) return false;       // what it lay beside when it set off it leaves alone
             Gait.Frame b = boss.body.now;
             for (Vec3 p : new Vec3[]{boss.position().add(way.scale(1.8)), boss.position().add(way.scale(0.6)), b.chest, b.hips, b.tail[4]}) {
                 BlockPos d = waste(new Vec3(p.x, boss.getY() + 0.5, p.z), 1.7);

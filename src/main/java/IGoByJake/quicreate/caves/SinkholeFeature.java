@@ -78,6 +78,26 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
         return true;
     }
 
+    /** The rock of a planet's caves, by the rock of its ground. */
+    private static final java.util.Map<String, String> DEEPER = java.util.Map.of("ad_astra:moon_stone", "ad_astra:moon_deepslate", "ad_astra:mars_stone", "alexscaves:guanostone",
+            "ad_astra:venus_stone", "alexscaves:radrock", "ad_astra:mercury_stone", "alexscaves:galena", "ad_astra:glacio_stone", "alexscaves:limestone");
+
+    @javax.annotation.Nullable
+    private static BlockState deeper(BlockState wall) {
+        var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(wall.getBlock());
+        String to = id == null ? null : DEEPER.get(id.toString());
+        var rock = to == null ? null : net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation(to));
+        return rock == null || rock == Blocks.AIR ? null : rock.defaultBlockState();
+    }
+
+    private static final net.minecraft.world.level.levelgen.synth.SimplexNoise PATCHES = new net.minecraft.world.level.levelgen.synth.SimplexNoise(new net.minecraft.world.level.levelgen.LegacyRandomSource(0x51A4L));
+
+    /** From a sixth of the way down on, in patches that grow together: all of it from a little over half way. */
+    private static boolean turns(BlockPos at, int top, int bottom) {
+        double down = (top - at.getY()) / (double) Math.max(1, top - bottom);
+        return PATCHES.getValue(at.getX() / 7.0, at.getY() / 5.0, at.getZ() / 7.0) * 0.8 + 0.2 * PATCHES.getValue(at.getX() / 2.0, at.getY() / 2.0, at.getZ() / 2.0) < (down - 0.36) * 5;
+    }
+
     /**
      * Digs the part of the shaft that lies in the box: from bottom up to top, and clear above that. The same sink gives the same
      * shaft whichever part is dug first, so a structure can build one piece by piece too.
@@ -99,6 +119,7 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
         // overhangs and the other slopes back; plus a slow wander and bulges so no wall runs straight.
         double tiltX = sink.tiltX(), tiltZ = sink.tiltZ();
         double wx = 0, wz = 0;
+        BlockState below = deeper(wall);
 
         for (int y = top + 40; y >= bottom; y--) {
             boolean above = y > top + 2;   // over the hole: only clear what stands there (spires, pillars, lava)
@@ -130,8 +151,12 @@ public class SinkholeFeature extends Feature<SinkholeConfiguration> {
                     BlockState s = level.getBlockState(m);
                     if (s.isAir() || s.is(Blocks.BEDROCK) || s.is(BlockTags.FEATURES_CANNOT_REPLACE) || s.hasBlockEntity()) continue;
                     if (d2 > r2) {
-                        // The wall: fluids next to the shaft are walled off.
-                        if (!above && !s.getFluidState().isEmpty()) level.setBlock(m, wall, 2);
+                        // The wall: fluids next to the shaft are walled off, and the farther down, the more of it is the rock of the caves it leads to.
+                        if (above) continue;
+                        boolean wet = !s.getFluidState().isEmpty();
+                        if (!wet && !s.is(wall.getBlock())) continue;
+                        BlockState rock = below != null && turns(m, top, bottom) ? below : wall;
+                        if (wet || rock != wall) level.setBlock(m, rock, 2);
                         continue;
                     }
                     level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);

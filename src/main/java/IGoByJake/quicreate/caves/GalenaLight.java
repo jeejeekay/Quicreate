@@ -10,11 +10,11 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 
 /**
- * The energized galena of Alex's Caves lights up the magnetic caves: brighter than that mod has it, so that nothing else has to be put there
- * to see by. A block's light is a number kept in each of its states; it is changed there once, while the game starts.
+ * The energized galena of Alex's Caves lights up the magnetic caves: a little brighter than that mod has it. A block's light is a number kept in each of its states; it is changed there once, while the game starts.
  */
 public final class GalenaLight {
-    private static final int LIGHT = 12;
+    /** So much more than it has of its own. */
+    private static final int MORE = 2;
 
     private GalenaLight() {
     }
@@ -31,7 +31,7 @@ public final class GalenaLight {
             for (String kind : new String[]{"neutral", "scarlet", "azure"}) {
                 Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("alexscaves", "energized_galena_" + kind));
                 if (b == null || b == net.minecraft.world.level.block.Blocks.AIR) continue;
-                for (BlockState s : b.getStateDefinition().getPossibleStates()) if (light.getInt(s) < LIGHT) light.setInt(s, LIGHT);
+                for (BlockState s : b.getStateDefinition().getPossibleStates()) light.setInt(s, Math.min(15, light.getInt(s) + MORE));
             }
         } catch (ReflectiveOperationException | RuntimeException e) {
             IGoByJake.quicreate.Quicreate.LOGGER.warn("Quicreate: energized galena keeps its own light: {}", e.toString());

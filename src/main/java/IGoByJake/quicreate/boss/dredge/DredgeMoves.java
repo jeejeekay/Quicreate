@@ -224,12 +224,7 @@ final class DredgeMoves {
             boss.lookAt = p == null ? null : p.add(0, 1, 0);
             if (!first()) return;
             if (t == 14) boss.roar();
-            if (t >= 14 && t < 44) {                               // the roar: rings and darts of light, faster and wider as it goes on
-                Vec3 mouth = boss.centre().add(boss.getLookAngle().scale(1.5));
-                if (t % 3 == 2) boss.streaks(mouth, 26, 1.1 + (t - 14) * 0.02, 0.5);
-                if (t % 6 == 2) boss.streaks(boss.at(boss.middle(), 0.3), 30, 0.9, 0.05);
-                if (t % 8 == 0) boss.shake(false);
-            }
+            boss.heralds(t - 14, boss.centre().add(boss.getLookAngle().scale(1.5)), boss.at(boss.middle(), 0), 0xFF7A2A);
         }
     }
 

@@ -546,7 +546,7 @@ public class Ram extends Paired {
         for (LivingEntity e : all) if (strike(e, damage, e.position().subtract(position()).multiply(1, 0, 1).normalize().scale(flat).add(0, up, 0))) say(SoundEvents.GOAT_RAM_IMPACT, 4F, 0.6F);
     }
 
-    private final LairMove<Ram> wake = new LairMove<>(this, "wake", 34, 28, 14, 12) {
+    private final LairMove<Ram> wake = new LairMove<>(this, "wake", 34, 44, 14, 12) {
         @Override
         public void windup(int t) {
             if (t == 20) boss.say(SoundEvents.CHAIN_PLACE, 3F, 0.5F);
@@ -555,10 +555,10 @@ public class Ram extends Paired {
         @Override
         public void active(int t) {
             boss.turnTo(prey(), 5);
+            boss.heralds(t - (second() ? 12 : 3), chest().add(boss.forward()), boss.position(), colour());
             if (t != (second() ? 12 : 3)) return;
             boss.say(SoundEvents.GOAT_SCREAMING_AMBIENT, 4F, second() ? 0.8F : 0.5F);
             boss.say(SoundEvents.IRON_GOLEM_REPAIR, 3F, 0.5F);
-            boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(colour()), chest(), 40, 1.1, 0.5);
             boss.shake(false);
         }
     };

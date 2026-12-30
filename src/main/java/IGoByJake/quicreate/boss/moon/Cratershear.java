@@ -536,7 +536,7 @@ public class Cratershear extends Quarry {
     }
 
     /** It wakes, hungry: the sand heaps up over it all the way from the middle of the crater to its crab, two points come up on either side of that, and shut. */
-    private final LairMove<Cratershear> wake = new LairMove<>(this, "wake", ShearBody.FINDS + 20, 66, 12, 6) {
+    private final LairMove<Cratershear> wake = new LairMove<>(this, "wake", ShearBody.FINDS + 20, 72, 12, 6) {
         private Vec3 from = Vec3.ZERO, to = Vec3.ZERO;
         @Nullable
         private Field heap;
@@ -610,6 +610,7 @@ public class Cratershear extends Quarry {
             if (t > 8 && t < 36 && t % 2 == 0) {                   // crumbs, all the way down
                 boss.burst(new Mote(AMETHYST[t / 2 % 3], 2F, 26, Mote.CRUMB), boss.body.now.mouth(), 6, 0.5, 0.1);
             }
+            boss.heralds(t - 38, boss.body.now.mouth(), boss.position(), 0x9FC4FF);
             if (t == 38) {
                 boss.say(SoundEvents.RAVAGER_ROAR, 4F, 0.5F);
                 boss.say(SoundEvents.AMETHYST_BLOCK_RESONATE, 4F, 0.5F);

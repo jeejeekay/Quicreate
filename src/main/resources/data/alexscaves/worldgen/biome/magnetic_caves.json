@@ -110,28 +110,16 @@
   "spawn_costs": {
     "alexscaves:magnetron": {
       "charge": 1.0,
-      "energy_budget": 0.08
-    },
-    "alexscaves:teletor": {
-      "charge": 1.0,
-      "energy_budget": 0.08
-    },
-    "alexscaves:boundroid": {
-      "charge": 1.0,
       "energy_budget": 0.1
-    },
-    "alexscaves:ferrouslime": {
-      "charge": 1.0,
-      "energy_budget": 0.08
     }
   },
   "spawners": {
     "ambient": [
       {
         "type": "alexscaves:notor",
-        "maxCount": 2,
+        "maxCount": 4,
         "minCount": 1,
-        "weight": 10
+        "weight": 20
       }
     ],
     "axolotls": [],
@@ -152,13 +140,13 @@
       },
       {
         "type": "alexscaves:boundroid",
-        "maxCount": 1,
+        "maxCount": 2,
         "minCount": 1,
         "weight": 350
       },
       {
         "type": "alexscaves:ferrouslime",
-        "maxCount": 1,
+        "maxCount": 2,
         "minCount": 1,
         "weight": 200
       }

@@ -141,10 +141,7 @@ final class RatMoves {
         public void active(int t) {
             boss.lookAt = prey();
             if (t == 4) boss.shriek(1);
-            if (t > 4 && t < 34 && t % 4 == 0) {
-                boss.echo(boss.gait.now.head.add(0, 0.6, 0), 18, 0.9, 0.9);
-                if (t % 8 == 0) boss.echo(boss.position().add(0, 0.3, 0), 22, 0.8, 0.05);
-            }
+            boss.heralds(t - 4, boss.gait.now.head.add(boss.gait.now.headWay.scale(1.2)), boss.position(), 0x29DFEB);
         }
     }
 

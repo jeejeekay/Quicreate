@@ -527,7 +527,7 @@ public class DireMole extends Quarry {
         }
     }
 
-    private final LairMove<DireMole> wake = new LairMove<>(this, "wake", 28, 24, 26, 14) {
+    private final LairMove<DireMole> wake = new LairMove<>(this, "wake", 28, 40, 26, 14) {
         @Override
         public void windup(int t) {
             if (t % 7 == 0) boss.say(SoundEvents.SNIFFER_SNIFFING, 3F, 0.6F);
@@ -536,6 +536,7 @@ public class DireMole extends Quarry {
 
         @Override
         public void active(int t) {
+            boss.heralds(t - 7, boss.body.now.head.add(boss.body.now.headWay.scale(0.9)), boss.position(), glow);
             if (t != 2) return;
             boss.say(SoundEvents.RAVAGER_ROAR, 4F, 1.25F);
             boss.say(SoundEvents.GENERIC_EXPLODE, 2F, 0.7F);

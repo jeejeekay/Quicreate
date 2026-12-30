@@ -70,10 +70,11 @@ public class DredgeRenderer extends EntityRenderer<Dredge> {
         for (int i = 0; i < 3; i++) petals[i].xRot = petals[i].getInitialPose().xRot - jaw * 1.15F;
         for (int i = 0; i < 2; i++) fins[i].zRot = fins[i].getInitialPose().zRot + (i == 0 ? 1 : -1) * (jaw * 0.25F + Mth.sin(age * 0.2F) * 0.06F);
         head.getChild("head").zRot = drilling(e) ? age * 0.9F : e.doing("constrict") && e.stage() != Stage.RECOVER ? age * 0.65F : 0;
-        float pitch = Mth.lerp(partial, e.xRotO, e.getXRot());
+        Vec3 nose = e.nose(partial);
+        float pitch = (float) -Math.toDegrees(Math.asin(Mth.clamp(nose.y, -1, 1)));
         if (e.doing("death") && e.stage() == Stage.RECOVER && e.stageTicks() < Dredge.FALLS) pitch = -Dredge.flip(e.stageTicks() + partial);       // right over itself: no pitch of an entity's can say that
         piece(e, head, HEAD, HEAD_GLOW, pose, buffers, centre.subtract(origin), centre,
-                Mth.rotLerp(partial, e.yRotO, e.getYRot()), pitch * Mth.DEG_TO_RAD, 1.3F, overlay, 0.8F + 0.2F * Mth.sin(age * 0.5F));
+                (float) Math.toDegrees(Math.atan2(-nose.x, nose.z)), pitch * Mth.DEG_TO_RAD, 1.3F, overlay, 0.8F + 0.2F * Mth.sin(age * 0.5F));
     }
 
     /** The petals close to a point and spin when it is going through something. */

@@ -467,7 +467,7 @@ public class Wreckhermit extends Quarry {
         return body.now.hand[i].add(body.now.point[i].scale(i == CrabBody.CRUSHER ? 1.5 : 2.4));
     }
 
-    private final LairMove<Wreckhermit> wake = new LairMove<>(this, "wake", 34, 34, 14, 12) {
+    private final LairMove<Wreckhermit> wake = new LairMove<>(this, "wake", 34, 46, 14, 12) {
         @Override
         public void windup(int t) {
             if (t % 8 == 3) boss.say(SoundEvents.WOOD_BREAK, 3F, 0.5F);
@@ -476,10 +476,10 @@ public class Wreckhermit extends Quarry {
         @Override
         public void active(int t) {
             boss.turnTo(prey(), 5);
+            boss.heralds(t - 12, boss.body.now.head.add(boss.body.now.headWay.scale(0.8)), boss.position(), glow);
             if (t != 12) return;
             boss.say(SoundEvents.RAVAGER_ROAR, 4F, 1.2F);
             boss.say(SoundEvents.TURTLE_EGG_CRACK, 4F, 0.4F);
-            boss.flare(boss.body.now.head, 40, 1.1, 0.6);
             boss.shake(true);
         }
     };

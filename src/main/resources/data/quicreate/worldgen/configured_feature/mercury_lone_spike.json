@@ -4,26 +4,26 @@
     "length": {
       "type": "minecraft:uniform",
       "value": {
-        "min_inclusive": 22,
+        "min_inclusive": 20,
         "max_inclusive": 34
       }
     },
     "width": {
       "type": "minecraft:uniform",
       "value": {
-        "min_inclusive": 4.0,
-        "max_exclusive": 6.0
+        "min_inclusive": 10.0,
+        "max_exclusive": 15.0
       }
     },
     "taper": 0.8,
     "tilt": {
       "type": "minecraft:uniform",
       "value": {
-        "min_inclusive": 10.0,
-        "max_exclusive": 40.0
+        "min_inclusive": 8.0,
+        "max_exclusive": 18.0
       }
     },
-    "sink": 0.25,
+    "sink": 0.15,
     "count": 1,
     "blocks": {
       "type": "minecraft:weighted_state_provider",

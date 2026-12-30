@@ -100,8 +100,8 @@ public final class RayBody {
                 flap = stage == 0 ? 8 : 30;
                 pace = stage == 0 ? 0.12 : 0.3;
                 gone = stage == 0 ? 0.7 * (1 - p) : 0;
-                pitch = stage == 1 && t < 22 ? -34 : 0;
-                jaw = stage == 1 && t > 6 && t < 28 ? 1 : 0;
+                pitch = stage == 1 && t < 34 ? -34 : 0;
+                jaw = stage == 1 && t > 5 && t < 37 ? 1 : 0;
                 sky = 1.1;
             }
             case "fades" -> {                                      // gone, and somewhere else

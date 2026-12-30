@@ -40,16 +40,16 @@ public class PrismSpikeFeature extends ShapedFeature<PrismSpikeConfiguration> {
                 azimuth = angle + (random.nextDouble() - 0.5) * 1.2; // lean roughly away from the first spike
             }
             Shape spike = new Shape();
-            spike(config, random, ground, spike, bx, bz, azimuth);
+            spike(config, random, ground, spike, bx, bz, azimuth, i == 0 || config.arrangement() == PrismSpikeConfiguration.Arrangement.RING ? 1 : config.others());
             if (i == 0 || shape.fitsWith(spike, MAX_SPAN)) {
                 shape.addAll(spike);
             }
         }
     }
 
-    private static void spike(PrismSpikeConfiguration config, RandomSource random, Ground ground, Shape shape, double bx, double bz, double azimuth) {
-        int length = config.length().sample(random);
-        double width = config.width().sample(random);
+    private static void spike(PrismSpikeConfiguration config, RandomSource random, Ground ground, Shape shape, double bx, double bz, double azimuth, double scale) {
+        int length = (int) Math.round(config.length().sample(random) * scale);
+        double width = config.width().sample(random) * scale;
         double tilt = Math.toRadians(config.tilt().sample(random));
         double roll = random.nextDouble() * Mth.TWO_PI;
         double circumradius = width / Math.sqrt(3.0);

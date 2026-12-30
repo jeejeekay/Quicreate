@@ -180,7 +180,7 @@ final class FossilMoves {
     /** The amber lights under the heap, and bone after bone finds its place. */
     private final class Wake extends Move {
         Wake() {
-            super("wake", 64, 34, 16);
+            super("wake", 64, 38, 16);
         }
 
         @Override
@@ -194,7 +194,7 @@ final class FossilMoves {
         @Override
         public void active(int t) {
             if (t == 3) boss.roar(1);
-            if (t > 2 && t < 28 && t % 4 == 0) boss.darts(IGoByJake.quicreate.boss.entity.Mote.dart(0xFF7A2A), boss.throat(), 20, 1, 0.8);
+            boss.heralds(t - 3, boss.throat(), boss.position(), 0xFFB04A);
         }
     }
 

@@ -51,6 +51,7 @@ public class Dredge extends PhasedBoss {
     public static final int NO_BEAM = 0, AIMING = 1, FIRING = 2;
     private static final EntityDataAccessor<Integer> BEAM = SynchedEntityData.defineId(Dredge.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Vector3f> BEAM_AT = SynchedEntityData.defineId(Dredge.class, EntityDataSerializers.VECTOR3);
+    private static final EntityDataAccessor<Boolean> EYES = SynchedEntityData.defineId(Dredge.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> ASLEEP = SynchedEntityData.defineId(Dredge.class, EntityDataSerializers.BOOLEAN);
     /** How far from the middle it fights. */
     public static final double ARENA = 26, WAKES_AT = 13;
@@ -71,6 +72,9 @@ public class Dredge extends PhasedBoss {
     Vec3 looking = new Vec3(0, 0, 1);
     @Nullable
     Vec3 lookAt;
+    /** Where its nose points while it only follows its way, and how much of that shows: all of it, unless its eyes are on something. Now and a tick ago, on both sides. */
+    private Vec3 nose = new Vec3(0, 1, 0), noseO = nose, noseAt;
+    private float follows = 1, followsO = 1;
     private double pace;
     private int alone, sinceHole;
     /** Dives since it last flew. */
@@ -202,6 +206,7 @@ public class Dredge extends PhasedBoss {
         if (!asleep() && !dying()) spitsOut();
         cools(false);
         if (!asleep() && !dying() && under() && !doing("breach") && tickCount % 2 == 0) wake(centre(), 1, tickCount % 4 == 0);          // you see where it is, always and only there
+        entityData.set(EYES, lookAt != null);
         Vec3 want = lookAt != null ? lookAt.subtract(centre()) : heading;
         looking = turned(looking, want, doing("death") ? 30 : 16);
         setYRot((float) (Mth.atan2(-looking.x, looking.z) * Mth.RAD_TO_DEG));
@@ -242,6 +247,11 @@ public class Dredge extends PhasedBoss {
     public void tick() {
         super.tick();
         Vec3 c = centre();
+        noseO = nose;
+        followsO = follows;
+        if (noseAt != null && c.distanceToSqr(noseAt) > 0.003) nose = turned(nose, c.subtract(noseAt), 48);
+        noseAt = c;
+        follows = Mth.clamp(follows + (entityData.get(EYES) || doing("thrash") || doing("death") ? -0.2F : 0.25F), 0, 1);
         if (level().isClientSide && beam() == AIMING) {
             sparks(beamStart(), beamEnd(), !firesNow());
         }
@@ -555,6 +565,16 @@ public class Dredge extends PhasedBoss {
         return centre().add(getLookAngle().scale(1.7));
     }
 
+    /** The way its head points, for drawing it: along the way it goes, or at whatever it has its eyes on. */
+    public Vec3 nose(float partial) {
+        Vec3 eyes = getViewVector(partial);
+        float k = Mth.lerp(partial, followsO, follows);
+        if (k <= 0) return eyes;
+        Vec3 way = noseO.lerp(nose, partial);
+        way = way.lengthSqr() < 1.0E-3 ? nose : way.normalize();
+        return k >= 1 ? way : turned(eyes, way, k * Math.toDegrees(Math.acos(Mth.clamp(eyes.dot(way), -1, 1))));
+    }
+
     public Vec3 heading() {
         return heading;
     }
@@ -773,6 +793,7 @@ public class Dredge extends PhasedBoss {
         entityData.define(BEAM, NO_BEAM);
         entityData.define(BEAM_AT, new Vector3f());
         entityData.define(ASLEEP, true);
+        entityData.define(EYES, false);
     }
 
     @Override

@@ -513,7 +513,7 @@ public class CrescentRay extends Quarry {
         burst(new Mote(0xEAF2FF, 2.6F, 12), at, much, wide, 0.12);
     }
 
-    private final LairMove<CrescentRay> wake = new LairMove<>(this, "wake", 24, 34, 8, 4) {
+    private final LairMove<CrescentRay> wake = new LairMove<>(this, "wake", 24, 42, 8, 4) {
         @Override
         public void windup(int t) {
             boss.wing(over(boss.position(), 10), 0.3, 9, boss.prey());
@@ -525,10 +525,10 @@ public class CrescentRay extends Quarry {
         public void active(int t) {
             boss.wing(over(boss.position(), 9), 0.3, 9, boss.prey());
             boss.turnTo(boss.prey(), 8);
+            boss.heralds(t - 6, boss.centre().add(boss.forward().scale(1.6)), over(boss.position(), 0), 0xA9B8FF);
             if (t != 6) return;
             boss.say(SoundEvents.PHANTOM_AMBIENT, 6F, 0.3F);
             boss.say(SoundEvents.PHANTOM_BITE, 5F, 0.4F);
-            boss.shine(boss.centre(), 50, 1.6);
             boss.shake(true);
         }
     };

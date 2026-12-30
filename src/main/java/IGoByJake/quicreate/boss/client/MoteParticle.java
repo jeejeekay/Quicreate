@@ -61,9 +61,21 @@ public class MoteParticle extends TextureSheetParticle {
                 blooms(m, level, x, y, z);
                 return null;
             }
+            if (m.look() == Mote.RAYS) {
+                rays(m, level, x, y, z, vy);
+                return null;
+            }
             MoteParticle p = new MoteParticle(level, x, y, z, vx, vy, vz, m);
-            p.setSprite(sprites.get(m.look() > 9 ? 0 : m.look(), 9));
+            p.setSprite(sprites.get(m.look() > 9 ? 0 : m.look(), 10));
             return p;
+        }
+
+        private void rays(Mote m, ClientLevel level, double x, double y, double z, double lift) {
+            for (int i = 0; i < m.life(); i++) {
+                double a = Math.PI * 2 * (i + level.random.nextDouble() * 0.7) / m.life(), up = lift * (0.3 + level.random.nextDouble()), s = m.size() * (0.7 + level.random.nextDouble() * 0.6);
+                StreakParticle p = new StreakParticle(level, x, y, z, Math.cos(a) * s, up * s, Math.sin(a) * s, m.colour(), sprites.get(10, 10));
+                net.minecraft.client.Minecraft.getInstance().particleEngine.add(p);
+            }
         }
 
         /** Evenly over a ball, the way seeds lie in a sunflower; and a moment of white in the middle of it. */
