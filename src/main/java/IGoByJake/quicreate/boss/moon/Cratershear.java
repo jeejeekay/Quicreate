@@ -158,12 +158,6 @@ public class Cratershear extends Quarry {
         for (int i = 0; i < BITS.length; i++) parts[i + 1].middle(body.now.spine[BITS[i]]);
     }
 
-    /** One tick of its leap is two to three blocks: where frames come unevenly, 3 is too few, and it would stop and then jump. */
-    @Override
-    protected int ahead() {
-        return 4;
-    }
-
     @Override
     protected void live(String move, int stage, double t, double n) {
         body.floor = (x, z) -> ground(getX() + x, getZ() + z, getY()) - getY();
