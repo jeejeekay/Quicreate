@@ -42,7 +42,7 @@ public abstract class PhasedBoss extends Monster {
     private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(PhasedBoss.class, EntityDataSerializers.INT);
     /** serial << 12 | stage << 8 | move index + 1; the serial makes the same move twice in a row look new. */
     private static final EntityDataAccessor<Integer> MOVE = SynchedEntityData.defineId(PhasedBoss.class, EntityDataSerializers.INT);
-    /** How far into the stage the server is: see {@link #AHEAD}. */
+    /** How far into the stage the server is: see {@link #ahead}. */
     private static final EntityDataAccessor<Integer> CLOCK = SynchedEntityData.defineId(PhasedBoss.class, EntityDataSerializers.INT);
 
     private List<BossPhase<?>> phases;
@@ -218,7 +218,10 @@ public abstract class PhasedBoss extends Monster {
      * show a blow that has not been dealt yet, from where the boss no longer is by the time it is dealt. So it is told the time every other
      * tick, goes no further than this many ticks past what it has heard, and puts its own count right if that is off.
      */
-    private static final int AHEAD = 3;
+    protected int ahead() {
+        return 3;
+    }
+
     /** Off only in a check, to see what it is good for. */
     private static boolean keepsTime = true;
     private int heard;
@@ -228,7 +231,7 @@ public abstract class PhasedBoss extends Monster {
     }
 
     private int latest() {
-        return keepsTime ? heard + AHEAD : Integer.MAX_VALUE;
+        return keepsTime ? heard + ahead() : Integer.MAX_VALUE;
     }
 
     private void hearsTime() {
@@ -236,7 +239,8 @@ public abstract class PhasedBoss extends Monster {
         int c = entityData.get(CLOCK), m = entityData.get(MOVE), t = c & 0x3FFFF, mine = tickCount - seenAt;
         if ((c >> 20 & 0x3FF) != (m >> 12 & 0x3FF) || (c >> 18 & 3) != (m >> 8 & 3)) return;           // of a stage that is over
         heard = t;
-        if (mine < t - 1 || mine > t + 2) seenAt = tickCount - t;
+        if (mine < t - 1) seenAt = tickCount - t;
+        else if (mine > t + 2) seenAt = tickCount - t - (ahead() - 3) * 2;      // with a tick more to spare it waits there, and never goes back
     }
 
     /** The scene it dies in. Once that has begun nothing else does, whatever was still under way. */

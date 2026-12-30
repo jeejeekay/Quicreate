@@ -423,7 +423,7 @@ public final class ShearBody {
                 stood = new Vec3[BONES + 1];
                 for (int i = 0; i <= BONES; i++) stood[i] = now.spine[i] == null ? v(0, -i * STEP, 0) : now.spine[i].subtract(c);
             }
-            double l = dives(), p = dived / DIVES, far = p < 1 ? l * (0.35 * p + 0.65 * p * p) : l * (1 + 1.65 * (p - 1));
+            double l = dives(), p = dived / DIVES, far = p < 1 ? l * (0.1 * p + 0.9 * p * p) : l * (1 + 1.9 * (p - 1));             // faster and faster from the first tick on
             headV = Vec3.ZERO;
             for (int i = 0; i <= BONES; i++) now.spine[i] = c.add(dive(far - i * STEP));
             headAt = now.spine[0].subtract(c);
