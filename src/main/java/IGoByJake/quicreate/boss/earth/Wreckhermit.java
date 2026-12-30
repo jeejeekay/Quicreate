@@ -1048,7 +1048,7 @@ public class Wreckhermit extends Quarry {
             for (int i = 0; i < 2; i++) {
                 int arm = i;
                 warn(out(arm), WIDE, 32);
-                Ray.cast(boss, () -> !boss.doing("lamp") || boss.stage() == BossMove.Stage.RECOVER ? null : new Vec3[]{CrabBody.lantern(boss.body.now), out(arm)}, 1.3, 32, LAMPED, glow, 7).and(0xFFF3B0).through();
+                Ray.cast(boss, () -> !boss.doing("lamp") || boss.stage() == BossMove.Stage.RECOVER ? null : new Vec3[]{CrabBody.lantern(boss.body.now), out(arm)}, 1.3, 32, LAMPED, glow, 7).and(0xFFF3B0).through().strands();
             }
         }
 

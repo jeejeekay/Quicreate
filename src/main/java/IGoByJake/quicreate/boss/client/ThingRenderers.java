@@ -71,7 +71,7 @@ public final class ThingRenderers {
         }
     }
 
-    /** See {@link Beams}. Before it burns there is nothing to draw. */
+    /** See {@link Beams}. Before it burns there is nothing to draw but the strands that some of them have. */
     public static class Rays extends EntityRenderer<Ray> {
         public Rays(EntityRendererProvider.Context context) {
             super(context);
@@ -84,8 +84,12 @@ public final class ThingRenderers {
 
         @Override
         public void render(Ray e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
-            if (!e.hot() && !e.beam()) return;
+            if (!e.hot() && !e.beam() && !e.stranded()) return;
             Vec3 from = e.getPosition(partial), to = e.endO.lerp(e.endN, partial).subtract(from);
+            if (!e.hot() && e.stranded()) {
+                Beams.strands(pose, buffers, Vec3.ZERO, to, entityRenderDispatcher.camera.getPosition().subtract(from), Math.min(1, e.warmth(partial)), e.getId());
+                return;
+            }
             if (e.beam()) {                                         // reaches out, thin; then it swells, and that is when it burns
                 double there = Math.min(1, e.warmth(partial)), over = Mth.clamp(e.left(partial) / 4, 0, 1), much = e.hot() ? Mth.clamp((e.warmth(partial) - 1) * e.warns() / 3 + 0.35, 0, 1) : 0.35;
                 Beams.beam(pose, buffers, Vec3.ZERO, to.scale(there * there * (3 - 2 * there)), e.width() * much * over, e.colour(), e.tickCount + partial);

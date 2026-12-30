@@ -25,7 +25,7 @@ import java.util.function.Supplier;
 
 /**
  * A straight line that burns. Before it does there is nothing of it to be seen: what warns of it is the red mark on the floor, as with everything
- * else. Only light between two crystals ({@link #plain}) is seen on its way from one to the other.
+ * else, and for some of them {@link #strands}. Only light between two crystals ({@link #plain}) is seen on its way from one to the other.
  */
 public class Ray extends Entity {
     private static final EntityDataAccessor<Vector3f> END = SynchedEntityData.defineId(Ray.class, EntityDataSerializers.VECTOR3);
@@ -35,6 +35,8 @@ public class Ray extends Entity {
     private static final EntityDataAccessor<Float> WIDTH = SynchedEntityData.defineId(Ray.class, EntityDataSerializers.FLOAT);
     /** The other of its two colours; -1 = it is a jet, of water or the like; -2 = one plain beam. */
     private static final EntityDataAccessor<Integer> SECOND = SynchedEntityData.defineId(Ray.class, EntityDataSerializers.INT);
+    /** Loose strands wind in on it while it warns. */
+    private static final EntityDataAccessor<Boolean> STRANDS = SynchedEntityData.defineId(Ray.class, EntityDataSerializers.BOOLEAN);
     @Nullable
     private LivingEntity owner;
     /** Where from and where to, asked again every tick; null when it should go out. */
@@ -91,6 +93,16 @@ public class Ray extends Entity {
     public Ray plain() {
         entityData.set(SECOND, -2);
         return this;
+    }
+
+    /** Before it burns, strands wind in on its line and are pulled tight. */
+    public Ray strands() {
+        entityData.set(STRANDS, true);
+        return this;
+    }
+
+    public boolean stranded() {
+        return entityData.get(STRANDS);
     }
 
     public boolean beam() {
@@ -236,6 +248,7 @@ public class Ray extends Entity {
         entityData.define(COLOUR, 0xFFFFFF);
         entityData.define(WIDTH, 0.4F);
         entityData.define(SECOND, 0xFFFFFF);
+        entityData.define(STRANDS, false);
     }
 
     @Override

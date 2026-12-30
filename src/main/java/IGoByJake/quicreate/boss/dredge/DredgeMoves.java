@@ -679,10 +679,8 @@ final class DredgeMoves {
             }
             if (t == LOCKS) IGoByJake.quicreate.boss.entity.Field.fan(boss, boss.at(boss.spot, 0), new Vec3(Math.cos(base), 0, Math.sin(base)), 70, Math.min(26, far + 1), length(Stage.WINDUP) - LOCKS).turns(1);
             if (t > LOCKS) angle = base - SIDE * Mth.clamp(IGoByJake.quicreate.boss.body.Gait.ease(Mth.clamp((t - LOCKS) / (double) (AWAY - LOCKS), 0, 1)), 0, 1);
-            if (t == AWAY - 6) {
-                boss.say(SoundEvents.WARDEN_SONIC_CHARGE, 4F, 1.5F);
-                IGoByJake.quicreate.boss.entity.Ray.cast(boss, () -> !boss.doing("spin") || boss.stage() == Stage.RECOVER ? null : new Vec3[]{boss.orb(), end()}, 0.6, length(Stage.WINDUP) - AWAY + 6, TAKES * (back() ? 2 : 1) + (back() ? 8 : 0), 0xFF3A14, 10).and(0xFFC24A);
-            }
+            if (t == AWAY - 6) boss.say(SoundEvents.WARDEN_SONIC_CHARGE, 4F, 1.5F);
+            if (t == AWAY - 9) IGoByJake.quicreate.boss.entity.Ray.cast(boss, () -> !boss.doing("spin") || boss.stage() == Stage.RECOVER ? null : new Vec3[]{boss.orb(), end()}, 0.6, length(Stage.WINDUP) - AWAY + 9, TAKES * (back() ? 2 : 1) + (back() ? 8 : 0), 0xFF3A14, 10).and(0xFFC24A).strands();
             if (t > AWAY - 6) boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFFC05A, 2.4F, 8), boss.orb(), 3, 0.2, 0.05);
             stands(t);
         }
