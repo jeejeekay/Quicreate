@@ -26,6 +26,7 @@
     "WorldEdgeMixin"
   ],
   "client": [
+    "BentChunksInSightMixin",
     "FogHidesChunksMixin",
     "GuideLockedLabelMixin",
     "GuideEntryOrderMixin",
