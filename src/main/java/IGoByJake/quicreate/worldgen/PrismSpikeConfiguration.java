@@ -22,10 +22,11 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
  * @param spread      cluster: how far extra spikes sit from the first; ring: ring radius
  * @param arrangement cluster = spikes leaning in random directions; ring = evenly spaced around a circle, leaning outward
  * @param blocks      spike blocks
+ * @param round       0 = a triangle across, 1 = a circle (width is then its diameter); between them a triangle with full, rounded sides
  * @param others      cluster: how large the spikes round the first are, against it
  */
 public record PrismSpikeConfiguration(IntProvider length, FloatProvider width, float taper, FloatProvider tilt, float sink,
-                                      IntProvider count, float spread, Arrangement arrangement, BlockStateProvider blocks, float others)
+                                      IntProvider count, float spread, Arrangement arrangement, BlockStateProvider blocks, float others, float round)
         implements FeatureConfiguration {
 
     public enum Arrangement implements StringRepresentable {
@@ -56,6 +57,7 @@ public record PrismSpikeConfiguration(IntProvider length, FloatProvider width, f
             Codec.floatRange(0.0F, 24.0F).optionalFieldOf("spread", 8.0F).forGetter(PrismSpikeConfiguration::spread),
             Arrangement.CODEC.optionalFieldOf("arrangement", Arrangement.CLUSTER).forGetter(PrismSpikeConfiguration::arrangement),
             BlockStateProvider.CODEC.fieldOf("blocks").forGetter(PrismSpikeConfiguration::blocks),
-            Codec.floatRange(0.1F, 1.0F).optionalFieldOf("others", 1.0F).forGetter(PrismSpikeConfiguration::others)
+            Codec.floatRange(0.1F, 1.0F).optionalFieldOf("others", 1.0F).forGetter(PrismSpikeConfiguration::others),
+            Codec.floatRange(0.0F, 1.0F).optionalFieldOf("round", 0.0F).forGetter(PrismSpikeConfiguration::round)
     ).apply(instance, PrismSpikeConfiguration::new));
 }

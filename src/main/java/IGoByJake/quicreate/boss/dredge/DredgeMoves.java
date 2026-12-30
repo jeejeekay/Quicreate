@@ -317,7 +317,6 @@ final class DredgeMoves {
             }
             if (t >= AIMS) {
                 if (t <= LOCKS) aim = aheadOrMiddle(length(Stage.WINDUP) - t + 6);
-                boss.beam(Dredge.AIMING, aim.add(0, 0.4, 0));
                 boss.lookAt = aim.add(0, 0.4, 0);
             }
             if (t == LOCKS) {
@@ -332,7 +331,6 @@ final class DredgeMoves {
             boss.lookAt = aim;
             boss.swim(boss.centre().subtract(aim.subtract(boss.centre()).normalize().scale(3)).add(0, 1, 0), 0.05, 1, 0);
             if (t != 0) return;
-            boss.beam(Dredge.NO_BEAM, null);
             Vec3 from = boss.orb(), to = boss.at(aim, 0.1), d = to.subtract(from);
             IGoByJake.quicreate.boss.entity.Shot.fire(boss, IGoByJake.quicreate.boss.entity.Shot.Kind.COMET, from, d.scale(1 / Math.max(5, d.length() / 2.6)), 6).lives(40).lands((s, on) -> boss.crater(s.middle()));
             boss.say(SoundEvents.WARDEN_SONIC_BOOM, 5F, 0.8F);

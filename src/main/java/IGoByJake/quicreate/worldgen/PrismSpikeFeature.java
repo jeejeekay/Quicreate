@@ -52,11 +52,11 @@ public class PrismSpikeFeature extends ShapedFeature<PrismSpikeConfiguration> {
         double width = config.width().sample(random) * scale;
         double tilt = Math.toRadians(config.tilt().sample(random));
         double roll = random.nextDouble() * Mth.TWO_PI;
-        double circumradius = width / Math.sqrt(3.0);
+        double corner = width / Math.sqrt(3.0), circumradius = Mth.lerp(config.round(), corner, width / 2);
 
         // A long spike leaning far reaches past what worldgen can write; stand it up just enough to fit
         // rather than cutting it off, so the tallest spikes lean the least.
-        double maxLean = MAX_SPAN - 2 * circumradius - 2;
+        double maxLean = MAX_SPAN - (config.round() > 0 ? 2 - config.taper() : 2) * circumradius - 2;
         if (length * Math.sin(tilt) > maxLean) {
             tilt = Math.asin(Mth.clamp(maxLean / length, 0.0, 1.0));
         }
@@ -87,6 +87,8 @@ public class PrismSpikeFeature extends ShapedFeature<PrismSpikeConfiguration> {
 
         // Base where the axis meets the ground, then pushed back along the axis by the sunk length.
         double sunk = config.sink() * length;
+        if (config.round() > 0) sunk = Math.max(sunk, circumradius * Math.tan(tilt) + 2);          // so that the foot of a broad one does not stand clear of the ground on the side it leans away from
+
         double ox = bx - dx * sunk;
         double oy = ground.at((int) Math.round(bx), (int) Math.round(bz)) + 0.5 - dy * sunk;
         double oz = bz - dz * sunk;
@@ -112,17 +114,19 @@ public class PrismSpikeFeature extends ShapedFeature<PrismSpikeConfiguration> {
                     if (along < 0 || along > length) {
                         continue;
                     }
-                    double radius = circumradius * (1.0 - config.taper() * along / length);
-                    if (radius < 0.3) {
+                    double left = 1.0 - config.taper() * along / length, radius = corner * left;
+                    if (circumradius * left < 0.3) {
                         continue;
                     }
                     double u = vx * e1x + vy * e1y + vz * e1z;
                     double w = vx * e2x + vy * e2y + vz * e2z;
                     double inradius = radius * 0.5;
-                    boolean inside = true;
-                    for (int j = 0; j < 3 && inside; j++) {
-                        inside = u * normalCos[j] + w * normalSin[j] <= inradius;
+                    double far = Math.sqrt(u * u + w * w), side = 0;
+                    for (int j = 0; j < 3; j++) {
+                        side = Math.max(side, u * normalCos[j] + w * normalSin[j]);
                     }
+                    // How far it is to the rim in this direction: of the triangle, of the circle, or between the two.
+                    boolean inside = config.round() <= 0 ? side <= inradius : far < 0.5 || far <= Mth.lerp(config.round(), side < 1.0E-6 ? radius : inradius * far / side, width / 2 * left);
                     if (inside) {
                         shape.set(x, y, z, config.blocks(), Shape.Mode.FORCE);
                     }
