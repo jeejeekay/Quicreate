@@ -388,8 +388,18 @@ public final class EarthVision {
 
     // ------------------------------------------------------------------ showing it
 
+    /** The way the camera is turned in this frame, with all that shakes it. */
+    private static final Matrix4f TURN = new Matrix4f();
+    private static boolean turned;
+
     @SubscribeEvent
     public static void draw(RenderLevelStageEvent event) {
+        // Without shaders the bobbing of a walk is in the lens, with them it is in the camera's turn (Oculus puts it there), and
+        // that one only comes with the events from inside the level.
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES && (shown > 0 || shownO > 0)) {
+            TURN.set(event.getPoseStack().last().pose());
+            turned = true;
+        }
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || shown <= 0 && shownO <= 0) return;
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
@@ -399,8 +409,12 @@ public final class EarthVision {
         takes(p.tickCount);
         Vec3 eye = event.getCamera().getPosition();
         PoseStack pose = new PoseStack();                          // the one that comes with this event is the lens, not the way the camera is turned
-        pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(event.getCamera().getXRot()));
-        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(event.getCamera().getYRot() + 180));
+        if (turned) pose.mulPoseMatrix(TURN);
+        else {
+            pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(event.getCamera().getXRot()));
+            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(event.getCamera().getYRot() + 180));
+        }
+        turned = false;
         // the lens from the event: whoever puts a picture of his own over the world last (a hologram of the Notor in the caves does) leaves a flat one behind
         Matrix4f projection = event.getProjectionMatrix(), was = RenderSystem.getProjectionMatrix();
         VertexSorting sorting = RenderSystem.getVertexSorting();
@@ -409,12 +423,12 @@ public final class EarthVision {
         // where the wave comes from: a block over the wearer's feet, wherever the camera is
         double wave = Mth.lerp(partial, frontO, front), end = ends();
         Vec3 nose = p.getPosition(partial).add(0, 1, 0).subtract(eye);
-        Matrix4f turned = new Matrix4f(projection).mul(pose.last().pose());
+        Matrix4f whole = new Matrix4f(projection).mul(pose.last().pose());
         far(mc);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
-        veil.safeGetUniform("Back").set(new Matrix4f(turned).invert());
+        veil.safeGetUniform("Back").set(new Matrix4f(whole).invert());
         veil.safeGetUniform("Nose").set((float) nose.x, (float) nose.y, (float) nose.z);
         veil.safeGetUniform("Place").set((float) Mth.positiveModulo(eye.x, 256), (float) Mth.positiveModulo(eye.y, 256), (float) Mth.positiveModulo(eye.z, 256));
         veil.safeGetUniform("Front").set((float) wave);
