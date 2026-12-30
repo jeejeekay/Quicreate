@@ -224,8 +224,16 @@ final class DredgeMoves {
             boss.lookAt = p == null ? null : p.add(0, 1, 0);
             if (!first()) return;
             if (t == 14) boss.roar();
-            boss.heralds(t - 14, boss.centre().add(boss.getLookAngle().scale(1.5)), boss.at(boss.middle(), 0), 0xFF7A2A);
+            if (t >= 14 && t < 44) heralds(t - 14);
         }
+    }
+
+    /** The roar it begins with: a cone of white streaks out of its mouth, the way it looks, opening and closing again. */
+    private void heralds(int t) {
+        if (t % 8 == 0) boss.shake(false);
+        if (t % 2 != 0) return;
+        double wide = 0.26 + 0.24 * Math.sin(Math.PI * t / 30);
+        IGoByJake.quicreate.boss.entity.Harm.puffs(boss.level(), new IGoByJake.quicreate.boss.entity.Mote(0xFF7A2A, 1.3F + t * 0.026F, 19, IGoByJake.quicreate.boss.entity.Mote.RAYS), boss.centre().add(boss.getLookAngle().scale(1.5)), 0, boss.getLookAngle().scale(wide), 1);
     }
 
     /** Round overhead, weaving. Once a round it stops its aim where you are going, and one quick beam comes down there. */

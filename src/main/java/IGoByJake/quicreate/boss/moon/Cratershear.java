@@ -610,7 +610,6 @@ public class Cratershear extends Quarry {
             if (t > 8 && t < 36 && t % 2 == 0) {                   // crumbs, all the way down
                 boss.burst(new Mote(AMETHYST[t / 2 % 3], 2F, 26, Mote.CRUMB), boss.body.now.mouth(), 6, 0.5, 0.1);
             }
-            boss.heralds(t - 38, boss.body.now.mouth(), boss.position(), 0x9FC4FF);
             if (t == 38) {
                 boss.say(SoundEvents.RAVAGER_ROAR, 4F, 0.5F);
                 boss.say(SoundEvents.AMETHYST_BLOCK_RESONATE, 4F, 0.5F);

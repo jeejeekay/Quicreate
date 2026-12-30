@@ -62,7 +62,7 @@ public class MoteParticle extends TextureSheetParticle {
                 return null;
             }
             if (m.look() == Mote.RAYS) {
-                rays(m, level, x, y, z, vy);
+                rays(m, level, x, y, z, new net.minecraft.world.phys.Vec3(vx, vy, vz));
                 return null;
             }
             MoteParticle p = new MoteParticle(level, x, y, z, vx, vy, vz, m);
@@ -70,11 +70,14 @@ public class MoteParticle extends TextureSheetParticle {
             return p;
         }
 
-        private void rays(Mote m, ClientLevel level, double x, double y, double z, double lift) {
+        private void rays(Mote m, ClientLevel level, double x, double y, double z, net.minecraft.world.phys.Vec3 v) {
+            double wide = v.length();
+            if (wide < 1.0E-3) return;
+            net.minecraft.world.phys.Vec3 w = v.scale(1 / wide), l = (Math.abs(w.y) > 0.95 ? new net.minecraft.world.phys.Vec3(1, 0, 0) : new net.minecraft.world.phys.Vec3(0, 1, 0)).cross(w).normalize(), u = w.cross(l);
             for (int i = 0; i < m.life(); i++) {
-                double a = Math.PI * 2 * (i + level.random.nextDouble() * 0.7) / m.life(), up = lift * (0.3 + level.random.nextDouble()), s = m.size() * (0.7 + level.random.nextDouble() * 0.6);
-                StreakParticle p = new StreakParticle(level, x, y, z, Math.cos(a) * s, up * s, Math.sin(a) * s, m.colour(), sprites.get(10, 10));
-                net.minecraft.client.Minecraft.getInstance().particleEngine.add(p);
+                double round = Math.PI * 2 * (i + level.random.nextDouble() * 0.7) / m.life(), off = wide * Math.sqrt(level.random.nextDouble()), s = m.size() * (0.7 + level.random.nextDouble() * 0.6);
+                net.minecraft.world.phys.Vec3 d = w.scale(Math.cos(off)).add(l.scale(Math.cos(round) * Math.sin(off))).add(u.scale(Math.sin(round) * Math.sin(off)));
+                net.minecraft.client.Minecraft.getInstance().particleEngine.add(new StreakParticle(level, x, y, z, d.x * s, d.y * s, d.z * s, m.colour(), sprites.get(10, 10)));
             }
         }
 

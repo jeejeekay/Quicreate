@@ -524,7 +524,6 @@ public class CrescentRay extends Quarry {
         public void active(int t) {
             boss.wing(over(boss.position(), 9), 0.3, 9, boss.prey());
             boss.turnTo(boss.prey(), 8);
-            boss.heralds(t - 6, boss.centre().add(boss.forward().scale(1.6)), over(boss.position(), 0), 0xA9B8FF);
             if (t != 6) return;
             boss.say(SoundEvents.PHANTOM_AMBIENT, 6F, 0.3F);
             boss.say(SoundEvents.PHANTOM_BITE, 5F, 0.4F);

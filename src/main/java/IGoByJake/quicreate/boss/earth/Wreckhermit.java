@@ -471,7 +471,6 @@ public class Wreckhermit extends Quarry {
         @Override
         public void active(int t) {
             boss.turnTo(prey(), 5);
-            boss.heralds(t - 12, boss.body.now.head.add(boss.body.now.headWay.scale(0.8)), boss.position(), glow);
             if (t != 12) return;
             boss.say(SoundEvents.RAVAGER_ROAR, 4F, 1.2F);
             boss.say(SoundEvents.TURTLE_EGG_CRACK, 4F, 0.4F);

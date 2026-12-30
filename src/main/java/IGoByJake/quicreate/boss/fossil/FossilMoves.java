@@ -194,7 +194,6 @@ final class FossilMoves {
         @Override
         public void active(int t) {
             if (t == 3) boss.roar(1);
-            boss.heralds(t - 3, boss.throat(), boss.position(), 0xFFB04A);
         }
     }
 

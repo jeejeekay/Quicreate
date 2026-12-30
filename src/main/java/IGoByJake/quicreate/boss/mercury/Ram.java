@@ -555,7 +555,6 @@ public class Ram extends Paired {
         @Override
         public void active(int t) {
             boss.turnTo(prey(), 5);
-            boss.heralds(t - (second() ? 12 : 3), chest().add(boss.forward()), boss.position(), colour());
             if (t != (second() ? 12 : 3)) return;
             boss.say(SoundEvents.GOAT_SCREAMING_AMBIENT, 4F, second() ? 0.8F : 0.5F);
             boss.say(SoundEvents.IRON_GOLEM_REPAIR, 3F, 0.5F);

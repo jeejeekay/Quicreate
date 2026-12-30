@@ -535,7 +535,6 @@ public class DireMole extends Quarry {
 
         @Override
         public void active(int t) {
-            boss.heralds(t - 7, boss.body.now.head.add(boss.body.now.headWay.scale(0.9)), boss.position(), glow);
             if (t != 2) return;
             boss.say(SoundEvents.RAVAGER_ROAR, 4F, 1.25F);
             boss.say(SoundEvents.GENERIC_EXPLODE, 2F, 0.7F);

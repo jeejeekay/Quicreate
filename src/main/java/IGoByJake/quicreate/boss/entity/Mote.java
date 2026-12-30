@@ -23,7 +23,7 @@ public record Mote(int colour, float size, int life, int look) implements Partic
      * and is gone, all at the same moment. In one colour, or in none (0): then the rainbow goes round it once.
      */
     public static final int BLOOM = 12;
-    /** A whole ring of long thin streaks flying out, white and then this colour: life says how many, size how fast, and the way it is sent how much of them goes up. */
+    /** A whole cone of long thin streaks flying out, white and then this colour: life says how many, size how fast, the way it is sent where to, and how long that is, how wide it opens (radians). */
     public static final int RAYS = 13;
 
     /** One that is flung out of something: what used to be a long dart is a square like all the others. */

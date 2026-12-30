@@ -455,7 +455,6 @@ public class Driftback extends Quarry {
                 strip(22);
                 splash(boss.middle().add(0, -2, 14), 200, 3);
             }
-            boss.heralds(t - 20, boss.body.now.mouth(), boss.middle(), WATER);
             if (t != 20) return;
             cry(SoundEvents.RAVAGER_ROAR, 5F, 0.35F);
             boss.shake(true);

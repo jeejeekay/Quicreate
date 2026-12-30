@@ -734,7 +734,6 @@ public class Toxolotl extends Paired {
         @Override
         public void active(int t) {
             boss.turnTo(prey(), 5);
-            boss.heralds(t - 3, mouth(), boss.position(), glow);
             if (t != 3) return;
             boss.say(SoundEvents.RAVAGER_ROAR, 3F, 1.3F);
             boss.shake(true);
