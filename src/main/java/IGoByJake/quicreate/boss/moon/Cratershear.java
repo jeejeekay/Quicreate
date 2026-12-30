@@ -480,7 +480,7 @@ public class Cratershear extends Quarry {
     @Override
     protected float suffers(DamageSource source, float amount, @Nullable Vec3 from) {
         if (doing("wake")) return 0;
-        if (doing("daze")) return amount * 1.6F;
+        if (doing("daze")) return amount;
         if (!shot(source)) return amount * 0.5F;
         if (doing("orb") && stage() == BossMove.Stage.WINDUP && side() > 0 && stageTicks() > 8 && orb != null && meets(source, orb.middle(), 1.5)) {
             chokes(source.getEntity() instanceof LivingEntity l ? l : null);
@@ -490,7 +490,7 @@ public class Cratershear extends Quarry {
             burst(soil(), position(), 40, 0.8, 0.3);                // right down its throat: it thinks better of it
             say(SoundEvents.RAVAGER_HURT, 3F, 0.5F);
             nextStage();
-            return amount * 2;
+            return amount;
         }
         return amount;
     }

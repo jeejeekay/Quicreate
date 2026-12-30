@@ -98,8 +98,8 @@
     "water_ambient": [
       {
         "type": "alexscaves:lanternfish",
-        "maxCount": 20,
-        "minCount": 15,
+        "maxCount": 9,
+        "minCount": 6,
         "weight": 100
       }
     ],
@@ -113,8 +113,8 @@
       },
       {
         "type": "alexscaves:sea_pig",
-        "maxCount": 4,
-        "minCount": 3,
+        "maxCount": 2,
+        "minCount": 1,
         "weight": 50
       },
       {

@@ -20,6 +20,45 @@ public final class QuickBiomes implements Function<BlockPos, Holder<Biome>> {
         Holder<Biome> at(int x, int y, int z);
     }
 
+    /** The one for the chunk whose ground is being laid on this thread just now. */
+    public static final ThreadLocal<QuickBiomes> NOW = new ThreadLocal<>();
+    /** How many chunks have none of Alex's Caves' biomes in or beside them; for the tests. */
+    public static volatile int plain;
+    private Boolean caves;
+    /** Whether Citadel holds the rules of Alex's Caves' six biomes and nobody else's. */
+    private static final boolean ALONE = alone();
+
+    private static boolean alone() {
+        try {
+            var all = Class.forName("com.github.alexthe666.citadel.server.generation.SurfaceRulesManager").getDeclaredField("OVERWORLD_REGISTRY");
+            all.setAccessible(true);
+            return ((java.util.List<?>) all.get(null)).size() <= 6;
+        } catch (ReflectiveOperationException e) {
+            return false;
+        }
+    }
+
+    /** Can any block of the chunk lie in one of Alex's Caves' biomes? */
+    public boolean caves() {
+        if (caves == null) {
+            Holder<Biome> last = null;
+            boolean any = !ALONE;
+            int high = known.length / 25;
+            for (int y = 0; y <= high && !any; y++) for (int z = 0; z < 6 && !any; z++) for (int x = 0; x < 6; x++) {
+                Holder<Biome> b = cells.at(x + x0, y + y0, z + z0);
+                if (b == last) continue;
+                last = b;
+                if (b.unwrapKey().map(k -> k.location().getNamespace().equals("alexscaves")).orElse(true)) {
+                    any = true;
+                    break;
+                }
+            }
+            caves = any;
+            if (!any) plain++;
+        }
+        return caves;
+    }
+
     /** How many chunks have used it; for the tests. */
     public static volatile int chunks;
 

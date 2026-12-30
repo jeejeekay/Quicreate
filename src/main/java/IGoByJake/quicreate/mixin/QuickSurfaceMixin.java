@@ -35,11 +35,19 @@ public abstract class QuickSurfaceMixin {
         QUICREATE$BIOMES.set(biomes);
     }
 
+    @Inject(method = "(Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/core/Registry;ZLnet/minecraft/world/level/levelgen/WorldGenerationContext;Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/SurfaceRules$RuleSource;)V", at = @At("RETURN"), remap = false, require = 0)
+    private void quicreate$done(RandomState random, BiomeManager biomes, Registry<Biome> all, boolean legacy, WorldGenerationContext context, ChunkAccess chunk, NoiseChunk noise, SurfaceRules.RuleSource rules, CallbackInfo ci) {
+        QuickBiomes.NOW.remove();
+    }
+
     @ModifyArg(method = "(Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/core/Registry;ZLnet/minecraft/world/level/levelgen/WorldGenerationContext;Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/SurfaceRules$RuleSource;)V", index = 4, remap = false, require = 0,
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/SurfaceRules$Context;<init>(Lnet/minecraft/world/level/levelgen/SurfaceSystem;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/NoiseChunk;Ljava/util/function/Function;Lnet/minecraft/core/Registry;Lnet/minecraft/world/level/levelgen/WorldGenerationContext;)V", remap = false))
     private Function<BlockPos, Holder<Biome>> quicreate$sooner(SurfaceSystem system, RandomState random, ChunkAccess chunk, NoiseChunk noise, Function<BlockPos, Holder<Biome>> game, Registry<Biome> all, WorldGenerationContext context) {
         BiomeManager biomes = QUICREATE$BIOMES.get();
         QUICREATE$BIOMES.remove();
-        return biomes == null ? game : new QuickBiomes(game, biomes::getNoiseBiomeAtQuart, chunk.getPos().getMinBlockX(), chunk.getPos().getMinBlockZ(), chunk.getMinBuildHeight(), chunk.getHeight());
+        if (biomes == null) return game;
+        QuickBiomes quick = new QuickBiomes(game, biomes::getNoiseBiomeAtQuart, chunk.getPos().getMinBlockX(), chunk.getPos().getMinBlockZ(), chunk.getMinBuildHeight(), chunk.getHeight());
+        QuickBiomes.NOW.set(quick);
+        return quick;
     }
 }

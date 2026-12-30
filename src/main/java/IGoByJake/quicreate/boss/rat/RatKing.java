@@ -630,12 +630,12 @@ public class RatKing extends BeastBoss implements Merchant {
         if (source.getEntity() instanceof LivingEntity l) heard = l.position();       // that was plain enough
         if (from == null) return wounded(source, amount);
         if (!(by instanceof Projectile)) from = from.add(0, 1.2, 0);
-        if (atBelly(source)) return soft(source, amount);
+        if (atBelly(source)) return soft(source, amount, 2);
         if (parries(from)) {
             turnsAside(source, gait.now.head.add(gait.now.headWay.scale(1.2)));
             return false;
         }
-        if (doing("dazed")) return wounded(source, amount * 1.5F);
+        if (doing("dazed")) return wounded(source, amount);
         if (behind(from) ) return fromBehind(source, amount);
         int seat = seatFacing(from);
         if ((bound() >> seat & 1) == 0) return wounded(source, amount);
@@ -674,9 +674,9 @@ public class RatKing extends BeastBoss implements Merchant {
         return from.subtract(at).normalize().dot(out) > 0.5 && meets(source, at, 1.15);
     }
 
-    /** Where nobody covers him it goes in twice as deep, and every so often that shakes somebody off, anybody. */
-    private boolean soft(DamageSource source, float amount) {
-        if (!wounded(source, amount * 2)) return false;
+    /** Where nobody covers him it goes in, twice as deep at his glowing belly, and every so often that shakes somebody off, anybody. */
+    private boolean soft(DamageSource source, float amount, float deep) {
+        if (!wounded(source, amount * deep)) return false;
         jolted += amount;
         if (jolted >= 9 && !dying() && worn() > 0) {
             jolted = 0;
@@ -688,7 +688,7 @@ public class RatKing extends BeastBoss implements Merchant {
 
     /** Where the tails begin he has nobody to cover him. It goes in; and sooner or later his tail comes round. */
     private boolean fromBehind(DamageSource source, float amount) {
-        if (!soft(source, amount)) return false;
+        if (!soft(source, amount, 1)) return false;
         boolean busy = doing("shed") || doing("wake") || doing("lash") || doing("dazed") || stage() == BossMove.Stage.ACTIVE && (doing("leap") || doing("zigzag"));
         if (!dying() && !isRemoved() && !busy && tickCount > whipped + 50) {      // he cannot turn fast, but he has a tail
             whipped = tickCount;

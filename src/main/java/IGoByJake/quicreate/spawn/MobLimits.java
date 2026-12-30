@@ -5,12 +5,14 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Drowned;
@@ -91,6 +93,38 @@ public final class MobLimits extends SimpleJsonResourceReloadListener {
         event.addListener(INSTANCE);
     }
 
+    /** Everything alive in a world that has a limit, looked through once a tick. Only for the server's own thread. */
+    private static ServerLevel seen;
+    private static long when;
+    private static final Map<EntityType<?>, List<Entity>> ALIVE = new HashMap<>();
+
+    /**
+     * The quick answer: were there already too many at the beginning of this tick? Most tries are refused, many in every tick, and looking
+     * through all the chunks around the spot each time took longer than what the spawning itself takes. A no still has to be looked up.
+     */
+    private static boolean crowded(ServerLevel level, EntityType<?> type, BlockPos at, Limit limit) {
+        if (!level.getServer().isSameThread()) return false;
+        if (seen != level || when != level.getGameTime()) {
+            seen = level;
+            when = level.getGameTime();
+            ALIVE.clear();
+            for (Entity e : level.getAllEntities()) if (INSTANCE.limits.containsKey(e.getType())) ALIVE.computeIfAbsent(e.getType(), t -> new ArrayList<>()).add(e);
+        }
+        List<Entity> all = ALIVE.get(type);
+        if (all == null || all.size() < limit.max()) return false;
+        AABB box = new AABB(at).inflate(limit.radius());
+        int n = 0;
+        for (Entity e : all) if (e.isAlive() && box.intersects(e.getBoundingBox()) && ++n >= limit.max()) return true;
+        return false;
+    }
+
+    /** Lets go of the world when the server stops. */
+    @SubscribeEvent
+    public static void onStopped(net.minecraftforge.event.server.ServerStoppedEvent event) {
+        seen = null;
+        ALIVE.clear();
+    }
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onSpawnPlacement(MobSpawnEvent.SpawnPlacementCheck event) {
         MobSpawnType reason = event.getSpawnType();
@@ -108,6 +142,10 @@ public final class MobLimits extends SimpleJsonResourceReloadListener {
                 continue;
             }
             if (limit.max() == 0) {
+                event.setResult(Event.Result.DENY);
+                return;
+            }
+            if (crowded(level, event.getEntityType(), event.getPos(), limit)) {
                 event.setResult(Event.Result.DENY);
                 return;
             }

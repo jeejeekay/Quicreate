@@ -137,6 +137,8 @@ public final class Gait {
     public enum Stride { STEPS, HOOVES, SPRAWL }
 
     public Stride stride = Stride.STEPS;
+    /** How far shoulders and hips swing out in a sprawling walk; 0 if somebody else sees to that ({@link Scurry}). */
+    public double sway = 1;
     /** On the clock of a stride: when each foot comes down in a walk, a trot and a gallop (left fore, right fore, left hind, right hind), and what share of it the foot stays down. */
     private static final double[][] CLOCK = {{0.75, 0.25, 0, 0.5}, {0.5, 0, 0, 0.5}, {0.6, 0.45, 0.1, 1.0}};
     private static final double[] STAYS = {0.66, 0.52, 0.36};
@@ -149,7 +151,9 @@ public final class Gait {
                 back = Vec3.ZERO, neck = Vec3.ZERO, head = Vec3.ZERO, headWay = foreWay, headUp = foreUp;
         public final Vec3[] top = new Vec3[LEGS], bend = new Vec3[LEGS], ankle = new Vec3[LEGS], foot = new Vec3[LEGS], tail;
         /** Which way the front of each bone of each leg looks (upper, lower, hock, leg by leg), and the back of each of the tail. See {@link Turning#turned}. */
-        private final Vec3[] front = new Vec3[LEGS * 3], tailUp;
+        final Vec3[] front = new Vec3[LEGS * 3], tailUp;
+        /** Which way each foot points, if somebody has said so ({@link Scurry}). */
+        public final Vec3[] toe = new Vec3[LEGS];
         public double jaw;
         /** How far each front paw is raised; which way its hand points, and the back of it. On the ground too, so that neither ever jumps. */
         public final double[] raised = new double[2];
@@ -194,6 +198,7 @@ public final class Gait {
             headWay = way(a.headWay, b.headWay, t);
             headUp = way(a.headUp, b.headUp, t);
             jaw = Mth.lerp(t, a.jaw, b.jaw);
+            java.util.Arrays.fill(toe, null);
             for (int i = 0; i < 2; i++) {
                 raised[i] = Mth.lerp(t, a.raised[i], b.raised[i]);
                 point[i] = a.point[i] == null || b.point[i] == null ? b.point[i] : way(a.point[i], b.point[i], t);
@@ -609,8 +614,8 @@ public final class Gait {
             h = h.add(left(hipYaw).scale(Math.sin(b + 5.2) * 0.075 * walk * one));
         }
         if (stride == Stride.SPRAWL) {                             // shoulders one way, hips the other
-            c = c.add(left(yaw).scale(Math.sin(b + 1.6) * 0.17 * moving));
-            h = h.add(left(hipYaw).scale(Math.sin(b + 1.6) * -0.2 * moving));
+            c = c.add(left(yaw).scale(Math.sin(b + 1.6) * 0.17 * sway * moving));
+            h = h.add(left(hipYaw).scale(Math.sin(b + 1.6) * -0.2 * sway * moving));
         }
         // flat out the hips are drawn up under it and thrown back again
         h = h.add(forward(hipYaw).scale(Mth.lerp(horse, Math.max(0, Math.cos(bound + 0.6)) * gallop * 0.4, (stride == Stride.STEPS ? 0.68 : 0.5) * Math.max(0, -Math.cos(b - 2.4)) * build.step())));
@@ -634,7 +639,7 @@ public final class Gait {
         double r = Math.toRadians(lean + roll + slant);
         now.chest = c;
         now.hips = h;
-        if (stride == Stride.SPRAWL) f = forward(yaw + Math.sin(b + 1.6) * 15 * moving);
+        if (stride == Stride.SPRAWL) f = forward(yaw + Math.sin(b + 1.6) * 15 * sway * moving);
         now.foreWay = f.scale(0.72).add(along.scale(0.28)).add(0, (c.y - h.y) * 0.12, 0).normalize().lerp(along, Math.min(1, rear * 1.4 + Math.abs(pitch) / 22)).normalize();
         now.hindWay = along;
         now.foreUp = tilted(now.foreWay, r);

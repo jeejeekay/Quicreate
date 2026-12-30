@@ -382,10 +382,6 @@ public class Wreckhermit extends Quarry {
         return doing("tipped") && stage() != BossMove.Stage.WINDUP || doing("shove") && stage() == BossMove.Stage.RECOVER;
     }
 
-    private boolean fleeing() {
-        return doing("house") && stage() == BossMove.Stage.WINDUP;
-    }
-
     @Override
     @Nullable
     public Vec3 dizzy() {
@@ -428,7 +424,7 @@ public class Wreckhermit extends Quarry {
             flare(at, 40, 1.1, 0.5);
             relit = tickCount + 700;
             nextStage();
-            return amount * 1.5F;
+            return amount;
         }
         // the hull is a bigger box than the crab under it: a blow that goes for the crab gets to the crab
         boolean crab = meets(source, body.now.head, 0.9) || meets(source, body.now.at(0, 0, 0.2), 1.1), shell = struck() == SHELL && !crab;
@@ -442,8 +438,7 @@ public class Wreckhermit extends Quarry {
             parried++;
             return glances(source, claw(CrabBody.CRUSHER));
         }
-        float soft = naked() ? shell ? 1.7F : 1.15F : struck() == FACE || meets(source, body.now.head, 0.9) ? 1.15F : 0.9F;
-        return amount * soft * (open() ? 1.5F : fleeing() ? 1.3F : 1);
+        return amount;
     }
 
     @Override

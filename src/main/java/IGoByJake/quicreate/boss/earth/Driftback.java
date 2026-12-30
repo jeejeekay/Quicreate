@@ -373,7 +373,7 @@ public class Driftback extends Quarry {
             return 0;
         }
         if (on >= BEAK) on = HEAD;
-        if (on < FLIPPER) return amount * (on == HEAD ? open() ? 1.6F : 0.9F : 0.65F);
+        if (on < FLIPPER) return amount;
         int which = on >= TAIL ? WHIP : (on - FLIPPER) / 2;
         if (!aboard(which)) return 0;                                // out there it is only something in the water
         float much = Math.min(amount * 0.95F, Math.max(1, getMaxHealth() * EACH - worn[which]));

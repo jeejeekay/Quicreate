@@ -16,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Land {
     /** No planet's land is higher, nor its surface lower. */
-    public static final int LOW = -32, HIGH = 208;
+    public static final int LOW = -32, HIGH = 144;
     private static final int MOST = 60000;
     private static final Map<RandomState, Map<Long, Integer>> KNOWN = java.util.Collections.synchronizedMap(new WeakHashMap<>());
 

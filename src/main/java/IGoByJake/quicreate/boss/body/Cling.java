@@ -14,6 +14,8 @@ public final class Cling {
     public Quaternionf turn = new Quaternionf(), turnO = new Quaternionf();
     /** Where it stands in its flat world, and in the real one. */
     public Vec3 flat = Vec3.ZERO, flatO = Vec3.ZERO, real = Vec3.ZERO;
+    /** The edges it bends over, if it is in a room with any. */
+    public Bend bend;
 
     /** One tick: it is here now, held like this; the flat place it has moved to is worked out from that. */
     public void tick(Vec3 at, Quaternionf now, boolean level) {
@@ -45,14 +47,24 @@ public final class Cling {
 
     /** A joint of the body, in the real world. */
     public Vec3 place(Vec3 joint) {
-        return real.add(out(turn, joint.subtract(flat)));
+        Vec3 v = out(turn, joint.subtract(flat));
+        return bend == null ? real.add(v) : bend.map(real, v);
     }
 
     /** The same for drawing, part of a tick on. */
     public Pieces.Sink onto(float partial, Vec3 at, Pieces.Sink out) {
         Quaternionf q = new Quaternionf(turnO).slerp(turn, partial);
         Vec3 from = flatO.lerp(flat, partial);
-        return (name, joint, way, up, wide, along, glow) -> out.piece(name, at.add(out(q, joint.subtract(from))), out(q, way), out(q, up), wide, along, glow);
+        if (bend == null) return (name, joint, way, up, wide, along, glow) -> out.piece(name, at.add(out(q, joint.subtract(from))), out(q, way), out(q, up), wide, along, glow);
+        return (name, joint, way, up, wide, along, glow) -> {
+            Vec3 v = out(q, joint.subtract(from)), p = bend.map(at, v);
+            out.piece(name, p, turned(at, v, p, out(q, way)), turned(at, v, p, out(q, up)), wide, along, glow);
+        };
+    }
+
+    private Vec3 turned(Vec3 at, Vec3 v, Vec3 p, Vec3 way) {
+        Vec3 d = bend.map(at, v.add(way.scale(0.1))).subtract(p);
+        return d.lengthSqr() < 1.0E-6 ? way : d.normalize();
     }
 
     /** Turns this a little further, so that its up comes nearer to that normal; no more than so many degrees. */

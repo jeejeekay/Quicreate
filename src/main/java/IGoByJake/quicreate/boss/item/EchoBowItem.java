@@ -34,7 +34,7 @@ import java.util.List;
 
 /**
  * A bow out of one of the Rat King's teeth. Its arrows fly in rings of echo, and where one strikes the scream comes out of it. That goes off only
- * once the arrow itself has done its harm, whatever was hurt a moment ago is hurt by it all the same, and it neither pushes anybody nor keeps
+ * a moment after the arrow itself has done its harm, a blow of its own: whatever was hurt a moment ago is hurt by it all the same, and it neither pushes anybody nor keeps
  * the next arrow from hurting.
  */
 @Mod.EventBusSubscriber(modid = Bosses.MODID)
@@ -43,6 +43,8 @@ public class EchoBowItem extends BowItem {
     /** How far the scream reaches, and what it does at the full pull. */
     public static final double REACH = 3;
     public static final float HARM = 8;
+    /** So many ticks the rings take until they are open. It hurts then, a second time, and is heard then. */
+    public static final int OPENS = 12;
 
     /** An arrow under way: where it was drawn last. */
     private static final class Flight {
@@ -55,7 +57,8 @@ public class EchoBowItem extends BowItem {
         }
     }
 
-    private record Scream(ServerLevel level, Vec3 at, @Nullable Entity by, float harm) {
+    /** What waits to go off, and whom the arrow itself has met: that one hears it wherever it has got to meanwhile. */
+    private record Scream(ServerLevel level, Vec3 at, @Nullable Entity by, @Nullable Entity met, float harm, int[] left) {
     }
 
     private static final List<Flight> FLYING = new ArrayList<>();
@@ -95,13 +98,14 @@ public class EchoBowItem extends BowItem {
         if (!event.getLevel().isClientSide && echoes(event.getEntity())) FLYING.add(new Flight((AbstractArrow) event.getEntity()));
     }
 
-    /** It has not hurt anybody yet when this is called; the scream waits for the end of the tick. */
+    /** The rings begin at once, the scream comes when they are open. */
     @SubscribeEvent
     public static void strikes(ProjectileImpactEvent event) {
         HitResult hit = event.getRayTraceResult();
         if (!(event.getProjectile() instanceof AbstractArrow arrow) || !(arrow.level() instanceof ServerLevel level) || !echoes(arrow) || hit.getType() == HitResult.Type.MISS) return;
         arrow.getPersistentData().remove(ECHO);
-        SCREAMS.add(new Scream(level, hit.getLocation(), arrow.getOwner(), HARM * (float) Math.min(1, arrow.getDeltaMovement().length() / 2.6)));
+        SCREAMS.add(new Scream(level, hit.getLocation(), arrow.getOwner(), hit instanceof net.minecraft.world.phys.EntityHitResult on ? on.getEntity() : null, HARM * (float) Math.min(1, arrow.getDeltaMovement().length() / 2.6), new int[]{OPENS}));
+        rings(level, hit.getLocation());
     }
 
     @SubscribeEvent
@@ -109,9 +113,9 @@ public class EchoBowItem extends BowItem {
         if (event.phase != TickEvent.Phase.END) return;
         if (!FLYING.isEmpty()) FLYING.removeIf(EchoBowItem::flies);
         if (SCREAMS.isEmpty()) return;
-        List<Scream> all = new ArrayList<>(SCREAMS);
-        SCREAMS.clear();
-        all.forEach(EchoBowItem::goesOff);
+        List<Scream> now = new ArrayList<>();
+        SCREAMS.removeIf(s -> --s.left[0] <= 0 && now.add(s));
+        now.forEach(EchoBowItem::goesOff);
     }
 
     /** The warden's rings, one after another along the way it has come. True when there is no more to draw. */
@@ -128,13 +132,17 @@ public class EchoBowItem extends BowItem {
         return false;
     }
 
+    private static void rings(ServerLevel level, Vec3 at) {
+        Harm.burst(level, ParticleTypes.SONIC_BOOM, at, 1, 0, 0);
+        for (int i = 0; i < 6; i++) Harm.burst(level, ParticleTypes.SONIC_BOOM, at.add(new Vec3(1.7, 0, 0).yRot(i * 1.0472F)).add(0, i % 2 == 0 ? 0.7 : -0.2, 0), 1, 0, 0);
+    }
+
     private static void goesOff(Scream s) {
-        Harm.burst(s.level, ParticleTypes.SONIC_BOOM, s.at, 1, 0, 0);
-        for (int i = 0; i < 6; i++) Harm.burst(s.level, ParticleTypes.SONIC_BOOM, s.at.add(new Vec3(1.7, 0, 0).yRot(i * 1.0472F)).add(0, i % 2 == 0 ? 0.7 : -0.2, 0), 1, 0, 0);
         s.level.playSound(null, s.at.x, s.at.y, s.at.z, SoundEvents.WARDEN_SONIC_BOOM, net.minecraft.sounds.SoundSource.PLAYERS, 1.4F, 1.35F);
-        AABB box = AABB.ofSize(s.at, REACH * 2, REACH * 2, REACH * 2);
+        Entity met = s.met instanceof net.minecraftforge.entity.PartEntity<?> p ? p.getParent() : s.met;
+        AABB box = AABB.ofSize(s.at, 20, 20, 20);
         for (LivingEntity e : s.level.getEntitiesOfClass(LivingEntity.class, box, e -> e != s.by && e.isAlive() && !(s.by instanceof Player p && !GroundSpike.foe(p, e)))) {
-            if (e.getBoundingBox().distanceToSqr(s.at) > REACH * REACH) continue;
+            if (e != met && e.getBoundingBox().distanceToSqr(s.at) > REACH * REACH) continue;
             int spared = e.invulnerableTime;
             Vec3 going = e.getDeltaMovement();
             boolean marked = e.hurtMarked;

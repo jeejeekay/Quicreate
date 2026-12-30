@@ -393,7 +393,7 @@ public class FossilBoss extends BeastBoss {
                 return true;
             }
             if (doing("crash") && open()) {                                           // down with its face in the wall: this wears it, a little
-                chip(amount * 0.5F, source.getEntity() instanceof LivingEntity l ? l : null);
+                chip(amount * 0.45F, source.getEntity() instanceof LivingEntity l ? l : null);
                 return true;
             }
             if (source.getEntity() == null) return false;
@@ -404,9 +404,8 @@ public class FossilBoss extends BeastBoss {
             chip(amount * 0.45F, source.getEntity() instanceof LivingEntity l ? l : null);
             return true;
         }
-        float much = amount * (struck ? 1.6F : 0.75F) * (open() ? 1.3F : 1);
-        if (!super.hurt(source, much)) return false;
-        pain += much;
+        if (!super.hurt(source, amount)) return false;
+        pain += amount;
         say(SoundEvents.SKELETON_HORSE_HURT, 1.6F, 0.5F);
         if (!struck) return true;
         say(SoundEvents.AMETHYST_BLOCK_HIT, 2F, 0.7F);

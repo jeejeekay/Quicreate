@@ -36,11 +36,30 @@ public final class QuickNoise {
         }
     }
 
+    /** How much farther than its own size an acid pit can reach, squared: 0.7 times 1.94, the most its sums
+     * can come to. (Where two of them turn negative together the mod digs a stray block far outside of the pit, about one in 7000: those stay rock.) */
+    public static final double PIT = 1.36;
+
     /** Whether a block is farther from the middle of an acid pit than the pit could reach there, however wide its noise makes it. */
     public static boolean pastPit(int dx, int dy, int dz, int radius, int height, float high) {
         if (high <= 0) return false;
         float down = 1 - Math.abs(dy) / (height * high);
-        return down > 0 && (double) dx * dx + (double) dz * dz > Math.min(down, 0.7) * 1.5 * radius * radius + 1;
+        return down > 0 && (double) dx * dx + (double) dz * dz > Math.min(down, 0.7) / 0.7 * PIT * radius * radius + 1;
+    }
+
+    /** Whether all of a piece of 16 by 16 blocks lies farther from a cave's middle, seen from above, than the square root of this. */
+    public static boolean past(net.minecraft.core.BlockPos corner, net.minecraft.core.BlockPos middle, double reach) {
+        double dx = Math.max(0, Math.max(corner.getX() - middle.getX(), middle.getX() - corner.getX() - 15)), dz = Math.max(0, Math.max(corner.getZ() - middle.getZ(), middle.getZ() - corner.getZ() - 15));
+        return dx * dx + dz * dz > reach;
+    }
+
+    /** A noise that is the same for ten blocks on end up a column: worked out once for them. */
+    public static float layer(int x, int layer, int z, float rate) {
+        float key = rate * 1000 + layer, value = known(x, z, key, true);
+        if (value == value) return value;
+        value = noise(x, layer, z, rate);
+        keep(x, z, key, true, value);
+        return value;
     }
 
     private QuickNoise() {

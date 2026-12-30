@@ -498,10 +498,9 @@ public class DireMole extends Quarry {
                 shuts();
                 if (!open()) startMove(stunned);
             }
-            return amount * 1.5F;
+            return amount;
         }
-        double soft = open() ? 1.6 : doing("grab") && stage() == BossMove.Stage.RECOVER ? 1.3 : 1;
-        return (float) (amount * soft * (struck() == HAND || struck() == HAND + 1 ? 0.8 : struck() == HEAD ? 1.15 : 1));
+        return amount;
     }
 
     @Override

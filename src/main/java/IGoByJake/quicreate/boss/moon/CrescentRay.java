@@ -449,16 +449,15 @@ public class CrescentRay extends Quarry {
     @Override
     protected float suffers(DamageSource source, float amount, @Nullable Vec3 from) {
         if (doing("wake") && stage() == BossMove.Stage.WINDUP) return 0;
-        if (doing("daze")) return amount * 1.5F;
         if (!images.isEmpty() && (doing("ring") || doing("swoop") && shot(source))) {       // picked out from among them
             found();
-            return amount * 1.5F;
+            return amount;
         }
         if (doing("hunt") && (as() == Mirage.LIT || as() == Mirage.DRAWS) && shot(source)) {
             burst(new Mote(0xC9FF6A, 3F, 10), body.now.at, 20, 0.5, 0.3);        // right between the eyes, before it set off
             say(SoundEvents.PHANTOM_HURT, 4F, 0.5F);
             endMove();
-            return amount * 2;
+            return amount;
         }
         return amount;
     }

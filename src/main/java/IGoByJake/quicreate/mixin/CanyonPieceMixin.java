@@ -9,6 +9,9 @@ public interface CanyonPieceMixin {
     @Accessor(value = "holeCenter", remap = false)
     net.minecraft.core.BlockPos quicreate$middle();
 
+    @Accessor(value = "chunkCorner", remap = false)
+    net.minecraft.core.BlockPos quicreate$corner();
+
     @Accessor(value = "height", remap = false)
     int quicreate$height();
 

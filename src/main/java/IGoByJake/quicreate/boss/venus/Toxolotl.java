@@ -1,9 +1,11 @@
 package IGoByJake.quicreate.boss.venus;
 
 import IGoByJake.quicreate.boss.Bosses;
+import IGoByJake.quicreate.boss.body.Bend;
 import IGoByJake.quicreate.boss.body.Cling;
 import IGoByJake.quicreate.boss.body.Gait;
 import IGoByJake.quicreate.boss.body.Pieces;
+import IGoByJake.quicreate.boss.body.Scurry;
 import IGoByJake.quicreate.boss.core.Act;
 import IGoByJake.quicreate.boss.core.BossMove;
 import IGoByJake.quicreate.boss.core.BossPart;
@@ -59,7 +61,12 @@ public class Toxolotl extends Paired {
     public static final double ARENA = 15.2;
 
     public Gait body = new Gait(Gait.Build.NEWT);
-    private Gait.Frame frame = new Gait.Frame(Gait.Build.NEWT);
+    /** It in the last tick, and at the moment it is drawn, both with the running laid over it. */
+    private Gait.Frame shown = new Gait.Frame(Gait.Build.NEWT), frame = new Gait.Frame(Gait.Build.NEWT);
+    /** How it runs: low, winding, belly just off the ground. */
+    private static final Scurry.Style LOW = new Scurry.Style(3, 5.2, 0.62, 0.58, 0.4, 36, 44, 0.46, 0.5, 1.12, 0.66, 10, 0.04, 0.55);
+    private Scurry run = new Scurry(Gait.Build.NEWT, LOW);
+    private Gait.Ground under = (x, z, near) -> near;
     public final Cling cling = new Cling();
     private boolean small, high;
     private int since, shed;
@@ -74,6 +81,7 @@ public class Toxolotl extends Paired {
         barColour(BossEvent.BossBarColor.GREEN);
         body.landing = this::pad;
         body.stride = Gait.Stride.SPRAWL;
+        body.sway = 0;
         if (loose()) {
             entityData.set(HALF, true);
             xpReward = 30;
@@ -102,10 +110,10 @@ public class Toxolotl extends Paired {
 
     @Override
     protected void placeParts(BossPart[] parts) {
-        parts[0].middle(cling.place(body.now.head));
-        parts[1].middle(cling.place(body.now.chest));
-        parts[2].middle(cling.place(body.now.hips));
-        parts[3].middle(cling.place(body.now.tail[4]));
+        parts[0].middle(cling.place(shown.head));
+        parts[1].middle(cling.place(shown.chest));
+        parts[2].middle(cling.place(shown.hips));
+        parts[3].middle(cling.place(shown.tail[4]));
     }
 
     /** Wet feet: a mark, and hardly a sound. */
@@ -135,35 +143,61 @@ public class Toxolotl extends Paired {
             body = new Gait(b);
             body.landing = this::pad;
             body.stride = Gait.Stride.SPRAWL;
+            body.sway = 0;
+            run = new Scurry(b, LOW);
             frame = new Gait.Frame(b);
+            shown = new Gait.Frame(b);
             gills = new Streamers();
         }
         boolean air = grip() == AIR;
         String does = air ? "leap" : switch (move) {
-            case "mount" -> "leap";
             case "stunned" -> "belly";
             case "swat", "flail" -> "tail";
             default -> move;
         };
         NewtBody.pose(body, does, air ? 1 : stage, t, n, asleep(), side(), tickCount + (second() ? 40 : 0));
+        if (run.much() > 0 && does.isEmpty()) {                      // runs with its neck out and its mouth a little open
+            Gait.Cues c = body.cues;
+            double k = run.much();
+            c.head = c.head.lerp(new Vec3(0, 0.02, 0.92).scale(size()), k);
+            c.lash *= 1 - k;
+            c.jaw = Mth.lerp(k, c.jaw, 0.22);
+        }
         boolean level = grip() == FLOOR;
+        if (!loose() && (cling.bend == null || cling.bend.middle.distanceToSqr(middle()) > 0.01)) cling.bend = home == null && !level().isClientSide ? null : new Bend(middle(), GlowPit.WALL, GlowPit.ROOF);
         boolean anew = level && Math.abs(cling.turn.w) < 0.999F && cling.flat.distanceToSqr(position()) > 0.01;         // down again: its flat world is the real one once more
         if (anew) {
             Vec3[] hangs = new Vec3[body.now.tail.length];
-            for (int i = 0; i < hangs.length; i++) if (body.now.tail[i] != null) hangs[i] = cling.place(body.now.tail[i]);
+            for (int i = 0; i < hangs.length; i++) if (body.now.tail[i] != null) hangs[i] = cling.place(shown.tail[i]);
             body.again(hangs);
         }
         cling.tick(position(), entityData.get(HELD), level);
+        Vec3 moved = cling.flat.subtract(cling.flatO);
         if (anew) cling.snaps();
+        if (anew || moved.lengthSqr() > 9) {
+            run.again();
+            moved = Vec3.ZERO;
+        }
         double floor = cling.flat.y;
-        body.tick(cling.flat, getYRot() + (stage == 1 && (move.equals("tail") || move.equals("flail")) ? (float) (side() * NewtBody.spins(t)) : 0), Mth.wrapDegrees(yHeadRot - getYRot()), level ? this::ground : (x, z, near) -> floor);
-        if (level().isClientSide) gills.tick(body.now, size(), does, air ? 1 : stage, t, n, side(), asleep(), 1 - getHealth() / getMaxHealth(), Cling.back(cling.turn, new Vec3(0, -1, 0)), floor, tickCount);
+        Gait.Ground plain = level ? this::ground : (x, z, near) -> floor;
+        under = cling.bend == null || air ? plain : (x, z, near) -> {
+            double s = cling.bend.along(cling.real, Cling.out(cling.turn, new Vec3(x - cling.flat.x, 0, z - cling.flat.z)));
+            return s <= -Bend.ROUND ? plain.at(x, z, near) : floor - cling.bend.dip(s);
+        };
+        body.tick(cling.flat, getYRot() + (stage == 1 && (move.equals("tail") || move.equals("flail")) ? (float) (side() * NewtBody.spins(t)) : 0), Mth.wrapDegrees(yHeadRot - getYRot()), under);
+        run.tick(body, moved, !air && !asleep() && switch (does) {
+            case "tail", "belly", "puddle", "death", "slip", "leap" -> false;
+            default -> true;
+        }, under);
+        shown.between(body.before, body.now, 1);
+        run.pose(body, shown, 1, under);
+        if (level().isClientSide) gills.tick(shown, size(), does, air ? 1 : stage, t, n, side(), asleep(), 1 - getHealth() / getMaxHealth(), Cling.back(cling.turn, new Vec3(0, -1, 0)), floor, tickCount);
         swellO = swell;
         swell = Mth.lerp(0.14, swell, move.equals("pulse") || move.equals("split") || move.equals("spit") && stage == 0 ? 1 : act() > 1 ? 0.45 : 0.1);
         meltO = melt;
         melt = Mth.lerp(0.1, melt, move.equals("death") ? 1 : 0);
         if (level().isClientSide && !asleep() && random.nextInt(4) == 0) {
-            Vec3 at = cling.place(body.now.back);
+            Vec3 at = cling.place(shown.back);
             level().addParticle(new Mote(glow, 1.6F, 18), at.x + (random.nextDouble() - 0.5) * 1.6, at.y + 0.2, at.z + (random.nextDouble() - 0.5) * 1.6, 0, -0.03, 0);
         }
     }
@@ -172,6 +206,7 @@ public class Toxolotl extends Paired {
     public void draw(float partial, float age, Pieces.Sink out) {
         if (!body.ready() || small != half()) return;
         frame.between(body.before, body.now, partial);
+        run.pose(body, frame, partial, under);
         Pieces.Sink to = cling.onto(partial, getPosition(partial), out);
         NewtBody.place(frame, size(), age, asleep() ? 0.25 : 0.8, Mth.lerp(partial, swellO, swell), Mth.lerp(partial, meltO, melt), gills.arrives(partial), to);
         gills.place(frame, size(), partial, to);
@@ -239,6 +274,7 @@ public class Toxolotl extends Paired {
         entityData.set(HALF, loose());
         lets();
         high = false;
+        foot = Double.NaN;
         since = shed = 0;
     }
 
@@ -265,17 +301,43 @@ public class Toxolotl extends Paired {
         if (way.lengthSqr() > 0.01) face((float) Gait.yawOf(way));
         since = 0;
         high = false;
+        foot = Double.NaN;
     }
 
-    /** The nearest place on the wall to leap to from here. */
-    private Vec3 perch() {
+    private Bend edges;
+
+    private Bend edges() {
+        if (edges == null || edges.middle.distanceToSqr(middle()) > 0.01) edges = new Bend(middle(), GlowPit.WALL, GlowPit.ROOF);
+        return edges;
+    }
+
+    /** Where it means to go up the wall, how far round, and to which side it swings on the way there. */
+    private double foot = Double.NaN;
+    private int bank = 1;
+
+    /** Somewhere near, but not through its door and not over a heap of waste. */
+    private double picks() {
         Vec3 out = position().subtract(middle()).multiply(1, 0, 1);
-        return wall(Math.atan2(out.z, out.x), 3.2);
+        double a = out.lengthSqr() < 1 ? Math.toRadians(getYRot() + 90) : Math.atan2(out.z, out.x);
+        for (int i = 0; i < 24; i++) {
+            double b = a + (i % 2 == 0 ? 1 : -1) * (0.35 + 0.12 * i);
+            if (Math.abs(Mth.wrapDegrees(Math.toDegrees(b) - 90)) < 24) continue;
+            bank = i % 2 == 0 ? 1 : -1;
+            boolean free = true;
+            for (int k = 0; k < 3 && free; k++) free = waste(ring(b - bank * 0.12 * k, GlowPit.WALL - 2.6 - 1.4 * k).add(0, 0.5, 0), 2.4) == null;
+            if (free) return b;
+        }
+        return a;
+    }
+
+    /** On the floor, this far round and this far from the middle. */
+    private Vec3 ring(double a, double r) {
+        return middle().add(Math.cos(a) * r, 0, Math.sin(a) * r);
     }
 
     private Vec3 normal() {
         return switch (grip()) {
-            case WALL -> new Vec3(-Math.cos(round), 0, -Math.sin(round));
+            case WALL -> edges().off(round, edges().along(up));
             case CEILING -> new Vec3(0, -1, 0);
             default -> new Vec3(0, 1, 0);
         };
@@ -290,39 +352,75 @@ public class Toxolotl extends Paired {
     private boolean crawl(Vec3 to, double speed) {
         Vec3 m = middle(), d;
         int on = grip();
-        if (on == FLOOR) {                                          // to the foot of the wall, and up in one leap
-            Vec3 foot = perch().subtract(m).multiply(1, 0, 1);
-            foot = m.add(foot.normalize().scale(GlowPit.WALL - 5));
-            if (run(foot, speed, 9) < 2.5 || position().subtract(m).horizontalDistance() > GlowPit.WALL - 5) startMove(mount);
+        if (on == FLOOR) {
+            climbs(speed);
             return false;
         }
         held = true;
         setDeltaMovement(Vec3.ZERO);
+        Bend edge = edges();
         if (on == WALL) {
-            Vec3 out = to.subtract(m);
+            Vec3 out = to.subtract(m), side = new Vec3(-Math.sin(round), 0, Math.cos(round)), rises = edge.on(round, edge.along(up));
             boolean above = to.y > m.y + GlowPit.ROOF - 0.6;
-            double a = Math.atan2(out.z, out.x), across = Mth.wrapDegrees(Math.toDegrees(a - round)) * Math.PI / 180 * GlowPit.WALL, rise = (above ? GlowPit.ROOF + 1 : to.y - m.y) - up;
-            Vec3 side = new Vec3(-Math.sin(round), 0, Math.cos(round));
+            double a = Math.atan2(out.z, out.x), across = Mth.wrapDegrees(Math.toDegrees(a - round)) * Math.PI / 180 * GlowPit.WALL, rise = (above ? edge.highest() + 1 : Mth.clamp(to.y - m.y, Bend.ROUND, GlowPit.ROOF - Bend.ROUND)) - up;
             if (above) across = Mth.clamp(across, -4, 4);           // up first: the rest of the way it goes along the ceiling
-            d = side.scale(across).add(0, rise, 0);
+            if (up < Bend.ROUND * 0.6) {                            // still sweeping up sideways
+                rise = 4;
+                across = bank * 4.4;
+            }
+            d = side.scale(across).add(rises.scale(rise));
             if (d.length() < 0.8) return true;
             Vec3 step = step(d, speed);
             round += step.dot(side) / GlowPit.WALL;
-            up = Math.max(0.3, up + step.y);
-            Vec3 at = wall(round, up);
-            if (up > GlowPit.ROOF - 0.4) {
+            up = Math.max(up < Bend.ROUND ? Bend.lowest() : Bend.ROUND, up + step.dot(rises));
+            if (up >= edge.highest()) {
                 grip(CEILING);
-                at = m.add(Math.cos(round) * (GlowPit.WALL - 0.6), GlowPit.ROOF, Math.sin(round) * (GlowPit.WALL - 0.6));
+                up = edge.highest();
             }
-            setPos(at);
+            setPos(edge.point(round, edge.along(up), 0));
         } else {
             d = to.subtract(position()).multiply(1, 0, 1);
             if (d.length() < 0.8) return true;
             Vec3 at = position().add(step(d, speed).multiply(1, 0, 1)), out = at.subtract(m).multiply(1, 0, 1);
-            if (out.length() > GlowPit.WALL - 0.5) out = out.normalize().scale(GlowPit.WALL - 0.5);
+            if (out.length() > GlowPit.WALL - Bend.ROUND) {
+                out = out.normalize().scale(GlowPit.WALL - Bend.ROUND);
+                setPos(m.x + out.x, m.y + GlowPit.ROOF, m.z + out.z);
+                return to.subtract(m).horizontalDistance() > GlowPit.WALL - Bend.ROUND - 0.5 && d.length() < 3.5;
+            }
             setPos(m.x + out.x, m.y + GlowPit.ROOF, m.z + out.z);
         }
         return false;
+    }
+
+    /** To the foot of the wall in a curve, and without stopping up it, sideways first: its body bends over the edge as it goes ({@link Bend}). */
+    private void climbs(double speed) {
+        if (foot != foot) foot = picks();
+        Vec3 m = middle(), p = position().subtract(m).multiply(1, 0, 1);
+        double r = p.length(), a = Math.atan2(p.z, p.x);
+        if (r < GlowPit.WALL - 5.2) {
+            Vec3 at = ring(foot - bank * 0.3, GlowPit.WALL - 4.4);
+            run(at, speed, 14);
+            return;
+        }
+        held = true;
+        setDeltaMovement(Vec3.ZERO);
+        double lean = Mth.clamp((GlowPit.WALL - 2 - r) / 3, 0, 1);
+        Vec3 way = new Vec3(Math.cos(a), 0, Math.sin(a)).yRot((float) (-bank * (1.05 - 0.35 * lean)));
+        turnTo(position().add(way.scale(5)), 13);
+        double off = Math.abs(gap(position().add(way.scale(5))));
+        Vec3 at = p.add(forward().scale(speed * Mth.clamp(1.15 - off / 70, 0.15, 1)));
+        double far = at.length();
+        if (far < GlowPit.WALL - Bend.ROUND) {
+            setPos(m.x + at.x, m.y, m.z + at.z);
+            return;
+        }
+        round = Math.atan2(at.z, at.x);
+        up = Bend.lowest() + far - (GlowPit.WALL - Bend.ROUND);
+        since = 0;
+        foot = Double.NaN;
+        grip(WALL);
+        setPos(edges().point(round, edges().along(up), 0));
+        say(SoundEvents.SLIME_BLOCK_FALL, 3F, 0.6F);
     }
 
     /** One tick of walking that way on what it clings to: it turns first, and goes the way it faces. */
@@ -342,6 +440,12 @@ public class Toxolotl extends Paired {
             return;
         }
         since++;
+        if (asleep() || doing("wake")) since = 0;                   // it fights first, and goes up the wall later
+        if (high && grip() == FLOOR && since > 700) {               // it did not get there
+            high = false;
+            since = 0;
+            foot = Double.NaN;
+        }
         if (shed > 0) shed--;
         if (!loose() && asleep() && tickCount % 60 == 0) litter();
         if (loose()) {                                             // its arena is wherever it is
@@ -355,13 +459,13 @@ public class Toxolotl extends Paired {
         if (grip() == WALL || grip() == CEILING) {
             held = true;
             setDeltaMovement(Vec3.ZERO);
-            entityData.set(HELD, Cling.toward(entityData.get(HELD), normal(), 14));
+            entityData.set(HELD, Cling.toward(entityData.get(HELD), normal(), 22));
             if (tickCount % 6 == 0) sounds(SoundEvents.SLIME_SQUISH, 1.6F, 0.6F);                 // you can hear where it is
             if (tickCount % 47 == 0) sounds(SoundEvents.FROG_AMBIENT, 3.5F, 0.4F);
         }
         if (!loose() && !dying() && shed <= 0 && grip() == FLOOR && !second() && critters(Critter.Kind.NEWT).stream().filter(c -> !c.roams()).count() < 4 && (act() > 1 || GlowPit.heaps(level(), BlockPos.containing(middle())) == 0)) {           // it leaves them behind as it goes: from its last act on, or as soon as there is no waste left
             shed = 320;
-            Vec3 at = cling.place(body.now.hips);
+            Vec3 at = cling.place(shown.hips);
             Critter.spawn(this, Critter.Kind.NEWT, at, forward().scale(-0.35).add(0, 0.25, 0));
             burst(new Mote(glow, 2, 14), at, 24, 0.5, 0.15);
             say(SoundEvents.SLIME_BLOCK_BREAK, 2F, 1.4F);
@@ -506,7 +610,7 @@ public class Toxolotl extends Paired {
     @Override
     @Nullable
     public Vec3 dizzy() {
-        return body.ready() && doing("stunned") && stage() == BossMove.Stage.ACTIVE ? cling.place(body.now.head).add(0, 1.4, 0) : null;
+        return body.ready() && doing("stunned") && stage() == BossMove.Stage.ACTIVE ? cling.place(shown.head).add(0, 1.4, 0) : null;
     }
 
     // ------------------------------------------------------------------ the fight
@@ -526,14 +630,14 @@ public class Toxolotl extends Paired {
     /** Always going somewhere: round you on the floor, or up and over. */
     private void slink() {
         if (grip() == FLOOR && !high) {
-            prowl(prey(), 6.5, 0.24 + 0.03 * act(), 8);
+            prowl(prey(), 6.5, 0.32 + 0.03 * act(), 9);
             return;
         }
         if (roam.equals(Vec3.ZERO) || tickCount % 60 == 0) {
             double a = random.nextDouble() * Math.PI * 2;
             roam = since < 90 && random.nextInt(3) == 0 ? wall(a, 3 + random.nextDouble() * 4) : middle().add(Math.cos(a) * 8.5, GlowPit.ROOF, Math.sin(a) * 8.5);
         }
-        if (crawl(roam, 0.3 + 0.03 * act())) roam = Vec3.ZERO;
+        if (crawl(roam, 0.46 + 0.03 * act())) roam = Vec3.ZERO;
     }
 
     private BossMove<?> choose() {
@@ -583,7 +687,6 @@ public class Toxolotl extends Paired {
     @Override
     protected float suffers(DamageSource source, float amount, @Nullable Vec3 from) {
         if (doing("wake") || doing("split")) return 0;
-        if (doing("stunned")) amount *= 1.4F;
         if (!second()) return amount;
         if (invulnerableTime > 10) return 0;
         pain += amount;
@@ -595,7 +698,7 @@ public class Toxolotl extends Paired {
     @Override
     protected void wounded(DamageSource source, float amount) {
         if (tickCount % 3 == 0) say(SoundEvents.SLIME_SQUISH, 1.2F, 0.5F);
-        burst(net.minecraft.core.particles.ParticleTypes.ITEM_SLIME, cling.place(body.now.chest), 8, 0.5, 0.1);
+        burst(net.minecraft.core.particles.ParticleTypes.ITEM_SLIME, cling.place(shown.chest), 8, 0.5, 0.1);
     }
 
     /** What everything of its own does to you: the more often, the worse, and it lasts. */
@@ -614,7 +717,7 @@ public class Toxolotl extends Paired {
     }
 
     private Vec3 mouth() {
-        return cling.place(body.now.head.add(body.now.headWay.scale(0.8 * size())));
+        return cling.place(shown.head.add(shown.headWay.scale(0.8 * size())));
     }
 
     private Vec3 soon(double ticks) {
@@ -910,7 +1013,7 @@ public class Toxolotl extends Paired {
         @Override
         public void windup(int t) {
             if (t == 1) warn(boss.position(), 2.6, 23);
-            boss.burst(new Mote(glow, 2.2F, 10), cling.place(boss.body.now.back), 4 + t / 3, 0.9, 0.05);
+            boss.burst(new Mote(glow, 2.2F, 10), cling.place(shown.back), 4 + t / 3, 0.9, 0.05);
         }
 
         @Override
@@ -1020,44 +1123,6 @@ public class Toxolotl extends Paired {
         }
     };
 
-    /** From the floor onto the wall: gathers itself, looks where it is going, and is there. */
-    private final LairMove<Toxolotl> mount = new LairMove<>(this, "mount", 15, 11, 8, 4) {
-        private Vec3 from = Vec3.ZERO, to = Vec3.ZERO;
-
-        @Override
-        public void windup(int t) {
-            if (t == 0) {
-                to = perch();
-                boss.say(SoundEvents.FROG_LONG_JUMP, 3F, 0.5F);
-            }
-            boss.turnTo(to, 16);
-        }
-
-        @Override
-        public void active(int t) {
-            if (t == 0) {
-                from = boss.position();
-                boss.grip(AIR);
-            }
-            boss.held = true;
-            boss.setDeltaMovement(Vec3.ZERO);
-            double p = (t + 1) / 11.0, a = Math.atan2(to.z - boss.middle().z, to.x - boss.middle().x);
-            boss.setPos(from.lerp(to, Gait.ease(p) * 0.5 + p * 0.5).add(0, 1.6 * 4 * p * (1 - p) * 0.5, 0));
-            boss.entityData.set(HELD, Cling.toward(boss.entityData.get(HELD), new Vec3(-Math.cos(a), 0, -Math.sin(a)), 13));
-            if (t < 10) return;
-            round = a;
-            up = 3.2;
-            since = 0;
-            boss.grip(WALL);
-            boss.say(SoundEvents.SLIME_BLOCK_FALL, 3F, 0.6F);
-        }
-
-        @Override
-        public void stop() {
-            if (boss.grip() == AIR) boss.lands(boss.inside(boss.position(), 1));
-        }
-    };
-
     /** It comes apart down the middle, and both of it run. */
     private final LairMove<Toxolotl> split = new LairMove<>(this, "split", 30, 10, 10, 10) {
         @Override
@@ -1068,7 +1133,7 @@ public class Toxolotl extends Paired {
 
         @Override
         public void windup(int t) {
-            if (t % 6 == 0) boss.burst(new Mote(glow, 2.4F, 16), boss.body.now.back, 24, 0.8, 0.2);
+            if (t % 6 == 0) boss.burst(new Mote(glow, 2.4F, 16), cling.place(shown.back), 24, 0.8, 0.2);
             if (t == 2) boss.say(SoundEvents.SLIME_BLOCK_BREAK, 3F, 0.3F);
         }
 
@@ -1088,7 +1153,7 @@ public class Toxolotl extends Paired {
             if (t == 0) lets();
             if (t % 8 == 0) {
                 boss.say(SoundEvents.SLIME_BLOCK_STEP, 4F, 0.4F);
-                boss.burst(net.minecraft.core.particles.ParticleTypes.ITEM_SLIME, boss.body.now.back, 24, 1, 0.15);
+                boss.burst(net.minecraft.core.particles.ParticleTypes.ITEM_SLIME, cling.place(shown.back), 24, 1, 0.15);
             }
             if (t == 4) boss.say(SoundEvents.AXOLOTL_DEATH, 4F, 0.3F);
         }

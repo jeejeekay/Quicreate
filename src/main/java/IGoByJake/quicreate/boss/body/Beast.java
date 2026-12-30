@@ -51,7 +51,7 @@ public record Beast(Gait.Build build, int spine, double spineLong, int neck, dou
             Pieces.bone(front ? "forearm" : "shin", f.bend[i], f.ankle[i], f.front(i, 1), front ? build.forearm() : build.shin(), 1, glow, out);
             if (!front && hock > 0) Pieces.bone("hock", f.ankle[i], f.foot[i].add(0, 0.12 * k, 0), f.front(i, 2), hock, 1, glow, out);
             double lift = Mth.clamp((f.foot[i].y - Math.min(f.foot[i ^ 1].y, f.foot[(i + 2) % 4].y)) * 0.9, 0, 0.9);
-            Vec3 toe = flat.scale(Math.cos(lift)).add(0, -Math.sin(lift), 0);
+            Vec3 toe = f.toe[i] != null ? f.toe[i] : flat.scale(Math.cos(lift)).add(0, -Math.sin(lift), 0);
             out.piece(front ? "hoof" : "hind_hoof", f.foot[i], toe, Pieces.square(toe, new Vec3(0, 1, 0)), 1, k, glow);
         }
         int n = f.tail.length - 1;

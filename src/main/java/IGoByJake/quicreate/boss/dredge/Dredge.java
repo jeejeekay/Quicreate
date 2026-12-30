@@ -707,7 +707,7 @@ public class Dredge extends PhasedBoss {
     @Override
     public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
         boolean shot = !level().isClientSide && orbSize(0) > 0.1 && source.getEntity() instanceof LivingEntity && source.getDirectEntity() != null && source.getDirectEntity().getBoundingBox().getCenter().distanceTo(orb()) < 4.5;
-        boolean hit = super.hurt(source, doing("thrash") ? amount * 1.4F : amount);
+        boolean hit = super.hurt(source, amount);
         if (shot && !dying() && !isRemoved() && doing("ball")) {
             invulnerableTime = 0;
             chokes();

@@ -526,7 +526,7 @@ public class Ram extends Paired {
     protected float suffers(DamageSource source, float amount, @Nullable Vec3 from) {
         if (doing("wake")) return 0;
         if (!IGoByJake.quicreate.boss.core.Quarry.shot(source)) struck = tickCount;
-        float much = amount * (open() ? 1.7F : 0.75F);
+        float much = amount;
         if (doing("janus") && ((Ram) first()).entityData.get(SEAM)) ((Ram) first()).strain += much;
         if (!second()) return much;
         if (invulnerableTime > 10) return 0;
