@@ -252,8 +252,13 @@ public class Dredge extends PhasedBoss {
         if (noseAt != null && c.distanceToSqr(noseAt) > 0.003) nose = turned(nose, c.subtract(noseAt), 48);
         noseAt = c;
         follows = Mth.clamp(follows + (entityData.get(EYES) || doing("thrash") || doing("death") ? -0.2F : 0.25F), 0, 1);
-        if (level().isClientSide && beam() == AIMING) {
-            sparks(beamStart(), beamEnd(), !firesNow());
+        if (level().isClientSide) {
+            aims = beam() == AIMING ? aims + 1 : 0;
+            if (aims > 0) {
+                Vec3 end = beamEnd();
+                aimO = aims == 1 ? end : aimN;
+                aimN = end;
+            }
         }
         if (doing("thrash") && stage() == BossMove.Stage.ACTIVE) body.coil(c, c, floorHere(), tickCount, 1);
         else body.follow(c);
@@ -526,10 +531,6 @@ public class Dredge extends PhasedBoss {
         return entityData.get(BEAM);
     }
 
-    private boolean firesNow() {
-        return beam() == FIRING;
-    }
-
     private Vec3 beamStart() {
         return centre().add(getLookAngle().scale(1.5));
     }
@@ -541,15 +542,19 @@ public class Dredge extends PhasedBoss {
         return level().clip(new ClipContext(from, to.add(way.normalize().scale(2)), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, this)).getLocation();
     }
 
-    /** What you see of it: a few embers along the line while it takes aim, then a solid jet of them. */
-    private void sparks(Vec3 from, Vec3 to, boolean aiming) {
-        Vec3 d = to.subtract(from);
-        double l = d.length(), every = aiming ? 0.7 : 0.24;
-        for (double at = random.nextDouble() * every; at < l; at += every) {
-            Vec3 p = from.add(d.scale(at / l));
-            double off = aiming ? 0.02 : 0.12;
-            level().addParticle(new Mote(aiming ? 0xFFFFFF : random.nextInt(4) == 0 ? 0xFF8A70 : 0xFF1E14, aiming ? 1.0F : 2.6F, aiming ? 3 : 5), p.x + random.nextGaussian() * off, p.y + random.nextGaussian() * off, p.z + random.nextGaussian() * off, 0, 0, 0);
-        }
+    /** So many ticks it aims before the beam comes; the strands that warn of it are pulled tight by then. */
+    static final int AIMS = 17;
+    /** Client: how long it has been aiming, and where at a tick ago. */
+    private int aims;
+    private Vec3 aimO = Vec3.ZERO, aimN = Vec3.ZERO;
+
+    /** How far along with its aim, 0 to 1; below 0 when it is not aiming. */
+    public float aimed(float partial) {
+        return beam() != AIMING || aims == 0 ? -1 : Math.min(1, (aims - 1 + partial) / AIMS);
+    }
+
+    public Vec3 aimsAt(float partial) {
+        return aimO.lerp(aimN, partial);
     }
 
     /** Hurts whoever is in the beam. */

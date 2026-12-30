@@ -230,7 +230,7 @@ final class DredgeMoves {
 
     /** Round overhead, weaving. Once a round it stops its aim where you are going, and one quick beam comes down there. */
     private final class Circle extends Move {
-        private static final int LOOKS = 20, LOCKS = 32, FIRES = 37, DONE = 43;
+        private static final int LOOKS = 20, LOCKS = 32, FIRES = LOOKS + Dredge.AIMS, DONE = 43;
         private double angle;
         private Vec3 aim = Vec3.ZERO;
 

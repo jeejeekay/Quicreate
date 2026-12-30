@@ -64,6 +64,8 @@ public class DredgeRenderer extends EntityRenderer<Dredge> {
                     (float) Math.toDegrees(Math.atan2(-way.x, way.z)), (float) -Math.asin(Mth.clamp(way.y, -1, 1)), size, overlay, heat);
         }
         if (e.beam() == Dredge.FIRING) Beams.rope(pose, buffers, centre.subtract(origin).add(e.getViewVector(partial).scale(1.5)), e.beamEnd().subtract(origin), 0.5, 0xFF3A14, 0xFFC24A, age, 0);
+        float aimed = e.aimed(partial);
+        if (aimed >= 0) Beams.strands(pose, buffers, centre.subtract(origin).add(e.getViewVector(partial).scale(1.5)), e.aimsAt(partial).subtract(origin), entityRenderDispatcher.camera.getPosition().subtract(origin), aimed, e.getId());
         double orb = e.orbSize(partial);
         if (orb > 0) Beams.orb(pose, buffers, centre.subtract(origin).add(e.getViewVector(partial).scale(1.7 + 0.35 * orb)), 0.75 * orb * (1 + 0.05 * Mth.sin(age * 1.4F)), 0xFF5A14, 0xFFC24A, age);
         float jaw = jaw(e, partial, age);

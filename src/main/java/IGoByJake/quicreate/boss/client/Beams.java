@@ -49,6 +49,32 @@ public final class Beams {
         }
     }
 
+    /**
+     * What warns of something that comes through the air in a straight line: loose dashes that wind in on it and fall into place one after the
+     * other, white, then pale red. When all of them lie in one hot line, it comes.
+     *
+     * @param eye  where it is looked at from, measured like the ends
+     * @param done 0 as they appear, 1 as it comes
+     */
+    static void strands(PoseStack pose, MultiBufferSource buffers, Vec3 a, Vec3 b, Vec3 eye, float done, int seed) {
+        Vec3 d = b.subtract(a);
+        double l = d.length();
+        if (l < 0.5) return;
+        Vec3 w = d.scale(1 / l), side = w.cross(Math.abs(w.y) > 0.95 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)).normalize(), up = side.cross(w);
+        VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));
+        java.util.Random random = new java.util.Random(seed * 7919L);
+        int n = (int) Mth.clamp(l * 3.3, 8, 130);
+        double comes = Math.min(1, done * 8);
+        for (int i = 0; i < n; i++) {
+            double turn = random.nextDouble() * Math.PI * 2, far = 0.7 + random.nextDouble() * 1.7, late = random.nextDouble() * 0.35;
+            double in = Mth.clamp((done - late) / (0.95 - late), 0, 1), x = in * in * (3 - 2 * in), r = far * (1 - x), at = turn + (1 - x) * 2.2, c = Math.cos(at), s = Math.sin(at);
+            Vec3 m = a.add(w.scale((i + 0.5) * l / n)).add(side.scale(c * r)).add(up.scale(s * r));
+            Vec3 along = w.add(side.scale(-s * r * 0.35)).add(up.scale(c * r * 0.35)).normalize(), flat = along.cross(m.subtract(eye));
+            if (flat.lengthSqr() < 1.0E-6) continue;
+            face(out, pose, m, flat.normalize().scale((0.05 + 0.03 * x) * comes), along.scale(0.22 * comes), x > 0.97 ? 0xFFE8D4 : x > 0.6 ? 0xFF7A5E : 0xFFFFFF, 1, 1);
+        }
+    }
+
     /** One smooth beam: a white core in a shell of colour that breathes a little. */
     static void beam(PoseStack pose, MultiBufferSource buffers, Vec3 a, Vec3 b, double wide, int colour, float age) {
         Vec3 d = b.subtract(a);
