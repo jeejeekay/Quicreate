@@ -2,12 +2,8 @@ package IGoByJake.quicreate.caves;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -19,90 +15,76 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
 /**
- * Abyssal chasms on a planet with no oceans (Glacio). Alex's Caves doesn't shape its chasm at all (in the Overworld
- * it is just the caves under a deep ocean, flooded by the sea), so here it is carved: in every column with the
- * target biome somewhere below, wherever a winding 2D noise is near zero the rock is cut from the floor up through
- * the surface, flooded up to water_level and open to the sky above it. The cut widens below the water into flooded
- * caverns, so a chasm is a narrow ravine at the top opening onto a big drowned gorge.
- * <p>Placed with no placement modifiers in the target biome (raw generation), so it runs once per chunk holding the
- * biome; it reads and writes only that chunk, and every column is worked out from the world seed alone.
- *
- * @param biome        the cave biome whose columns get chasms
- * @param scale        size of the noise, in blocks (bigger = longer, straighter chasms further apart)
- * @param width        half-width of the chasm at the top, as noise units (about scale × width / 1.3 blocks)
- * @param widen        how much wider it gets below the water (1 = twice as wide)
- * @param widenDepth   blocks below the water over which it widens
- * @param waterLevel   world y the chasm is flooded up to
- * @param floor        blocks above the bottom of the world it stops (left as rock)
+ * Cuts an abyssal chasm (where: {@link ChasmField}) out of a planet without oceans, open to the sky from end to end: a broken shoulder, cliffs
+ * down into the water, a ledge not far under it, and then the drop to the floor. Every column has one height and nothing hangs over it, so
+ * nothing is left standing in the air, and the caves in its walls and under its floor are closed with rock, so that no water stands
+ * beside an empty hole.
+ * <p>Placed with no placement modifiers in the chasm's biome (raw generation), so it runs once for each of its chunks and writes only there.
  */
 public class ChasmFeature extends Feature<ChasmFeature.Config> {
 
-    public record Config(ResourceKey<Biome> biome, float scale, float width, float widen, int widenDepth, int waterLevel, int floor)
-            implements FeatureConfiguration {
+    /** @param waterLevel the height the water stands at; floor = blocks over the bottom of the world its ground lies; rock and mud = what closes caves and what lies on the ground */
+    public record Config(int waterLevel, int floor, BlockState rock, BlockState mud) implements FeatureConfiguration {
         public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
-                ResourceKey.codec(Registries.BIOME).fieldOf("biome").forGetter(Config::biome),
-                Codec.floatRange(8, 2048).fieldOf("scale").forGetter(Config::scale),
-                Codec.floatRange(0, 1).fieldOf("width").forGetter(Config::width),
-                Codec.floatRange(0, 8).optionalFieldOf("widen", 1.5F).forGetter(Config::widen),
-                Codec.intRange(1, 256).optionalFieldOf("widen_depth", 30).forGetter(Config::widenDepth),
                 Codec.intRange(-2048, 2048).fieldOf("water_level").forGetter(Config::waterLevel),
-                Codec.intRange(0, 64).optionalFieldOf("floor", 6).forGetter(Config::floor)
+                Codec.intRange(1, 64).optionalFieldOf("floor", 6).forGetter(Config::floor),
+                BlockState.CODEC.fieldOf("rock").forGetter(Config::rock),
+                BlockState.CODEC.fieldOf("mud").forGetter(Config::mud)
         ).apply(i, Config::new));
     }
 
-    private static long noiseSeed = Long.MIN_VALUE;
-    private static SimplexNoise band, warpX, warpZ;
+    /** The shoulder: so wide, and so many blocks down over it. The ledge: so deep under water, and so wide. */
+    private static final double SHOULDER = 9, FALLS = 12, UNDER = 9, LEDGE = 5;
+    private static final SimplexNoise ROUGH = new SimplexNoise(new LegacyRandomSource(0x5C4A53L));
 
     public ChasmFeature(Codec<Config> codec) {
         super(codec);
     }
 
-    private static synchronized void noises(long seed) {
-        if (seed == noiseSeed && band != null) return;
-        band = new SimplexNoise(new LegacyRandomSource(seed ^ 0x5C4A53L));
-        warpX = new SimplexNoise(new LegacyRandomSource(seed ^ 0x77A19L));
-        warpZ = new SimplexNoise(new LegacyRandomSource(seed ^ 0x2D6E1L));
-        noiseSeed = seed;
+    /** The height of the ground so many blocks in from the rim. */
+    static double ground(double in, double was, double water, double bed) {
+        if (in <= 0) return was;
+        double edge = was - FALLS;
+        if (in < SHOULDER) return was - FALLS * (Math.floor(in / 2.25) + 1) / 4;           // in four broad steps
+        double ledge = water - UNDER, to = SHOULDER + Math.max(0, edge - ledge) / 4;
+        if (in < to) return edge - (in - SHOULDER) * 4;
+        if (in < to + LEDGE) return Math.min(edge, ledge);
+        return Math.max(bed, Math.min(edge, ledge) - (in - to - LEDGE) * 6);
     }
 
     @Override
     public boolean place(FeaturePlaceContext<Config> ctx) {
         Config cfg = ctx.config();
         WorldGenLevel level = ctx.level();
-        noises(level.getSeed());
         ChunkAccess chunk = level.getChunk(ctx.origin());
         ChunkWriter w = new ChunkWriter(chunk);
-        int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
-        int bottom = level.getMinBuildHeight() + cfg.floor();
-        BlockState air = Blocks.AIR.defaultBlockState(), water = Blocks.WATER.defaultBlockState();
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int lx = 0; lx < 16; lx++) {
-            for (int lz = 0; lz < 16; lz++) {
-                int x = x0 + lx, z = z0 + lz;
-                // the biome somewhere below (it is underground only)
-                boolean chasm = false;
-                for (int y = bottom + 8; y <= cfg.waterLevel() && !chasm; y += 12) {
-                    chasm = level.getBiome(p.set(x, y, z)).is(cfg.biome());
-                }
-                if (!chasm) continue;
-                double s = cfg.scale();
-                double wx = x + warpX.getValue(x / (s * 0.5), z / (s * 0.5)) * s * 0.25;
-                double wz = z + warpZ.getValue(x / (s * 0.5), z / (s * 0.5)) * s * 0.25;
-                double n = Math.abs(band.getValue(wx / s, wz / s));
-                double maxWidth = cfg.width() * (1 + cfg.widen());
-                if (n >= maxWidth) continue;
-                int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, lx, lz);
-                for (int y = bottom; y <= top; y++) {
-                    double deep = Mth.clamp((cfg.waterLevel() - y) / (double) cfg.widenDepth(), 0, 1);
-                    // rounded floor: it narrows again over the last few blocks above the bottom
-                    double floorTaper = Mth.clamp((y - bottom) / 6.0, 0.3, 1);
-                    double half = cfg.width() * (1 + cfg.widen() * deep * deep * (3 - 2 * deep)) * floorTaper;
-                    if (n >= half) continue;
-                    BlockState b = w.get(lx, y, lz);
-                    if (b.is(Blocks.BEDROCK)) continue;
-                    w.set(lx, y, lz, y > cfg.waterLevel() ? air : water);
+        int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ(), bottom = level.getMinBuildHeight(), water = cfg.waterLevel();
+        BlockState air = Blocks.AIR.defaultBlockState(), sea = Blocks.WATER.defaultBlockState();
+        for (int lx = 0; lx < 16; lx++) for (int lz = 0; lz < 16; lz++) {
+            int x = x0 + lx, z = z0 + lz;
+            double in = ChasmField.inside(level.getLevel(), x, z);
+            if (in <= -4) continue;
+            if (in <= 2) {                                                                // low ground at the rim: a bank, or the water would stand there with nothing beside it
+                int low = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, lx, lz);
+                if (low < water + 2) {
+                    for (int y = water + 2; y > bottom; y--) {
+                        BlockState b = w.get(lx, y, lz);
+                        if (b.isAir() || !b.getFluidState().isEmpty()) w.set(lx, y, lz, cfg.rock());
+                    }
+                    continue;
                 }
             }
+            if (in <= 0) continue;
+            in = Math.max(0.01, in + ROUGH.getValue(x / 11.0, z / 11.0) * 1.8 * Math.min(1, in / 6));
+            int was = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, lx, lz);
+            double bed = bottom + cfg.floor() + 2.5 + ROUGH.getValue(x / 30.0, z / 30.0) * 2.5;
+            int now = Mth.clamp((int) Math.round(ground(in, was, water, bed)), bottom + 1, was);
+            for (int y = Math.max(was, water); y > now; y--) w.set(lx, y, lz, y > water ? air : sea);
+            for (int y = now; y > bottom; y--) {
+                BlockState b = w.get(lx, y, lz);
+                if (b.isAir() || !b.getFluidState().isEmpty()) w.set(lx, y, lz, cfg.rock());
+            }
+            if (now < water - UNDER - 2 && now <= bed + 1 && !w.get(lx, now, lz).is(Blocks.BEDROCK)) w.set(lx, now, lz, cfg.mud());
         }
         w.finish();
         return w.changed();

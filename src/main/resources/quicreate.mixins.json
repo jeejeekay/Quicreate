@@ -8,6 +8,7 @@
     "CanyonPieceMixin",
     "CaveVinesAnchorMixin",
     "CaveNoiseMixin",
+    "ChasmKeepsClearMixin",
     "CrescentGlideMixin",
     "FerrocaveMixin",
     "ForlornCanyonMixin",

@@ -92,13 +92,14 @@
     "erosion": {
       "type": "minecraft:flat_cache",
       "argument": {
-        "type": "minecraft:shifted_noise",
-        "noise": "minecraft:erosion",
-        "xz_scale": 0.75,
-        "y_scale": 0,
-        "shift_x": "minecraft:shift_x",
-        "shift_y": 0,
-        "shift_z": "minecraft:shift_z"
+        "type": "quicreate:chasms",
+        "seeded_by": "minecraft:erosion",
+        "cell": 704,
+        "min_half_width": 42,
+        "max_half_width": 62,
+        "min_length": 260,
+        "max_length": 400,
+        "chance": 0.85
       }
     },
     "depth": "ad_astra:depth",

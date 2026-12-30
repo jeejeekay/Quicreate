@@ -128,6 +128,7 @@ public abstract class ShapedFeature<C extends FeatureConfiguration> extends Feat
         if (!(level instanceof WorldGenRegion region)) {
             return false;
         }
+        if (IGoByJake.quicreate.caves.ChasmField.touches(region.getLevel().getChunkSource().randomState(), box)) return true;      // nor an abyssal chasm
         Registry<Structure> registry = region.registryAccess().registryOrThrow(Registries.STRUCTURE);
         for (int cx = box.minX() >> 4; cx <= box.maxX() >> 4; cx++) {
             for (int cz = box.minZ() >> 4; cz <= box.maxZ() >> 4; cz++) {

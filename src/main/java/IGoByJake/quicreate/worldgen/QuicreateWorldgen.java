@@ -38,6 +38,10 @@ public final class QuicreateWorldgen {
     /** {@code quicreate:no_rain}: no rain and no snow in these biomes (the caves under planets without air). */
     public static final RegistryObject<com.mojang.serialization.Codec<NoRainModifier>> NO_RAIN = BIOME_MODIFIERS.register("no_rain", () -> NoRainModifier.CODEC);
 
+    public static final DeferredRegister<com.mojang.serialization.Codec<? extends net.minecraft.world.level.levelgen.DensityFunction>> DENSITIES = DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, Quicreate.MODID);
+    /** {@code quicreate:chasms}: where Glacio's abyssal chasms are, in the place of its erosion. */
+    public static final RegistryObject<com.mojang.serialization.Codec<? extends net.minecraft.world.level.levelgen.DensityFunction>> CHASMS = DENSITIES.register("chasms", () -> IGoByJake.quicreate.caves.ChasmField.CODEC.codec());
+
     public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES = DeferredRegister.create(Registries.STRUCTURE_TYPE, Quicreate.MODID);
     public static final DeferredRegister<StructurePieceType> STRUCTURE_PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, Quicreate.MODID);
 
@@ -84,5 +88,6 @@ public final class QuicreateWorldgen {
         STRUCTURE_PIECES.register(modBus);
         PLACEMENTS.register(modBus);
         BIOME_MODIFIERS.register(modBus);
+        DENSITIES.register(modBus);
     }
 }
