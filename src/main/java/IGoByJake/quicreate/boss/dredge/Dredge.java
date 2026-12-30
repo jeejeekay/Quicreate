@@ -152,7 +152,7 @@ public class Dredge extends PhasedBoss {
         @Override
         public void idle() {
             if (!asleep()) {
-                swim(heading.scale(4).add(centre()), 0.3, 6, 0.4);
+                coasts();
                 return;
             }
             Vec3 c = middle();                                     // turning over in its sleep, now and then a sign of it above
@@ -191,7 +191,14 @@ public class Dredge extends PhasedBoss {
             outside = here || dying() ? 0 : outside + 1;           // they stand on the bank and shoot: back into the lava with it
             if (outside > 240 && (under() || outside > 400)) settle();
         }
+        Vec3 was = centre();
+        steered = false;
         super.customServerAiStep();
+        if (!asleep() && !dying() && !doing("thrash") && !isRemoved()) {      // it never stops between two things, and goes into the next as fast as it came out of the last
+            double gone = centre().distanceTo(was);
+            if (gone < 0.01 && !steered) coasts();
+            else if (!steered) pace = Math.min(gone, 1.2);
+        }
         if (!asleep() && !dying()) spitsOut();
         cools(false);
         if (!asleep() && !dying() && under() && !doing("breach") && tickCount % 2 == 0) wake(centre(), 1, tickCount % 4 == 0);          // you see where it is, always and only there
@@ -319,8 +326,19 @@ public class Dredge extends PhasedBoss {
         return a.scale(Math.sin(angle - step) / s).add(b.scale(Math.sin(step) / s)).normalize();
     }
 
+    /** Has it swum this tick, or was it put somewhere? */
+    private boolean steered;
+
+    /** Straight on as it was going, a little slower and slower. */
+    private void coasts() {
+        swim(centre().add(heading.scale(4)), Math.max(0.3, pace * 0.95), 6, 0);
+    }
+
     /** Swims toward a point: gathers speed, turns only so tightly, and weaves as it goes. Returns how far is left. */
     double swim(Vec3 to, double speed, double turn, double weave) {
+        steered = true;
+        double bed = floor() - DEEPEST;
+        if (!asleep() && under() && to.y < bed) to = new Vec3(to.x, bed, to.z);
         Vec3 way = to.subtract(centre());
         double left = way.length();
         if (left > 1.0E-3) {
@@ -331,7 +349,14 @@ public class Dredge extends PhasedBoss {
         }
         heading = body.clear(centre(), heading, left, turn);
         pace = Mth.lerp(0.16, pace, speed);
-        glide(centre().add(heading.scale(pace)));
+        Vec3 step = heading.scale(pace);
+        if (!asleep() && centre().y + step.y < bed) {                                    // along the bottom as fast as it came down
+            Vec3 flat = heading.multiply(1, 0, 1);
+            if (flat.length() < 0.2) flat = to.subtract(centre()).multiply(1, 0, 1);
+            double down = bed - centre().y, on = Math.sqrt(Math.max(0, pace * pace - down * down));
+            if (flat.length() > 0.2) step = flat.normalize().scale(on).add(0, down, 0);
+        }
+        glide(centre().add(step));
         return left;
     }
 

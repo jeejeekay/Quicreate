@@ -75,10 +75,6 @@
             }
           ]
         }
-      },
-      {
-        "type": "minecraft:leave_vine",
-        "probability": 0.2
       }
     ],
     "ignore_vines": true,
