@@ -37,6 +37,11 @@ public final class Bars {
             return;
         }
         event.setCanceled(true);
+        if (Fanfare.hides(event.getBossEvent().getName().getStyle().getInsertion().substring(PhasedBoss.BAR.length()))) {
+            event.setIncrement(0);
+            RenderSystem.disableBlend();
+            return;
+        }
         event.setIncrement(30);
         GuiGraphics g = event.getGuiGraphics();
         int x = event.getX() - X, y = event.getY() - 3, left = Mth.ceil(Mth.clamp(event.getBossEvent().getProgress(), 0, 1) * BAR);

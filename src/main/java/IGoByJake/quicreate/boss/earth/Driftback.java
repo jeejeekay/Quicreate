@@ -158,6 +158,7 @@ public class Driftback extends Quarry {
             if (was < sea != now < sea && Math.abs(now - was) > 0.12) splash(new Vec3(body.now.fin[i][4].x, sea + 0.3, body.now.fin[i][4].z), 40, 1.6);
         }
         leans = move.equals("roll") ? tip(stage, t, n) : 0;
+        if (level().isClientSide && move.equals("wake")) IGoByJake.quicreate.boss.client.Fanfare.wakes(this, IGoByJake.quicreate.boss.client.Fanfare.SEA, stage, t, 19, () -> body.now.head());
         if (level().isClientSide && !asleep() && move.equals("roll")) IGoByJake.quicreate.boss.client.Shake.aboard(position(), ARENA + 3, leans);
     }
 
