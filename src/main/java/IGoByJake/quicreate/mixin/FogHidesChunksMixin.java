@@ -15,7 +15,7 @@ import IGoByJake.quicreate.client.OurShader;
  *
  * Embeddium does this by itself, but not while any shader pack runs, since a pack may not draw the game's fog. Ours does,
  * and closes it completely at its end. The fog's end is the live one, so the Enchanted Necklace, which thins the fog of
- * Venus, brings the far chunks back by itself. Without shaders, and with any other pack, nothing is changed.
+ * Venus, brings the far chunks back by itself. Under water the pack sees further than the game does at first. Without shaders, and with any other pack, nothing is changed.
  */
 @Pseudo
 @Mixin(targets = "me.jellysquid.mods.sodium.client.render.chunk.RenderSectionManager", remap = false)
@@ -27,7 +27,7 @@ public abstract class FogHidesChunksMixin {
     @Inject(method = "getSearchDistance", at = @At("RETURN"), cancellable = true, remap = false, require = 0)
     private void quicreate$endAtTheFog(CallbackInfoReturnable<Float> cir) {
         OurShader.look(); // the search for chunks in sight comes next, see BentChunksInSightMixin
-        float fog = RenderSystem.getShaderFogEnd() + QUICREATE$SPARE;
+        float fog = Math.max(RenderSystem.getShaderFogEnd(), OurShader.sightUnderWater()) + QUICREATE$SPARE;
         if (!(fog > QUICREATE$SPARE && fog < cir.getReturnValueF()) || RenderSystem.getShaderFogColor()[3] < 1.0F) return;
         if (OurShader.on()) cir.setReturnValue(fog);
     }

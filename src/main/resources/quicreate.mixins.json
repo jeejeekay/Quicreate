@@ -32,6 +32,7 @@
   "client": [
     "BentChunksInSightMixin",
     "FogHidesChunksMixin",
+    "NoWaterUnderTheWorldMixin",
     "GuideLockedLabelMixin",
     "GuideEntryOrderMixin",
     "NoseColourMixin",

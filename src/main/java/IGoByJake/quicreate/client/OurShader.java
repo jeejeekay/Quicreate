@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -23,7 +24,7 @@ public final class OurShader {
     private static Method currentPack;
     private static Object asked;
     private static boolean ours, failed;
-    private static float curve;
+    private static float curve, sight;
 
     /** For the picture being made: how far the land sinks at the render distance (0: not at all), and from where it is seen. */
     private static float bend, wide = 1;
@@ -42,15 +43,16 @@ public final class OurShader {
                 asked = pack;
                 ours = false;
                 curve = 0;
+                sight = 0;
                 if (pack != null) {
                     Object options = pack.getClass().getMethod("getShaderPackOptions").invoke(pack);
                     Object set = options.getClass().getMethod("getOptionSet").invoke(options);
                     Map<?, ?> numbers = (Map<?, ?>) set.getClass().getMethod("getStringOptions").invoke(set);
                     ours = numbers.containsKey("INK_EDGES") && numbers.containsKey("VEIL_END");
-                    if (ours && numbers.containsKey("CURVE")) {
+                    if (ours) {
                         Object values = options.getClass().getMethod("getOptionValues").invoke(options);
-                        Class<?> type = Class.forName("net.irisshaders.iris.shaderpack.option.values.OptionValues");
-                        curve = Float.parseFloat((String) type.getMethod("getStringValueOrDefault", String.class).invoke(values, "CURVE"));
+                        if (numbers.containsKey("CURVE")) curve = number(values, "CURVE");
+                        if (numbers.containsKey("DIVE_SIGHT")) sight = number(values, "DIVE_SIGHT");
                     }
                 }
             }
@@ -59,6 +61,19 @@ public final class OurShader {
             failed = true;
             return false;
         }
+    }
+
+    private static float number(Object values, String setting) throws ReflectiveOperationException {
+        Class<?> type = Class.forName("net.irisshaders.iris.shaderpack.option.values.OptionValues");
+        return Float.parseFloat((String) type.getMethod("getStringValueOrDefault", String.class).invoke(values, setting));
+    }
+
+    /**
+     * How far one sees with the eye under water, in blocks, or 0 with the eye in the air. The game's own water fog begins at
+     * 24 blocks when you fall in and takes its time to open; the pack has a fog of its own there, by its setting DIVE_SIGHT.
+     */
+    public static float sightUnderWater() {
+        return on() && Minecraft.getInstance().gameRenderer.getMainCamera().getFluidInCamera() == FogType.WATER ? sight : 0;
     }
 
     /** Once for every search for the chunks in sight. */
