@@ -425,8 +425,13 @@ public class CrescentRay extends Quarry {
     }
 
     private void sent(Mirage m) {
-        Entity into = images.stream().filter(o -> o != m && o.act() != Mirage.FLUNG).min(java.util.Comparator.comparingDouble(o -> o.distanceToSqr(m))).orElse(null);
-        m.flung(into == null ? this : into);
+        m.flung(next(m));
+    }
+
+    /** The nearest of the others for this one to fly into; if there is none left, the ray itself. */
+    Entity next(Mirage m) {
+        Entity into = images.stream().filter(o -> o != m && !o.isRemoved() && o.act() != Mirage.FLUNG).min(java.util.Comparator.comparingDouble(o -> o.distanceToSqr(m))).orElse(null);
+        return into == null ? this : into;
     }
 
     /** There it is, the real one: down it comes, and none of the others is left. */
@@ -599,8 +604,8 @@ public class CrescentRay extends Quarry {
             return 1.15;
         }
 
-        /** Is one that has missed as good as broken? */
-        protected boolean lessens() {
+        /** Does it come down as soon as none of them is left, if at least one was broken, however the others went? If not, every one has to be broken. */
+        protected boolean bare() {
             return false;
         }
 
@@ -630,9 +635,19 @@ public class CrescentRay extends Quarry {
             boss.plunges();
         }
 
-        /** Every last one of them broken: there is nobody left for it to hide behind. */
+        /** One was broken, by somebody. Once there is nobody left for it to hide behind, down it comes. */
         void broken(Mirage m) {
-            if (++broken >= were && were > 0) boss.found();
+            broken++;
+            if (bare() ? boss.images.isEmpty() : broken >= were && were > 0) boss.found();
+        }
+
+        /** This one is gone by itself: it has missed, or it has hit. True if the ray has come down for it: in whatever order they went, it is the same. */
+        private boolean spent(Flier f) {
+            boss.images.remove(f.image);
+            f.image.shatters();
+            if (!bare() || broken == 0 || !boss.images.isEmpty()) return false;
+            boss.found();
+            return true;
         }
 
         /** Its turn, one tick of it. True if the ray itself has come down and this is over. */
@@ -666,11 +681,7 @@ public class CrescentRay extends Quarry {
                 f.done = true;
                 f.act(Mirage.HANGS);
                 if (f.image == null) boss.wind(f.way.scale(0.5));
-                else {                                               // it has missed, and that is the end of it
-                    boss.images.remove(f.image);
-                    f.image.shatters();
-                    if (lessens()) were--;
-                }
+                else return spent(f);                                // it has missed, and that is the end of it
                 return false;
             }
             Vec3 e = f.from.add(f.way.scale((q + 1) * fast()));
@@ -697,9 +708,7 @@ public class CrescentRay extends Quarry {
                 boss.level().playSound(null, p.blockPosition(), SoundEvents.PHANTOM_BITE, boss.getSoundSource(), 3F, 0.6F);
                 if (boss.strike(p, f.image == null ? 9 : 5, f.way.scale(f.image == null ? 1.1 : 0.6).add(0, 0.45, 0))) boss.shine(p.position().add(0, 1, 0), 14, 0.4);
                 if (f.image == null) continue;
-                boss.images.remove(f.image);
-                f.image.shatters();
-                return false;
+                return spent(f);
             }
             return false;
         }
@@ -777,7 +786,7 @@ public class CrescentRay extends Quarry {
         }
 
         @Override
-        protected boolean lessens() {
+        protected boolean bare() {
             return true;
         }
 

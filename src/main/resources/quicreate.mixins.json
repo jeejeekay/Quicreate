@@ -25,6 +25,7 @@
     "QuickSurfaceMixin",
     "QuietAdvancementsMixin",
     "SkyblockIslesMixin",
+    "VesperAttackMixin",
     "VoidMotorSpinMixin",
     "VoidTankFlowMixin",
     "WaterBoilsMixin",
