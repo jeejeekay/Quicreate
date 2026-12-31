@@ -633,6 +633,12 @@ public abstract class LairBoss extends PhasedBoss {
         return glance;
     }
 
+    /** Does somebody who stands here stand in its arena? The same on both sides. */
+    public final boolean within(Vec3 feet) {
+        Vec3 d = feet.subtract(middle());
+        return d.horizontalDistance() < arena() + 1 && Math.abs(d.y) < 16;
+    }
+
     public Vec3 middle() {
         BlockPos h = home != null || !level().isClientSide ? home : entityData.get(HOME).orElse(null);
         return h == null ? position() : Vec3.atBottomCenterOf(h);

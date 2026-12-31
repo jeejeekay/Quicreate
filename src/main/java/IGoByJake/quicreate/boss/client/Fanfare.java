@@ -1,7 +1,7 @@
 package IGoByJake.quicreate.boss.client;
 
 import IGoByJake.quicreate.boss.Bosses;
-import IGoByJake.quicreate.boss.core.PhasedBoss;
+import IGoByJake.quicreate.boss.core.LairBoss;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -33,7 +33,6 @@ import java.util.function.Supplier;
 public final class Fanfare {
     /** In ticks from the roar: when the name has been there long enough; when all is over. And how many squares high the screen is. */
     public static final int GO = 34, LASTS = 60, ROWS = 60;
-    private static final double NEAR = 48;
     private static int age = -1, heard = -1, hiddenFor;
     private static String hidden;
     private static Look look;
@@ -65,27 +64,10 @@ public final class Fanfare {
         protected abstract int hue(boolean low, int x, int y, float deep, float t);
     }
 
-    /** Sea, black at the back and foam in front. The lower one sinks, the upper one swells and runs off. */
-    public static final Look SEA = new Look(new int[]{0xFFFFFF, 0xFFFFFF, 0x1C6A98, 0x0E3B5C}, 0xFFFFFFFF, 0xFF3A9CCB, 0xFF0A1A28) {
-        @Override
-        protected float depth(boolean low, int x, float t) {
-            float k = t - GO, in = ease(t / 6) * (1 + 0.16F * Mth.sin(Math.min(1, t / 9) * Mth.PI));
-            if (low) return (k > 0 ? Mth.lerp(ease(k / 8), 13, -6) : 13 * in) - Mth.sin(x * 0.15F - t * 0.4F + 2) - 0.8F * Mth.sin(x * 0.39F + t * 0.65F);
-            float deep = k < 1 ? 8 * in : k < 5 ? Mth.lerp(ease((k - 1) / 4), 8, 14) : Mth.lerp(ease((k - 6) / 13), 14, -4);
-            return deep + (Mth.sin(x * 0.17F + t * 0.45F) + 0.8F * Mth.sin(x * 0.43F - t * 0.7F)) * Math.min(1, t / 4);
-        }
-
-        @Override
-        protected int hue(boolean low, int x, int y, float deep, float t) {
-            boolean spray = (x * 31 + (low ? ROWS - 1 - y : y) * 17 + (int) (t / 2) * 13) % 7 < 3;
-            return deep < 1.1F || deep < 2.1F && spray ? 0xFFFFFFFF : deep < 3.4F ? 0xFF8FD8F0 : deep < 5 ? 0xFF3A9CCB : deep < 6.6F ? 0xFF1C5C86 : 0xFF0A1A28;
-        }
-    };
-
-    /** Told every tick by a boss that is waking: it roars at this tick of its second stage, out of there. */
-    public static void wakes(PhasedBoss boss, Look as, int stage, double t, int roars, Supplier<Vec3> mouth) {
+    /** Told every tick by a boss that is waking, and only for whoever stands in its arena: anyone further off sees just the health bar, as ever. It roars at this tick of its second stage, out of there. */
+    public static void wakes(LairBoss boss, Look as, int stage, double t, int roars, Supplier<Vec3> mouth) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.player.distanceToSqr(boss) > NEAR * NEAR) return;
+        if (mc.player == null || !boss.within(mc.player.position())) return;
         if (stage == 0 || stage == 1 && t < roars) {
             heard = -1;
             hidden = key(boss);
@@ -100,7 +82,7 @@ public final class Fanfare {
         }
     }
 
-    private static String key(PhasedBoss boss) {
+    private static String key(LairBoss boss) {
         return net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(boss.getType()).getPath();
     }
 

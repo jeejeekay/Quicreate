@@ -115,6 +115,7 @@ public class Wreckhermit extends Quarry {
         body.tick(position(), getYRot(), Mth.wrapDegrees(yHeadRot - getYRot()), this::ground);
         comesHome();
         carries();
+        if (level().isClientSide && move.equals("wake")) IGoByJake.quicreate.boss.client.Fanfare.wakes(this, IGoByJake.quicreate.boss.client.Looks.WRECK, stage, t, 12, () -> body.now.head);
     }
 
     private void carries() {
