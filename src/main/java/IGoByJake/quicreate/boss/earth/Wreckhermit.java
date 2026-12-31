@@ -53,6 +53,8 @@ public class Wreckhermit extends Quarry {
     private static final EntityDataAccessor<Integer> HULL = SynchedEntityData.defineId(Wreckhermit.class, EntityDataSerializers.INT);
     /** The first of the wrecks along the shore that it has not worn yet; which claw is out; what is on the end of the line. */
     private static final EntityDataAccessor<Integer> NEXT = SynchedEntityData.defineId(Wreckhermit.class, EntityDataSerializers.INT);
+    /** While its big claw is out there: when in that move it began to snip with the long one, -1 = it does not. */
+    private static final EntityDataAccessor<Integer> SNIP = SynchedEntityData.defineId(Wreckhermit.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> LOST = SynchedEntityData.defineId(Wreckhermit.class, EntityDataSerializers.INT);
     /** How far out the thrown claw goes, as an arrow from where it was thrown. */
     private static final EntityDataAccessor<org.joml.Vector3f> THROWN = SynchedEntityData.defineId(Wreckhermit.class, EntityDataSerializers.VECTOR3);
@@ -107,7 +109,9 @@ public class Wreckhermit extends Quarry {
     protected void live(String move, int stage, double t, double n) {
         toppledO = toppled;                                        // the ship goes back up in its own time, whatever the crab does next
         toppled = move.equals("tower") ? CrabBody.topples(stage, t, n) : Mth.approach((float) toppled, 0, 13);
-        CrabBody.pose(body, move, stage, t, n, asleep(), hull(), side(), tickCount);
+        double snips = move.equals("boomerang") && stage == 1 && entityData.get(SNIP) >= 0 ? t - entityData.get(SNIP) : -1;
+        if (snips >= 0 && snips < CrabBody.PINCH) CrabBody.pose(body, "pinch", 1, snips, CrabBody.PINCH, asleep(), hull(), side(), tickCount);      // the first blow of that one is the long claw's
+        else CrabBody.pose(body, move, stage, t, n, asleep(), hull(), side(), tickCount);
         body.tick(position(), getYRot(), Mth.wrapDegrees(yHeadRot - getYRot()), this::ground);
         comesHome();
         carries();
@@ -186,6 +190,8 @@ public class Wreckhermit extends Quarry {
 
     /** The thrown claw: when it goes, and how long it is away. */
     private static final int THROW = 5, AWAY = 46;
+    /** How near somebody has to come for it to snip at them in the meantime: about as far as the long claw reaches. */
+    private static final double NEAR = 7;
 
     /** Where it is, so many ticks after it was thrown: out along one side of a long ellipse and home along the other. */
     private Vec3 flown(double t) {
@@ -513,6 +519,11 @@ public class Wreckhermit extends Quarry {
             if (far > best) dash(forward().scale(Math.min(0.42 * haste, (far - best) * 0.2)));
             else if (far < best - 1.6) dash(forward().scale(-0.24));                                      // makes itself room
         }
+        lands(q, cut);
+    }
+
+    /** One blow from its warning on, straight ahead of where it looks by then. */
+    private void lands(int q, boolean cut) {
         if (q == 6) {
             Vec3 f = forward();
             if (cut) Field.lane(this, floor(position().add(f.scale(2.2))), floor(position().add(f.scale(2.2))).add(f.scale(6)), 1.7, CrabBody.SHUTS - 5, 4);
@@ -1216,7 +1227,7 @@ public class Wreckhermit extends Quarry {
     /**
      * The heavy claw, opened out flat to a right angle, is a boomerang: it goes out along one side of a long loop and comes home
      * along the other. Until it is back there is nothing to hide behind. Whoever it meets it brings along ({@link #crush}), shield
-     * and all. The long one never leaves its arm: it reaches and snips.
+     * and all. The long one never leaves its arm: whoever comes up to its face meanwhile gets that one, again and again.
      */
     private final LairMove<Wreckhermit> boomerang = new LairMove<>(this, "boomerang", 22, THROW + AWAY + 3, 8, 6) {
         private final java.util.Set<LivingEntity> out = new java.util.HashSet<>();
@@ -1226,6 +1237,22 @@ public class Wreckhermit extends Quarry {
         public void start() {
             super.start();
             boss.side(1);                                          // the heavy one's arm
+            entityData.set(SNIP, -1);
+        }
+
+        /** It stays where it is, because the big claw's way is reckoned from there; it only turns. */
+        private void snips(int t) {
+            int from = entityData.get(SNIP), q = t - from;
+            if (from >= 0 && q < CrabBody.PINCH) {
+                if (q < 6) boss.turnTo(prey(), 14);
+                lands(q, true);
+                return;
+            }
+            if (t >= THROW + 4 && far() < NEAR && t + CrabBody.SHUTS + 2 <= THROW + AWAY) {
+                entityData.set(SNIP, t);
+                boss.turnTo(prey(), 14);
+            } else if (far() < NEAR) boss.turnTo(prey(), 10);
+            else boss.turnTo(boss.position().add(new Vec3(entityData.get(THROWN))), 6);
         }
 
         @Override
@@ -1242,7 +1269,8 @@ public class Wreckhermit extends Quarry {
 
         @Override
         public void active(int t) {
-            boss.turnTo(boss.position().add(new Vec3(entityData.get(THROWN))), 6);
+            if (t > THROW) snips(t);
+            else boss.turnTo(boss.position().add(new Vec3(entityData.get(THROWN))), 6);
             if (t == THROW) {
                 entityData.set(LOST, CrabBody.CRUSHER);
                 out.clear();
@@ -1268,6 +1296,7 @@ public class Wreckhermit extends Quarry {
         @Override
         public void stop() {
             entityData.set(LOST, -1);
+            entityData.set(SNIP, -1);
             marks.forEach(Entity::discard);                        // it is not coming that way any more
             marks.clear();
         }
@@ -1389,6 +1418,7 @@ public class Wreckhermit extends Quarry {
         entityData.define(HULL, CrabBody.GALLEON);
         entityData.define(NEXT, 1);
         entityData.define(LOST, -1);
+        entityData.define(SNIP, -1);
         entityData.define(THROWN, new org.joml.Vector3f(0, 0, 10));
         entityData.define(CAUGHT, -1);
         entityData.define(HOOK, -1);

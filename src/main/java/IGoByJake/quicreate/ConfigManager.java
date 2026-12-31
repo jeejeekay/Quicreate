@@ -6,7 +6,7 @@ import net.minecraftforge.fml.config.ModConfig;
 
 /** Settings: config/quicreate-client.toml for what the player sees, config/quicreate-common.toml for the world. Both are read again as soon as they are saved. */
 public final class ConfigManager {
-    public static final ForgeConfigSpec.IntValue NOSE_RANGE, NOSE_MOBS, NOSE_LINES;
+    public static final ForgeConfigSpec.IntValue NOSE_RANGE, NOSE_MOBS, NOSE_LINES, MOWZIE_BARS;
     public static final ForgeConfigSpec.BooleanValue WATER_BOILS, PLANET_HEAT, VOID_TANKS_FILL, VOID_MOTORS_CROSS;
     private static final ForgeConfigSpec CLIENT, COMMON;
 
@@ -23,6 +23,7 @@ public final class ConfigManager {
         PLANET_HEAT = b.comment("Create's steam engines on Venus and Mercury are always at full heat, without burners.").define("hot_planets_heat_boilers", true);
         VOID_TANKS_FILL = b.comment("Void Tanks go on filling at their last rate while the place they are pumped into is not loaded.").define("void_tanks_fill_unloaded", true);
         VOID_MOTORS_CROSS = b.comment("Void Motors turn each other from one dimension to another as well, and keep the speed and stress they last had while the place of the one that is driven is not loaded.").define("void_motors_across_dimensions", true);
+        MOWZIE_BARS = b.comment("How near one has to come to a boss of Mowzie's Mobs for its health bar to show, in blocks. It goes again half as far again away. 0 = as that mod does it: from as far as the boss is loaded.").defineInRange("mowzies_boss_bar_range", 32, 0, 256);
         COMMON = b.build();
     }
 

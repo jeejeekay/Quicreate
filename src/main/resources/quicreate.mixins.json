@@ -19,6 +19,7 @@
     "HotLavaMixin",
     "LanderSoftLandingMixin",
     "MachineDrainMixin",
+    "MowzieBarMixin",
     "PlanetBoilerMixin",
     "QuickHeightsMixin",
     "QuickSurfaceMixin",
