@@ -27,8 +27,8 @@ final class DredgeMoves {
 
     DredgeMoves(Dredge boss) {
         this.boss = boss;
-        rise = new Rise("rise", 50, 64);
-        launch = new Rise("launch", 26, 10);
+        rise = new Entry();
+        launch = new Launch();
         circle = new Circle();
         ball = new Ball();
         bomb = new Bomb();
@@ -165,28 +165,131 @@ final class DredgeMoves {
         }
     }
 
-    /** Up through the crust and into the air. The first time ends in the roar. */
-    private final class Rise extends Move {
-        /** How far back from you its ring in the air begins: so that it swims your way, give or take 75 degrees, for as long as it roars. */
-        private static final double BEFORE = Math.toRadians(125);
-        private Vec3 at = Vec3.ZERO;
-        private double from;
+    /**
+     * How it comes in, once: three claws break through the crust and open, they turn to whoever is nearest and roar at them; then they shut, and the
+     * whole of it goes up out of the hole like a rocket and comes over that one's head. Nobody is let go of on the way: with several people there
+     * it is the same one from the roar to the end, as long as they are in the fight.
+     */
+    private final class Entry extends Move {
+        private static final double OUT = 2, STANDS = 4.4, LEANS = 1.4, TOP = 21;
+        private Vec3 m = Vec3.ZERO, u = new Vec3(0, 0, 1), from = Vec3.ZERO;
+        @Nullable
+        private LivingEntity who;
+        private int gone;
 
-        Rise(String id, int windup, int recover) {
-            super(id, windup, 34, recover);
-        }
-
-        private boolean first() {
-            return id.equals("rise");
+        Entry() {
+            super("rise", 30, Dredge.SHUTS + 8, 70);
         }
 
         @Override
         public void start() {
-            if (first()) at = boss.middle();
-            else {                                                 // somewhere they are not
-                Vec3 away = boss.middle().subtract(preyOrMiddle()).multiply(1, 0, 1);
-                at = boss.inside(boss.middle().add((away.lengthSqr() < 1 ? new Vec3(1, 0, 0) : away.normalize()).scale(11)));
+            m = boss.middle();
+            who = null;
+            gone = -1;
+        }
+
+        /** The nearest of all who are in this, measured from where it comes up. Unlike {@link Dredge#nearest} there is no chance in it. */
+        private void picks() {
+            List<LivingEntity> all = boss.rivals();
+            if (who != null && all.contains(who)) return;
+            who = all.stream().min(java.util.Comparator.comparingDouble((LivingEntity e) -> e.position().distanceToSqr(m))).orElse(null);
+        }
+
+        private void turns() {
+            picks();
+            if (who != null) u = Dredge.outward(who.position().subtract(m));
+        }
+
+        private Vec3 eyes() {
+            return who == null ? boss.centre().add(u.scale(8)) : who.getEyePosition();
+        }
+
+        /** So far toward them, so far to the side, so high over the crust. */
+        private Vec3 p(double toward, double aside, double up) {
+            return boss.at(m.add(u.scale(toward)).add(new Vec3(-u.z, 0, u.x).scale(aside)), up);
+        }
+
+        /** Exactly there. */
+        private void put(Vec3 to) {
+            Vec3 d = to.subtract(boss.centre());
+            if (d.lengthSqr() > 1.0E-4) boss.heading = d.normalize();
+            boss.pace(d.length());
+            boss.glide(to);
+        }
+
+        @Override
+        public void windup(int t) {
+            double a = t * 0.3, r = 5 * (1 - t / (double) length(Stage.WINDUP));
+            boss.swim(m.add(Math.cos(a) * r, -DEEPEST, Math.sin(a) * r), 0.7, 16, 0);
+            if (t % 2 == 0) boss.wake(m, 1 + t / 8, true);
+            if (t == 0) warn(m, 2.4, length(Stage.WINDUP) + 5);
+            if (t % 10 == 0) {
+                boss.say(SoundEvents.BASALT_BREAK, 3F, 0.5F + t * 0.01F);
+                boss.shake(false);
             }
+        }
+
+        @Override
+        public void active(int t) {
+            if (t < Dredge.TURNS) {                                 // the claws, and they open to the sky
+                if (t == 0) boss.glide(p(0, 0, -3));
+                put(p(0, 0, Mth.lerp(IGoByJake.quicreate.boss.body.Gait.ease((t + 1.0) / Dredge.TURNS), -3, OUT)));
+                boss.lookAt = boss.centre().add(0, 9, 0);
+                if (t % 5 == 0) boss.shake(false);
+                if (t % 2 == 0) boss.burst(ParticleTypes.LAVA, p(0, 0, 0.5), 3, 1.2, 0);
+                return;
+            }
+            if (t == Dredge.TURNS) {
+                turns();
+                from = boss.centre();
+            }
+            picks();
+            if (t < Dredge.ROARS) {
+                double e = IGoByJake.quicreate.boss.body.Gait.ease((t - Dredge.TURNS + 1.0) / (Dredge.ROARS - Dredge.TURNS));
+                put(from.lerp(p(LEANS, 0, STANDS), e));
+            } else put(boss.centre().add(0, 0.035, 0));
+            if (t >= Dredge.SHUTS) {
+                boss.lookAt = boss.centre().add(0, 9, 0);
+                return;
+            }
+            boss.lookAt = eyes();
+            if (t == Dredge.ROARS) boss.roar();
+            if (t >= Dredge.ROARS) heralds(t - Dredge.ROARS);
+        }
+
+        @Override
+        public void recover(int t) {
+            if (t == 0) {
+                turns();
+                from = boss.centre();
+                boss.lookAt = null;
+                boss.shake(true);
+                boss.say(SoundEvents.FIREWORK_ROCKET_LAUNCH, 5F, 0.4F);
+                boss.streaks(p(0, 0, 0.6), 40, 1.2, 0.3);
+            }
+            if (gone < 0) {
+                put(boss.centre().add(0, Math.min(1.5, 0.12 + t * 0.1), 0));
+                boss.burst(new IGoByJake.quicreate.boss.entity.Mote(0xFF7A2A, 3F, 16), p(0, 0, 0.6), 6, 0.6, 0.12);
+                if (boss.centre().y > boss.floor() + TOP) gone = t + 1;
+                return;
+            }
+            int k = t - gone;
+            boss.swim(k < 22 ? p(13, 0, 17 - k * 0.3) : p(10, 16, 9), 0.95, 11, 0);
+        }
+    }
+
+    /** Up through the crust and into the air, somewhere they are not. */
+    private final class Launch extends Move {
+        private Vec3 at = Vec3.ZERO;
+
+        Launch() {
+            super("launch", 26, 34, 10);
+        }
+
+        @Override
+        public void start() {
+            Vec3 away = boss.middle().subtract(preyOrMiddle()).multiply(1, 0, 1);
+            at = boss.inside(boss.middle().add((away.lengthSqr() < 1 ? new Vec3(1, 0, 0) : away.normalize()).scale(11)));
         }
 
         @Override
@@ -195,10 +298,6 @@ final class DredgeMoves {
             boss.swim(at.add(Math.cos(a) * r, -7, Math.sin(a) * r), 0.7, 16, 0);
             if (t % 2 == 0) boss.wake(at, 1 + t / 12, true);
             if (t == 0) warn(at, 2.4, length(Stage.WINDUP) + 5);
-            if (first() && t % 10 == 0) {
-                boss.say(SoundEvents.BASALT_BREAK, 3F, 0.5F + t * 0.006F);
-                boss.shake(false);
-            }
         }
 
         @Override
@@ -214,17 +313,10 @@ final class DredgeMoves {
 
         @Override
         public void recover(int t) {
-            if (t == 0) {
-                Vec3 to = preyOrMiddle().subtract(boss.centre()).multiply(1, 0, 1);
-                from = first() && to.lengthSqr() > 1 ? Math.atan2(to.z, to.x) - BEFORE : 0;
-            }
-            double a = from + t * 0.06;
-            boss.swim(at.add(Math.cos(a) * 7, 9.5, Math.sin(a) * 7), first() ? 0.24 : 0.42, 9, 0);          // one wide slow ring, never through itself
+            double a = t * 0.06;
+            boss.swim(at.add(Math.cos(a) * 7, 9.5, Math.sin(a) * 7), 0.42, 9, 0);          // one wide ring, never through itself
             Vec3 p = prey();
             boss.lookAt = p == null ? null : p.add(0, 1, 0);
-            if (!first()) return;
-            if (t == 14) boss.roar();
-            if (t >= 14 && t < 44) heralds(t - 14);
         }
     }
 

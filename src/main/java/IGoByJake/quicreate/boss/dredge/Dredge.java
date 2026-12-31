@@ -310,6 +310,9 @@ public class Dredge extends PhasedBoss {
         return home != null ? floor() : getY();
     }
 
+    /** As it comes in, in ticks after the crust breaks: its claws open; it turns to the nearest of you; roars; shuts them again, and is off. */
+    public static final int OPENS = 11, TURNS = 20, ROARS = 27, SHUTS = 57;
+
     /** How long its head is in the air at the very end, on its own. */
     public static final int FALLS = 36;
 
@@ -383,7 +386,7 @@ public class Dredge extends PhasedBoss {
             to = new Vec3(to.x, bed, to.z);
             if (heading.y < 0) heading = heading.add(0, -heading.y * 0.35, 0).normalize();
         }
-        if (!asleep() && (was.y - crust) * (to.y - crust) < 0 && sinceHole == 0) {
+        if (!asleep() && was.y < crust != to.y < crust && sinceHole == 0) {
             sinceHole = 6;
             burst(new Vec3(to.x, floor(), to.z), to.y > was.y);
         }

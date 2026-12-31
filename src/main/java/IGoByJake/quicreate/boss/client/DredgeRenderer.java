@@ -81,7 +81,7 @@ public class DredgeRenderer extends EntityRenderer<Dredge> {
 
     /** The petals close to a point and spin when it is going through something. */
     private static boolean drilling(Dredge e) {
-        return e.doing("bomb") && e.stage() == Stage.ACTIVE || (e.doing("breach") && e.stageTicks() < 9 || e.doing("rise") || e.doing("launch") || e.doing("burrow") || e.doing("sink")) && e.stage() == Stage.ACTIVE || e.doing("stitch");
+        return e.doing("bomb") && e.stage() == Stage.ACTIVE || (e.doing("breach") && e.stageTicks() < 9 || e.doing("launch") || e.doing("burrow") || e.doing("sink")) && e.stage() == Stage.ACTIVE || e.doing("stitch");
     }
 
     private static float jaw(Dredge e, float partial, float age) {
@@ -92,7 +92,11 @@ public class DredgeRenderer extends EntityRenderer<Dredge> {
         if (e.doing("breach") && e.stage() != Stage.WINDUP) return 1.15F + Mth.sin(age * 2.6F) * 0.04F;
         if (e.beam() != Dredge.NO_BEAM) return e.beam() == Dredge.AIMING ? 0.45F : 0.8F + Mth.sin(age * 3) * 0.05F;
         float p = e.stageProgress(partial);
-        if (e.doing("rise") && e.stage() == Stage.RECOVER) return p > 0.2F && p < 0.75F ? 1 + Mth.sin(age * 2.2F) * 0.08F : 0.2F;
+        if (e.doing("rise")) {
+            float t = e.stageTicks() + partial;
+            if (e.stage() != Stage.ACTIVE) return 0;
+            return t < Dredge.ROARS ? Mth.lerp(Mth.clamp((t - Dredge.OPENS) / 6, 0, 1), 0, 0.85F) : t < Dredge.SHUTS ? Math.min(1.1F, 0.85F + (t - Dredge.ROARS) * 0.1F) + Mth.sin(age * 2.2F) * 0.08F : Math.max(0, 1.1F - (t - Dredge.SHUTS) * 0.25F);
+        }
         if (e.doing("death") && e.stage() == Stage.RECOVER) {      // falls with it half shut, bites the ground, lies there, and opens wide to burn
             float t = e.stageTicks() + partial - Dredge.FALLS;
             return t < 0 ? Mth.lerp(1 + t / Dredge.FALLS, 0.9F, 0.35F) : t < 10 ? Mth.lerp(t / 10, 1.25F, 0.6F) : t < 24 ? Mth.lerp(Math.min(1, (t - 10) / 5), 0.6F, 0.2F)
