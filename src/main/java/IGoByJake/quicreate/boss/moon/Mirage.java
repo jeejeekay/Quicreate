@@ -145,11 +145,10 @@ public class Mirage extends Entity {
             return;
         }
         if (act() != FLUNG) return;
-        if (since > 40) {
+        if (at == null || at.isRemoved() || since > 40) {
             owner.broke(this);
             return;
         }
-        if (at == null || at.isRemoved()) at = owner.next(this);           // that one is gone meanwhile: into another
         Vec3 to = at.position().subtract(position());
         if (to.length() < 1.7) {
             if (at instanceof Mirage m) owner.broke(m);

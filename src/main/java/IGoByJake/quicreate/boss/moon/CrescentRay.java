@@ -56,8 +56,8 @@ import java.util.Set;
  * plains of the Moon, and it leaves you alone unless you come too close or shoot at it.
  *
  * It fights with its own reflections ({@link Mirage}). They stand round you, and one after another each of them has its turn: it lights up,
- * and then it comes. An arrow breaks one; a blow, or a shield, sends it into the next one. When all of them are gone, or when you have
- * picked the real one out of them, it falls. The real one: its stars run backwards along it as it flies, theirs run the wrong way, and it
+ * and then it comes. An arrow breaks one; a blow, or a shield, sends it into the next one, the last of them into the ray itself. It
+ * falls only if it is hit itself before the last of them has had its dive; breaking them only makes it easier to pick out. The real one: its stars run backwards along it as it flies, theirs run the wrong way, and it
  * is the only one with a shadow on the dust.
  *
  * It lets everyone be who lets it be. It is one for the bow, high up over the dust; and it still cannot bear cats.
@@ -415,7 +415,6 @@ public class CrescentRay extends Quarry {
         if (m.isRemoved()) return;
         images.remove(m);
         m.shatters();
-        if (move() instanceof Flock f) f.broken(m);
     }
 
     /** Somebody has got at one of them: an arrow breaks it, a blow sends it into another. */
@@ -429,7 +428,7 @@ public class CrescentRay extends Quarry {
     }
 
     /** The nearest of the others for this one to fly into; if there is none left, the ray itself. */
-    Entity next(Mirage m) {
+    private Entity next(Mirage m) {
         Entity into = images.stream().filter(o -> o != m && !o.isRemoved() && o.act() != Mirage.FLUNG).min(java.util.Comparator.comparingDouble(o -> o.distanceToSqr(m))).orElse(null);
         return into == null ? this : into;
     }
@@ -455,7 +454,7 @@ public class CrescentRay extends Quarry {
     @Override
     protected float suffers(DamageSource source, float amount, @Nullable Vec3 from) {
         if (doing("wake") && stage() == BossMove.Stage.WINDUP) return 0;
-        if (!images.isEmpty() && (doing("ring") || doing("swoop") && shot(source))) {       // picked out from among them
+        if (move() instanceof Flock f && f.hides && (doing("ring") || doing("swoop") && shot(source))) {       // picked out from among them
             found();
             return amount;
         }
@@ -593,7 +592,8 @@ public class CrescentRay extends Quarry {
     private abstract class Flock extends LairMove<CrescentRay> {
         private static final int SHOWN = 14;
         protected final List<Flier> all = new ArrayList<>();
-        private int broken, were;
+        /** Does it still count to pick out the real one: until the last of its reflections has had its dive. */
+        boolean hides;
 
         Flock(String id, int windup, int recover, int rest) {
             super(CrescentRay.this, id, windup, 420, recover, rest);
@@ -604,11 +604,6 @@ public class CrescentRay extends Quarry {
             return 1.15;
         }
 
-        /** Does it come down as soon as none of them is left, if at least one was broken, however the others went? If not, every one has to be broken. */
-        protected boolean bare() {
-            return false;
-        }
-
         /** How long each is lit before it comes. */
         protected int lit() {
             return 26 - 4 * boss.act();
@@ -617,8 +612,7 @@ public class CrescentRay extends Quarry {
         protected void sets(List<Flier> who) {
             all.clear();
             all.addAll(who);
-            broken = 0;
-            were = who.size() - 1;
+            hides = who.size() > 1;
         }
 
         @Override
@@ -626,7 +620,7 @@ public class CrescentRay extends Quarry {
             super.start();
             boss.plunges();
             all.clear();
-            broken = were = 0;
+            hides = false;
         }
 
         @Override
@@ -635,19 +629,11 @@ public class CrescentRay extends Quarry {
             boss.plunges();
         }
 
-        /** One was broken, by somebody. Once there is nobody left for it to hide behind, down it comes. */
-        void broken(Mirage m) {
-            broken++;
-            if (bare() ? boss.images.isEmpty() : broken >= were && were > 0) boss.found();
-        }
-
-        /** This one is gone by itself: it has missed, or it has hit. True if the ray has come down for it: in whatever order they went, it is the same. */
-        private boolean spent(Flier f) {
+        /** This one has had its dive, whether it missed or hit. If it was the last, the ray has got away with it. */
+        private void spent(Flier f) {
             boss.images.remove(f.image);
             f.image.shatters();
-            if (!bare() || broken == 0 || !boss.images.isEmpty()) return false;
-            boss.found();
-            return true;
+            if (boss.images.isEmpty()) hides = false;
         }
 
         /** Its turn, one tick of it. True if the ray itself has come down and this is over. */
@@ -681,7 +667,7 @@ public class CrescentRay extends Quarry {
                 f.done = true;
                 f.act(Mirage.HANGS);
                 if (f.image == null) boss.wind(f.way.scale(0.5));
-                else return spent(f);                                // it has missed, and that is the end of it
+                else spent(f);                                       // it has missed, and that is the end of it
                 return false;
             }
             Vec3 e = f.from.add(f.way.scale((q + 1) * fast()));
@@ -708,7 +694,8 @@ public class CrescentRay extends Quarry {
                 boss.level().playSound(null, p.blockPosition(), SoundEvents.PHANTOM_BITE, boss.getSoundSource(), 3F, 0.6F);
                 if (boss.strike(p, f.image == null ? 9 : 5, f.way.scale(f.image == null ? 1.1 : 0.6).add(0, 0.45, 0))) boss.shine(p.position().add(0, 1, 0), 14, 0.4);
                 if (f.image == null) continue;
-                return spent(f);
+                spent(f);
+                return false;
             }
             return false;
         }
@@ -746,6 +733,7 @@ public class CrescentRay extends Quarry {
 
         @Override
         public void recover(int t) {
+            hides = false;
             boss.as(-1);
             boss.wing(boss.position().add(boss.forward().scale(6)).add(0, 1.6, 0), 0.5, 8, null);
         }
@@ -783,11 +771,6 @@ public class CrescentRay extends Quarry {
         @Override
         protected double fast() {
             return 1.5;
-        }
-
-        @Override
-        protected boolean bare() {
-            return true;
         }
 
         private boolean flown(Flier f) {
@@ -936,6 +919,7 @@ public class CrescentRay extends Quarry {
         @Override
         public void recover(int t) {
             if (t == 0) boss.plunges();
+            hides = false;
             boss.as(-1);
             boss.wing(over(boss.position().add(boss.forward().scale(5)), FLIES), 0.4, 9, null);
         }
