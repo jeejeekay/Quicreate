@@ -195,6 +195,7 @@ public class RatKing extends BeastBoss implements Merchant {
     @Override
     protected void pose(String move, int stage, double t, double n) {
         RatPoses.cue(gait, move, stage, t, n, asleep(), friend(), side(), tickCount);
+        if (level().isClientSide && move.equals("wake")) IGoByJake.quicreate.boss.client.Fanfare.wakes(this, IGoByJake.quicreate.boss.client.Looks.COURT, stage, t, 4, () -> gait.now.head);
         if (move.equals("scream") && stage < 2 && gait.ready()) {  // up at them, if that is where they are
             Vec3 d = aim().add(0, 0.9, 0).subtract(gait.now.head);
             gait.cues.nod = Mth.clamp(Math.toDegrees(Math.atan2(d.y, d.horizontalDistance())), -20, 60);

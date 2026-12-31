@@ -163,6 +163,7 @@ public class Cratershear extends Quarry {
         body.floor = (x, z) -> ground(getX() + x, getZ() + z, getY()) - getY();
         body.pose(move, stage, t, n, asleep(), spot(), forward().scale(8).add(0, entityData.get(HIGH), 0), side(), tickCount);
         body.tick(position());
+        if (level().isClientSide && move.equals("wake")) IGoByJake.quicreate.boss.client.Fanfare.wakes(this, IGoByJake.quicreate.boss.client.Looks.DIAMOND, stage, t, 36, () -> body.now.mouth());
         heapO = heap;
         boolean away = move.equals("erupt") && (stage == 0 && t > 14 || stage == 1 && t < ShearBody.SHOWS);
         heap = Mth.lerp(0.2, heap, asleep() ? 0.12 : away ? 0 : move.equals("wake") && stage == 0 ? 0.2 : 0.5);

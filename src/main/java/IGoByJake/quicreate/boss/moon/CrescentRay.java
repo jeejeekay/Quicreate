@@ -208,6 +208,7 @@ public class CrescentRay extends Quarry {
         if (as < 0) body.pose(move, stage, t, n, asleep(), RayBody.FULL, side(), tickCount);
         else body.pose(as == FADED ? "fades" : Mirage.POSES[Math.min(as, 6)], 1, 20, 20, false, RayBody.FULL, 1, tickCount);
         body.tick(centre(), getYRot());
+        if (level().isClientSide && move.equals("wake")) IGoByJake.quicreate.boss.client.Fanfare.wakes(this, IGoByJake.quicreate.boss.client.Looks.WINGS, stage, t, 6, () -> centre());
         if (!level().isClientSide || body.now.gone > 0.6 || random.nextInt(2) == 0) return;
         Vec3 at = body.tip(random.nextInt(2));                      // light comes off the edge of its wings
         level().addParticle(new Mote(0xEAF2FF, 1.5F, 18), at.x, at.y, at.z, 0, -0.01, 0);

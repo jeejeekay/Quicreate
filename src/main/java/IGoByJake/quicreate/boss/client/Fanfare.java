@@ -62,6 +62,15 @@ public final class Fanfare {
 
         /** The square this far from the edge of the screen, and this deep behind its own front. */
         protected abstract int hue(boolean low, int x, int y, float deep, float t);
+
+        /** Whatever else there is, over that and under the name. */
+        protected void over(GuiGraphics g, float t, int w, int h) {
+        }
+
+        /** The colour under a letter; from 0, the first of them, to 1. */
+        protected int under(float at) {
+            return under;
+        }
     }
 
     /** Told every tick by a boss that is waking, and only for whoever stands in its arena: anyone further off sees just the health bar, as ever. It roars at this tick of its second stage, out of there. */
@@ -125,6 +134,7 @@ public final class Fanfare {
         Tesselator.getInstance().end();
         RenderSystem.enableCull();
         RenderSystem.enableDepthTest();
+        look.over(g, t, w, h);
         name(g, t, w, h);
     }
 
@@ -191,7 +201,7 @@ public final class Fanfare {
             g.pose().scale(size, size, 1);
             g.pose().translate(0, -4, 0);
             for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 2; dy++) if (dx != 0 || dy != 0) g.drawString(font, c, dx, dy, look.round, false);
-            g.drawString(font, c, 0, 1, look.under, false);
+            g.drawString(font, c, 0, 1, look.under(i / (float) Math.max(1, name.length() - 1)), false);
             g.pose().translate(0, 0, 0.5F);
             g.drawString(font, c, 0, 0, look.ink, false);
             g.pose().popPose();
