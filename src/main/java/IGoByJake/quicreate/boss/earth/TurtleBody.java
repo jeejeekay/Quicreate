@@ -206,8 +206,8 @@ public final class TurtleBody {
         want = v(lead + 2.4 * Math.sin(age * 0.021), 8.6 + 0.7 * Math.sin(age * 0.05), RIM + 5.6);
         look = prey.add(0, 0.8, 0);
         if (asleep) {
-            want = v(0, -9, RIM + 4);
-            look = v(0, -9, RIM + 14);
+            want = v(0, -9, RIM + 10);
+            look = inward();
             sweep = 0;
             high = -9;
             for (int i = 0; i < 4; i++) hangs(i, -72, age);
@@ -216,8 +216,8 @@ public final class TurtleBody {
         switch (move) {
             case "wake" -> {
                 double up = stage == 0 ? 0 : 1;
-                want = v(0, mix(-9, 12, up), RIM + 6);
-                look = up > 0 ? v(0, 7, 0) : v(0, -9, RIM + 14);
+                want = v(0, mix(-9, 12, up), RIM + mix(10, 6, up));
+                look = inward();
                 jaw = stage == 1 && t > 16 ? 1 : 0.06;
                 snap = 0.6;
                 high = -4;
@@ -405,6 +405,11 @@ public final class TurtleBody {
         }
         now.tip[i] = now.fin[i][FINS];
         now.flat[i] = Mth.lerp(fresh ? 1 : 0.45, now.flat[i], lies && at.horizontalDistance() < RIM - 6 ? 1 : 0);
+    }
+
+    /** Over its own deck, a little down: it lies like that under water and comes up like that, so that its head need not turn round on its neck. */
+    private Vec3 inward() {
+        return (headAt == null ? want : headAt).add(0, -5, -RIM - 6);
     }
 
     /** One tick of it, round this middle. */
