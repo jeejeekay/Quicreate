@@ -206,7 +206,7 @@ public final class TurtleBody {
         want = v(lead + 2.4 * Math.sin(age * 0.021), 8.6 + 0.7 * Math.sin(age * 0.05), RIM + 5.6);
         look = prey.add(0, 0.8, 0);
         if (asleep) {
-            want = v(0, -9, RIM + 10);
+            want = COMES[0];
             look = inward();
             sweep = 0;
             high = -9;
@@ -215,11 +215,10 @@ public final class TurtleBody {
         }
         switch (move) {
             case "wake" -> {
-                double up = stage == 0 ? 0 : 1;
-                want = v(0, mix(-9, 12, up), RIM + mix(10, 6, up));
+                want = stage == 0 ? COMES[0] : stage == 1 ? comes(t) : COMES[COMES.length - 1];
                 look = inward();
                 jaw = stage == 1 && t > 16 ? 1 : 0.06;
-                snap = 0.6;
+                snap = stage == 1 && t < WHEN[WHEN.length - 1] ? 1.7 : 0.6;
                 high = -4;
             }
             case "snap" -> {
@@ -407,9 +406,20 @@ public final class TurtleBody {
         now.flat[i] = Mth.lerp(fresh ? 1 : 0.45, now.flat[i], lies && at.horizontalDistance() < RIM - 6 ? 1 : 0);
     }
 
+    /** How its head comes, and when: from where it lies out in the water, off to one side, up in a wide bow and in over the deck. Its neck stays under it and behind it all the way. */
+    private static final Vec3[] COMES = {v(-7, -7, RIM + 13), v(-8, 3, RIM + 13.5), v(-5, 13, RIM + 12), v(0, 14, RIM + 6), v(0, 12, RIM + 6)};
+    private static final double[] WHEN = {0, 6, 12, 18, 26};
+
+    private static Vec3 comes(double t) {
+        int i = 0;
+        while (i < WHEN.length - 2 && t > WHEN[i + 1]) i++;
+        return COMES[i].lerp(COMES[i + 1], Mth.clamp((t - WHEN[i]) / (WHEN[i + 1] - WHEN[i]), 0, 1));
+    }
+
     /** Over its own deck, a little down: it lies like that under water and comes up like that, so that its head need not turn round on its neck. */
     private Vec3 inward() {
-        return (headAt == null ? want : headAt).add(0, -5, -RIM - 6);
+        Vec3 at = headAt == null ? want : headAt;
+        return at.add(-at.x, -5, -at.z);
     }
 
     /** One tick of it, round this middle. */
@@ -429,7 +439,8 @@ public final class TurtleBody {
         headWay = fresh ? w : headWay.lerp(w, Math.min(0.8, 0.12 * snap));
         headWay = headWay.lengthSqr() < 1.0E-3 ? w : headWay.normalize();
         // the neck: up out of the water, over, and down behind the head
-        Vec3 out = v(0, 0.35, 1), back = headAt.subtract(headWay.scale(5)).add(0, 0.6, 0), one = NAPE.add(out.scale(Mth.clamp(11 - reach.length() * 0.3, 4, 9))).add(0, Math.max(1.2, 5 - reach.length() * 0.1), 0);
+        double under = Mth.clamp((9 - headAt.y) / 9, 0, 1) * Mth.clamp((headAt.z - RIM - 2) / 6, 0, 1);          // low out there over the water it hangs under its head, or that would come up through it
+        Vec3 out = v(0, 0.35, 1), back = headAt.subtract(headWay.scale(5)).add(0, 0.6, 0), one = NAPE.add(out.scale(Mth.clamp(11 - reach.length() * 0.3, 4, 9))).add(0, Math.max(1.2, 5 - reach.length() * 0.1) - 18 * under, 0);
         for (int i = 0; i <= NECK; i++) {
             double q = i / (double) NECK, r = 1 - q;
             now.neck[i] = c.add(NAPE.scale(r * r * r).add(one.scale(3 * r * r * q)).add(back.scale(3 * r * q * q)).add(headAt.scale(q * q * q)).scale(SIZE));
