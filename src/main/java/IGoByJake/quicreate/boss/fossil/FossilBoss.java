@@ -181,6 +181,7 @@ public class FossilBoss extends BeastBoss {
     @Override
     protected void pose(String move, int stage, double t, double n) {
         FossilPoses.cue(gait, move, stage, t, n, hasFace() ? 0 : 1, asleep(), side(), tickCount);
+        if (level().isClientSide && move.equals("wake")) IGoByJake.quicreate.boss.client.Fanfare.wakes(this, IGoByJake.quicreate.boss.client.Looks.SPINE, stage, t, 3, () -> gait.now.head);
     }
 
     /** What it was goes for the dead. */

@@ -127,6 +127,7 @@ public class Ram extends Paired {
         }
         boolean table = up && t >= LEAP;
         body.tick(position(), getYRot(), Mth.wrapDegrees(yHeadRot - getYRot()), table ? (x, z, near) -> getY() : this::ground);      
+        if (level().isClientSide && move.equals("wake") && !second()) IGoByJake.quicreate.boss.client.Fanfare.wakes(this, IGoByJake.quicreate.boss.client.Looks.GALENA, stage, t, 3, () -> body.now.head);
         boolean on = stage < 2;
         wheelO = wheel;
         wheel = Mth.clamp(wheel + (on && (move.equals("roll") || move.equals("circuit")) ? 0.1 : -0.12), 0, 1);

@@ -1,8 +1,13 @@
 package IGoByJake.quicreate.boss.client;
 
+import IGoByJake.quicreate.boss.Bosses;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.math.Axis;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
-/** What closes in as each boss begins, see {@link Fanfare}. All of it is squares, worked out for column and tick; there are no pictures. */
+/** What closes in as each boss begins, see {@link Fanfare}. Squares, worked out for column and tick, and pictures pasted over one another (textures/gui/fanfare). For the bosses of other mods see {@link Planets}. */
 public final class Looks {
     private static final int GO = Fanfare.GO, ROWS = Fanfare.ROWS, BOARD = 7;
     /** How the end of a board is broken. */
@@ -45,13 +50,13 @@ public final class Looks {
         }
     };
 
-    private static float r(int a, int b) {
+    static float r(int a, int b) {
         int h = a * 73428767 ^ b * 912931;
         h = (h ^ h >>> 13) * 1274126177;
         return (h >>> 16 & 1023) / 1023F;
     }
 
-    private static float springs(float q) {
+    static float springs(float q) {
         q = Mth.clamp(q, 0, 1) - 1;
         return 1 + 2.4F * q * q * q + 1.4F * q * q;
     }
@@ -88,7 +93,7 @@ public final class Looks {
     }
 
     /** How far the lower one has gone down, or the upper one up, since the name had its time. */
-    private static float gone(boolean low, float k) {
+    static float gone(boolean low, float k) {
         return k <= 0 ? 0 : low ? 0.4F * k * k : k < 4 ? -1.2F * Mth.sin(k / 4 * Mth.PI) : 0.14F * (k - 4) * (k - 4);
     }
 
@@ -171,9 +176,13 @@ public final class Looks {
     private static final int[] ECHO = {0xFFFFFF, 0x29DFEB, 0x0F7A88, 0x0A2C36};
 
     /** Sculk grows in from above; from below come his own, each a picture for itself (textures/gui/fanfare/rats.png: five of them, and under each what glows), three rows of them pasted one over the other. */
-    public static final Fanfare.Look COURT = new Fanfare.Look(ECHO, 0xFFE8FFFF, 0xFF29DFEB, 0xFF050D12) {
+    private static final class Court extends Fanfare.Look {
         private static final int KINDS = 5, SIZE = 32;
-        private final net.minecraft.resources.ResourceLocation rats = IGoByJake.quicreate.boss.Bosses.id("textures/gui/fanfare/rats.png");
+        private final ResourceLocation rats = Bosses.id("textures/gui/fanfare/rats.png");
+
+        private Court() {
+            super(ECHO, 0xFFE8FFFF, 0xFF29DFEB, 0xFF050D12);
+        }
 
         @Override
         protected float depth(boolean low, int x, float t) {
@@ -186,9 +195,9 @@ public final class Looks {
         }
 
         @Override
-        protected void over(net.minecraft.client.gui.GuiGraphics g, float t, int w, int h) {
-            float u = h / (float) ROWS, big = 0.72F * u, wide = SIZE * big;
-            com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        protected void over(GuiGraphics g, float t, int w, int h) {
+            float u = h / (float) ROWS, big = 0.6F * u, wide = SIZE * big;
+            RenderSystem.enableBlend();
             for (int row = 0; row < 3; row++) {
                 float light = 0.5F + 0.25F * row, step = wide * (row == 1 ? 0.52F : 0.6F);
                 int n = (int) Math.ceil(w / step) + 1, last = -1;
@@ -198,24 +207,283 @@ public final class Looks {
                     last = kind;
                     float up = springs((t - 6 * r(k, s + 1)) / 6), late = t - GO - 5 * r(k, s + 2), down = late > 0 ? 0.42F * late * late : 0;
                     float bob = Math.abs(Mth.sin(t * (0.22F + 0.16F * r(k, s + 3)) + 6 * r(k, s + 4))) * 1.7F, x = (k - 0.5F + (r(k, s + 5) - 0.5F) * 0.7F) * step - wide * 0.2F;
-                    float y = h - (up * (20 + 5 * (2 - row) + 4 * (r(k, s + 6) - 0.5F)) + bob * up - down) * u;
+                    float y = h - (up * (15 + 3.8F * (2 - row) + 4 * (r(k, s + 6) - 0.5F)) + bob * up - down) * u;
                     if (y > h) continue;
                     boolean turned = r(k, s + 7) < 0.5F;
                     g.pose().pushPose();
                     g.pose().translate(turned ? x + wide : x, y, 0);
                     g.pose().scale(turned ? -big : big, big, 1);
-                    com.mojang.blaze3d.systems.RenderSystem.disableCull();
+                    RenderSystem.disableCull();
                     g.setColor(light, light, light, 1);
                     g.blit(rats, 0, 0, kind * SIZE, 0, SIZE, SIZE, KINDS * SIZE, 2 * SIZE);
                     g.setColor(1, 1, 1, 1);
                     g.blit(rats, 0, 0, kind * SIZE, SIZE, SIZE, SIZE, KINDS * SIZE, 2 * SIZE);
-                    com.mojang.blaze3d.systems.RenderSystem.enableCull();
+                    RenderSystem.enableCull();
                     g.pose().popPose();
                 }
             }
             float in = Mth.clamp((t - 3) / 5, 0, 1) * (1 - Mth.clamp((t - GO) / 6, 0, 1));                 // dark at their feet, for the name
             for (int i = 0; i < 12; i++) g.fill(0, (int) (h - (i + 1) * u), w, (int) (h - i * u), (int) (in * Math.min(235, 270 - i * i * 1.8F)) << 24 | 0x050D12);
             g.flush();
+        }
+    }
+
+    public static final Fanfare.Look COURT = new Court();
+
+    static int mix(int a, int b, float q) {
+        q = Mth.clamp(q, 0, 1);
+        int o = 0xFF;
+        for (int i = 16; i >= 0; i -= 8) o = o << 8 | (int) Mth.lerp(q, a >> i & 255, b >> i & 255);
+        return o;
+    }
+
+    /** From the red one on the left to the blue one on the right. */
+    private static float blue(int x) {
+        return Mth.clamp((x - 47) / 12F, 0, 1);
+    }
+
+    private abstract static class Poles extends Fanfare.Look {
+        Poles() {
+            super(new int[]{0xFFFFFF, 0xFF5A4A, 0x4A9AFF, 0xB8BCC8}, 0xFFFFFFFF, 0xFFE03A34, 0xFF0C0A10);
+        }
+
+        @Override
+        protected int under(float at) {
+            return mix(0xE83A30, 0x3A86F0, (at - 0.45F) * 8);
+        }
+    }
+
+    /** Pictures of the same size on one sheet. */
+    private record Sheet(ResourceLocation at, int w, int h, int cols, int rows) {
+        Sheet(String name, int w, int h, int cols, int rows) {
+            this(Bosses.id("textures/gui/fanfare/" + name + ".png"), w, h, cols, rows);
+        }
+
+        /** One of them with its middle there; turned about it; big = how large a pixel of it is. */
+        void put(GuiGraphics g, int n, float x, float y, float big, float turned, boolean back, boolean down, float light) {
+            g.pose().pushPose();
+            g.pose().translate(x, y, 0);
+            if (turned != 0) g.pose().mulPose(Axis.ZP.rotationDegrees(turned));
+            g.pose().scale(back ? -big : big, down ? -big : big, 1);
+            g.pose().translate(-w / 2F, -h / 2F, 0);
+            RenderSystem.enableBlend();
+            RenderSystem.disableCull();
+            g.setColor(light, light, light, 1);
+            g.blit(at, 0, 0, n % cols * w, n / cols * h, w, h, cols * w, rows * h);
+            g.setColor(1, 1, 1, 1);
+            RenderSystem.enableCull();
+            g.pose().popPose();
+        }
+    }
+
+    /** What the name stands on: dark, in the squares of the rest, so many of them high. */
+    static void shade(GuiGraphics g, float t, int w, int h, float high, int hue) {
+        float u = h / (float) ROWS, up = high * Mth.clamp(t / 4, 0, 1) - gone(true, t - GO);
+        for (int i = 0; i < up; i++) g.fill(0, Math.round(h - (i + 1) * u), w, Math.round(h - i * u), (i > up - 2 ? 0x90 : i > up - 3 ? 0xC0 : 0xF0) << 24 | hue);
+    }
+
+    /** All in pieces: nothing worked out square by square but a strip at the edge. */
+    private abstract static class Pasted extends Fanfare.Look {
+        final int dark;
+
+        Pasted(int[] darts, int ink, int under, int round) {
+            super(darts, ink, under, round);
+            dark = round & 0xFFFFFF;
+        }
+
+        @Override
+        protected float depth(boolean low, int x, float t) {
+            return low ? 0 : 3 * Math.min(1, t / 3) + 0.6F * Mth.sin(x * 0.4F) - gone(false, t - GO);
+        }
+
+        @Override
+        protected int hue(boolean low, int x, int y, float deep, float t) {
+            return 0xFF000000 | dark;
+        }
+    }
+
+    private static final Sheet SPIRES = new Sheet("spires", 20, 40, 6, 2);
+
+    /** Galena in steps, the light of it in the cracks, and blocks of magnet between: red on this side, blue on that. */
+    public static final Fanfare.Look GALENA = new Poles() {
+        @Override
+        protected float depth(boolean low, int x, float t) {
+            float k = t - GO - 3 * r(x / 5, 610);
+            return ((low ? 9 : 3.2F) + 1.8F * r(x / 4, low ? 601 : 602)) * springs((t - 2 * r(x / 9, 603)) / 4) - gone(low, k);
+        }
+
+        @Override
+        protected int hue(boolean low, int x, int y, float deep, float t) {
+            if (deep > (low ? 3 : 2.4F)) return 0xFF0C0A10;
+            return deep < 1 ? 0xFF5A4D64 : r(x / 3, y / 2 + 620) < 0.5F ? 0xFF42384C : 0xFF2E2637;
+        }
+
+        @Override
+        protected void over(GuiGraphics g, float t, int w, int h) {
+            float u = h / (float) ROWS, big = 0.45F * u;
+            for (int side = 0; side < 2; side++) for (int row = 0; row < 2; row++) {
+                boolean low = side == 1;
+                float step = (row == 0 ? 9 : 11.5F) * u;
+                int n = (int) (w / step) + 2;
+                for (int i = 0; i < n; i++) {
+                    int s = 630 + side * 20 + row * 40;
+                    float x = (i - 0.3F + 0.7F * (r(i, s) - 0.5F) + row * 0.4F) * step, k = t - GO - 4 * r(i, s + 1);
+                    int kind = (int) (r(i, s + 2) * 6);
+                    if (low && kind > 3 && r(i, s + 3) < 0.5F) kind -= 4;                  // magnet rather hangs than stands
+                    float up = springs((t - 1 - 5 * r(i, s + 4)) / 4), foot = low ? 3.5F : -7 - 2 * row, high = (foot + 40 * 0.45F * up) - gone(low, k);
+                    float shakes = 0.12F * Mth.sin(t * 2.6F + i * 2) * u;
+                    SPIRES.put(g, kind + (x > w / 2F ? 6 : 0), x + shakes, low ? h - high * u + 20 * big : high * u - 20 * big, big, 0, r(i, s + 5) < 0.5F, !low, row == 0 ? 0.65F : 1);
+                }
+            }
+            shade(g, t, w, h, 9.5F, 0x0C0A10);
+        }
+    };
+
+    private static final Sheet FINGERS = new Sheet("fingers", 24, 48, 4, 1);
+
+    /** The rays of its nose above, feeling about; and below, at the sides, clear of the name, the claws of both its hands, four and four, drumming, before they come down. */
+    public static final Fanfare.Look HANDS = new Fanfare.Look(new int[]{0xFFFFFF, 0xF2A0AE, 0xC8405C, 0x5A1428}, 0xFFFFF0EC, 0xFFD85A74, 0xFF1C060E) {
+        @Override
+        protected float depth(boolean low, int x, float t) {
+            return low ? 0 : 13;
+        }
+
+        @Override
+        protected int hue(boolean low, int x, int y, float deep, float t) {
+            float step = 5.4F;
+            int found = 0, i0 = (int) (x / step);
+            for (int i = i0 - 2; i <= i0 + 2; i++) {
+                float long_ = 6.5F + 4 * r(i, 701), up = springs((t - 5 * r(i, 702)) / 6), end = long_ * up - gone(false, t - GO - r(i, 703) * 4);
+                if (y > end) continue;
+                float q = y / long_, at = (i + 0.5F) * step + (r(i, 704) - 0.5F) * 3 + Mth.sin(y * 0.34F - t * 0.34F + i * 1.7F) * 2.6F * q * q + (r(i, 705) - 0.5F) * 5 * q;
+                float half = 2 - 0.8F * q + (y > end - 1.6F ? 0.4F : 0), off = (x - at) / half;
+                if (Math.abs(off) > 1 + 1 / half) continue;
+                found = Math.abs(off) > 1 ? 0xFF2A0812 : y > end - 1.8F ? 0xFFFFC4C4 : (y + i) % 3 == 0 ? 0xFF9A2C48 : off < -0.3F ? 0xFFF2A0AE : off < 0.4F ? 0xFFD85A74 : 0xFFA83450;
+            }
+            return found == 0 && y < 2.5F * Math.min(1, t / 3) - gone(false, t - GO) ? 0xFF1C060E : found;
+        }
+
+        @Override
+        protected void over(GuiGraphics g, float t, int w, int h) {
+            float u = h / (float) ROWS, big = 0.47F * u;
+            for (int hand = 0; hand < 2; hand++) for (int f = 0; f < 4; f++) {
+                float in = (2.6F + f * 6.1F) * u, x = hand == 0 ? in : w - in, up = springs((t - 1 - f * 1.4F) / 5), k = t - GO - f * 0.8F;
+                float drums = t > 9 && k < 0 ? Math.max(0, Mth.sin(t * 0.55F - f * 0.9F + hand)) * 2.2F : 0, claws = k > 0 ? k < 3 ? 1.6F * k / 3 : 1.6F - 0.7F * (k - 3) * (k - 3) : 0;
+                float high = 20.5F * up - drums + claws;
+                FINGERS.put(g, f, x, h - high * u + 24 * big, big, (hand == 0 ? 1 : -1) * (f * 4 - 5), hand == 1, false, 1);
+            }
+            shade(g, t, w, h, 9, 0x1C060E);
+        }
+    };
+
+    private static final Sheet BACK = new Sheet("spine", 28, 36, 5, 1);
+    private static final int[] SAND = {0xFFFFFF, 0xFFE2A0, 0xFFA030, 0x5A2C0C};
+
+    /** Its own backbone, twice, put together bone by bone as it is itself, with a band of gold or lapis where one gave out: one straight line, and something alive still runs through it. */
+    public static final Fanfare.Look SPINE = new Pasted(SAND, 0xFFFFF6DC, 0xFFFFA030, 0xFF1A0F06) {
+        @Override
+        protected void over(GuiGraphics g, float t, int w, int h) {
+            float u = h / (float) ROWS, big = 0.46F * u, step = 20 * big;
+            shade(g, t, w, h, 9.5F, 0x1A0F06);
+            for (int side = 0; side < 2; side++) {
+                boolean low = side == 1;
+                int n = (int) (w / step) + 3;
+                for (int i = 0; i < n; i++) {
+                    int turn = low ? i : n - 1 - i;
+                    float in = Mth.clamp((t - turn * 0.28F - r(i, 801)) / 5, 0, 1), k = Math.max(0, t - GO - 4 * r(i, 802));
+                    in = springs(in);
+                    float x = (i - 0.8F) * step + (1 - in) * (r(i, 803) - 0.5F) * 30 * u, wave = Mth.sin(i * 0.3F - t * 0.24F + side * 2), lean = Mth.cos(i * 0.3F - t * 0.24F + side * 2) * 2.2F;
+                    float y = (low ? 13.4F : 2.4F) + (low ? 0.6F : 0.45F) * wave - (1 - in) * 16 - gone(low, k), spin = (1 - in) * 200 * (r(i, 804) - 0.5F) + k * 14 * (r(i, 805) - 0.5F);
+                    int kind = i % 7 == 3 ? 3 : i % 11 == 8 ? 4 : Math.min(2, (int) (r(i, 806 + side) * 3));
+                    BACK.put(g, kind, x, low ? h - y * u : y * u, big, (low ? -lean : lean) + spin, !low, !low, 1);
+                }
+            }
+        }
+    };
+
+    private static final int[] TOXIC = {0xFFFFFF, 0xD8FF70, 0x7CE83A, 0x1C5A1C};
+
+    private static int slime(boolean low, int x, int y, float deep) {
+        if (deep < 1.1F) return 0xFFE4FF9A;
+        if (deep < 2.2F) return 0xFFA8F63C;
+        return deep < 3.8F ? 0xFF5CC428 : deep < 5.4F ? 0xFF2C7A20 : deep < 7 ? 0xFF153F16 : 0xFF081808;
+    }
+
+    private static float drips(int x, float t) {
+        float best = 2.2F * Math.min(1, t / 3) + 0.8F * Mth.sin(x * 0.35F);
+        for (int i = x / 7 - 1; i <= x / 7 + 1; i++) {
+            float at = i * 7 + 3.5F + (r(i, 901) - 0.5F) * 4, half = 1.3F + 1.6F * r(i, 902), off = Math.abs(x - at) / half, long_ = (2 + 6.5F * r(i, 903)) * Fanfare.ease((t - 5 * r(i, 904)) / 9);
+            if (off < 1.6F) best = Math.max(best, 1.6F + long_ * (float) Math.sqrt(Math.max(0, 1 - off * off / 2.56F)));
+        }
+        return best - gone(false, t - GO);
+    }
+
+    /** Waste: it runs down from above, and below it boils. */
+    public static final Fanfare.Look WASTE = new Fanfare.Look(TOXIC, 0xFFF6FFDC, 0xFF7CE83A, 0xFF081808) {
+        private int bubble(int x, int y, float top, float t) {
+            for (int i = x / 9 - 1; i <= x / 9 + 1; i++) {
+                float all = 14 + 10 * r(i, 911), q = ((t + 40 * r(i, 912)) % all) / all, big = 0.8F + 2.6F * q * (0.6F + 0.4F * r(i, 913)), at = i * 9 + 4 + 5 * (r(i, 914) - 0.5F), high = top - 1.5F + 3.2F * q;
+                if (q > 0.93F) {                                      // it has burst: drops to either side
+                    if (Math.abs(Math.abs(x - at) - 3) < 0.7F && Math.abs(y - high - 2) < 0.8F) return 0xFFE4FF9A;
+                    continue;
+                }
+                float d = (float) Math.hypot(x - at, y - high);
+                if (d < big) return d > big - 1.1F ? 0xFFD8FF70 : x < at && y > high ? 0xFFFFFFFF : 0xFF5CC428;
+            }
+            return 0;
+        }
+
+        private float top(int x, float t) {
+            return (11.5F + 0.8F * Mth.sin(x * 0.2F + t * 0.22F) + 0.6F * Mth.sin(x * 0.47F - t * 0.3F)) * springs(t / 6) - gone(true, t - GO);
+        }
+
+        @Override
+        protected float depth(boolean low, int x, float t) {
+            return low ? top(x, t) + 5 : drips(x, t);
+        }
+
+        @Override
+        protected int hue(boolean low, int x, int y, float deep, float t) {
+            if (!low) return slime(false, x, y, deep);
+            float top = top(x, t);
+            if (top < 1) return 0;
+            int b = bubble(x, y, top, t);
+            return b != 0 ? b : y < top ? slime(true, x, y, top - y) : 0;
+        }
+    };
+
+    /** The crust over its lava: slabs of basalt, fire in every crack; and they give way. */
+    public static final Fanfare.Look CRUST = new Fanfare.Look(new int[]{0xFFFFFF, 0xFFB038, 0xF0501C, 0x3A2A2A}, 0xFFFFF0D0, 0xFFF0501C, 0xFF0E0B0C) {
+        private int slab(int x, boolean low) {
+            return Math.floorDiv(x + (low ? 0 : 6) + (int) (2 * Mth.sin(x * 0.9F)), 13);
+        }
+
+        private float rock(boolean low, int x, float t) {
+            int i = slab(x, low);
+            float k = t - GO - 5 * r(i, 951), tips = k > 0 ? (r(i, 952) - 0.5F) * (Math.floorMod(x, 13) - 6) * 0.12F * k : 0;
+            return ((low ? 11.5F : 4) + 2.4F * r(i, low ? 953 : 954) + 0.7F * r(x, 955)) * springs((t - 4 * r(i, 956)) / 5) + tips - gone(low, k);
+        }
+
+        private float fire(boolean low, int x, float t) {
+            return ((low ? 11 : 3.4F) + 1.1F * Mth.sin(x * 0.3F + t * 0.35F) + 0.8F * Mth.sin(x * 0.71F - t * 0.5F)) * Math.min(1, t / 5) - gone(low, t - GO - 5);
+        }
+
+        private boolean crack(boolean low, int x) {
+            return slab(x, low) != slab(x + 1, low) || slab(x, low) != slab(x - 1, low);
+        }
+
+        @Override
+        protected float depth(boolean low, int x, float t) {
+            return Math.max(fire(low, x, t), crack(low, x) ? 0 : rock(low, x, t));
+        }
+
+        @Override
+        protected int hue(boolean low, int x, int y, float deep, float t) {
+            float rock = crack(low, x) ? -1 : rock(low, x, t) - y;
+            if (low && y < 7.5F && deep > 2) return 0xFF0E0B0C;
+            if (rock > 0) return rock < 1.1F ? 0xFF8A8690 : rock < 2.2F ? 0xFF5A5660 : r(x / 2, y / 2 + 960) > 0.9F ? 0xFFF0801C : r(x / 3, y / 2 + 970) < 0.5F ? 0xFF3A363E : 0xFF2A262C;
+            float f = fire(low, x, t) - y;
+            return f < 1.1F ? 0xFFFFF0A8 : f < 2.4F ? 0xFFFFB038 : f < 4 ? 0xFFF0641C : 0xFFB02A14;
         }
     };
 }

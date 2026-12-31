@@ -156,6 +156,7 @@ public class Toxolotl extends Paired {
             default -> move;
         };
         NewtBody.pose(body, does, air ? 1 : stage, t, n, asleep(), side(), tickCount + (second() ? 40 : 0));
+        if (level().isClientSide && move.equals("wake") && !second() && !loose()) IGoByJake.quicreate.boss.client.Fanfare.wakes(this, IGoByJake.quicreate.boss.client.Looks.WASTE, stage, t, 3, () -> body.now.head);
         if (run.much() > 0 && does.isEmpty()) {                      // runs with its neck out and its mouth a little open
             Gait.Cues c = body.cues;
             double k = run.much();

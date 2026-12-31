@@ -314,6 +314,7 @@ public class DireMole extends Quarry {
         if (!roams()) round = roundO = 0;
         else if (drift > 0) round += 0.0125 * drift;
         body.tick(position(), getYRot(), asleep() ? 0 : Mth.wrapDegrees(yHeadRot - getYRot()), this::ground);
+        if (level().isClientSide && move.equals("wake")) IGoByJake.quicreate.boss.client.Fanfare.wakes(this, IGoByJake.quicreate.boss.client.Looks.HANDS, stage, t, 2, () -> body.now.head);
         for (int i = 0; i < 2; i++) if ((body.dug >> i & 1) != 0) foot(i, body.now.blade(i), 0.6);
         if (caught() >= 0 && doing("grab") && level().getEntity(caught()) instanceof LivingEntity e) {
             Vec3 held = body.now.hand[0].add(body.now.hand[1]).scale(0.5).add(body.now.chestWay).add(0, -0.3, 0);

@@ -2,6 +2,7 @@ package IGoByJake.quicreate.boss.client;
 
 import IGoByJake.quicreate.boss.Bosses;
 import IGoByJake.quicreate.boss.core.LairBoss;
+import IGoByJake.quicreate.boss.core.PhasedBoss;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -76,7 +77,12 @@ public final class Fanfare {
     /** Told every tick by a boss that is waking, and only for whoever stands in its arena: anyone further off sees just the health bar, as ever. It roars at this tick of its second stage, out of there. */
     public static void wakes(LairBoss boss, Look as, int stage, double t, int roars, Supplier<Vec3> mouth) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || !boss.within(mc.player.position())) return;
+        if (mc.player != null && boss.within(mc.player.position())) begins(boss, as, stage, t, roars, mouth);
+    }
+
+    /** The same for a boss that has no such arena: whoever calls this has asked where the player stands. */
+    public static void begins(PhasedBoss boss, Look as, int stage, double t, int roars, Supplier<Vec3> mouth) {
+        if (!IGoByJake.quicreate.ConfigManager.TITLE_FRAMES.get()) return;
         if (stage == 0 || stage == 1 && t < roars) {
             heard = -1;
             hidden = key(boss);
@@ -86,12 +92,31 @@ public final class Fanfare {
             hidden = key(boss);
             look = as;
             where = mouth;
-            name = boss.getDisplayName().getString().toUpperCase(java.util.Locale.ROOT);
+            name = title(boss);
             age = 0;
         }
     }
 
-    private static String key(LairBoss boss) {
+    /** One that is not ours, at this moment, unless there is a frame already; its health bar is its own affair and comes out as the frame opens. */
+    static void meets(net.minecraft.world.entity.Entity boss, Look as, Supplier<Vec3> mouth) {
+        if (age >= 0 || !IGoByJake.quicreate.ConfigManager.TITLE_FRAMES.get()) return;
+        look = as;
+        where = mouth;
+        name = title(boss);
+        age = 0;
+    }
+
+    private static String title(net.minecraft.world.entity.Entity boss) {
+        return boss.getDisplayName().getString().toUpperCase(java.util.Locale.ROOT);
+    }
+
+    /** Does whoever plays here stand that near to this middle? */
+    public static boolean stands(Vec3 middle, double far) {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.player != null && mc.player.position().subtract(middle).horizontalDistance() < far + 1 && Math.abs(mc.player.getY() - middle.y) < 16;
+    }
+
+    private static String key(PhasedBoss boss) {
         return net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(boss.getType()).getPath();
     }
 

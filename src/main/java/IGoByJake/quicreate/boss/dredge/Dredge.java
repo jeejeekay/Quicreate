@@ -252,6 +252,7 @@ public class Dredge extends PhasedBoss {
         if (noseAt != null && c.distanceToSqr(noseAt) > 0.003) nose = turned(nose, c.subtract(noseAt), 48);
         noseAt = c;
         follows = Mth.clamp(follows + (entityData.get(EYES) || doing("thrash") || doing("death") ? -0.2F : 0.25F), 0, 1);
+        if (level().isClientSide && doing("rise") && IGoByJake.quicreate.boss.client.Fanfare.stands(middle(), ARENA)) IGoByJake.quicreate.boss.client.Fanfare.begins(this, IGoByJake.quicreate.boss.client.Looks.CRUST, stage().ordinal(), stageTicks(), ROARS, this::centre);
         if (level().isClientSide) {
             aims = beam() == AIMING ? aims + 1 : 0;
             if (aims > 0) {
