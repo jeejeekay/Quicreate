@@ -7,7 +7,7 @@
   ],
   "key": {
     "A": {
-      "item": "quicreate:zinc_sheet"
+      "item": "create:zinc_ingot"
     },
     "B": {
       "item": "minecraft:string"

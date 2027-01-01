@@ -70,7 +70,6 @@
   "item.quicreate.witherite_nugget": "Witherite Nugget",
   "item.quicreate.luminous_quartz": "Luminous Quartz",
   "item.quicreate.polished_luminous_quartz": "Luminous Wafer Base",
-  "item.quicreate.zinc_sheet": "Zinc Sheet",
   "tooltip.quicreate.hide_satchel": "Alchemy bag?",
   "tooltip.quicreate.void_satchel": "Opens to the Void Chest network.",
   "tooltip.quicreate.void_satchel.frequency": "Network: %s + %s",

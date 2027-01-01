@@ -90,10 +90,6 @@ public class ModRegistry {
   public static final RegistryObject<Item> INCOMPLETE_ANCIENT_METAL_CIRCUIT =
           ITEMS.register("incomplete_ancient_metal_circuit", () -> new Item(new Item.Properties()));
 
-  // Zinc sheet (pressed zinc ingot)
-  public static final RegistryObject<Item> ZINC_SHEET =
-          ITEMS.register("zinc_sheet", () -> new Item(new Item.Properties()));
-
   // Unbreakable special swords
   public static final RegistryObject<Item> MAPTERA_RAZOR_SWORD =
           ITEMS.register("maptera_razor_sword", () -> new RazorSwordItem(Tiers.DIAMOND,3,-1.8f, new Item.Properties()));

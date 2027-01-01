@@ -40,7 +40,7 @@ public final class QuicreateTab {
             // fishing
             List.of("leaf_weaver_spider", "light_kelpy_ball", "medium_kelpy_ball", "heavy_kelpy_ball"),
             // materials
-            List.of("enderite_ingot", "witherite_nugget", "luminous_quartz", "polished_luminous_quartz", "zinc_sheet", "creative_alloy", "creative_sheet"),
+            List.of("enderite_ingot", "witherite_nugget", "luminous_quartz", "polished_luminous_quartz", "creative_alloy", "creative_sheet"),
             // circuits
             List.of("amethyst_wafer", "ancient_metal_wafer", "amethyst_circuit", "ancient_metal_circuit"));
 
