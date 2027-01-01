@@ -1,8 +1,5 @@
 {
   "type": "create_mechanical_extruder:extruding",
-  "catalyst": {
-    "item": "minecraft:cobblestone"
-  },
   "ingredients": [
     {
       "amount": 1000,

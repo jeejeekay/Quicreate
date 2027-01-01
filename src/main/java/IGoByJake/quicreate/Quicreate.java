@@ -32,7 +32,7 @@ public class Quicreate {
     QuicreateTab.register(modEventBus);
     QuicreateWorldgen.register(modEventBus);
     QuicreateContent.register(modEventBus);
-    // Alex's Caves on the planets: Echo Relay, Acid Flakes, Venus sinkholes, Thornwood swaps, cave heat
+    // Alex's Caves on the planets: Echo Relay, Venus sinkholes, Thornwood swaps, cave heat
     IGoByJake.quicreate.caves.CaveContent.register(modEventBus);
     IGoByJake.quicreate.moon.MoonContent.register(modEventBus);
     IGoByJake.quicreate.moon.MoonStructures.register(modEventBus);

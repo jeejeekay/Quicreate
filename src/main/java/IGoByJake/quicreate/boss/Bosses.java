@@ -95,9 +95,9 @@ public final class Bosses {
     public static final RegistryObject<Block> BONE_GATE = block("bone_gate", () -> new BoneGateBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.SAND).strength(8.0F, 1200.0F).sound(SoundType.BONE_BLOCK).requiresCorrectToolForDrops().noOcclusion()));
 
-    /** A rat's heap of treasures; it sounds, and shines a little, while the echo of a dead one is in it. */
+    /** The Rat King's loot box, for a stack of cheese. */
     public static final RegistryObject<Block> RAT_HOARD = block("rat_hoard", () -> new HoardBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_BLACK).strength(1.5F, 6.0F).sound(SoundType.SCULK_CATALYST).lightLevel(s -> s.getValue(HoardBlock.ECHO) ? 9 : 0).noOcclusion().isValidSpawn((s, l, p, t) -> false)));
+            .mapColor(MapColor.COLOR_BLACK).strength(1.5F, 6.0F).sound(SoundType.SCULK_CATALYST).lightLevel(s -> s.getValue(HoardBlock.LEFT) > 0 ? 10 : 0).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK).isValidSpawn((s, l, p, t) -> false)));
 
     /** Squares of light, for everything that is not solid. */
     public static final RegistryObject<Mote.Type> MOTE = PARTICLES.register("boss_mote", Mote.Type::new);

@@ -114,7 +114,7 @@
       "cost": {
         "item": "ad_astra:cheese",
         "else": "minecraft:honeycomb",
-        "count": 8
+        "count": 64
       },
       "result": {
         "item": "quicreate:rat_hoard",

@@ -38,7 +38,7 @@ public final class QuicreateTab {
                     "mars_sandstone", "mars_sandstone_stairs", "mars_sandstone_slab", "mars_sandstone_wall", "smooth_mars_sandstone",
                     "smooth_mars_sandstone_stairs", "smooth_mars_sandstone_slab", "cut_mars_sandstone", "cut_mars_sandstone_slab", "chiseled_mars_sandstone"),
             // fishing
-            List.of("leaf_weaver_spider", "light_kelpy_ball", "medium_kelpy_ball", "heavy_kelpy_ball", "acid_flakes"),
+            List.of("leaf_weaver_spider", "light_kelpy_ball", "medium_kelpy_ball", "heavy_kelpy_ball"),
             // materials
             List.of("enderite_ingot", "witherite_nugget", "luminous_quartz", "polished_luminous_quartz", "zinc_sheet", "overcharged_zinc", "overcharged_zinc_sheet", "creative_alloy", "creative_sheet"),
             // circuits

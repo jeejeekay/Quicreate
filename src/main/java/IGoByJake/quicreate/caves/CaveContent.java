@@ -21,7 +21,6 @@ import net.minecraftforge.registries.RegistryObject;
  * Alex's Caves on the planets: the few Quicreate pieces that tie its caves into the pack.
  * <ul>
  *   <li>{@code quicreate:echo_relay}: wireless power over echo channels (the Moon's Deep Dark tech).</li>
- *   <li>{@code quicreate:acid_flakes}: habitat food that keeps fish alive in an acid tank (Ore Fish Farm).</li>
  *   <li>{@code quicreate:sinkhole}: sky-open shafts down into a cave biome (Venus, into the Toxic Caves).</li>
  *   <li>{@code quicreate:block_swap}: structure processor that swaps blocks and keeps their state (Thornwood on Mars).</li>
  * </ul>
@@ -47,8 +46,6 @@ public final class CaveContent {
     /** The Ancient Remnant's necklace, enchanted: a worn trinket for seeing and bottling Cursed Sandstorms. */
     public static final RegistryObject<Item> ENCHANTED_NECKLACE = ITEMS.register("enchanted_necklace_of_the_desert",
             () -> new EnchantedNecklaceItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC).fireResistant()));
-
-    public static final RegistryObject<Item> ACID_FLAKES = ITEMS.register("acid_flakes", () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<HoodooField.FieldFeature> HOODOO_FIELD = FEATURES.register("hoodoo_field",
             () -> new HoodooField.FieldFeature(HoodooSettings.CODEC));

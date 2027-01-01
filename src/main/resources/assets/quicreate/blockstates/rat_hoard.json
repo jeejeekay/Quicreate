@@ -1,10 +1,82 @@
 {
-  "variants": {
-    "echo=false": {
-      "model": "quicreate:block/rat_hoard"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "left": "0"
+      },
+      "apply": {
+        "model": "quicreate:block/rat_hoard"
+      }
     },
-    "echo=true": {
-      "model": "quicreate:block/rat_hoard_echo"
+    {
+      "when": {
+        "facing": "north",
+        "left": "1|2|3|4|5|6|7|8"
+      },
+      "apply": {
+        "model": "quicreate:block/rat_hoard_open"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "0"
+      },
+      "apply": {
+        "model": "quicreate:block/rat_hoard",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "1|2|3|4|5|6|7|8"
+      },
+      "apply": {
+        "model": "quicreate:block/rat_hoard_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "0"
+      },
+      "apply": {
+        "model": "quicreate:block/rat_hoard",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "1|2|3|4|5|6|7|8"
+      },
+      "apply": {
+        "model": "quicreate:block/rat_hoard_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "0"
+      },
+      "apply": {
+        "model": "quicreate:block/rat_hoard",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "1|2|3|4|5|6|7|8"
+      },
+      "apply": {
+        "model": "quicreate:block/rat_hoard_open",
+        "y": 270
+      }
     }
-  }
+  ]
 }

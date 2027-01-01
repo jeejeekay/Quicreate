@@ -33,7 +33,7 @@ import java.util.List;
 
 /**
  * One rat of the hide, shaken off. Dazed at first; then it hunts with the others, circling and taking turns to dart in;
- * and when it has had enough it runs back and climbs onto its old place. Killed, its echo goes to a hoard.
+ * and when it has had enough it runs back and climbs onto its old place.
  * One keeps watch up on the Moon by the hole that leads to him: it noses about there until somebody comes, squeals, and dives.
  */
 public class SculkRat extends Monster {
