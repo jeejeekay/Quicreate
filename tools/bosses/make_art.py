@@ -34,9 +34,7 @@ def bricks(seed):
 
 
 def blocks():
-    # bone gate: bars
-    g = 4 + (np.random.default_rng(9).random((16, 16)) - .5) * 1.2; m = ((X % 5 >= 1) & (X % 5 <= 3)) | (Y % 8 == 3) | (Y % 8 == 4); m &= X < 15
-    g[(X % 5 == 3)] -= 2; g[(X % 5 == 1)] += 1.4; g[(Y % 8 == 4)] -= 1.6; save('block', 'bone_gate', 'bone', g, m)
+    pass
 
 
 def particle_art():

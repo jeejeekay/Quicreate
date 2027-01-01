@@ -1,7 +1,6 @@
 package IGoByJake.quicreate.boss.fossil;
 
 import IGoByJake.quicreate.boss.Bosses;
-import IGoByJake.quicreate.boss.block.BoneGateBlock;
 import IGoByJake.quicreate.boss.body.Gait;
 import IGoByJake.quicreate.boss.core.BeastBoss;
 import IGoByJake.quicreate.boss.core.BossMove;
@@ -206,11 +205,6 @@ public class FossilBoss extends BeastBoss {
         return hasFace() ? 8 : 6;
     }
 
-    @Override
-    protected void roused() {
-        gate(false);
-    }
-
     /** Looked after once, before anybody wakes it: a sinkhole used to be able to go right through its hall. */
     private boolean mended;
 
@@ -227,20 +221,9 @@ public class FossilBoss extends BeastBoss {
 
     @Override
     protected void settled() {
-        gate(true);
         entityData.set(CRACKS, 0);
         entityData.set(FACE, true);
         tossed = null;
-    }
-
-    /** Bones are where they are; the gates have to be found. */
-    private void gate(boolean open) {
-        BlockPos c = BlockPos.containing(middle());
-        for (BlockPos p : BlockPos.betweenClosed(c.offset(-32, -2, -32), c.offset(32, 6, 32))) {
-            BlockState s = level().getBlockState(p);
-            if (s.is(Bosses.BONE_GATE.get()) && s.getValue(BoneGateBlock.OPEN) != open) level().setBlockAndUpdate(p, s.setValue(BoneGateBlock.OPEN, open));
-        }
-        say(open ? SoundEvents.CHAIN_BREAK : SoundEvents.ZOMBIE_ATTACK_IRON_DOOR, 3F, 0.5F);
     }
 
     // ------------------------------------------------------------------ state
@@ -451,7 +434,6 @@ public class FossilBoss extends BeastBoss {
     void end() {
         pieces().forEach(FacePiece::crumble);
         mess.restore(level());
-        gate(true);
         finish();
     }
 

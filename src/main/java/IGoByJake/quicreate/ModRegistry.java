@@ -62,8 +62,6 @@ public class ModRegistry {
   public static final RegistryObject<Item> POLISHED_LUMINOUS_QUARTZ =
           ITEMS.register("polished_luminous_quartz", () -> new Item(new Item.Properties()));
 
-  /*public static final RegistryObject<Item> ETRIUM_CIRCUIT =
-          ITEMS.register("etrium_circuit", () -> new Item(new Item.Properties()));*/
   public static final RegistryObject<Item> ANCIENT_METAL_CIRCUIT =
           ITEMS.register("ancient_metal_circuit", () -> new Item(new Item.Properties()));
   public static final RegistryObject<Item> AMETHYST_CIRCUIT =
@@ -72,15 +70,11 @@ public class ModRegistry {
 
   public static final RegistryObject<Item> ANCIENT_METAL_WAFER =
           ITEMS.register("ancient_metal_wafer", () -> new Item(new Item.Properties()));
-  /*public static final RegistryObject<Item> ETRIUM_WAFER =
-          ITEMS.register("etrium_wafer", () -> new Item(new Item.Properties()));*/
   public static final RegistryObject<Item> AMETHYST_WAFER =
           ITEMS.register("amethyst_wafer", () -> new Item(new Item.Properties()));
 
   public static final RegistryObject<Item> INCOMPLETE_ANCIENT_METAL_WAFER =
           ITEMS.register("incomplete_ancient_metal_wafer", () -> new Item(new Item.Properties()));
-  public static final RegistryObject<Item> INCOMPLETE_ETRIUM_WAFER =
-          ITEMS.register("incomplete_etrium_wafer", () -> new Item(new Item.Properties()));
   public static final RegistryObject<Item> INCOMPLETE_AMETHYST_WAFER =
           ITEMS.register("incomplete_amethyst_wafer", () -> new Item(new Item.Properties()));
 
@@ -96,13 +90,9 @@ public class ModRegistry {
   public static final RegistryObject<Item> INCOMPLETE_ANCIENT_METAL_CIRCUIT =
           ITEMS.register("incomplete_ancient_metal_circuit", () -> new Item(new Item.Properties()));
 
-  // Zinc sheet (pressed zinc ingot) and New Age style overcharged zinc
+  // Zinc sheet (pressed zinc ingot)
   public static final RegistryObject<Item> ZINC_SHEET =
           ITEMS.register("zinc_sheet", () -> new Item(new Item.Properties()));
-  public static final RegistryObject<Item> OVERCHARGED_ZINC =
-          ITEMS.register("overcharged_zinc", () -> new Item(new Item.Properties()));
-  public static final RegistryObject<Item> OVERCHARGED_ZINC_SHEET =
-          ITEMS.register("overcharged_zinc_sheet", () -> new Item(new Item.Properties()));
 
   // Unbreakable special swords
   public static final RegistryObject<Item> MAPTERA_RAZOR_SWORD =

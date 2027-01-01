@@ -74,16 +74,13 @@ public class Quicreate {
 
       event.accept(ModRegistry.CREATIVE_CASING);
 
-      //event.accept(ModRegistry.ETRIUM_CIRCUIT);
       event.accept(ModRegistry.AMETHYST_CIRCUIT);
       event.accept(ModRegistry.ANCIENT_METAL_CIRCUIT);
 
       event.accept(ModRegistry.INCOMPLETE_COPPER_CIRCUIT);
-      //event.accept(ModRegistry.INCOMPLETE_ETRIUM_CIRCUIT);
       event.accept(ModRegistry.INCOMPLETE_AMETHYST_CIRCUIT);
       event.accept(ModRegistry.INCOMPLETE_ANCIENT_METAL_CIRCUIT);
 
-      //event.accept(ModRegistry.ETRIUM_WAFER);
       event.accept(ModRegistry.AMETHYST_WAFER);
       event.accept(ModRegistry.ANCIENT_METAL_WAFER);
 
@@ -93,7 +90,6 @@ public class Quicreate {
     }
     if(event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS){
       event.accept(IGoByJake.quicreate.moon.MoonContent.ENDER_WEB_ITEM);
-      event.accept(IGoByJake.quicreate.moon.MoonContent.PHASE_BLOCK_ITEM);
       event.accept(IGoByJake.quicreate.moon.MoonContent.LUNAR_NEST_ITEM);
     }
     if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES){

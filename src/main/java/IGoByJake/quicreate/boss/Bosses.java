@@ -1,6 +1,5 @@
 package IGoByJake.quicreate.boss;
 
-import IGoByJake.quicreate.boss.block.BoneGateBlock;
 import IGoByJake.quicreate.boss.block.HoardBlock;
 import IGoByJake.quicreate.boss.core.PhasedBoss;
 import IGoByJake.quicreate.boss.entity.Critter;
@@ -79,8 +78,6 @@ public final class Bosses {
     public static final TagKey<Block> DREDGE_BREAKS = TagKey.create(Registries.BLOCK, id("dredge_breaks"));
     /** What the Captive Fossil goes through face first. */
     public static final TagKey<Block> FOSSIL_BREAKS = TagKey.create(Registries.BLOCK, id("fossil_breaks"));
-    /** What falls apart when the Rat King runs into a hoard. */
-    public static final TagKey<Block> RAT_KING_BREAKS = TagKey.create(Registries.BLOCK, id("rat_king_breaks"));
     /** What he will drop everything for. */
     public static final TagKey<Block> RAT_KING_CHEESE = TagKey.create(Registries.BLOCK, id("rat_king_cheese"));
 
@@ -91,9 +88,6 @@ public final class Bosses {
     private static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, MODID);
     private static final DeferredRegister<StructurePieceType> PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, MODID);
     private static final DeferredRegister<StructurePlacementType<?>> PLACEMENTS = DeferredRegister.create(Registries.STRUCTURE_PLACEMENT, MODID);
-
-    public static final RegistryObject<Block> BONE_GATE = block("bone_gate", () -> new BoneGateBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.SAND).strength(8.0F, 1200.0F).sound(SoundType.BONE_BLOCK).requiresCorrectToolForDrops().noOcclusion()));
 
     /** The Rat King's loot box, for a stack of cheese. */
     public static final RegistryObject<Block> RAT_HOARD = block("rat_hoard", () -> new HoardBlock(BlockBehaviour.Properties.of()

@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * The Boneyard under the unfinished pyramid: a round hall cut into red Martian sandstone, layer on layer, for what they found down
  * here. The rest of the herd still lies in its walls, ribs and skulls showing, and the walls are thick enough to be run into. Four
- * pillars hold the roof up, a gate leads out to the south. It is built of what the buildings above it are built of.
+ * pillars hold the roof up, and there is no door. It is built of what the buildings above it are built of.
  */
 public final class BoneyardPlan extends Arena {
     private static final int RADIUS = 24;
@@ -86,14 +86,11 @@ public final class BoneyardPlan extends Arena {
             if (Math.abs(Math.sin(a * 6)) < 0.09 && r > 6 && r < 21) return bone(Math.abs(x) > Math.abs(z) ? Direction.Axis.X : Direction.Axis.Z);   // the spokes of something very big
             return drift < -0.55 ? cut() : smooth();
         }
-        boolean gate = z > 0 && Math.abs(x) <= 2 && y <= (Math.abs(x) == 2 ? 4 : 5);
         double in = inner(a, y), shell = y <= 9 ? out - 0.5 : in + 5;
-        if (gate && r > in - 1) return z == RADIUS + 3 ? Bosses.BONE_GATE.get().defaultBlockState() : z <= out ? air() : null;
         if (r > in) {
             if (r > shell) return null;
             if (r < in + 1.6) {                                                    // the face of the wall
                 double deg = Math.toDegrees(a) + 360, rib = deg % 30;
-                if (Math.abs(x) <= 4 && z > 0 && y <= 7) return y == 7 || y == 0 ? carved() : cut();
                 double bow = 6 + 7 * Math.sin(Math.min(1, y / 12.0) * Math.PI * 0.5);     // ribs, bending over with height
                 if (y < 15 && Math.abs(rib - bow) < 1.5 && (int) (deg / 30) % 3 != 1) return bone(Direction.Axis.Y);
                 if ((int) (deg / 30) % 3 == 1 && skull(rib - 15, y - 4)) return bone(Direction.Axis.Y);
@@ -104,7 +101,7 @@ public final class BoneyardPlan extends Arena {
             double d = Math.hypot(x - p[0], z - p[1]);
             if (d < (y < 1 || y > 13 ? 2.3 : 1.6)) return y % 5 == 3 ? carved() : y < 1 || y > 13 ? smooth() : cut();
         }
-        if (y == 0 && r > RADIUS - 2.2 && roll(x, y, z) < 38 && !(z > 0 && Math.abs(x) < 5)) return roll(x, 5, z) < 45 ? bone(roll(x, 9, z) < 50 ? Direction.Axis.X : Direction.Axis.Z) : sand();
+        if (y == 0 && r > RADIUS - 2.2 && roll(x, y, z) < 38) return roll(x, 5, z) < 45 ? bone(roll(x, 9, z) < 50 ? Direction.Axis.X : Direction.Axis.Z) : sand();
         return lit(x, y, z, 6, 15);
     }
 
