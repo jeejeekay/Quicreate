@@ -24,6 +24,9 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.entity.PartEntity;
 import net.minecraftforge.network.NetworkHooks;
 
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
 import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.Map;
@@ -35,7 +38,7 @@ import java.util.Map;
  */
 public class Chakram extends Entity {
     /** Blocks a tick on the way out, how far it goes, what each bounce adds to that, and how far from the thrower it ever gets. */
-    private static final double SPEED = 2.0, FAR = 36, MORE = 14, LEASH = 56;
+    private static final double SPEED = 1.4, FAR = 36, MORE = 14, LEASH = 56;
     private static final int BOUNCES = 16;
     /** What the little moon does to whom it hits, and to those round about, from next to it to the edge of it. */
     private static final float HIT = 20, NEAR = 14, EDGE = 6;
@@ -47,7 +50,12 @@ public class Chakram extends Entity {
     private Vec3 way = Vec3.ZERO;
     private double left = FAR;
     private int bounces;
-    private double homing = 1.2;
+    /** On the way home: from how fast, how much faster every tick, and the most. */
+    private static final double TURNS_AT = 0.5, GAINS = 0.16, FASTEST = 2.4;
+    private double homing = TURNS_AT;
+    /** How many ticks it stays at the hand before it is whole again there. */
+    private static final int WAITS = 4;
+    private int there;
 
     public Chakram(EntityType<? extends Chakram> type, Level level) {
         super(type, level);
@@ -99,8 +107,8 @@ public class Chakram extends Entity {
     public void tick() {
         super.tick();
         if (level().isClientSide) {
-            Vec3 v = getDeltaMovement(), m = middle();
-            if (moon()) trails(m, v);
+            glides();
+            if (moon()) trails(middle(), getDeltaMovement());
             else homeward++;
             return;
         }
@@ -110,6 +118,86 @@ public class Chakram extends Entity {
         }
         if (moon()) out();
         else back();
+    }
+
+    // ---- as a client sees it ------------------------------------------------------------------------------------------------
+    // It flies by itself here, by the same rules as on the server. Going by what the server says, one tick at a time, it stood
+    // still whenever word was late and leapt when two came at once.
+    /** Where and how fast the server last said it is. */
+    @Nullable
+    private Vec3 told, toldWay;
+    private int astray;
+    /** How its blades lie, and how far they have turned, in degrees: now and a tick ago. */
+    private final Quaternionf lies = new Quaternionf(), lay = new Quaternionf();
+    private float turned, turnedBefore;
+    private boolean laid;
+    /** How far the blades turn in a tick, and how little once they are nearly home; how much their disc leans to whoever threw it, who would see nothing but its edge. */
+    private static final float SPIN = 32, CALM = 18, LEANS = 0.45F;
+
+    @Override
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
+        told = new Vec3(x, y + getBbHeight() / 2, z);
+    }
+
+    @Override
+    public void lerpMotion(double x, double y, double z) {
+        toldWay = new Vec3(x, y, z);
+        if (tickCount == 0) setDeltaMovement(toldWay);
+    }
+
+    private void glides() {
+        Vec3 from = middle(), to;
+        if (moon()) {
+            if (way == Vec3.ZERO) way = getDeltaMovement();
+            to = from.add(way);
+            BlockHitResult wall = level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+            if (wall.getType() != HitResult.Type.MISS) to = off(wall);
+            astray = toldWay != null && toldWay.distanceToSqr(way) > 0.02 ? astray + 1 : 0;
+            if (astray > 3) way = toldWay;                          // it glanced off something else there than here
+        } else {
+            Entity who = level().getEntity(entityData.get(WHOSE));
+            if (who == null) {
+                if (told != null) put(told);
+                return;
+            }
+            way = homewards(from, who);
+            to = from.add(way);
+        }
+        if (told != null) {                                         // a tick more or less is nothing; anything beyond that is made up for bit by bit; on the way home only forwards
+            Vec3 wrong = told.subtract(to);
+            double much = wrong.length() - 1.6 * way.length() - 0.4;
+            Entity who = level().getEntity(entityData.get(WHOSE));
+            if (much > 0 && (moon() || who == null || much > 8 || told.distanceTo(hand(who)) < to.distanceTo(hand(who)))) to = to.add(wrong.normalize().scale(much * 0.35));
+        }
+        put(to);
+        setDeltaMovement(way);
+        lie();
+    }
+
+    /** The blades turn in a disc that lies along the way and leans to whoever threw it; it swings over into every new way instead of leaping. */
+    private void lie() {
+        Entity who = level().getEntity(entityData.get(WHOSE));
+        Vector3f is = lies.transform(new Vector3f(0, 0, 1));
+        Vec3 d = way.normalize(), n = new Vec3(0, 1, 0).subtract(d.scale(d.y));
+        n = n.lengthSqr() < 0.04 ? new Vec3(is) : n.normalize();
+        if (who != null) n = n.add(who.getEyePosition().subtract(middle()).normalize().scale(LEANS)).normalize();
+        lay.set(lies);
+        turnedBefore = turned;
+        Vector3f be = n.toVector3f();
+        if (laid) be.sub(is).mul(0.28F).add(is).normalize();
+        lies.premul(new Quaternionf().rotationTo(is, be));
+        if (!laid) lay.set(lies);
+        laid = true;
+        turned += moon() ? SPIN : (float) net.minecraft.util.Mth.clampedLerp(CALM, SPIN, (home(1) - 2) / 10);
+    }
+
+    /** How its blades lie just now, the disc they turn in facing along z. */
+    public Quaternionf lies(float partial) {
+        return new Quaternionf(lay).slerp(lies, partial);
+    }
+
+    public float turned(float partial) {
+        return net.minecraft.util.Mth.lerp(partial, turnedBefore, turned);
     }
 
     /** The same as behind the Cratershear's own little moon; as big as this one is just there. */
@@ -160,9 +248,7 @@ public class Chakram extends Entity {
         }
         left -= to.distanceTo(from);
         if (met) {
-            Vec3 n = Vec3.atLowerCornerOf(wall.getDirection().getNormal());
-            way = way.subtract(n.scale(2 * way.dot(n)));
-            to = to.add(n.scale(0.15));
+            to = off(wall);
             left += MORE;
             Harm.burst(level(), new Mote(0xCFF8FF, 0.9F, 9, Mote.BLOOM), to, 1, 0, 0);
             level().playSound(null, to.x, to.y, to.z, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 1.4F, 1 + 0.06F * bounces);
@@ -175,16 +261,35 @@ public class Chakram extends Entity {
         if (left <= 0 || bounces > BOUNCES || to.distanceTo(owner.position()) > LEASH) bursts(to, null);
     }
 
-    /** Through anything, faster and faster. */
+    /** Glances off: its way from now on, and where it is then. */
+    private Vec3 off(BlockHitResult wall) {
+        Vec3 n = Vec3.atLowerCornerOf(wall.getDirection().getNormal());
+        way = way.subtract(n.scale(2 * way.dot(n)));
+        return wall.getLocation().add(n.scale(0.15));
+    }
+
+    private static Vec3 hand(Entity who) {
+        return who.position().add(0, who.getBbHeight() * 0.6, 0);
+    }
+
+    /** Its next step to whoever threw it: faster and faster, and slower again over the last blocks, so that one sees it close. */
+    private Vec3 homewards(Vec3 m, Entity who) {
+        Vec3 d = hand(who).subtract(m);
+        double l = d.length();
+        homing = Math.min(FASTEST, homing + GAINS);
+        return l < 1.0E-3 ? Vec3.ZERO : d.scale(Math.min(l, Math.min(homing, 0.7 + 0.2 * l)) / l);
+    }
+
+    /** Through anything. */
     private void back() {
-        Vec3 m = middle(), d = owner.position().add(0, owner.getBbHeight() * 0.6, 0).subtract(m);
-        homing = Math.min(3.4, homing + 0.22);
-        if (d.length() < homing + 0.8) {
+        Vec3 m = middle(), v = homewards(m, owner);
+        if (m.distanceTo(hand(owner)) < v.length() + 0.5) {        // there, but for those who look on it has still a few blocks to go
+            put(hand(owner));
+            if (++there <= WAITS) return;
             level().playSound(null, owner.getX(), owner.getY(), owner.getZ(), SoundEvents.TRIDENT_RETURN, SoundSource.PLAYERS, 0.8F, 1.5F);
             gone();
             return;
         }
-        Vec3 v = d.normalize().scale(homing);
         put(m.add(v));
         setDeltaMovement(v);
         faces(v);
@@ -239,10 +344,10 @@ public class Chakram extends Entity {
     /** Only the little moon; the blades round it are drawn by its renderer. */
     public void draw(float partial, float age, Pieces.Sink out) {
         if (!moon()) return;
-        double a = age * 0.3;
+        double a = age * 0.2;
         Vec3 f = new Vec3(Math.cos(a), 0, Math.sin(a)), at = getPosition(partial).add(0, getBbHeight() / 2, 0);
         double big = 0.36 * grown(at);
-        out.piece("moonorb", at, f, Pieces.square(f, new Vec3(0.2 * Math.sin(age * 0.2), 1, 0)), big, big, 1);
+        out.piece("moonorb", at, f, Pieces.square(f, new Vec3(0.2 * Math.sin(age * 0.14), 1, 0)), big, big, 1);
     }
 
     @Override
