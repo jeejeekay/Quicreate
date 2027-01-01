@@ -24,7 +24,7 @@ public class ChakramRenderer extends LooseRenderer<Chakram> {
     /** One blade as it lies in the whole thing, the upper left one; the other is the same turned half round. Then its echoes, each fainter. */
     static final ResourceLocation[] BLADES = {Bosses.id("item/moon_chakram_blade"), Bosses.id("item/moon_chakram_echo_1"), Bosses.id("item/moon_chakram_echo_2"), Bosses.id("item/moon_chakram_echo_3")};
     /** How far each blade goes out from its place, against the size of the picture; how many ticks lie between two echoes. */
-    private static final float APART = 0.23F, LATE = 0.5F;
+    private static final float APART = 0.23F, LATE = 0.45F;
     /** On the way out two echoes sweep round right behind each blade, this many degrees from one to the next, so that one sees it turn and not flicker. */
     private static final float SWEEP = 15;
     /** Every echo stands that much wider than the one before it: whoever threw it sees it from straight ahead, and would see none of them otherwise. */
@@ -47,7 +47,7 @@ public class ChakramRenderer extends LooseRenderer<Chakram> {
         if (!e.moon() && e.home(partial) < 1.1) return;             // in the hand
         float age = e.tickCount + partial, open;
         if (e.moon()) {                                             // out they go, a little too far, and settle
-            float x = Math.min(1, age / 7) - 1;
+            float x = Math.min(1, age / 5) - 1;
             open = 1 + 2.4F * x * x * x + 1.4F * x * x;
         } else open = Mth.clamp((float) (e.home(partial) - 1.5) / 9, 0, 1);
         int lit = LightTexture.pack(Math.max(12, LightTexture.block(light)), LightTexture.sky(light));

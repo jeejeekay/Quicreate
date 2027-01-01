@@ -38,7 +38,7 @@ import java.util.Map;
  */
 public class Chakram extends Entity {
     /** Blocks a tick on the way out, how far it goes, what each bounce adds to that, and how far from the thrower it ever gets. */
-    private static final double SPEED = 1.4, FAR = 36, MORE = 14, LEASH = 56;
+    private static final double SPEED = 2.0, FAR = 36, MORE = 14, LEASH = 56;
     private static final int BOUNCES = 16;
     /** What the little moon does to whom it hits, and to those round about, from next to it to the edge of it. */
     private static final float HIT = 20, NEAR = 14, EDGE = 6;
@@ -51,7 +51,7 @@ public class Chakram extends Entity {
     private double left = FAR;
     private int bounces;
     /** On the way home: from how fast, how much faster every tick, and the most. */
-    private static final double TURNS_AT = 0.5, GAINS = 0.16, FASTEST = 2.4;
+    private static final double TURNS_AT = 1.2, GAINS = 0.22, FASTEST = 3.4;
     private double homing = TURNS_AT;
     /** How many ticks it stays at the hand before it is whole again there. */
     private static final int WAITS = 4;
@@ -131,8 +131,8 @@ public class Chakram extends Entity {
     private final Quaternionf lies = new Quaternionf(), lay = new Quaternionf();
     private float turned, turnedBefore;
     private boolean laid;
-    /** How far the blades turn in a tick, and how little once they are nearly home; how much their disc leans to whoever threw it, who would see nothing but its edge. */
-    private static final float SPIN = 32, CALM = 18, LEANS = 0.45F;
+    /** How far the blades turn in a tick; how much their disc leans to whoever threw it, who would see nothing but its edge. */
+    private static final float SPIN = 52, LEANS = 0.45F;
 
     @Override
     public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
@@ -188,7 +188,7 @@ public class Chakram extends Entity {
         lies.premul(new Quaternionf().rotationTo(is, be));
         if (!laid) lay.set(lies);
         laid = true;
-        turned += moon() ? SPIN : (float) net.minecraft.util.Mth.clampedLerp(CALM, SPIN, (home(1) - 2) / 10);
+        turned += SPIN;
     }
 
     /** How its blades lie just now, the disc they turn in facing along z. */
@@ -272,12 +272,12 @@ public class Chakram extends Entity {
         return who.position().add(0, who.getBbHeight() * 0.6, 0);
     }
 
-    /** Its next step to whoever threw it: faster and faster, and slower again over the last blocks, so that one sees it close. */
+    /** Its next step to whoever threw it: faster and faster. */
     private Vec3 homewards(Vec3 m, Entity who) {
         Vec3 d = hand(who).subtract(m);
         double l = d.length();
         homing = Math.min(FASTEST, homing + GAINS);
-        return l < 1.0E-3 ? Vec3.ZERO : d.scale(Math.min(l, Math.min(homing, 0.7 + 0.2 * l)) / l);
+        return l < 1.0E-3 ? Vec3.ZERO : d.scale(Math.min(l, homing) / l);
     }
 
     /** Through anything. */
