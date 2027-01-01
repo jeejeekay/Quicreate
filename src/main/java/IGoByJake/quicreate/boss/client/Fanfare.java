@@ -50,12 +50,20 @@ public final class Fanfare {
         /** The colours of the darts; of the letters, of what is under them and of what is round them. */
         final int[] darts;
         final int ink, under, round;
+        /** By how many squares all of it is pushed out over the edge below and above, so that it does not stand in the way of the fight. */
+        private float below, above;
 
         protected Look(int[] darts, int ink, int under, int round) {
             this.darts = darts;
             this.ink = ink;
             this.under = under;
             this.round = round;
+        }
+
+        final Look out(float below, float above) {
+            this.below = below;
+            this.above = above;
+            return this;
         }
 
         /** How many squares it reaches in from its edge in this column, so many ticks after the roar. */
@@ -66,6 +74,11 @@ public final class Fanfare {
 
         /** Whatever else there is, over that and under the name. */
         protected void over(GuiGraphics g, float t, int w, int h) {
+        }
+
+        /** Is some of that above, not only below? */
+        protected boolean both() {
+            return false;
         }
 
         /** The colour under a letter; from 0, the first of them, to 1. */
@@ -159,7 +172,14 @@ public final class Fanfare {
         Tesselator.getInstance().end();
         RenderSystem.enableCull();
         RenderSystem.enableDepthTest();
-        look.over(g, t, w, h);
+        for (int side = look.both() ? 0 : 1; side < 2; side++) {
+            g.enableScissor(0, side == 0 ? 0 : h / 2, w, side == 0 ? h / 2 : h);
+            g.pose().pushPose();
+            g.pose().translate(0, (side == 0 ? -look.above : look.below) * h / ROWS, 0);
+            look.over(g, t, w, h);
+            g.pose().popPose();
+            g.disableScissor();
+        }
         name(g, t, w, h);
     }
 
@@ -201,10 +221,10 @@ public final class Fanfare {
         int n = (int) Math.ceil(w / u);
         for (int side = 0; side < 2; side++) for (int x = 0; x < n; x++) {
             boolean low = side == 1;
-            float deep = look.depth(low, x, t);
+            float deep = look.depth(low, x, t), off = low ? look.below : -look.above;
             for (int y = 0; y < ROWS / 2 && y < deep; y++) {
                 int hue = look.hue(low, x, y, deep - y, t);
-                if (hue >>> 24 > 0) box(x * u, (low ? ROWS - 1 - y : y) * u, u, u, hue);
+                if (hue >>> 24 > 0) box(x * u, ((low ? ROWS - 1 - y : y) + off) * u, u, u, hue);
             }
         }
     }
@@ -220,7 +240,7 @@ public final class Fanfare {
         for (int i = 0; i < name.length(); i++) {
             String c = name.substring(i, i + 1);
             float q = Mth.clamp((t - 3 - i * 0.55F) / 6, 0, 1) - 1, pop = q <= -1 ? 0 : 1 + 1.9F * q * q * q + 0.9F * q * q;
-            float y = h * 0.915F + (1 - pop) * h * 0.2F + 0.35F * size * Mth.sin(t * 0.3F + i * 0.7F) + k * k * h * 0.004F;
+            float y = h * 0.93F + (1 - pop) * h * 0.2F + 0.35F * size * Mth.sin(t * 0.3F + i * 0.7F) + k * k * h * 0.004F;
             g.pose().pushPose();
             g.pose().translate(w / 2F + x * size, y, 200);
             g.pose().scale(size, size, 1);

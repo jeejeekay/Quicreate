@@ -66,6 +66,7 @@ public final class Planets {
 
         Look(int[] darts, int ink, int under, int round, int light, int dark, int embers, String[] own, String... names) {
             super(darts, ink, under, round);
+            out(6, 4);
             this.light = light;
             this.dark = dark;
             this.embers = embers;

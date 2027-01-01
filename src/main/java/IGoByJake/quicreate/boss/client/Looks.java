@@ -31,7 +31,7 @@ public final class Looks {
             boolean spray = (x * 31 + (low ? ROWS - 1 - y : y) * 17 + (int) (t / 2) * 13) % 7 < 3;
             return deep < 1.1F || deep < 2.1F && spray ? 0xFFFFFFFF : deep < 3.4F ? 0xFF8FD8F0 : deep < 5 ? 0xFF3A9CCB : deep < 6.6F ? 0xFF1C5C86 : 0xFF0A1A28;
         }
-    };
+    }.out(3F, 2.5F);
 
     /** Boards of a wreck, some with the red of the ship still on them, rime on their broken ends and ice hanging from the upper ones. One after the other they are driven in, and give way. */
     public static final Fanfare.Look WRECK = new Fanfare.Look(new int[]{0xFFFFFF, 0xC9F1FA, 0xC9503A, 0x5A1D18}, 0xFFFFFFFF, 0xFF86CFE6, 0xFF140B08) {
@@ -48,7 +48,7 @@ public final class Looks {
             if (in < 1.1F + 1.6F * r(x, 77) * Fanfare.ease((t - 5) / 6)) return r(x, 78 + y) < 0.6F ? 0xFFFFFFFF : 0xFFC9F1FA;
             return wood(low, x, in);
         }
-    };
+    }.out(4F, 3F);
 
     static float r(int a, int b) {
         int h = a * 73428767 ^ b * 912931;
@@ -135,7 +135,7 @@ public final class Looks {
             int[] c = deep < 6 ? new int[]{0xFFD8FFF7, 0xFFA1FBE8, 0xFF4AEDD9, 0xFF2CC5BC} : new int[]{0xFF39D6C6, 0xFF20B5AC, 0xFF1C8A8C, 0xFF145E63};
             return shine && deep < 7 ? 0xFFFFFFFF : side < -0.55F ? c[0] : side < 0 ? c[1] : side < 0.55F ? c[2] : c[3];
         }
-    };
+    }.out(5F, 4F);
 
     /** The edge of its own wing, spotted, one beat after the other running along it. */
     public static final Fanfare.Look WINGS = new Fanfare.Look(new int[]{0xFFFFFF, 0xDDE4FF, 0x8E9CF0, 0x3C3F90}, 0xFFFFFFFF, 0xFF8E9CF0, 0xFF0C0C26) {
@@ -154,7 +154,7 @@ public final class Looks {
             if (spot) return 0xFFFFF8DC;
             return deep < 5 ? 0xFF8E9CF0 : deep < 6.4F ? 0xFF5E68C4 : deep < 7.4F ? 0xFF34387E : 0xFF0C0C26;
         }
-    };
+    }.out(4F, 2.5F);
 
     private static float sculk(boolean low, int x, float t) {
         float grows = Fanfare.ease((t - r(x / 3, 5) * 3) / 6), drip = 0;
@@ -207,7 +207,7 @@ public final class Looks {
                     last = kind;
                     float up = springs((t - 6 * r(k, s + 1)) / 6), late = t - GO - 5 * r(k, s + 2), down = late > 0 ? 0.42F * late * late : 0;
                     float bob = Math.abs(Mth.sin(t * (0.22F + 0.16F * r(k, s + 3)) + 6 * r(k, s + 4))) * 1.7F, x = (k - 0.5F + (r(k, s + 5) - 0.5F) * 0.7F) * step - wide * 0.2F;
-                    float y = h - (up * (15 + 3.8F * (2 - row) + 4 * (r(k, s + 6) - 0.5F)) + bob * up - down) * u;
+                    float y = h - (up * (15 + 3.8F * (2 - row) + 2.4F * (r(k, s + 6) - 0.5F)) + bob * up - down) * u;
                     if (y > h) continue;
                     boolean turned = r(k, s + 7) < 0.5F;
                     g.pose().pushPose();
@@ -228,7 +228,7 @@ public final class Looks {
         }
     }
 
-    public static final Fanfare.Look COURT = new Court();
+    public static final Fanfare.Look COURT = new Court().out(7, 3);
 
     static int mix(int a, int b, float q) {
         q = Mth.clamp(q, 0, 1);
@@ -307,6 +307,11 @@ public final class Looks {
     /** Galena in steps, the light of it in the cracks, and blocks of magnet between: red on this side, blue on that. */
     public static final Fanfare.Look GALENA = new Poles() {
         @Override
+        protected boolean both() {
+            return true;
+        }
+
+        @Override
         protected float depth(boolean low, int x, float t) {
             float k = t - GO - 3 * r(x / 5, 610);
             return ((low ? 9 : 3.2F) + 1.8F * r(x / 4, low ? 601 : 602)) * springs((t - 2 * r(x / 9, 603)) / 4) - gone(low, k);
@@ -337,7 +342,7 @@ public final class Looks {
             }
             shade(g, t, w, h, 9.5F, 0x0C0A10);
         }
-    };
+    }.out(6.5F, 3F);
 
     private static final Sheet FINGERS = new Sheet("fingers", 24, 48, 4, 1);
 
@@ -374,13 +379,18 @@ public final class Looks {
             }
             shade(g, t, w, h, 9, 0x1C060E);
         }
-    };
+    }.out(5.5F, 3.5F);
 
     private static final Sheet BACK = new Sheet("spine", 28, 36, 5, 1);
     private static final int[] SAND = {0xFFFFFF, 0xFFE2A0, 0xFFA030, 0x5A2C0C};
 
     /** Its own backbone, twice, put together bone by bone as it is itself, with a band of gold or lapis where one gave out: one straight line, and something alive still runs through it. */
     public static final Fanfare.Look SPINE = new Pasted(SAND, 0xFFFFF6DC, 0xFFFFA030, 0xFF1A0F06) {
+        @Override
+        protected boolean both() {
+            return true;
+        }
+
         @Override
         protected void over(GuiGraphics g, float t, int w, int h) {
             float u = h / (float) ROWS, big = 0.46F * u, step = 20 * big;
@@ -399,7 +409,7 @@ public final class Looks {
                 }
             }
         }
-    };
+    }.out(4.5F, 1.5F);
 
     private static final int[] TOXIC = {0xFFFFFF, 0xD8FF70, 0x7CE83A, 0x1C5A1C};
 
@@ -450,7 +460,7 @@ public final class Looks {
             int b = bubble(x, y, top, t);
             return b != 0 ? b : y < top ? slime(true, x, y, top - y) : 0;
         }
-    };
+    }.out(2F, 2F);
 
     /** The crust over its lava: slabs of basalt, fire in every crack; and they give way. */
     public static final Fanfare.Look CRUST = new Fanfare.Look(new int[]{0xFFFFFF, 0xFFB038, 0xF0501C, 0x3A2A2A}, 0xFFFFF0D0, 0xFFF0501C, 0xFF0E0B0C) {
@@ -485,5 +495,5 @@ public final class Looks {
             float f = fire(low, x, t) - y;
             return f < 1.1F ? 0xFFFFF0A8 : f < 2.4F ? 0xFFFFB038 : f < 4 ? 0xFFF0641C : 0xFFB02A14;
         }
-    };
+    }.out(3.5F, 1F);
 }

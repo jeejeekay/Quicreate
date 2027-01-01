@@ -238,8 +238,8 @@ public class Critter extends Monster {
         Kind k = kind();
         Vec3 at = getPosition(partial), f = Gait.forward(Mth.rotLerp(partial, yBodyRotO, yBodyRot)), up = new Vec3(0, 1, 0), l = new Vec3(f.z, 0, -f.x);
         float walk = walkAnimation.position(partial), much = Math.min(1, walkAnimation.speed(partial) * 1.4F);
-        double bob = 0.05 * Math.abs(Math.sin(walk * 1.1)) * much, die = deathTime > 0 ? Math.min(1, (deathTime + partial) / 10) : 0;
-        up = up.add(l.scale(die * 3 + 0.12 * Math.sin(walk * 1.1) * much)).normalize();
+        double bob = 0.05 * Math.abs(Math.sin(walk * 1.1)) * much, die = deathTime > 0 ? Math.min(1, (deathTime + partial) / 9) : 0;
+        up = up.add(l.scale(0.12 * Math.sin(walk * 1.1) * much)).normalize();
         f = Pieces.square(up, f);
         if (k == Kind.NEWT && entityData.get(FUSE) > 0) {           // beaten: tail over head, and it ends up on its back
             double q = Mth.clamp((BOUNCES - entityData.get(FUSE) + partial) / (BOUNCES - 6.0), 0, 1), turn = -Math.PI * 5 * (1 - (1 - q) * (1 - q)), wriggle = q < 1 ? 0 : 0.2 * Math.sin(age * 1.6);
@@ -248,6 +248,13 @@ public class Critter extends Monster {
             f = f2;
             up = Pieces.square(f, up2);
         }
+        if (die > 0) {                                             // over it goes, on its back, legs and all
+            double turn = Math.PI * die * die * (3 - 2 * die), middle = k == Kind.CRABLET ? 0.28 : 0.2;
+            Vec3 side = up.cross(f);
+            up = up.scale(Math.cos(turn)).add(side.scale(Math.sin(turn))).normalize();
+            at = at.add(0, middle + 0.3 * Math.sin(Math.PI * die), 0).subtract(up.scale(middle));
+        }
+        l = up.cross(f);                                           // from here on all of it goes by how the body lies
         Vec3 b = at.add(0, bob, 0);
         String look = k.piece;
         int fuse = entityData.get(FUSE);
@@ -271,8 +278,8 @@ public class Critter extends Monster {
             int s = i % 2 == 0 ? 1 : -1, row = i / 2, rows = k.limbs / 2;
             boolean crab = k == Kind.CRABLET;
             double z = rows == 1 ? 0 : (row / (rows - 1.0) - 0.5) * getBbWidth() * (crab ? 0.5 : 1.1), a = 0.8 * Math.sin(walk * 1.1 + (s + 1) * 1.57 + row * 2.2) * much + (crab ? z * 2.6 : 0);      // a crab's all come out of its shell and spread from there
-            Vec3 hip = b.add(l.scale(s * getBbWidth() * (crab ? 0.42 : 0.26))).add(f.scale(z)).add(0, k == Kind.NEWT ? 0.2 : crab ? 0.25 : getBbHeight() * 0.42, 0);
-            Vec3 way = crab || k == Kind.NEWT ? l.scale(s).add(f.scale(a)).add(0, -0.7, 0).normalize() : up.scale(-1).add(f.scale(a)).normalize();
+            Vec3 hip = b.add(l.scale(s * getBbWidth() * (crab ? 0.42 : 0.26))).add(f.scale(z)).add(up.scale(k == Kind.NEWT ? 0.2 : crab ? 0.25 : getBbHeight() * 0.42));
+            Vec3 way = crab || k == Kind.NEWT ? l.scale(s).add(f.scale(a)).add(up.scale(-0.7 - 0.9 * die + (die > 0 ? 0.25 * Math.sin(age * 1.9 + i * 2.1) : 0))).normalize() : up.scale(-1).add(f.scale(a)).normalize();
             out.piece(look + "_limb", hip, way, Pieces.square(way, f), 1, 1, 1);
         }
     }
