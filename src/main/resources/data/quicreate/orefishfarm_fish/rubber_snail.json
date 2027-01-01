@@ -1,9 +1,0 @@
-{
-  "fish": "quicreate:rubber_snail",
-  "product": {
-    "item": "cards:rubber_ball",
-    "count": 1
-  },
-  "habitat": "orefishfarm:water",
-  "scale": 1.0
-}
