@@ -111,6 +111,10 @@ public class ModRegistry {
           ITEMS.register("heavy_kelpy_ball", () -> new KelpyBallItem(new ResourceLocation(Quicreate.MODID, "kelpy_ball_heavy"), new Item.Properties().rarity(Rarity.UNCOMMON)));
 
 
+  /** Caught with the Shell Sinker, leaves rubber in its tank; what it does is in data/quicreate/orefishfarm_fish. */
+  public static final RegistryObject<Item> RUBBER_SNAIL =
+          ITEMS.register("rubber_snail", () -> new Item(new Item.Properties()));
+
   /** Leaf Weaver Spider: 1% from leaves; used on leaves it weaves up to 64 of them into cobweb (string with a sword). */
   public static final RegistryObject<Item> LEAF_WEAVER_SPIDER =
           ITEMS.register("leaf_weaver_spider", () -> new IGoByJake.quicreate.item.LeafWeaverSpiderItem(new Item.Properties()));

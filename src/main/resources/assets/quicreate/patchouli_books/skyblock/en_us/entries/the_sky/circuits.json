@@ -27,7 +27,7 @@
       "anchor": "rubber",
       "title": "Rubber",
       "item": "cards:rubber_ball",
-      "text": "Sift gravel in a waterlogged sifter, the zinc mesh is the best one for it.$(br2)Or blast the $(item)Mud Blobs$() your skippers cough up, if you went with fish.",
+      "text": "Sift gravel in a waterlogged sifter, the zinc mesh is the best one for it.$(br2)Or if you went with fish, the $(l:the_sky/fishing#shell_sinker)Shell Sinker$(/l) finds $(item)Rubber Snails$(). Blasting $(item)Mud Blobs$() works too.",
       "trigger": "quicreate:skyblock/rubber"
     },
     {

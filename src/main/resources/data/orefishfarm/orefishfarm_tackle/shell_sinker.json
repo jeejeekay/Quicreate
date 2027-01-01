@@ -1,0 +1,35 @@
+{
+  "item": "orefishfarm:shell_sinker",
+  "bonuses": [
+    {
+      "fish": "orefishfarm:stonefish",
+      "chance": 0.09,
+      "liquid": "water"
+    },
+    {
+      "fish": "orefishfarm:sandshark",
+      "chance": 0.06,
+      "liquid": "water"
+    },
+    {
+      "fish": "orefishfarm:sturgzinc",
+      "chance": 0.03,
+      "liquid": "water"
+    },
+    {
+      "fish": "orefishfarm:sturganium",
+      "chance": 0.06,
+      "liquid": "acid"
+    },
+    {
+      "fish": "orefishfarm:lazulionfish",
+      "chance": 0.06,
+      "liquid": "water"
+    },
+    {
+      "fish": "quicreate:rubber_snail",
+      "chance": 0.06,
+      "liquid": "water"
+    }
+  ]
+}

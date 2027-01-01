@@ -46,7 +46,7 @@
       "anchor": "shell_sinker",
       "title": "Shell Sinker",
       "item": "orefishfarm:shell_sinker",
-      "text": "The Shell sinker finds you bottom feeders like Stonefish and Sandsharks to farm basic resources, and the rare Sturginc.$(br2)...for zinc, sturginc for zinc. Is that clear enough?",
+      "text": "The Shell sinker finds you bottom feeders like Stonefish, Sandsharks and Rubber Snails to farm basic resources, and the rare Sturginc.$(br2)...for zinc, sturginc for zinc. Is that clear enough?",
       "trigger": "quicreate:skyblock/shell_sinker"
     },
     {

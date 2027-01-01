@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "cards"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "orefishfarm"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "quicreate:rubber_snail"
+    }
+  ],
+  "result": {
+    "item": "cards:rubber_ball"
+  }
+}
