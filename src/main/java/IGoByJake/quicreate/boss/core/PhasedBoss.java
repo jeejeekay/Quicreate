@@ -86,6 +86,7 @@ public abstract class PhasedBoss extends Monster {
         xpReward = 250;
     }
 
+    /** Health and armour that count in the game are in data/quicreate/boss_strength/progression.json ({@link IGoByJake.quicreate.boss.BossStrength}), and so is what every blow is multiplied by. */
     public static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 100).add(Attributes.KNOCKBACK_RESISTANCE, 1)
                 .add(Attributes.FOLLOW_RANGE, 48).add(Attributes.ATTACK_DAMAGE, 8).add(Attributes.ARMOR, 10);
