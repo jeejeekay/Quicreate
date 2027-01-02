@@ -60,6 +60,9 @@ public abstract class PhasedBoss extends Monster {
     @Nullable
     private LivingEntity after;
     private int afterFor;
+    /** Who has hurt it meanwhile, and gets its attention once it is done with what it is doing. */
+    @Nullable
+    private LivingEntity next;
     private String lastMove = "";
     /** Client: when the current stage began. */
     private int seenAt;
@@ -803,8 +806,7 @@ public abstract class PhasedBoss extends Monster {
         felt(Math.max(0, was - getHealth()));
         if (source.getDirectEntity() != null && source.getDirectEntity() == source.getEntity()) crowded = Math.min(6, crowded + 1);
         if (source.getEntity() instanceof LivingEntity by && by != after && random.nextInt(4) == 0 && challengers().contains(by)) {
-            after = by;                                          // whoever hurts it gets its attention, now and then
-            afterFor = tickCount + (rivals().contains(by) ? 160 : 60);
+            next = by;                                           // whoever hurts it gets its attention, now and then
         }
         passPhases();
         showProgress();
@@ -942,7 +944,7 @@ public abstract class PhasedBoss extends Monster {
     }
 
     /**
-     * Whom it is after. With several people in the room it keeps to one for a while, then looks round for another; nearer ones are likelier.
+     * Whom it is after. With several people in the room it keeps to one for a while, then looks round for another, but never in the middle of an attack; nearer ones are likelier.
      * Now and then it is some creature that has got under its feet, for a moment. Never without people there.
      */
     @Nullable
@@ -950,7 +952,17 @@ public abstract class PhasedBoss extends Monster {
         List<LivingEntity> people = rivals();
         if (people.isEmpty()) return after = null;
         List<LivingEntity> others = bystanders();
-        if (after != null && after.isAlive() && !after.isRemoved() && afterFor > tickCount && (people.contains(after) || others.contains(after))) return after;
+        boolean there = after != null && after.isAlive() && !after.isRemoved() && (people.contains(after) || others.contains(after));
+        if (there && move != null && stage != BossMove.Stage.RECOVER) return after;      // what it has begun is meant for this one: no change of mind halfway
+        if (next != null) {
+            LivingEntity by = next;
+            next = null;
+            if (by.isAlive() && !by.isRemoved() && (people.contains(by) || others.contains(by))) {
+                afterFor = tickCount + (people.contains(by) ? 160 : 60);
+                return after = by;
+            }
+        }
+        if (there && afterFor > tickCount) return after;
         if (people.size() == 1 && others.isEmpty()) return after = people.get(0);
         LivingEntity best = null;
         double least = 0;
