@@ -1,0 +1,33 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "createutilities"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create_new_age"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T",
+    "P",
+    "C"
+  ],
+  "key": {
+    "T": {
+      "item": "createutilities:graviton_tube"
+    },
+    "P": {
+      "item": "create_new_age:heat_pump"
+    },
+    "C": {
+      "item": "createutilities:void_casing"
+    }
+  },
+  "result": {
+    "item": "quicreate:void_heat_pump"
+  }
+}

@@ -34,7 +34,7 @@ public final class QuicreateTab {
             List.of("hazheat_space_helmet", "hazheat_space_suit", "hazheat_space_pants", "hazheat_space_boots", "enchanted_necklace_of_the_desert",
                     "hide_satchel", "void_satchel"),
             // machines and blocks
-            List.of("andesite_extruder", "echo_relay", "neodymium_generator_coil", "rocket_turbine", "teleporter_node", "circuit_fabricator", "creative_casing",
+            List.of("andesite_extruder", "echo_relay", "neodymium_generator_coil", "rocket_turbine", "void_heat_pump", "teleporter_node", "circuit_fabricator", "creative_casing",
                     "mars_sandstone", "mars_sandstone_stairs", "mars_sandstone_slab", "mars_sandstone_wall", "smooth_mars_sandstone",
                     "smooth_mars_sandstone_stairs", "smooth_mars_sandstone_slab", "cut_mars_sandstone", "cut_mars_sandstone_slab", "chiseled_mars_sandstone"),
             // fishing

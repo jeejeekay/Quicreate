@@ -66,6 +66,7 @@
   "goggles.quicreate.neodymium_coil.spin": "Own speed %s RPM, rotor %s RPM of %s",
   "goggles.quicreate.neodymium_coil.output": "Generating: %s ⚡/t",
   "block.quicreate.rocket_turbine": "Rocket Turbine",
+  "block.quicreate.void_heat_pump": "Void Heat Pump",
   "goggles.quicreate.turbine.status": "Turbine Status:  %1$s",
   "goggles.quicreate.turbine.fuel": "Fuel",
   "goggles.quicreate.turbine.fuel_dots": "............................ ",

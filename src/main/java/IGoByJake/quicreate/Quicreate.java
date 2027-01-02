@@ -49,6 +49,12 @@ public class Quicreate {
       net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
               () -> () -> IGoByJake.quicreate.client.TurbineRenderer.init(modEventBus));
     }
+    // Void Heat Pump: heat over Create Utilities' frequencies (only with Create: New Age and Create Utilities)
+    if (IGoByJake.quicreate.heat.HeatContent.present()) {
+      IGoByJake.quicreate.heat.HeatContent.register(modEventBus);
+      net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+              () -> () -> IGoByJake.quicreate.client.VoidHeatPumpRenderer.init(modEventBus));
+    }
     // The bosses, their lairs and what comes with them
     IGoByJake.quicreate.boss.Bosses.register(modEventBus);
     // guide book progress: the "quicreate:has_items" advancement trigger

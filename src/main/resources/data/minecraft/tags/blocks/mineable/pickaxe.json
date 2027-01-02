@@ -26,6 +26,10 @@
     {
       "id": "quicreate:rocket_turbine",
       "required": false
+    },
+    {
+      "id": "quicreate:void_heat_pump",
+      "required": false
     }
   ]
 }

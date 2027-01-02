@@ -15,7 +15,7 @@
       "type": "patchouli:text",
       "title": "Milestones",
       "auto": "overview",
-      "text": "$(li)$(l:glacio/void#black_steel)Black Steel$(/l)$(li)$(l:glacio/void#void_steel)Void Steel$(/l)$(li2)$(l:glacio/void#void_casing)Void Casing$(/l)$(li2)$(l:glacio/void#graviton_tube)Graviton Tube$(/l)$(li)$(l:glacio/void#void_chest)Void Chest$(/l)$(li)$(l:glacio/void#void_tank)Void Tank$(/l)$(li)$(l:glacio/void#void_battery)Void Battery$(/l)$(li)$(l:glacio/void#void_motor)Void Motor$(/l)"
+      "text": "$(li)$(l:glacio/void#black_steel)Black Steel$(/l)$(li)$(l:glacio/void#void_steel)Void Steel$(/l)$(li2)$(l:glacio/void#void_casing)Void Casing$(/l)$(li2)$(l:glacio/void#graviton_tube)Graviton Tube$(/l)$(li)$(l:glacio/void#void_chest)Void Chest$(/l)$(li)$(l:glacio/void#void_tank)Void Tank$(/l)$(li)$(l:glacio/void#void_battery)Void Battery$(/l)$(li)$(l:glacio/void#void_motor)Void Motor$(/l)$(li)$(l:glacio/void#void_heat_pump)Void Heat Pump$(/l)"
     },
     {
       "type": "quicreate:milestone",
@@ -82,6 +82,14 @@
       "item": "createutilities:void_motor",
       "text": "AND rotation.$(br2)Steam on Venus is free, right? One motor there, one here. It keeps turning when you leave.",
       "trigger": "quicreate:skyblock/void_motor"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "void_heat_pump",
+      "title": "Void Heat Pump",
+      "item": "quicreate:void_heat_pump",
+      "text": "And heat. It can't melt.$(br2)It only holds so much though, so somebody on the other side has to use it, or it backs up.",
+      "trigger": "quicreate:skyblock/void_heat_pump"
     },
     {
       "type": "patchouli:text",
