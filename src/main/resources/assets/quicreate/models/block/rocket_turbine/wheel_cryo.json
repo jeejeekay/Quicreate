@@ -1,0 +1,11 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "loader": "forge:obj",
+  "flip_v": true,
+  "model": "quicreate:models/block/rocket_turbine/wheel.obj",
+  "textures": {
+    "main": "quicreate:block/rocket_turbine_cryo",
+    "particle": "quicreate:block/rocket_turbine"
+  }
+}

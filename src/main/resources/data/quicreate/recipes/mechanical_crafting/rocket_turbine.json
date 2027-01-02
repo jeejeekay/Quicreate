@@ -1,0 +1,49 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ad_astra"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "pattern": [
+    "KKPKK",
+    "SFEFH",
+    "KKCKK"
+  ],
+  "key": {
+    "K": {
+      "item": "ad_astra:calorite_plate"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "F": {
+      "item": "ad_astra:fan"
+    },
+    "E": {
+      "item": "ad_astra:ostrum_engine"
+    },
+    "H": {
+      "item": "create_new_age:heat_pipe"
+    },
+    "C": {
+      "item": "quicreate:ancient_metal_circuit"
+    }
+  },
+  "result": {
+    "item": "quicreate:rocket_turbine"
+  }
+}

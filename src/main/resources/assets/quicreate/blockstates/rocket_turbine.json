@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,part=front": {
+      "model": "quicreate:block/rocket_turbine/front"
+    },
+    "facing=north,part=middle": {
+      "model": "quicreate:block/rocket_turbine/middle"
+    },
+    "facing=north,part=back": {
+      "model": "quicreate:block/rocket_turbine/back"
+    },
+    "facing=east,part=front": {
+      "model": "quicreate:block/rocket_turbine/front",
+      "y": 90
+    },
+    "facing=east,part=middle": {
+      "model": "quicreate:block/rocket_turbine/middle",
+      "y": 90
+    },
+    "facing=east,part=back": {
+      "model": "quicreate:block/rocket_turbine/back",
+      "y": 90
+    },
+    "facing=south,part=front": {
+      "model": "quicreate:block/rocket_turbine/front",
+      "y": 180
+    },
+    "facing=south,part=middle": {
+      "model": "quicreate:block/rocket_turbine/middle",
+      "y": 180
+    },
+    "facing=south,part=back": {
+      "model": "quicreate:block/rocket_turbine/back",
+      "y": 180
+    },
+    "facing=west,part=front": {
+      "model": "quicreate:block/rocket_turbine/front",
+      "y": 270
+    },
+    "facing=west,part=middle": {
+      "model": "quicreate:block/rocket_turbine/middle",
+      "y": 270
+    },
+    "facing=west,part=back": {
+      "model": "quicreate:block/rocket_turbine/back",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "loader": "forge:obj",
+  "flip_v": true,
+  "model": "quicreate:models/block/rocket_turbine/middle.obj",
+  "textures": {
+    "main": "quicreate:block/rocket_turbine",
+    "particle": "quicreate:block/rocket_turbine",
+    "mouth": "create:block/pipes",
+    "socket": "create_new_age:block/encased_heat_pipe_top",
+    "shaft": "create:block/axis",
+    "shaft_end": "create:block/axis_top"
+  }
+}

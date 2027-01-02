@@ -1,0 +1,10 @@
+newmtl main
+map_Kd #main
+newmtl mouth
+map_Kd #mouth
+newmtl socket
+map_Kd #socket
+newmtl shaft
+map_Kd #shaft
+newmtl shaft_end
+map_Kd #shaft_end

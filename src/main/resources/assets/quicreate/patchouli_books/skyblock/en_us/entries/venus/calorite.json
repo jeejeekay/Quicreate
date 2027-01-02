@@ -15,7 +15,7 @@
       "type": "patchouli:text",
       "title": "Milestones",
       "auto": "overview",
-      "text": "$(li)$(l:venus/calorite#calorite_plate)Calorite Plate$(/l)$(li)$(l:venus/calorite#calorite_tank)Calorite Tank$(/l)$(li)$(l:venus/calorite#venus_steam)Free Steam$(/l)$(li)$(l:venus/calorite#coal_generator)Combustion Generator$(/l)"
+      "text": "$(li)$(l:venus/calorite#calorite_plate)Calorite Plate$(/l)$(li)$(l:venus/calorite#calorite_tank)Calorite Tank$(/l)$(li)$(l:venus/calorite#venus_steam)Free Steam$(/l)$(li)$(l:venus/calorite#coal_generator)Combustion Generator$(/l)$(li)$(l:venus/calorite#rocket_turbine)Rocket Turbine$(/l)"
     },
     {
       "type": "quicreate:milestone",
@@ -53,6 +53,14 @@
       "item": "ad_astra:coal_generator",
       "text": "Burns coal, makes power. That's all it does.$(br2)Honestly the steam is better, but it fits in a corner and there's coal everywhere here.",
       "trigger": "quicreate:skyblock/coal_generator"
+    },
+    {
+      "type": "quicreate:milestone",
+      "anchor": "rocket_turbine",
+      "title": "Rocket Turbine",
+      "item": "quicreate:rocket_turbine",
+      "text": "Burns rocket fuel. 32,768 SU out of three blocks, twice that on cryo fuel.$(br2)Fuel goes in on top. The back gets very hot, so put heat pipes on it and use the heat, or it slows down.",
+      "trigger": "quicreate:skyblock/rocket_turbine"
     }
   ]
 }
